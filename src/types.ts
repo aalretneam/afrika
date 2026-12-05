@@ -1,0 +1,144 @@
+export type Confidence = 'high' | 'medium' | 'low' | 'none'
+
+/** Режим вкладок карты */
+export type MapTab = 'trade' | 'vts' | 'energy'
+
+export interface DefenseYear {
+  year: number
+  usdMillion: number | null
+  pctGdp?: number | null
+  note?: string
+}
+
+export interface Supplier {
+  country: string
+  items: string
+  confidence: Confidence
+  note?: string
+}
+
+export interface EconomyFact {
+  label: string
+  value: string
+  year?: string
+  note?: string
+}
+
+export interface TradePartner {
+  role: 'export' | 'import'
+  partners: string
+  year?: string
+  goods?: string
+  note?: string
+}
+
+export interface DecisionMaker {
+  name: string
+  role: string
+  note?: string
+  confidence: Confidence
+}
+
+export interface Agreement {
+  title: string
+  year?: string
+  parties?: string
+  status: string
+  confidence: Confidence
+  note?: string
+}
+
+export interface MarketChannel {
+  channel: string
+  when: string
+  note?: string
+}
+
+export interface MarketNeed {
+  rank: number
+  need: string
+  why: string
+  confidence: Confidence
+  basis?: string
+}
+
+/** Топ партнёр по торговле и/или ВТС — для оценки зависимости */
+export interface CooperationPartner {
+  rank: number
+  country: string
+  /** торговля / оборона / оба */
+  kind: 'trade' | 'defense' | 'both'
+  year?: string
+  exportValue?: string | null
+  importValue?: string | null
+  turnover?: string | null
+  /** гражданские/сырьевые товары */
+  tradeGoods?: string | null
+  /** военная продукция / ВТС — или «нет данных» */
+  militaryProducts?: string | null
+  note?: string
+  confidence: Confidence
+  source?: string
+}
+
+export interface EnergyActor {
+  name: string
+  role: string
+  note?: string
+  confidence?: Confidence
+}
+
+export interface EnergyProject {
+  name: string
+  status: string
+  note?: string
+}
+
+/** Энергетика / углеводороды / смежные ресурсы */
+export interface EnergyProfile {
+  summary: string
+  oilProduction: string | null
+  gasProduction: string | null
+  reserves: string | null
+  exploration: string | null
+  /** доля энергетики / нефтепродуктов / mining в экспорте */
+  exportShare: string | null
+  /** добыча ключевых энергопереходных минералов, если релевантно */
+  minerals: string | null
+  electricity: string | null
+  infrastructure: string | null
+  buyers: EnergyActor[]
+  suppliers: EnergyActor[]
+  keyProjects: EnergyProject[]
+  decisionMakers: DecisionMaker[]
+  facts: EconomyFact[]
+  confidence: Confidence
+  sources?: string[]
+  note?: string
+}
+
+export interface CountryProfile {
+  iso3: string
+  isoNumeric: string
+  nameRu: string
+  nameEn: string
+  focus?: boolean
+  neighbor?: boolean
+  dataLevel: 'rich' | 'partial' | 'minimal'
+  summary: string
+  defenseBudget: DefenseYear[]
+  suppliers: Supplier[]
+  products: string[]
+  economy: EconomyFact[]
+  trade: TradePartner[]
+  /** Топ‑5 стран сотрудничества (торговля + ВТС, где известно) */
+  cooperationTop5: CooperationPartner[]
+  energy: EnergyProfile
+  decisionMakers: DecisionMaker[]
+  agreements: Agreement[]
+  marketChannels?: MarketChannel[]
+  marketNeeds?: MarketNeed[]
+  redFlags?: string[]
+  sources: string[]
+  caveats?: string[]
+}

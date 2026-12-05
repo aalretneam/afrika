@@ -1,0 +1,4375 @@
+[
+  {
+    "iso3": "COD",
+    "isoNumeric": "180",
+    "nameRu": "ДР Конго",
+    "nameEn": "DR Congo",
+    "focus": true,
+    "dataLevel": "rich",
+    "summary": "Фокус проекта. После S/RES/2667 (20.12.2022) уведомление о поставках правительству снято; эмбарго на НВГ сохраняется. SIPRI: ≈$0,37→$1,2 млрд (2022–2025) на фоне AFC/M23 и падения Гомы/Букаву (нач. 2025). Узкое место — интеграция, склады, C2 и diversion, а не отсутствие поставщиков. Стороны согласились на прекращение огня (июль 2025, SIPRI Fact Sheet).",
+    "defenseBudget": [
+      {
+        "year": 2022,
+        "usdMillion": 371,
+        "pctGdp": 0.57,
+        "note": "SIPRI"
+      },
+      {
+        "year": 2023,
+        "usdMillion": 794,
+        "pctGdp": 1.12,
+        "note": "SIPRI; +~105% к 2022"
+      },
+      {
+        "year": 2024,
+        "usdMillion": 899,
+        "pctGdp": 1.22,
+        "note": "SIPRI"
+      },
+      {
+        "year": 2025,
+        "usdMillion": 1200,
+        "pctGdp": 1.38,
+        "note": "SIPRI Fact Sheet апр. 2026; +~20% реал."
+      }
+    ],
+    "suppliers": [
+      {
+        "country": "Китай",
+        "items": "БПЛА Rainbow CH-4 (~9 ед., 2023)",
+        "confidence": "high"
+      },
+      {
+        "country": "Турция",
+        "items": "Bayraktar TB2; рамочное соглашение; имущество в Гоме (янв. 2023)",
+        "confidence": "high",
+        "note": "Детали контрактов TB2 — средняя уверенность"
+      },
+      {
+        "country": "ОАЭ",
+        "items": "MRAP Kasser II (~100–160; поставки 2025 через Матади)",
+        "confidence": "high"
+      },
+      {
+        "country": "Болгария",
+        "items": "UNROCA 2023: 13 800 АК 7,62; 100×82 мм; 300×60 мм миномёты; T-55 (Kintex)",
+        "confidence": "high"
+      },
+      {
+        "country": "Сербия",
+        "items": "UNROCA 2023: артиллерия/лёгкое; боеприпасы Prvi Partizan (сумма с оговоркой)",
+        "confidence": "high"
+      },
+      {
+        "country": "ЮАР",
+        "items": "Paramount Maatla/Mbombe 4; контингент SAMIDRC",
+        "confidence": "high"
+      },
+      {
+        "country": "Бельгия / ЕС",
+        "items": "EPF ~€20 млн — 31-я бригада (нелетальное, C-IED)",
+        "confidence": "high"
+      }
+    ],
+    "products": [
+      "Ударно-разведывательные БПЛА MALE + запчасти/сервис (CH-4, TB2; спрос на замену после потерь)",
+      "MRAP / защищённые 4×4 (Kasser II / IGG–ОАЭ; Paramount; Calidus MCAV-20 для GR; Streit — средняя уверенность)",
+      "Миномёты 60/82 мм (UNROCA Болгария 2023)",
+      "Автоматы / ЛМГ 7,62×39 (UNROCA BG: 13 800 ед., 2023)",
+      "Боеприпасы стрелковые/миномётные/танковые (UNROCA RS; Prvi Partizan — сумма с оговоркой)",
+      "РПГ / ПТ-боеприпасы (спрос высокий; контракт ~50 тыс. RPG / спор al-Achkar — средняя по исполнению)",
+      "Авиаремонт Ми-24/Су-25 + поддержка дронов (Agemira / Maison Militaire)",
+      "Связь, C-IED, обучение бригад БР (EPF/Бельгия, 31-я бригада)",
+      "Наследие Ми-8/17, Ми-24/35 (новые крупные поставки РФ после 2022 не подтверждены)",
+      "ПВО для FARDC — низкий–средний реализм входа: в открытых данных сильнее у сил, связанных с RDF/M23"
+    ],
+    "economy": [
+      {
+        "label": "Номинальный ВВП",
+        "value": "$65,7 → $66,4 → $77,7 → $81,1 млрд",
+        "year": "2022–2025",
+        "note": "МВФ/ВБ апр. 2025; 2024 предв., 2025 прог."
+      },
+      {
+        "label": "Доходы без грантов (% ВВП)",
+        "value": "15,4 → 13,9 → 14,0 → 13,5 → 15,0",
+        "year": "2022–2026"
+      },
+      {
+        "label": "Расходы (% ВВП)",
+        "value": "17,5 → 16,7 → 17,0 → 18,3 → 18,3",
+        "year": "2022–2026"
+      },
+      {
+        "label": "Mining revenues (% ВВП)",
+        "value": "6,7 → 3,7 → 4,5 → 4,3 → 4,4",
+        "year": "2022–2026"
+      },
+      {
+        "label": "Security/military (фиск. ВБ)",
+        "value": "~2,0% ВВП (2024); возможен рост >2,5% (2025)",
+        "note": "Шире определения SIPRI"
+      }
+    ],
+    "trade": [
+      {
+        "role": "export",
+        "year": "2022–2025",
+        "partners": "Китай доминирует (47%→58%→~73%); также ЮАР, Гонконг, Сингапур, Р. Корея, Индия",
+        "goods": "Медь (катоды/руда), кобальт, золото, нефть, олово",
+        "note": "WITS 2022–23; BACI/агрегаторы 2024–25 с оговоркой"
+      },
+      {
+        "role": "import",
+        "year": "2022–2025",
+        "partners": "Китай, ОАЭ, ЮАР, Индия, Танзания/Замбия/Бельгия",
+        "goods": "Нефтепродукты, химреагенты, горная техника, продовольствие"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "name": "Феликс Чисекеди",
+        "role": "Президент / линия диверсификации поставок",
+        "confidence": "high"
+      },
+      {
+        "name": "Maison Militaire du Chef de l'État",
+        "role": "Военный дом: закупки/подписание/осмотры техники",
+        "note": "В прессе 2023–2024: ген. Franck Ntumba, Raoul Nono Ponge; осмотры с участием Christian Tshiwewe / Christian Ndaywel. Часть фигур с 2025–2026 в судебном контуре — не считать текущими операторами без свежей проверки",
+        "confidence": "high"
+      },
+      {
+        "name": "Генштаб FARDC",
+        "role": "Оперативное командование / приёмка",
+        "confidence": "high"
+      },
+      {
+        "name": "Министерство финансов",
+        "role": "Узел сделок «минеральной безопасности» (структуры Erik Prince, Reuters/GoE)",
+        "confidence": "high"
+      },
+      {
+        "name": "Министерство национальной обороны",
+        "role": "Гражданское МО",
+        "note": "Персоналии меняются — сверять указы",
+        "confidence": "medium"
+      }
+    ],
+    "agreements": [
+      {
+        "title": "S/RES/2667 — отмена уведомления о поставках правительству",
+        "year": "2022-12",
+        "parties": "СБ ООН",
+        "status": "Действует; эмбарго на НВГ сохраняется",
+        "confidence": "high"
+      },
+      {
+        "title": "Military Framework Agreement с Турцией",
+        "year": "2022-02-20",
+        "parties": "Турция–ДРК",
+        "status": "Подписано (Киншаса)",
+        "confidence": "high"
+      },
+      {
+        "title": "Проект военного сотрудничества с РФ",
+        "year": "2024-03",
+        "parties": "РФ–ДРК",
+        "status": "Одобрен проект РФ; Киншаса отрицала подписание",
+        "confidence": "high",
+        "note": "Не считать действующим соглашением"
+      },
+      {
+        "title": "European Peace Facility — 31-я бригада",
+        "year": "2023-07",
+        "parties": "ЕС / Бельгия–ДРК",
+        "status": "~€20 млн нелетальной помощи",
+        "confidence": "high"
+      },
+      {
+        "title": "Оборонный диалог с Индией (секретарский)",
+        "year": "2024-07",
+        "parties": "Индия–ДРК",
+        "status": "Диалог; поставки не развёрнуты",
+        "confidence": "high"
+      },
+      {
+        "title": "Меморандум обороны/безопасности с Пакистаном",
+        "year": "2025/2026",
+        "parties": "Пакистан–ДРК",
+        "status": "Заявлен; предметные поставки не подтверждены",
+        "confidence": "medium"
+      },
+      {
+        "title": "Двустороннее военное соглашение с Бурунди",
+        "year": "2023",
+        "parties": "Бурунди–ДРК",
+        "status": "Техника, совместные операции, подготовка",
+        "confidence": "high"
+      },
+      {
+        "title": "MOU по безопасности с США",
+        "year": "2020+",
+        "parties": "США–ДРК",
+        "status": "Обучение/нелетальное; летальное — чувствительно",
+        "confidence": "high"
+      },
+      {
+        "title": "Прекращение огня сторон конфликта (SIPRI)",
+        "year": "2025-07",
+        "parties": "Стороны восточного конфликта",
+        "status": "Зафиксировано в SIPRI Fact Sheet 2025; детали мандата/соблюдения — с оговоркой",
+        "confidence": "medium",
+        "note": "Не заменяет политическое урегулирование с Кигали"
+      }
+    ],
+    "sources": [
+      "docs/drc-vts-economy-2022-2026.md",
+      "docs/vts-dr-congo.md",
+      "docs/drc-arms-intermediaries.md",
+      "docs/drc-market-entry-onepager.md",
+      "SIPRI Milex Fact Sheet 2025 (апр. 2026)",
+      "UNROCA Bulgaria/Serbia 2023",
+      "UN GoE / S/RES/2667",
+      "WITS/WTO, МВФ/ВБ",
+      "Reuters (Prince); DefenceWeb / Open Secrets"
+    ],
+    "caveats": [
+      "Фискальные «security» строки ВБ шире SIPRI — расхождение методологическое.",
+      "Импорт товаров 2024–2025: расходятся WTO-агрегаторы и mirror-базы.",
+      "Соглашение РФ «подписано» — не подтверждено Киншасой.",
+      "Пробелы без твёрдых фактов: серийная ПВО FARDC; крупные РСЗО сверх миномётов; бартер оружие↔минералы по конкретным партиям; точные объёмы Mwari и полный мандат структур Prince.",
+      "Именованные ЛПР 2023–2024 частично в судебном контуре 2025–2026 — сверять актуальность."
+    ],
+    "marketChannels": [
+      {
+        "channel": "Госзакуп / межгосударственная рамка",
+        "when": "Крупные партии (БПЛА, броня), политический вес поставщика",
+        "note": "Как турецкая рамка 02.2022; экспортный контроль своей юрисдикции; оплата/приёмка медленнее брокеров"
+      },
+      {
+        "channel": "Брокер / коммерческий OEM",
+        "when": "Скорость, вторичный рынок, MRAP, расходники",
+        "note": "Дубай/Стамбул/Балканы; комиссии; риск недопоставки (кейс Prince Invest / RPG)"
+      },
+      {
+        "channel": "Сервис + обучение",
+        "when": "Техника куплена, но не «воюет»",
+        "note": "Agemira (авиа/CH-4); израильские подрядчики обучения GR; EPF — нелетальное/C-IED/связь"
+      },
+      {
+        "channel": "Авиаремонт / MRO",
+        "when": "Парк Ми-/Су- и дроны",
+        "note": "Maison Militaire как исторический узел; зависимость от иностранных техников"
+      }
+    ],
+    "marketNeeds": [
+      {
+        "rank": 1,
+        "need": "Ударно-разведывательные БПЛА MALE + запчасти/ГСН",
+        "why": "Война на востоке; потери платформ",
+        "confidence": "high",
+        "basis": "CH-4/TB2; GoE; отраслевая пресса"
+      },
+      {
+        "rank": 2,
+        "need": "MRAP / защищённые 4×4",
+        "why": "Патрули/конвои в Киву; потери живой силы",
+        "confidence": "high",
+        "basis": "IGG Kasser II; Paramount; Calidus"
+      },
+      {
+        "rank": 3,
+        "need": "Миномёты 60/82 мм",
+        "why": "Огневая поддержка пехоты",
+        "confidence": "high",
+        "basis": "UNROCA Болгария 2023"
+      },
+      {
+        "rank": 4,
+        "need": "Автоматы / ЛМГ 7,62×39",
+        "why": "Массовое оснащение FARDC",
+        "confidence": "high",
+        "basis": "UNROCA BG 13 800 ед. (2023)"
+      },
+      {
+        "rank": 5,
+        "need": "Боеприпасы (стрелк., миномётн., танк.)",
+        "why": "Расход на театре; складской дефицит",
+        "confidence": "high",
+        "basis": "UNROCA RS; сообщения о Prvi Partizan"
+      },
+      {
+        "rank": 6,
+        "need": "РПГ / ПТ-боеприпасы",
+        "why": "Пехотный ПТ против брони противника",
+        "confidence": "medium",
+        "basis": "Контракт ~50 тыс. RPG / спор al-Achkar"
+      },
+      {
+        "rank": 7,
+        "need": "Авиаремонт Ми-24/Су-25 + поддержка дронов",
+        "why": "Парк без местных техников небоеспособен",
+        "confidence": "high",
+        "basis": "Agemira / Maison Militaire; GoE"
+      },
+      {
+        "rank": 8,
+        "need": "Связь, C-IED, обучение бригад БР",
+        "why": "Слабый C2; СВУ; техника без людей",
+        "confidence": "high",
+        "basis": "EPF/Бельгия, 31-я бригада (2023)"
+      }
+    ],
+    "redFlags": [
+      "Не обещать обход эмбарго на НВГ / «серый» реэкспорт без проверки конечного пользователя",
+      "Не работать с посредником без юрлица, EUC/лицензий и прослеживаемой логистики (Матади / авиа с документами)",
+      "Не опираться на опровергнутые имена (Монсенгво, Gertler-как-оружие, Biselele-брокер)",
+      "Не путать скорость брокера с исполнением (аванс vs недопоставка RPG)",
+      "Не продавать «только железо» без сервиса/обучения — Гома 2025",
+      "Не игнорировать экспортный контроль своей страны и санкционные списки хабов/бенефициаров"
+    ],
+    "cooperationTop5": [
+      {
+        "rank": 1,
+        "country": "Китай",
+        "kind": "both",
+        "year": "2023–2024",
+        "exportValue": "≈$16–21,6 млрд (доля экспорта ДРК ~58–73%)",
+        "importValue": "~26,5% импорта ДРК (2022–23)",
+        "turnover": "доминирующий партнёр товарооборота",
+        "tradeGoods": "медь, кобальт (экспорт ДРК→КНР); техника/потреб. импорт",
+        "militaryProducts": "БПЛА Rainbow CH-4 (~9 ед., 2023)",
+        "confidence": "high",
+        "source": "WITS/BACI; docs VTS",
+        "note": "Связка сырьё↔оборонный импорт — аналитический мотив; бартер по партиям слабо детализирован"
+      },
+      {
+        "rank": 2,
+        "country": "ОАЭ",
+        "kind": "both",
+        "year": "2023–2025",
+        "exportValue": "нет данных (не топ экспорта)",
+        "importValue": "~11,8% импорта (2023); крупный хаб",
+        "turnover": "крупный импортный/логистический узел",
+        "tradeGoods": "реэкспорт, потребительские и индустриальные товары через Дубай",
+        "militaryProducts": "MRAP Kasser II (~100–160, 2025); MCAV-20 (Calidus) для GR",
+        "confidence": "high",
+        "source": "WITS; Open Secrets/AI"
+      },
+      {
+        "rank": 3,
+        "country": "Турция",
+        "kind": "defense",
+        "year": "2022–2025",
+        "exportValue": "нет данных по товарному топу",
+        "importValue": "нет данных по доле импорта",
+        "turnover": "нет данных (товарный оборот вторичен vs ВТС)",
+        "tradeGoods": "нет данных в наборе",
+        "militaryProducts": "Bayraktar TB2; рамочное соглашение 20.02.2022; имущество в Гоме 01.2023",
+        "confidence": "high",
+        "source": "docs VTS"
+      },
+      {
+        "rank": 4,
+        "country": "ЮАР",
+        "kind": "both",
+        "year": "2022–2024",
+        "exportValue": "в топ‑5 экспорта ДРК (2022–23)",
+        "importValue": "устойчивый источник импорта",
+        "turnover": "значимый региональный партнёр",
+        "tradeGoods": "промтовары, реэкспорт",
+        "militaryProducts": "Paramount Maatla/Mbombe 4; контингент SAMIDRC",
+        "confidence": "high",
+        "source": "WITS; DefenceWeb"
+      },
+      {
+        "rank": 5,
+        "country": "Болгария / Сербия",
+        "kind": "defense",
+        "year": "2023–2024",
+        "exportValue": "н/п",
+        "importValue": "н/п (реестровый экспорт в ДРК)",
+        "turnover": "вторичный рынок вооружений",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "UNROCA BG: АК, миномёты; Kintex T-55; сербские боеприпасы/UNROCA",
+        "confidence": "high",
+        "source": "UNROCA 2023",
+        "note": "Не товарный топ WITS, а ключевая зависимость по лёгкому/боеприпасам"
+      }
+    ],
+    "energy": {
+      "summary": "ДРК — нет крупного экспортёра нефти; экономика и бюджет завязаны на медь/кобальт (энергопереходные минералы). Нефтепродукты — крупнейшая статья импорта (~$9 млрд в 2023, WITS). Гидропотенциал Inga огромен, но сеть SNEL слабая.",
+      "oilProduction": "незначительная/береговая добыча (исторически Perenco / Muanda); не драйвер экспорта — качественно; точные барр./сутки в наборе нет",
+      "gasProduction": "нет значимой товарной добычи газа; метан оз. Киву — у соседей (Руанда), не промышленный экспорт ДРК",
+      "reserves": "углеводороды: ограниченные известные запасы побережья/шельфа — деталей в наборе нет; минеральные: медь/кобальт мирового класса (Катанга/Луалаба)",
+      "exploration": "углеводородная ГРР слабее mining; mining exploration/эксплуатация — CMOC, Glencore и др. JV (качественно)",
+      "exportShare": "медь+кобальт ≈ до ~90% товарного экспорта (BCC/пересказ 2024: медь ~79%, кобальт ~11%); нефть сырая — малая доля. Импорт нефтепродуктов ≈ $9,0 млрд (2023, WITS) — №1 статья импорта",
+      "minerals": "Медь: 2,39→3,41 млн т (INS 2022–2025); экспорт меди ~3,40 млн т (CTCPM 2025). Кобальт: произв. 115→201 тыс. т; экспорт кобальта 2025 обвален запретом ARECOMS (~44,3 тыс. т vs ~199 в 2024)",
+      "electricity": "гидро Inga I/II + планы Grand Inga; дефицит надёжного электроснабжения рудников и городов; оператор SNEL",
+      "infrastructure": "экспорт руды/металла через Замбию/ЮАР/порты; нефтепродукты — импорт через хабы (в т.ч. региональные); трубопроводы нефти экспортные — не релевантны как у Анголы; СПГ — нет",
+      "buyers": [
+        {
+          "name": "Китай",
+          "role": "главный покупатель меди/кобальта",
+          "note": "WITS: доминирование экспорта в КНР",
+          "confidence": "high"
+        },
+        {
+          "name": "ОАЭ / хабы",
+          "role": "логистика/реэкспорт (частично)",
+          "confidence": "medium"
+        },
+        {
+          "name": "—",
+          "role": "покупатели сырой нефти ДРК",
+          "note": "нет данных / несущественно",
+          "confidence": "none"
+        }
+      ],
+      "suppliers": [
+        {
+          "name": "Международные НПЗ / трейдеры",
+          "role": "нефтепродукты (импорт)",
+          "note": "крупнейшая импортная статья 2023",
+          "confidence": "high"
+        },
+        {
+          "name": "Китай / др.",
+          "role": "горная техника, реагенты, сера",
+          "confidence": "medium"
+        },
+        {
+          "name": "Perenco (ист.)",
+          "role": "оператор береговой нефти",
+          "note": "статус контрактов уточнять; уверенность средняя",
+          "confidence": "medium"
+        }
+      ],
+      "keyProjects": [
+        {
+          "name": "Катанга / Луалаба — медь и кобальт",
+          "status": "действующие рудники, рекорд меди 2025",
+          "note": "вне театра M23"
+        },
+        {
+          "name": "ARECOMS — режим кобальта",
+          "status": "запрет экспорта → квоты с 16.10.2025",
+          "note": "удар по выручке 2025"
+        },
+        {
+          "name": "Grand Inga / Inga",
+          "status": "потенциал / частично действующие ступени",
+          "note": "крупные МВт — сроки и финансы с оговоркой"
+        },
+        {
+          "name": "Муанда / прибрежная нефть",
+          "status": "ограниченная добыча",
+          "note": "не драйвер бюджета"
+        }
+      ],
+      "decisionMakers": [
+        {
+          "name": "Министерство горнодобывающей промышленности",
+          "role": "mining / политика добычи",
+          "confidence": "high"
+        },
+        {
+          "name": "ARECOMS",
+          "role": "регулирование кобальта (запрет/квоты)",
+          "confidence": "high"
+        },
+        {
+          "name": "Министерство углеводородов",
+          "role": "нефть/газ (политка)",
+          "confidence": "medium",
+          "note": "публичные детали мандата — с оговоркой"
+        },
+        {
+          "name": "SNEL",
+          "role": "электроэнергия",
+          "confidence": "high"
+        },
+        {
+          "name": "CTCPM / INS",
+          "role": "статистика добычи и экспорта",
+          "confidence": "high"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Медь (производство)",
+          "value": "2,39 → 3,41 млн т",
+          "year": "2022–2025",
+          "note": "INS"
+        },
+        {
+          "label": "Кобальт (производство)",
+          "value": "115 → 201 тыс. т",
+          "year": "2022–2025",
+          "note": "INS; 2025 произв. vs экспорт расходятся"
+        },
+        {
+          "label": "Экспорт меди",
+          "value": "~3,40 млн т",
+          "year": "2025",
+          "note": "CTCPM"
+        },
+        {
+          "label": "Экспорт кобальта",
+          "value": "~44,3 тыс. т",
+          "year": "2025",
+          "note": "CTCPM; после запрета"
+        },
+        {
+          "label": "Импорт нефтепродуктов",
+          "value": "≈ $9,0 млрд",
+          "year": "2023",
+          "note": "WITS, №1 импорт"
+        },
+        {
+          "label": "Mining revenues (% ВВП)",
+          "value": "6,7 → 3,7 → 4,5 → 4,3 → 4,4",
+          "year": "2022–2026",
+          "note": "из фиск. ряда справки"
+        }
+      ],
+      "confidence": "high",
+      "sources": [
+        "drc-vts-economy-2022-2026.md",
+        "WITS",
+        "INS",
+        "CTCPM",
+        "BCC"
+      ],
+      "note": "Нефть сырая вторична; критична связка mining-выручка ↔ импорт топлива и ВТС-бюджет."
+    }
+  },
+  {
+    "iso3": "RWA",
+    "isoNumeric": "646",
+    "nameRu": "Руанда",
+    "nameEn": "Rwanda",
+    "neighbor": true,
+    "dataLevel": "partial",
+    "summary": "Сосед ДРК. Группа экспертов ООН фиксирует поддержку RDF→AFC/M23; Кигали официально отрицает. Не партнёр ВТС Киншасы — антипартнёрский контур.",
+    "defenseBudget": [
+      {
+        "year": 2022,
+        "usdMillion": 176,
+        "note": "SIPRI via WDI"
+      },
+      {
+        "year": 2023,
+        "usdMillion": 179,
+        "note": "SIPRI via WDI"
+      },
+      {
+        "year": 2024,
+        "usdMillion": 176,
+        "note": "SIPRI via WDI"
+      },
+      {
+        "year": 2025,
+        "usdMillion": null,
+        "note": "Нет данных в открытом Fact Sheet по стране"
+      }
+    ],
+    "suppliers": [
+      {
+        "country": "Нет данных (гос. импорт FARDC)",
+        "items": "Не применимо как поставщик ДРК",
+        "confidence": "none"
+      },
+      {
+        "country": "С оговоркой: параллельный контур",
+        "items": "ООН: живая сила, боеприпасы, ПВО в пользу M23",
+        "confidence": "high",
+        "note": "Кигали отрицает"
+      }
+    ],
+    "products": [
+      "Нет данных по номенклатуре госэкспорта в FARDC",
+      "ООН: средства ПВО / боеприпасы в контексте поддержки M23 (с оговоркой)"
+    ],
+    "economy": [
+      {
+        "label": "Профиль",
+        "value": "Услуги, туризм, лёгкая промышленность, региональный хаб",
+        "note": "Кратко; детальные ряды — МВФ Article IV"
+      }
+    ],
+    "trade": [
+      {
+        "role": "export",
+        "partners": "ОАЭ, ДРК, Швейцария и др. (типичный набор)",
+        "goods": "Золото, чай, кофе, олово — с оговоркой по годам",
+        "note": "Уточнять по WITS/Comtrade за конкретный год"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "name": "Поль Кагаме",
+        "role": "Президент",
+        "confidence": "high"
+      },
+      {
+        "name": "RDF (Rwanda Defence Force)",
+        "role": "Вооружённые силы",
+        "confidence": "high"
+      },
+      {
+        "name": "Министерство обороны",
+        "role": "Гражданское министерство",
+        "note": "Персоналии — сверять официальные релизы",
+        "confidence": "medium"
+      }
+    ],
+    "agreements": [
+      {
+        "title": "Официальное ВТС с ДРК",
+        "status": "Нет подтверждённого партнёрства; конфликтный контур",
+        "confidence": "high"
+      }
+    ],
+    "sources": [
+      "UN GoE DRC reports",
+      "SIPRI via World Bank WDI",
+      "docs/vts-dr-congo.md"
+    ],
+    "caveats": [
+      "Оценка ООН по M23 vs отрицание Кигали — фиксировать обе позиции."
+    ],
+    "cooperationTop5": [
+      {
+        "rank": 1,
+        "country": "ОАЭ",
+        "kind": "trade",
+        "year": "типично",
+        "exportValue": "нет точных цифр в наборе",
+        "importValue": "нет данных",
+        "turnover": "часто в топе экспорта (золото)",
+        "tradeGoods": "золото, олово",
+        "militaryProducts": "нет данных по госпоставкам в FARDC",
+        "confidence": "medium",
+        "source": "WITS/обзоры",
+        "note": "Параллельный контур RDF→M23 — ООН; не ВТС с Киншасой"
+      },
+      {
+        "rank": 2,
+        "country": "ДРК",
+        "kind": "trade",
+        "year": "типично",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "региональная торговля",
+        "tradeGoods": "потреб./пром.",
+        "militaryProducts": "антипартнёрский контур (оценка ООН), не сотрудничество",
+        "confidence": "medium",
+        "source": "UN GoE"
+      },
+      {
+        "rank": 3,
+        "country": "Китай",
+        "kind": "trade",
+        "year": "типично",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "машины, потребтовары (импорт — с оговоркой)",
+        "militaryProducts": "нет данных",
+        "confidence": "low",
+        "source": "типовой профиль"
+      },
+      {
+        "rank": 4,
+        "country": "Швейцария / ЕС",
+        "kind": "trade",
+        "year": "типично",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "золото/кофе (экспорт)",
+        "militaryProducts": "нет данных",
+        "confidence": "low",
+        "source": "типовой профиль"
+      },
+      {
+        "rank": 5,
+        "country": "—",
+        "kind": "defense",
+        "year": "—",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "нет открытого топа ВТС-партнёров в наборе",
+        "confidence": "none",
+        "source": "—"
+      }
+    ],
+    "energy": {
+      "summary": "Руанда — нет нефти; метан оз. Киву; импорт топлива; энергия связана с региональной логистикой золота/товаров.",
+      "oilProduction": "нет",
+      "gasProduction": "метан оз. Киву (KivuWatt и развитие) — качественно",
+      "reserves": "метан Киву — региональный ресурс; нефть — нет",
+      "exploration": "метан/газ Киву — да; нефть — нет данных",
+      "exportShare": "золото и др.; энергоносители не экспорт",
+      "minerals": "олово, золото и др. — с оговоркой по востоку ДРК (ООН)",
+      "electricity": "метан + импорт/гидрорегион — деталей нет",
+      "infrastructure": "нет нефтепроводов; малый рынок топлива",
+      "buyers": [
+        {
+          "name": "—",
+          "role": "нет экспорта углеводородов",
+          "confidence": "none"
+        }
+      ],
+      "suppliers": [
+        {
+          "name": "импорт нефтепродуктов",
+          "role": "топливо",
+          "confidence": "medium"
+        }
+      ],
+      "keyProjects": [
+        {
+          "name": "KivuWatt / метан Киву",
+          "status": "действующий / расширение",
+          "note": "электрогенерация"
+        }
+      ],
+      "decisionMakers": [
+        {
+          "name": "REG / минэнерго",
+          "role": "электроэнергия",
+          "confidence": "medium"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Нефть",
+          "value": "нет добычи",
+          "year": "—"
+        }
+      ],
+      "confidence": "medium",
+      "sources": [
+        "открытые обзоры Киву-метан"
+      ]
+    }
+  },
+  {
+    "iso3": "UGA",
+    "isoNumeric": "800",
+    "nameRu": "Уганда",
+    "nameEn": "Uganda",
+    "neighbor": true,
+    "dataLevel": "partial",
+    "summary": "Operation Shujaa против ADF (с кон. 2021); участие в EACRF. Не однозначный поставщик оружия FARDC. Маршрут Streit Tornado: Уганда→Танзания→Лубумбаши (средняя уверенность).",
+    "defenseBudget": [
+      {
+        "year": 2022,
+        "usdMillion": 925,
+        "note": "SIPRI via WDI"
+      },
+      {
+        "year": 2023,
+        "usdMillion": 977,
+        "note": "SIPRI via WDI"
+      },
+      {
+        "year": 2024,
+        "usdMillion": 1117,
+        "note": "SIPRI via WDI"
+      },
+      {
+        "year": 2025,
+        "usdMillion": null,
+        "note": "Нет данных"
+      }
+    ],
+    "suppliers": [
+      {
+        "country": "Роль для ДРК",
+        "items": "Совместные операции (Shujaa), не систематический оружейный экспорт в FARDC",
+        "confidence": "high"
+      }
+    ],
+    "products": [
+      "Нет данных о систематических поставках оружия FARDC от Кампалы"
+    ],
+    "economy": [
+      {
+        "label": "Профиль",
+        "value": "Сельское хозяйство, услуги, нефть (развитие)",
+        "note": "Детали — МВФ/ВБ"
+      }
+    ],
+    "trade": [
+      {
+        "role": "export",
+        "partners": "ОАЭ, Кения, ЮАР и др.",
+        "goods": "Золото, кофе, рыба — уточнять по году",
+        "note": "Нет единой выжимки в проектных docs"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "name": "Йовери Мусевени",
+        "role": "Президент",
+        "confidence": "high"
+      },
+      {
+        "name": "UPDF",
+        "role": "Народные силы обороны Уганды",
+        "confidence": "high"
+      }
+    ],
+    "agreements": [
+      {
+        "title": "Operation Shujaa (с ДРК)",
+        "year": "2021+",
+        "parties": "Уганда–ДРК",
+        "status": "Совместные операции против ADF",
+        "confidence": "high"
+      },
+      {
+        "title": "EACRF",
+        "year": "2022–2024",
+        "status": "Участие; затем двусторонний формат",
+        "confidence": "high"
+      }
+    ],
+    "sources": [
+      "docs/vts-dr-congo.md",
+      "SIPRI via WDI",
+      "Africa Intelligence (Streit, средняя уверенность)"
+    ],
+    "cooperationTop5": [
+      {
+        "rank": 1,
+        "country": "ОАЭ",
+        "kind": "trade",
+        "year": "типично",
+        "exportValue": "нет точных цифр в наборе",
+        "importValue": "нет данных",
+        "turnover": "часто топ экспорта (золото)",
+        "tradeGoods": "золото, кофе",
+        "militaryProducts": "нет данных как поставщик FARDC; Streit JV — маршрут техники",
+        "confidence": "medium",
+        "source": "WITS/пресс"
+      },
+      {
+        "rank": 2,
+        "country": "Кения",
+        "kind": "trade",
+        "year": "типично",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "региональный партнёр EAC",
+        "tradeGoods": "продовольствие, пром.",
+        "militaryProducts": "нет данных",
+        "confidence": "medium",
+        "source": "EAC профиль"
+      },
+      {
+        "rank": 3,
+        "country": "Китай",
+        "kind": "trade",
+        "year": "типично",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "импорт техники — с оговоркой",
+        "militaryProducts": "нет данных",
+        "confidence": "low",
+        "source": "—"
+      },
+      {
+        "rank": 4,
+        "country": "ДРК",
+        "kind": "defense",
+        "year": "2021+",
+        "exportValue": "н/п",
+        "importValue": "н/п",
+        "turnover": "операции, не классическая торговля оружием",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "Operation Shujaa (ADF); не систематический оружейный экспорт в FARDC",
+        "confidence": "high",
+        "source": "docs VTS"
+      },
+      {
+        "rank": 5,
+        "country": "ЮАР",
+        "kind": "trade",
+        "year": "типично",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "нет данных",
+        "confidence": "low",
+        "source": "—"
+      }
+    ],
+    "energy": {
+      "summary": "Уганда готовит коммерческую добычу нефти (Tilenga, Kingfisher) и экспорт по EACOP через Танзанию; пока не зрелый экспортёр.",
+      "oilProduction": "до коммерческого старта крупных проектов — низкая/подготовка; старт добычи сдвигается — точный год в наборе с оговоркой",
+      "gasProduction": "нет данных / не драйвер",
+      "reserves": "Albertine Graben — существенные по региональным меркам (цифры баррелей — нет в наборе)",
+      "exploration": "активная фаза развития месторождений TotalEnergies / CNOOC / UNOC",
+      "exportShare": "сейчас: золото/кофе и др.; нефть — будущий сдвиг структуры экспорта",
+      "minerals": "золото (часто через ОАЭ) — не нефть",
+      "electricity": "гидро (напр. Karuma/Isimba — качественно) + планы",
+      "infrastructure": "EACOP (Уганда→Танзания, порт Танга) — ключевой экспортный коридор нефти",
+      "buyers": [
+        {
+          "name": "будущие покупатели EACOP",
+          "role": "нефть на экспорт",
+          "note": "контракты — нет данных в наборе",
+          "confidence": "low"
+        }
+      ],
+      "suppliers": [
+        {
+          "name": "TotalEnergies",
+          "role": "оператор Tilenga",
+          "confidence": "high"
+        },
+        {
+          "name": "CNOOC",
+          "role": "Kingfisher",
+          "confidence": "high"
+        }
+      ],
+      "keyProjects": [
+        {
+          "name": "Tilenga",
+          "status": "строительство / подготовка",
+          "note": "TotalEnergies"
+        },
+        {
+          "name": "Kingfisher",
+          "status": "строительство / подготовка",
+          "note": "CNOOC"
+        },
+        {
+          "name": "EACOP",
+          "status": "строительство",
+          "note": "трубопровод в Танзанию"
+        }
+      ],
+      "decisionMakers": [
+        {
+          "name": "UNOC",
+          "role": "национальная нефтяная компания",
+          "confidence": "high"
+        },
+        {
+          "name": "PAU / минэнерго",
+          "role": "регулирование",
+          "confidence": "medium"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Статус нефти",
+          "value": "предэкспортная фаза (EACOP)",
+          "year": "2020-е"
+        },
+        {
+          "label": "Связь с ДРК",
+          "value": "сосед; Operation Shujaa — ВТС, не энергосделка",
+          "year": "2021+"
+        }
+      ],
+      "confidence": "high",
+      "sources": [
+        "открытые обзоры EACOP/TotalEnergies/CNOOC",
+        "docs VTS (контекст соседа)"
+      ]
+    }
+  },
+  {
+    "iso3": "BDI",
+    "isoNumeric": "108",
+    "nameRu": "Бурунди",
+    "nameEn": "Burundi",
+    "neighbor": true,
+    "dataLevel": "partial",
+    "summary": "Двустороннее военное соглашение с ДРК (2023): техника, совместные операции, подготовка; активные бои против M23.",
+    "defenseBudget": [
+      {
+        "year": 2022,
+        "usdMillion": 101,
+        "note": "SIPRI via WDI"
+      },
+      {
+        "year": 2023,
+        "usdMillion": 145,
+        "note": "SIPRI via WDI"
+      },
+      {
+        "year": 2024,
+        "usdMillion": 172,
+        "note": "SIPRI via WDI"
+      },
+      {
+        "year": 2025,
+        "usdMillion": null,
+        "note": "Нет данных"
+      }
+    ],
+    "suppliers": [
+      {
+        "country": "Для ДРК",
+        "items": "Передача/поставки техники в рамках соглашения 2023 (номенклатура — средняя уверенность)",
+        "confidence": "medium"
+      }
+    ],
+    "products": [
+      "Номенклатура поставок ДРК публично детализирована слабо"
+    ],
+    "economy": [
+      {
+        "label": "Профиль",
+        "value": "Аграрная экономика; ограниченные фискальные ресурсы",
+        "note": "Детали — МВФ"
+      }
+    ],
+    "trade": [
+      {
+        "role": "export",
+        "partners": "ОАЭ, ДРК, Германия и др. (типично)",
+        "goods": "Золото, кофе, чай",
+        "note": "С оговоркой по годам"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "name": "Эварист Ндайишимие",
+        "role": "Президент",
+        "confidence": "high"
+      },
+      {
+        "name": "FDNB",
+        "role": "Вооружённые силы Бурунди",
+        "confidence": "high"
+      }
+    ],
+    "agreements": [
+      {
+        "title": "Двустороннее военное соглашение с ДРК",
+        "year": "2023",
+        "parties": "Бурунди–ДРК",
+        "status": "Техника, совместные операции, подготовка",
+        "confidence": "high"
+      }
+    ],
+    "sources": [
+      "docs/vts-dr-congo.md",
+      "SIPRI via WDI"
+    ],
+    "cooperationTop5": [
+      {
+        "rank": 1,
+        "country": "ОАЭ",
+        "kind": "trade",
+        "year": "типично",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "золото, кофе, чай",
+        "militaryProducts": "нет данных",
+        "confidence": "medium",
+        "source": "типовой профиль"
+      },
+      {
+        "rank": 2,
+        "country": "ДРК",
+        "kind": "both",
+        "year": "2023+",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "приграничная торговля",
+        "militaryProducts": "соглашение 2023: техника/совместные операции против M23",
+        "confidence": "high",
+        "source": "docs VTS"
+      },
+      {
+        "rank": 3,
+        "country": "Китай",
+        "kind": "trade",
+        "year": "типично",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "нет данных",
+        "confidence": "low",
+        "source": "—"
+      },
+      {
+        "rank": 4,
+        "country": "Бельгия / ЕС",
+        "kind": "trade",
+        "year": "типично",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "кофе/чай",
+        "militaryProducts": "нет данных",
+        "confidence": "low",
+        "source": "—"
+      },
+      {
+        "rank": 5,
+        "country": "—",
+        "kind": "defense",
+        "year": "—",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "номенклатура поставок ДРК публично слабо детализирована",
+        "confidence": "none",
+        "source": "—"
+      }
+    ],
+    "energy": {
+      "summary": "Бурунди — нет нефти/газа промышленного масштаба; импорт топлива; малая гидрогенерация.",
+      "oilProduction": "нет",
+      "gasProduction": "нет данных / нет",
+      "reserves": "нет данных",
+      "exploration": "нет данных",
+      "exportShare": "кофе/чай/золото — не энергоэкспорт",
+      "minerals": "нет данных",
+      "electricity": "гидро + импорт — деталей нет",
+      "infrastructure": "нет данных",
+      "buyers": [
+        {
+          "name": "—",
+          "role": "нет данных",
+          "confidence": "none"
+        }
+      ],
+      "suppliers": [
+        {
+          "name": "импорт топлива",
+          "role": "нефтепродукты",
+          "confidence": "low"
+        }
+      ],
+      "keyProjects": [
+        {
+          "name": "—",
+          "status": "нет данных"
+        }
+      ],
+      "decisionMakers": [
+        {
+          "name": "минэнерго / REGIDESO",
+          "role": "электро/вода",
+          "confidence": "low"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Профиль",
+          "value": "энергоимпортёр",
+          "year": "типично"
+        }
+      ],
+      "confidence": "low",
+      "sources": [
+        "типовой профиль"
+      ]
+    }
+  },
+  {
+    "iso3": "TZA",
+    "isoNumeric": "834",
+    "nameRu": "Танзания",
+    "nameEn": "Tanzania",
+    "neighbor": true,
+    "dataLevel": "partial",
+    "summary": "Контингент SAMIDRC (с ЮАР и Малави). Транзитный коридор для части поставок в ДРК (в т.ч. сообщения о маршруте Streit).",
+    "defenseBudget": [
+      {
+        "year": 2022,
+        "usdMillion": 875,
+        "note": "SIPRI via WDI"
+      },
+      {
+        "year": 2023,
+        "usdMillion": 946,
+        "note": "SIPRI via WDI"
+      },
+      {
+        "year": 2024,
+        "usdMillion": 921,
+        "note": "SIPRI via WDI"
+      },
+      {
+        "year": 2025,
+        "usdMillion": null,
+        "note": "Нет данных"
+      }
+    ],
+    "suppliers": [
+      {
+        "country": "Для ДРК",
+        "items": "Контингент SAMIDRC (миссия, не классический экспорт оружия)",
+        "confidence": "high"
+      }
+    ],
+    "products": [
+      "Миссия SAMIDRC — войска; оружейный экспорт в FARDC — нет данных"
+    ],
+    "economy": [
+      {
+        "label": "Профиль",
+        "value": "Сельское хозяйство, туризм, добыча, порт Дар-эс-Салам как хаб",
+        "note": "МВФ/ВБ"
+      }
+    ],
+    "trade": [
+      {
+        "role": "export",
+        "partners": "Индия, ОАЭ, ЮАР, ДРК и др.",
+        "goods": "Золото, минералы, сельхозтовары",
+        "note": "Уточнять WITS"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "name": "Самия Сулуху Хасан",
+        "role": "Президент",
+        "confidence": "high"
+      },
+      {
+        "name": "TPDF",
+        "role": "Народные силы обороны Танзании",
+        "confidence": "high"
+      }
+    ],
+    "agreements": [
+      {
+        "title": "SAMIDRC",
+        "year": "2023+",
+        "parties": "SADC / Танзания–ДРК",
+        "status": "Контингент в ДРК",
+        "confidence": "high"
+      }
+    ],
+    "sources": [
+      "docs/vts-dr-congo.md",
+      "SIPRI via WDI"
+    ],
+    "cooperationTop5": [
+      {
+        "rank": 1,
+        "country": "Индия",
+        "kind": "trade",
+        "year": "типично",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "часто в топе",
+        "tradeGoods": "золото, сельхоз, минералы",
+        "militaryProducts": "нет данных",
+        "confidence": "medium",
+        "source": "типовой профиль WITS"
+      },
+      {
+        "rank": 2,
+        "country": "ОАЭ",
+        "kind": "trade",
+        "year": "типично",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "золото/реэкспорт",
+        "militaryProducts": "нет данных",
+        "confidence": "medium",
+        "source": "—"
+      },
+      {
+        "rank": 3,
+        "country": "ЮАР",
+        "kind": "trade",
+        "year": "типично",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "нет данных",
+        "confidence": "low",
+        "source": "—"
+      },
+      {
+        "rank": 4,
+        "country": "ДРК",
+        "kind": "both",
+        "year": "2023+",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "транзит/порт Дар-эс-Салам",
+        "tradeGoods": "транзит грузов",
+        "militaryProducts": "контингент SAMIDRC (миссия)",
+        "confidence": "high",
+        "source": "docs VTS"
+      },
+      {
+        "rank": 5,
+        "country": "Китай",
+        "kind": "trade",
+        "year": "типично",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "импорт — с оговоркой",
+        "militaryProducts": "нет данных",
+        "confidence": "low",
+        "source": "—"
+      }
+    ],
+    "energy": {
+      "summary": "Танзания — газ (Songo Songo и др.), амбиции СПГ; транзит EACOP; порт Дар-эс-Салам важен для ДРК.",
+      "oilProduction": "нет значимой нефти — нет данных / низкая",
+      "gasProduction": "действующая добыча газа (Songo Songo и др.) — качественно; объёмы — нет данных в наборе",
+      "reserves": "газовые ресурсы оффшора / СПГ-потенциал — цифр нет",
+      "exploration": "оффшорный газ; интерес majors — качественно",
+      "exportShare": "золото и др.; газ/СПГ — растущий вектор, не полный сдвиг пока",
+      "minerals": "золото — часто топ экспорта",
+      "electricity": "газ + гидро — деталей нет",
+      "infrastructure": "EACOP (транзит угандийской нефти к Танге); порты Дар-эс-Салам / Танга; планы СПГ",
+      "buyers": [
+        {
+          "name": "внутренний рынок / регион",
+          "role": "газ",
+          "confidence": "low"
+        }
+      ],
+      "suppliers": [
+        {
+          "name": "IOCs / TPDC",
+          "role": "газ/разработка",
+          "confidence": "medium"
+        }
+      ],
+      "keyProjects": [
+        {
+          "name": "EACOP (транзит)",
+          "status": "строительство",
+          "note": "связь Уганда–Танзания"
+        },
+        {
+          "name": "LNG / оффшорный газ",
+          "status": "проекты / переговоры",
+          "note": "сроки с оговоркой"
+        }
+      ],
+      "decisionMakers": [
+        {
+          "name": "TPDC",
+          "role": "госнефтегаз",
+          "confidence": "medium"
+        },
+        {
+          "name": "Минэнерго",
+          "role": "политика",
+          "confidence": "medium"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Роль для ДРК",
+          "value": "транзит/порт + SAMIDRC (ВТС)",
+          "year": "2023+"
+        }
+      ],
+      "confidence": "medium",
+      "sources": [
+        "открытые обзоры EACOP/газ Танзании"
+      ]
+    }
+  },
+  {
+    "iso3": "ZAF",
+    "isoNumeric": "710",
+    "nameRu": "ЮАР",
+    "nameEn": "South Africa",
+    "dataLevel": "partial",
+    "summary": "Ключевой контингент SAMIDRC; коммерческие поставки Paramount (Maatla, Mbombe 4). Военные расходы под фискальным давлением.",
+    "defenseBudget": [
+      {
+        "year": 2022,
+        "usdMillion": 3000,
+        "note": "SIPRI Fact Sheet ≈$3,0 млрд"
+      },
+      {
+        "year": 2023,
+        "usdMillion": 2876,
+        "note": "SIPRI via WDI"
+      },
+      {
+        "year": 2024,
+        "usdMillion": 2800,
+        "note": "SIPRI Fact Sheet ≈$2,8 млрд"
+      },
+      {
+        "year": 2025,
+        "usdMillion": 3200,
+        "note": "SIPRI Fact Sheet ≈$3,2 млрд (−1,2% реал. к 2024)"
+      }
+    ],
+    "suppliers": [
+      {
+        "country": "Экспорт в ДРК",
+        "items": "Paramount Maatla (PNC), Mbombe 4 (FARDC); сообщения о Mwari ISR",
+        "confidence": "high"
+      }
+    ],
+    "products": [
+      "Бронетехника Paramount",
+      "ISR Mwari (оценки — с оговоркой)",
+      "Rooivalk — в основном MONUSCO/FIB, не SAMIDRC (устаревший тезис)"
+    ],
+    "economy": [
+      {
+        "label": "Профиль",
+        "value": "Крупнейшая экономика Юга Африки; фискальное сжатие оборонного бюджета",
+        "note": "SIPRI отмечает многолетние сокращения до 2025"
+      }
+    ],
+    "trade": [
+      {
+        "role": "export",
+        "partners": "Китай, Германия, США, Индия и африканские рынки",
+        "goods": "Металлы, автомобили, машины",
+        "note": "Кратко; WITS за год"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "name": "Сирил Рамафоса",
+        "role": "Президент",
+        "confidence": "high"
+      },
+      {
+        "name": "SANDF / Department of Defence",
+        "role": "ВС и министерство обороны",
+        "confidence": "high"
+      }
+    ],
+    "agreements": [
+      {
+        "title": "SAMIDRC",
+        "year": "2023-12+",
+        "parties": "SADC–ДРК",
+        "status": "Ключевой контингент ЮАР",
+        "confidence": "high"
+      }
+    ],
+    "sources": [
+      "SIPRI Fact Sheets 2022–2025",
+      "DefenceWeb",
+      "docs/vts-dr-congo.md"
+    ],
+    "caveats": [
+      "Rooivalk как огневая поддержка SAMIDRC — устаревшее/преувеличенное."
+    ],
+    "cooperationTop5": [
+      {
+        "rank": 1,
+        "country": "Китай",
+        "kind": "trade",
+        "year": "2023",
+        "exportValue": "топ‑1 экспорта (WITS)",
+        "importValue": "топ‑1 импорта (WITS)",
+        "turnover": "крупнейший двусторонний партнёр",
+        "tradeGoods": "металлы, машины",
+        "militaryProducts": "нет данных о крупных поставках ВВТ в ЮАР из КНР в наборе",
+        "confidence": "high",
+        "source": "WITS 2023"
+      },
+      {
+        "rank": 2,
+        "country": "США",
+        "kind": "trade",
+        "year": "2023",
+        "exportValue": "топ‑2 экспорта",
+        "importValue": "топ‑2 импорта",
+        "turnover": "высокий",
+        "tradeGoods": "сырьё, машины",
+        "militaryProducts": "нет данных в наборе",
+        "confidence": "high",
+        "source": "WITS 2023"
+      },
+      {
+        "rank": 3,
+        "country": "Германия",
+        "kind": "trade",
+        "year": "2023",
+        "exportValue": "топ‑3 экспорта",
+        "importValue": "топ‑3 импорта",
+        "turnover": "высокий",
+        "tradeGoods": "авто/машины",
+        "militaryProducts": "нет данных в наборе",
+        "confidence": "high",
+        "source": "WITS 2023"
+      },
+      {
+        "rank": 4,
+        "country": "Индия",
+        "kind": "trade",
+        "year": "2023",
+        "exportValue": "нет данных (не в топ‑3 эксп.)",
+        "importValue": "топ‑4 импорта",
+        "turnover": "значимый",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "нет данных",
+        "confidence": "high",
+        "source": "WITS 2023"
+      },
+      {
+        "rank": 5,
+        "country": "ДРК",
+        "kind": "defense",
+        "year": "2022–2025",
+        "exportValue": "региональный экспорт в ДРК (не топ WITS SA)",
+        "importValue": "н/п",
+        "turnover": "оборонный/миссийный",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "Paramount; SAMIDRC; SIPRI: ДРК среди получателей SA-экспорта 2021–25",
+        "confidence": "high",
+        "source": "DefenceWeb; SIPRI; docs"
+      }
+    ],
+    "energy": {
+      "summary": "ЮАР — уголь и синтетическое топливо (Sasol), импорт нефти; развитая энергосистема; Paramount/ВТС отдельно.",
+      "oilProduction": "низкая; импорт сырой нефти",
+      "gasProduction": "ограниченная / импорт",
+      "reserves": "уголь — да; нефть — мало",
+      "exploration": "оффшорный интерес — качественно",
+      "exportShare": "уголь/металлы; не нефтяной моноэкспорт",
+      "minerals": "металлы платиновой группы, золото, уголь",
+      "electricity": "Eskom (уголь) + ВИЭ; кризисы нагрузки — качественно",
+      "infrastructure": "НПЗ, порты угля, нет крупного СПГ-экспорта",
+      "buyers": [
+        {
+          "name": "Азия / ЕС (типично)",
+          "role": "уголь/металлы",
+          "confidence": "medium"
+        }
+      ],
+      "suppliers": [
+        {
+          "name": "импорт сырой нефти",
+          "role": "НПЗ",
+          "confidence": "medium"
+        }
+      ],
+      "keyProjects": [
+        {
+          "name": "ВИЭ / реформа Eskom",
+          "status": "в процессе",
+          "note": "с оговоркой"
+        }
+      ],
+      "decisionMakers": [
+        {
+          "name": "Eskom / минэнерго",
+          "role": "электро",
+          "confidence": "high"
+        },
+        {
+          "name": "Sasol",
+          "role": "синтетика/химия",
+          "confidence": "medium"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Связь с ДРК",
+          "value": "SAMIDRC / Paramount — ВТС; энергосделок нет данных",
+          "year": "2022–25"
+        }
+      ],
+      "confidence": "medium",
+      "sources": [
+        "открытые обзоры"
+      ]
+    }
+  },
+  {
+    "iso3": "EGY",
+    "isoNumeric": "818",
+    "nameRu": "Египет",
+    "nameEn": "Egypt",
+    "dataLevel": "partial",
+    "summary": "Один из крупнейших военных бюджетов Африки. Прямое ВТС с ДРК в проектных docs не раскрыто — нет данных по поставкам FARDC.",
+    "defenseBudget": [
+      {
+        "year": 2022,
+        "usdMillion": 4646,
+        "note": "SIPRI via WDI"
+      },
+      {
+        "year": 2023,
+        "usdMillion": 3167,
+        "note": "SIPRI via WDI"
+      },
+      {
+        "year": 2024,
+        "usdMillion": 2396,
+        "note": "SIPRI via WDI"
+      },
+      {
+        "year": 2025,
+        "usdMillion": null,
+        "note": "Нет данных в открытых Fact Sheet по стране"
+      }
+    ],
+    "suppliers": [
+      {
+        "country": "Связь с ДРК",
+        "items": "Нет данных о крупных поставках FARDC",
+        "confidence": "none"
+      }
+    ],
+    "products": [
+      "Собственный импорт: США, Франция, Германия, Россия/СССР-наследие и др. — без детализации в этом приложении"
+    ],
+    "economy": [
+      {
+        "label": "Профиль",
+        "value": "Крупная экономика С. Африки; Суэц, туризм, газ, промышленность",
+        "note": "МВФ программы стабилизации"
+      }
+    ],
+    "trade": [
+      {
+        "role": "export",
+        "partners": "ОАЭ, Турция, Сауд. Аравия, США и др.",
+        "goods": "Нефтепродукты, удобрения, текстиль",
+        "note": "С оговоркой"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "name": "Абдель Фаттах ас-Сиси",
+        "role": "Президент",
+        "confidence": "high"
+      },
+      {
+        "name": "Вооружённые силы Египта / Министерство обороны",
+        "role": "Ключевые структуры",
+        "confidence": "high"
+      }
+    ],
+    "agreements": [
+      {
+        "title": "ВТС с ДРК",
+        "status": "Нет данных в открытых источниках проекта",
+        "confidence": "none"
+      }
+    ],
+    "sources": [
+      "SIPRI via WDI",
+      "открытые справочники"
+    ],
+    "cooperationTop5": [
+      {
+        "rank": 1,
+        "country": "Китай",
+        "kind": "trade",
+        "year": "2023",
+        "exportValue": "не топ‑5 экспорта",
+        "importValue": "$13,2 млрд (15,7% импорта)",
+        "turnover": "крупнейший импортёр для Египта",
+        "tradeGoods": "машины, электроника",
+        "militaryProducts": "возможны закупки/сотрудничество — детали поставок FARDC н/п; для Египта — нет детализации в наборе",
+        "confidence": "high",
+        "source": "WITS 2023 summary"
+      },
+      {
+        "rank": 2,
+        "country": "Турция",
+        "kind": "trade",
+        "year": "2023",
+        "exportValue": "$3,64 млрд (8,6%)",
+        "importValue": "нет в топ‑5 импорта summary",
+        "turnover": "топ‑1 экспортный рынок",
+        "tradeGoods": "нет данных по номенклатуре в наборе",
+        "militaryProducts": "нет данных в наборе",
+        "confidence": "high",
+        "source": "WITS 2023"
+      },
+      {
+        "rank": 3,
+        "country": "Сауд. Аравия",
+        "kind": "trade",
+        "year": "2023",
+        "exportValue": "$2,67 млрд (6,3%)",
+        "importValue": "$5,52 млрд (6,6%)",
+        "turnover": "высокий двусторонний",
+        "tradeGoods": "энергоносители/пром.",
+        "militaryProducts": "нет данных",
+        "confidence": "high",
+        "source": "WITS 2023"
+      },
+      {
+        "rank": 4,
+        "country": "США",
+        "kind": "both",
+        "year": "2023",
+        "exportValue": "$2,01 млрд (4,7%)",
+        "importValue": "$5,19 млрд (6,2%)",
+        "turnover": "высокий",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "исторически крупный поставщик ВВТ Египту (FMF) — качественно; цифры партий в наборе нет",
+        "confidence": "medium",
+        "source": "WITS; открытые обзоры ВТС"
+      },
+      {
+        "rank": 5,
+        "country": "Россия",
+        "kind": "both",
+        "year": "2023",
+        "exportValue": "нет в топ‑5 эксп.",
+        "importValue": "$5,04 млрд (6,0%)",
+        "turnover": "значимый импорт",
+        "tradeGoods": "зерно/энерго — с оговоркой",
+        "militaryProducts": "исторические поставки ВВТ Египту — с оговоркой; связь с ДРК — нет данных",
+        "confidence": "medium",
+        "source": "WITS 2023"
+      }
+    ],
+    "energy": {
+      "summary": "Египет — добыча газа (Zohr и др.), СПГ-хаб Восточного Средиземноморья; нетть-импортёр нефти в отдельные периоды.",
+      "oilProduction": "есть, но часто не покрывает спрос — качественно",
+      "gasProduction": "крупная (Zohr); реэкспорт/СПГ — качественно",
+      "reserves": "газ Восточного Средиземноморья — цифр нет",
+      "exploration": "активная (Eni и др.)",
+      "exportShare": "газ/СПГ + прочие; не монотовар как Нигерия",
+      "minerals": "нет данных",
+      "electricity": "газ + ВИЭ планы",
+      "infrastructure": "СПГ-заводы Idku/Damietta; трубопроводы; Суэц (транзит нефти)",
+      "buyers": [
+        {
+          "name": "ЕС / регион",
+          "role": "газ/СПГ",
+          "confidence": "medium"
+        }
+      ],
+      "suppliers": [
+        {
+          "name": "Eni / EGAS / EGPC",
+          "role": "добыча",
+          "confidence": "high"
+        }
+      ],
+      "keyProjects": [
+        {
+          "name": "Zohr",
+          "status": "добыча",
+          "note": "газ"
+        },
+        {
+          "name": "СПГ Idku/Damietta",
+          "status": "действующие",
+          "note": "хаб"
+        }
+      ],
+      "decisionMakers": [
+        {
+          "name": "EGAS / EGPC",
+          "role": "газ/нефть",
+          "confidence": "high"
+        },
+        {
+          "name": "миннефти",
+          "role": "политика",
+          "confidence": "high"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Профиль",
+          "value": "газ/СПГ + транзит Суэц",
+          "year": "типично"
+        }
+      ],
+      "confidence": "high",
+      "sources": [
+        "открытые обзоры"
+      ]
+    }
+  },
+  {
+    "iso3": "DZA",
+    "isoNumeric": "012",
+    "nameRu": "Алжир",
+    "nameEn": "Algeria",
+    "dataLevel": "partial",
+    "summary": "Крупнейший военный бюджет Африки (SIPRI 2024–2025). Рост на фоне углеводородных доходов. Связь с ДРК — нет данных по поставкам.",
+    "defenseBudget": [
+      {
+        "year": 2022,
+        "usdMillion": 9100,
+        "note": "SIPRI Fact Sheet"
+      },
+      {
+        "year": 2023,
+        "usdMillion": 18300,
+        "note": "SIPRI Fact Sheet; +76%"
+      },
+      {
+        "year": 2024,
+        "usdMillion": 21800,
+        "note": "SIPRI Fact Sheet"
+      },
+      {
+        "year": 2025,
+        "usdMillion": 25400,
+        "note": "SIPRI Fact Sheet"
+      }
+    ],
+    "suppliers": [
+      {
+        "country": "Связь с ДРК",
+        "items": "Нет данных",
+        "confidence": "none"
+      }
+    ],
+    "products": [
+      "Собственные закупки: исторически РФ/Китай и др. — вне фокуса ДРК"
+    ],
+    "economy": [
+      {
+        "label": "Профиль",
+        "value": "Нефть и газ — основа доходов и оборонного бюджета",
+        "note": "SIPRI связывает скачок 2023 с газовой выручкой"
+      }
+    ],
+    "trade": [
+      {
+        "role": "export",
+        "partners": "Италия, Испания, Франция, США и др.",
+        "goods": "Нефть, газ",
+        "note": "С оговоркой"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "name": "Абдельмаджид Теббун",
+        "role": "Президент",
+        "confidence": "high"
+      },
+      {
+        "name": "АНН / Министерство национальной обороны",
+        "role": "Вооружённые силы и МО",
+        "confidence": "high"
+      }
+    ],
+    "agreements": [
+      {
+        "title": "ВТС с ДРК",
+        "status": "Нет данных",
+        "confidence": "none"
+      }
+    ],
+    "sources": [
+      "SIPRI Fact Sheets 2022–2025"
+    ],
+    "cooperationTop5": [
+      {
+        "rank": 1,
+        "country": "Италия",
+        "kind": "trade",
+        "year": "типично",
+        "exportValue": "часто топ (газ/нефть)",
+        "importValue": "нет данных в наборе",
+        "turnover": "крупный энергопартнёр ЕС",
+        "tradeGoods": "нефть, газ",
+        "militaryProducts": "нет данных",
+        "confidence": "medium",
+        "source": "типовой профиль / SIPRI контекст доходов"
+      },
+      {
+        "rank": 2,
+        "country": "Испания",
+        "kind": "trade",
+        "year": "типично",
+        "exportValue": "часто топ (газ)",
+        "importValue": "нет данных",
+        "turnover": "высокий",
+        "tradeGoods": "газ",
+        "militaryProducts": "нет данных",
+        "confidence": "medium",
+        "source": "—"
+      },
+      {
+        "rank": 3,
+        "country": "Франция",
+        "kind": "trade",
+        "year": "типично",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "нет данных",
+        "confidence": "low",
+        "source": "—"
+      },
+      {
+        "rank": 4,
+        "country": "Россия / Китай",
+        "kind": "defense",
+        "year": "исторически–текущее",
+        "exportValue": "н/п",
+        "importValue": "н/п",
+        "turnover": "ВТС доминирует над товарным топом в открытых обзорах",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "Алжир — один из крупнейших импортёров ВВТ в Африке (SIPRI arms transfers, качественно); детальные партии в наборе не развёрнуты",
+        "confidence": "medium",
+        "source": "SIPRI arms transfers (обзорно)"
+      },
+      {
+        "rank": 5,
+        "country": "ДРК",
+        "kind": "trade",
+        "year": "—",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "нет данных о ВТС с ДРК",
+        "confidence": "none",
+        "source": "—"
+      }
+    ],
+    "energy": {
+      "summary": "Алжир — крупный экспортёр газа и нефти в ЕС; ВТС-бюджет опирается на энергодоходы.",
+      "oilProduction": "существенная",
+      "gasProduction": "крупный экспортёр трубопроводного газа / СПГ в ЕС",
+      "reserves": "значительные — цифр нет в наборе",
+      "exploration": "Сахара / оффшор интерес — качественно",
+      "exportShare": "углеводороды доминируют",
+      "minerals": "нет данных",
+      "electricity": "газ-генерация — качественно",
+      "infrastructure": "газопроводы в Италию/Испанию; СПГ-терминалы",
+      "buyers": [
+        {
+          "name": "Италия / Испания / ЕС",
+          "role": "газ/нефть",
+          "confidence": "high"
+        }
+      ],
+      "suppliers": [
+        {
+          "name": "Sonatrach + партнеры",
+          "role": "добыча",
+          "confidence": "high"
+        }
+      ],
+      "keyProjects": [
+        {
+          "name": "Газопроводы Med",
+          "status": "действующие",
+          "note": "Италия/Испания"
+        }
+      ],
+      "decisionMakers": [
+        {
+          "name": "Sonatrach",
+          "role": "госнефтегаз",
+          "confidence": "high"
+        },
+        {
+          "name": "минэнерго",
+          "role": "политика",
+          "confidence": "medium"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Профиль",
+          "value": "газ+нефть → ЕС",
+          "year": "типично"
+        }
+      ],
+      "confidence": "high",
+      "sources": [
+        "открытые обзоры / типовой профиль"
+      ]
+    }
+  },
+  {
+    "iso3": "NGA",
+    "isoNumeric": "566",
+    "nameRu": "Нигерия",
+    "nameEn": "Nigeria",
+    "dataLevel": "partial",
+    "summary": "Крупный военный игрок Субсахары; расходы волатильны (наводнения 2022, инсургенции 2025). Прямое ВТС с ДРК — нет данных.",
+    "defenseBudget": [
+      {
+        "year": 2022,
+        "usdMillion": 3100,
+        "note": "SIPRI Fact Sheet ≈$3,1 млрд (−38%)"
+      },
+      {
+        "year": 2023,
+        "usdMillion": 3200,
+        "note": "SIPRI Fact Sheet ≈$3,2 млрд"
+      },
+      {
+        "year": 2024,
+        "usdMillion": 1133,
+        "note": "SIPRI via WDI; текущие USD"
+      },
+      {
+        "year": 2025,
+        "usdMillion": 2100,
+        "note": "SIPRI Fact Sheet ≈$2,1 млрд; +55% реал."
+      }
+    ],
+    "suppliers": [
+      {
+        "country": "Связь с ДРК",
+        "items": "Нет данных",
+        "confidence": "none"
+      }
+    ],
+    "products": [
+      "Собственные закупки против Boko Haram/бандитизма — вне фокуса ДРК"
+    ],
+    "economy": [
+      {
+        "label": "Профиль",
+        "value": "Крупнейшая экономика Африки по населению; нефть, услуги",
+        "note": "Волатильность курса влияет на USD-оценки milex"
+      }
+    ],
+    "trade": [
+      {
+        "role": "export",
+        "partners": "Индия, Испания, Нидерланды, ЮАР и др.",
+        "goods": "Нефть, газ, какао",
+        "note": "С оговоркой"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "name": "Бола Тинубу",
+        "role": "Президент",
+        "confidence": "high"
+      },
+      {
+        "name": "Nigerian Armed Forces / Ministry of Defence",
+        "role": "Ключевые структуры",
+        "confidence": "high"
+      }
+    ],
+    "agreements": [
+      {
+        "title": "ВТС с ДРК",
+        "status": "Нет данных",
+        "confidence": "none"
+      }
+    ],
+    "sources": [
+      "SIPRI Fact Sheets",
+      "SIPRI via WDI"
+    ],
+    "cooperationTop5": [
+      {
+        "rank": 1,
+        "country": "Нидерланды",
+        "kind": "trade",
+        "year": "2023",
+        "exportValue": "топ‑1 экспорта (WITS)",
+        "importValue": "нет в топ‑5 имп.",
+        "turnover": "нефтеэкспорт",
+        "tradeGoods": "нефть",
+        "militaryProducts": "нет данных",
+        "confidence": "high",
+        "source": "WITS 2023"
+      },
+      {
+        "rank": 2,
+        "country": "Китай",
+        "kind": "trade",
+        "year": "2023",
+        "exportValue": "не топ‑5 эксп.",
+        "importValue": "топ‑1 импорта",
+        "turnover": "крупный импорт",
+        "tradeGoods": "машины, потреб.",
+        "militaryProducts": "нет данных в наборе",
+        "confidence": "high",
+        "source": "WITS 2023"
+      },
+      {
+        "rank": 3,
+        "country": "Испания",
+        "kind": "trade",
+        "year": "2023",
+        "exportValue": "топ‑2 экспорта",
+        "importValue": "нет данных",
+        "turnover": "нефтеэкспорт",
+        "tradeGoods": "нефть",
+        "militaryProducts": "нет данных",
+        "confidence": "high",
+        "source": "WITS 2023"
+      },
+      {
+        "rank": 4,
+        "country": "Индия",
+        "kind": "trade",
+        "year": "2023",
+        "exportValue": "топ‑3 экспорта",
+        "importValue": "в топ‑5 импорта",
+        "turnover": "высокий",
+        "tradeGoods": "нефть / пром.",
+        "militaryProducts": "нет данных",
+        "confidence": "high",
+        "source": "WITS 2023"
+      },
+      {
+        "rank": 5,
+        "country": "США",
+        "kind": "trade",
+        "year": "2023",
+        "exportValue": "топ‑4 экспорта",
+        "importValue": "в топ‑5 импорта",
+        "turnover": "высокий",
+        "tradeGoods": "нефть / пром.",
+        "militaryProducts": "нет данных о связи с ДРК",
+        "confidence": "high",
+        "source": "WITS 2023"
+      }
+    ],
+    "energy": {
+      "summary": "Нигерия — крупнейший нефтегазовый игрок Африки; экспорт нефти + рост газа/СПГ.",
+      "oilProduction": "крупная (OPEC); точные барр./сутки года — нет в наборе",
+      "gasProduction": "крупная; FLNG/СПГ (Bonny и др.) — качественно",
+      "reserves": "значительные нефть/газ — цифр нет в наборе",
+      "exploration": "шельфовые/глубоководные блоки",
+      "exportShare": "нефть доминирует в экспорте (WITS: Нидерланды/Испания/Индия/США…)",
+      "minerals": "нет данных как драйвер vs нефть",
+      "electricity": "газ + дефицит сети — качественно",
+      "infrastructure": "трубопроводы, экспортные терминалы, СПГ",
+      "buyers": [
+        {
+          "name": "Европа / Индия / США",
+          "role": "нефть",
+          "confidence": "high"
+        }
+      ],
+      "suppliers": [
+        {
+          "name": "IOCs + NNPC",
+          "role": "добыча",
+          "confidence": "high"
+        }
+      ],
+      "keyProjects": [
+        {
+          "name": "СПГ / газ",
+          "status": "действующие мощности",
+          "note": "деталей нет"
+        }
+      ],
+      "decisionMakers": [
+        {
+          "name": "NNPC Limited",
+          "role": "госнефть",
+          "confidence": "high"
+        },
+        {
+          "name": "NUPRC / минэнерго",
+          "role": "регулятор",
+          "confidence": "medium"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Профиль",
+          "value": "нефтегазовый экспортёр",
+          "year": "2023 WITS"
+        }
+      ],
+      "confidence": "high",
+      "sources": [
+        "WITS 2023",
+        "открытые обзоры OPEC"
+      ]
+    }
+  },
+  {
+    "iso3": "KEN",
+    "isoNumeric": "404",
+    "nameRu": "Кения",
+    "nameEn": "Kenya",
+    "dataLevel": "partial",
+    "summary": "Обучение FARDC; вклад в EACRF (вывод 2023/2024). Не крупный оружейный поставщик ДРК.",
+    "defenseBudget": [
+      {
+        "year": 2022,
+        "usdMillion": 1155,
+        "note": "SIPRI via WDI"
+      },
+      {
+        "year": 2023,
+        "usdMillion": 1054,
+        "note": "SIPRI via WDI"
+      },
+      {
+        "year": 2024,
+        "usdMillion": 1231,
+        "note": "SIPRI via WDI"
+      },
+      {
+        "year": 2025,
+        "usdMillion": null,
+        "note": "Нет данных"
+      }
+    ],
+    "suppliers": [
+      {
+        "country": "Для ДРК",
+        "items": "Обучение военнослужащих FARDC; EACRF",
+        "confidence": "high"
+      }
+    ],
+    "products": [
+      "Обучение / миссия; оружейный экспорт — нет данных"
+    ],
+    "economy": [
+      {
+        "label": "Профиль",
+        "value": "Услуги, сельское хозяйство, региональный хаб Восточной Африки",
+        "note": "МВФ/ВБ"
+      }
+    ],
+    "trade": [
+      {
+        "role": "export",
+        "partners": "Уганда, Пакистан, США, Нидерланды и др.",
+        "goods": "Чай, цветы, нефтепродукты",
+        "note": "С оговоркой"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "name": "Уильям Руто",
+        "role": "Президент",
+        "confidence": "high"
+      },
+      {
+        "name": "KDF / Ministry of Defence",
+        "role": "Ключевые структуры",
+        "confidence": "high"
+      }
+    ],
+    "agreements": [
+      {
+        "title": "Оборонное сотрудничество / подготовка FARDC",
+        "status": "Обучение; EACRF завершён",
+        "confidence": "high"
+      }
+    ],
+    "sources": [
+      "docs/vts-dr-congo.md",
+      "SIPRI via WDI"
+    ],
+    "cooperationTop5": [
+      {
+        "rank": 1,
+        "country": "Уганда",
+        "kind": "trade",
+        "year": "типично / 2023 профиль",
+        "exportValue": "часто топ‑1 регионально",
+        "importValue": "нет данных",
+        "turnover": "EAC",
+        "tradeGoods": "продовольствие, пром.",
+        "militaryProducts": "нет данных",
+        "confidence": "medium",
+        "source": "WITS/типовой"
+      },
+      {
+        "rank": 2,
+        "country": "Китай",
+        "kind": "trade",
+        "year": "типично",
+        "exportValue": "нет данных",
+        "importValue": "часто топ‑1 импорта",
+        "turnover": "высокий импорт",
+        "tradeGoods": "машины",
+        "militaryProducts": "нет данных",
+        "confidence": "medium",
+        "source": "—"
+      },
+      {
+        "rank": 3,
+        "country": "ОАЭ",
+        "kind": "trade",
+        "year": "типично",
+        "exportValue": "нет данных",
+        "importValue": "часто в топе импорта",
+        "turnover": "нет данных",
+        "tradeGoods": "реэкспорт",
+        "militaryProducts": "нет данных",
+        "confidence": "medium",
+        "source": "—"
+      },
+      {
+        "rank": 4,
+        "country": "ДРК",
+        "kind": "defense",
+        "year": "2022–2024",
+        "exportValue": "н/п",
+        "importValue": "н/п",
+        "turnover": "обучение/миссия",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "подготовка FARDC; EACRF (вывод)",
+        "confidence": "high",
+        "source": "docs VTS"
+      },
+      {
+        "rank": 5,
+        "country": "США / Нидерланды",
+        "kind": "trade",
+        "year": "типично",
+        "exportValue": "цветы/чай — с оговоркой",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "цветы, чай",
+        "militaryProducts": "нет данных",
+        "confidence": "low",
+        "source": "—"
+      }
+    ],
+    "energy": {
+      "summary": "Кения — геотермальная энергия; нефть Lokichar в развитии; импорт топлива; хаб Восточной Африки.",
+      "oilProduction": "пилоты / развитие Lokichar — коммерческий экспорт не зрелый",
+      "gasProduction": "нет данных",
+      "reserves": "Lokichar — ограниченные vs Уганда; цифр нет",
+      "exploration": "Lokichar / Tullow и партнёры — качественно",
+      "exportShare": "чай/цветы и др.; нефть не драйвер",
+      "minerals": "нет данных",
+      "electricity": "геотермалия + гидро — сильная сторона региона",
+      "infrastructure": "порт Момбаса (топливо/товары); нефтепровод к Уганде (импортный)",
+      "buyers": [
+        {
+          "name": "—",
+          "role": "нет зрелого экспорта нефти",
+          "confidence": "none"
+        }
+      ],
+      "suppliers": [
+        {
+          "name": "импорт нефтепродуктов",
+          "role": "топливо",
+          "confidence": "medium"
+        }
+      ],
+      "keyProjects": [
+        {
+          "name": "Lokichar oil",
+          "status": "развитие",
+          "note": "сроки с оговоркой"
+        },
+        {
+          "name": "Геотермалия Rift",
+          "status": "действующая",
+          "note": "KenGen"
+        }
+      ],
+      "decisionMakers": [
+        {
+          "name": "KenGen / минэнерго",
+          "role": "электро",
+          "confidence": "medium"
+        },
+        {
+          "name": "NOCK",
+          "role": "нефть",
+          "confidence": "low"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Связь с ДРК",
+          "value": "обучение FARDC / EACRF — ВТС",
+          "year": "2022–24"
+        }
+      ],
+      "confidence": "medium",
+      "sources": [
+        "открытые обзоры"
+      ]
+    }
+  },
+  {
+    "iso3": "AGO",
+    "isoNumeric": "024",
+    "nameRu": "Ангола",
+    "nameEn": "Angola",
+    "neighbor": true,
+    "dataLevel": "partial",
+    "summary": "Сосед ДРК; нефтедобыча. Прямые поставки оружия FARDC в открытых источниках проекта не подтверждены.",
+    "defenseBudget": [
+      {
+        "year": 2022,
+        "usdMillion": 1623,
+        "note": "SIPRI via WDI"
+      },
+      {
+        "year": 2023,
+        "usdMillion": 1248,
+        "note": "SIPRI via WDI"
+      },
+      {
+        "year": 2024,
+        "usdMillion": 922,
+        "note": "SIPRI via WDI"
+      },
+      {
+        "year": 2025,
+        "usdMillion": null,
+        "note": "Нет данных"
+      }
+    ],
+    "suppliers": [
+      {
+        "country": "Связь с ДРК",
+        "items": "Нет данных о крупных поставках FARDC",
+        "confidence": "none"
+      }
+    ],
+    "products": [
+      "Нет данных"
+    ],
+    "economy": [
+      {
+        "label": "Профиль",
+        "value": "Нефть доминирует в экспорте и бюджете",
+        "note": "МВФ/ВБ"
+      }
+    ],
+    "trade": [
+      {
+        "role": "export",
+        "partners": "Китай, Индия, ЕС и др.",
+        "goods": "Нефть",
+        "note": "С оговоркой"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "name": "Жоау Лоренсу",
+        "role": "Президент",
+        "confidence": "high"
+      },
+      {
+        "name": "FAA / Министерство обороны",
+        "role": "Ключевые структуры",
+        "confidence": "high"
+      }
+    ],
+    "agreements": [
+      {
+        "title": "ВТС с ДРК",
+        "status": "Нет данных в источниках проекта",
+        "confidence": "none"
+      }
+    ],
+    "sources": [
+      "SIPRI via WDI"
+    ],
+    "cooperationTop5": [
+      {
+        "rank": 1,
+        "country": "Китай",
+        "kind": "trade",
+        "year": "типично",
+        "exportValue": "часто топ (нефть)",
+        "importValue": "нет данных",
+        "turnover": "нефтеэкспорт",
+        "tradeGoods": "нефть",
+        "militaryProducts": "нет данных о поставках FARDC",
+        "confidence": "medium",
+        "source": "типовой профиль"
+      },
+      {
+        "rank": 2,
+        "country": "Индия",
+        "kind": "trade",
+        "year": "типично",
+        "exportValue": "часто в топе",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "нефть",
+        "militaryProducts": "нет данных",
+        "confidence": "medium",
+        "source": "—"
+      },
+      {
+        "rank": 3,
+        "country": "ЕС",
+        "kind": "trade",
+        "year": "типично",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "нефть",
+        "militaryProducts": "нет данных",
+        "confidence": "low",
+        "source": "—"
+      },
+      {
+        "rank": 4,
+        "country": "ДРК",
+        "kind": "trade",
+        "year": "—",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "соседская торговля — нет цифр в наборе",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "нет данных",
+        "confidence": "none",
+        "source": "—"
+      },
+      {
+        "rank": 5,
+        "country": "—",
+        "kind": "defense",
+        "year": "—",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "нет данных",
+        "confidence": "none",
+        "source": "—"
+      }
+    ],
+    "energy": {
+      "summary": "Ангола — крупный экспортёр нефти Африки; бюджет и валюта зависят от нефти. Сосед ДРК по Кабинде/медному поясу.",
+      "oilProduction": "крупная добыча (сотни тыс. барр./сутки порядка — точная цифра года в наборе нет; качественно: топ региона)",
+      "gasProduction": "попутный газ / рост СПГ-проектов (Angola LNG) — качественно",
+      "reserves": "значительные нефтяные запасы шельфа — деталей баррелей в наборе нет",
+      "exploration": "глубоководный шельф; операторы majors (TotalEnergies, Exxon и др.) — качественно",
+      "exportShare": "нефть доминирует в экспорте (часто >90% товарного экспорта — типовой профиль)",
+      "minerals": "алмазы и др.; медь — растущий интерес, не нефтяной масштаб",
+      "electricity": "гидро + газ/нефть для генерации — деталей нет",
+      "infrastructure": "нефтяные терминалы; Angola LNG; трубопроводы к терминалам",
+      "buyers": [
+        {
+          "name": "Китай / Индия / ЕС",
+          "role": "покупатели нефти",
+          "confidence": "medium"
+        }
+      ],
+      "suppliers": [
+        {
+          "name": "IOCs (TotalEnergies и др.)",
+          "role": "добыча/сервис",
+          "confidence": "medium"
+        }
+      ],
+      "keyProjects": [
+        {
+          "name": "Angola LNG",
+          "status": "действующий / развитие",
+          "note": "СПГ"
+        },
+        {
+          "name": "Глубоководные блоки",
+          "status": "добыча",
+          "note": "нет детализации в наборе"
+        }
+      ],
+      "decisionMakers": [
+        {
+          "name": "Sonangol / ANPG",
+          "role": "госнефть / регулятор",
+          "confidence": "medium"
+        },
+        {
+          "name": "Мин. минеральных ресурсов, нефти и газа",
+          "role": "политика",
+          "confidence": "medium"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Роль нефти",
+          "value": "главный экспорт и фиск",
+          "year": "типично"
+        },
+        {
+          "label": "Связь с ДРК",
+          "value": "сосед; общая граница / миграция mining — нефтяного экспорта ДРК↔AGO нет данных",
+          "year": "—"
+        }
+      ],
+      "confidence": "medium",
+      "sources": [
+        "открытые обзоры EIA/OPEC/типовой профиль",
+        "WITS (торговля)"
+      ]
+    }
+  },
+  {
+    "iso3": "ZWE",
+    "isoNumeric": "716",
+    "nameRu": "Зимбабве",
+    "nameEn": "Zimbabwe",
+    "dataLevel": "partial",
+    "summary": "Военные расходы в USD волатильны (валютный режим). Связь ВТС с ДРК — нет данных.",
+    "defenseBudget": [
+      {
+        "year": 2022,
+        "usdMillion": 333,
+        "note": "SIPRI via WDI"
+      },
+      {
+        "year": 2023,
+        "usdMillion": 870,
+        "note": "SIPRI via WDI; скачок в текущих USD — с оговоркой"
+      },
+      {
+        "year": 2024,
+        "usdMillion": 98,
+        "note": "SIPRI via WDI; резкое падение в USD — с оговоркой"
+      },
+      {
+        "year": 2025,
+        "usdMillion": null,
+        "note": "Нет данных"
+      }
+    ],
+    "suppliers": [
+      {
+        "country": "Связь с ДРК",
+        "items": "Нет данных",
+        "confidence": "none"
+      }
+    ],
+    "products": [
+      "Нет данных"
+    ],
+    "economy": [
+      {
+        "label": "Профиль",
+        "value": "Добыча, сельское хозяйство; хроническая макронестабильность",
+        "note": "USD-оценки milex интерпретировать осторожно"
+      }
+    ],
+    "trade": [
+      {
+        "role": "export",
+        "partners": "ОАЭ, ЮАР, Китай и др.",
+        "goods": "Золото, табак, минералы",
+        "note": "С оговоркой"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "name": "Эммерсон Мнангагва",
+        "role": "Президент",
+        "confidence": "high"
+      },
+      {
+        "name": "ZDF / Ministry of Defence",
+        "role": "Ключевые структуры",
+        "confidence": "high"
+      }
+    ],
+    "agreements": [
+      {
+        "title": "ВТС с ДРК",
+        "status": "Нет данных",
+        "confidence": "none"
+      }
+    ],
+    "sources": [
+      "SIPRI via WDI"
+    ],
+    "caveats": [
+      "Ряды 2023–2024 в текущих USD сильно скачут — валютный эффект."
+    ],
+    "cooperationTop5": [
+      {
+        "rank": 1,
+        "country": "ОАЭ",
+        "kind": "trade",
+        "year": "типично",
+        "exportValue": "часто топ (золото)",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "золото",
+        "militaryProducts": "нет данных",
+        "confidence": "medium",
+        "source": "—"
+      },
+      {
+        "rank": 2,
+        "country": "ЮАР",
+        "kind": "trade",
+        "year": "типично",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "региональный",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "нет данных",
+        "confidence": "medium",
+        "source": "—"
+      },
+      {
+        "rank": 3,
+        "country": "Китай",
+        "kind": "trade",
+        "year": "типично",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "минералы",
+        "militaryProducts": "нет данных",
+        "confidence": "low",
+        "source": "—"
+      },
+      {
+        "rank": 4,
+        "country": "ДРК",
+        "kind": "trade",
+        "year": "—",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "нет данных",
+        "confidence": "none",
+        "source": "—"
+      },
+      {
+        "rank": 5,
+        "country": "—",
+        "kind": "defense",
+        "year": "—",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "нет данных",
+        "confidence": "none",
+        "source": "—"
+      }
+    ],
+    "energy": {
+      "summary": "Зимбабве — уголь/гидро; нет нефти; mining (золото/литий интерес).",
+      "oilProduction": "нет",
+      "gasProduction": "нет данных",
+      "reserves": "уголь; литий — качественно",
+      "exploration": "литий/mining",
+      "exportShare": "золото и др.",
+      "minerals": "золото; литий (проекты)",
+      "electricity": "гидро Kariba + уголь Hwange — качественно",
+      "infrastructure": "нет данных",
+      "buyers": [
+        {
+          "name": "ОАЭ (типично золото)",
+          "role": "экспорт",
+          "confidence": "low"
+        }
+      ],
+      "suppliers": [
+        {
+          "name": "импорт топлива",
+          "role": "нефтепродукты",
+          "confidence": "medium"
+        }
+      ],
+      "keyProjects": [
+        {
+          "name": "литий / mining",
+          "status": "проекты",
+          "note": "с оговоркой"
+        }
+      ],
+      "decisionMakers": [
+        {
+          "name": "ZESA / минэнерго",
+          "role": "электро",
+          "confidence": "low"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Нефть",
+          "value": "нет добычи",
+          "year": "—"
+        }
+      ],
+      "confidence": "low",
+      "sources": [
+        "типовой профиль"
+      ]
+    }
+  },
+  {
+    "iso3": "ETH",
+    "isoNumeric": "231",
+    "nameRu": "Эфиопия",
+    "nameEn": "Ethiopia",
+    "dataLevel": "partial",
+    "summary": "Крупный военный игрок Восточной Африки; скачок расходов в 2022 (Тыграй). Прямое ВТС с ДРК — нет данных.",
+    "defenseBudget": [
+      {
+        "year": 2022,
+        "usdMillion": 1000,
+        "note": "SIPRI Fact Sheet ≈$1,0 млрд; +88%"
+      },
+      {
+        "year": 2023,
+        "usdMillion": 1409,
+        "note": "SIPRI via WDI"
+      },
+      {
+        "year": 2024,
+        "usdMillion": 922,
+        "note": "SIPRI via WDI; снижение"
+      },
+      {
+        "year": 2025,
+        "usdMillion": null,
+        "note": "Нет данных"
+      }
+    ],
+    "suppliers": [
+      {
+        "country": "Связь с ДРК",
+        "items": "Нет данных",
+        "confidence": "none"
+      }
+    ],
+    "products": [
+      "Нет данных по поставкам в FARDC"
+    ],
+    "economy": [
+      {
+        "label": "Профиль",
+        "value": "Крупное население; сельское хозяйство, услуги; конфликтный фиск",
+        "note": "МВФ"
+      }
+    ],
+    "trade": [
+      {
+        "role": "export",
+        "partners": "США, Китай, ОАЭ и др.",
+        "goods": "Кофе, золото, цветы",
+        "note": "С оговоркой"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "name": "Абий Ахмед",
+        "role": "Премьер-министр",
+        "confidence": "high"
+      },
+      {
+        "name": "ENDF / Ministry of Defence",
+        "role": "Ключевые структуры",
+        "confidence": "high"
+      }
+    ],
+    "agreements": [
+      {
+        "title": "ВТС с ДРК",
+        "status": "Нет данных",
+        "confidence": "none"
+      }
+    ],
+    "sources": [
+      "SIPRI Fact Sheet 2022",
+      "SIPRI via WDI"
+    ],
+    "cooperationTop5": [
+      {
+        "rank": 1,
+        "country": "Китай",
+        "kind": "trade",
+        "year": "2023",
+        "exportValue": "не топ‑5 эксп.",
+        "importValue": "топ‑1 импорта (WITS)",
+        "turnover": "крупный импорт",
+        "tradeGoods": "машины",
+        "militaryProducts": "нет данных в наборе",
+        "confidence": "high",
+        "source": "WITS 2023"
+      },
+      {
+        "rank": 2,
+        "country": "Сауд. Аравия",
+        "kind": "trade",
+        "year": "2023",
+        "exportValue": "топ‑1 экспорта",
+        "importValue": "в топе импорта",
+        "turnover": "высокий",
+        "tradeGoods": "кофе/проч.",
+        "militaryProducts": "нет данных",
+        "confidence": "high",
+        "source": "WITS 2023"
+      },
+      {
+        "rank": 3,
+        "country": "США",
+        "kind": "trade",
+        "year": "2023",
+        "exportValue": "топ‑2 экспорта",
+        "importValue": "в топе импорта",
+        "turnover": "высокий",
+        "tradeGoods": "кофе, цветы",
+        "militaryProducts": "нет данных",
+        "confidence": "high",
+        "source": "WITS 2023"
+      },
+      {
+        "rank": 4,
+        "country": "ОАЭ",
+        "kind": "trade",
+        "year": "2023",
+        "exportValue": "в топ‑5 экспорта",
+        "importValue": "значимый",
+        "turnover": "высокий",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "нет данных",
+        "confidence": "high",
+        "source": "WITS 2023"
+      },
+      {
+        "rank": 5,
+        "country": "Индия",
+        "kind": "trade",
+        "year": "2023",
+        "exportValue": "нет данных",
+        "importValue": "топ‑2 импорта",
+        "turnover": "высокий импорт",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "нет данных; связь с ДРК — нет данных",
+        "confidence": "high",
+        "source": "WITS 2023"
+      }
+    ],
+    "energy": {
+      "summary": "Эфиопия — гидро (GERD), нет значимого нефтеэкспорта; импорт топлива.",
+      "oilProduction": "нет значимой",
+      "gasProduction": "нет данных / перспективные блоки — с оговоркой",
+      "reserves": "нет данных",
+      "exploration": "ограниченная",
+      "exportShare": "кофе и др.; не углеводороды",
+      "minerals": "нет данных",
+      "electricity": "гидро GERD — ключевой проект",
+      "infrastructure": "нет нефтеэкспортных ТП",
+      "buyers": [
+        {
+          "name": "—",
+          "role": "нет данных",
+          "confidence": "none"
+        }
+      ],
+      "suppliers": [
+        {
+          "name": "импорт топлива",
+          "role": "нефтепродукты",
+          "confidence": "medium"
+        }
+      ],
+      "keyProjects": [
+        {
+          "name": "GERD",
+          "status": "заполнение / генерация",
+          "note": "гидро"
+        }
+      ],
+      "decisionMakers": [
+        {
+          "name": "EEP / минводы-энерго",
+          "role": "электро",
+          "confidence": "medium"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Профиль",
+          "value": "гидро + импорт топлива",
+          "year": "типично"
+        }
+      ],
+      "confidence": "medium",
+      "sources": [
+        "открытые обзоры GERD"
+      ]
+    }
+  },
+  {
+    "iso3": "SDN",
+    "isoNumeric": "729",
+    "nameRu": "Судан",
+    "nameEn": "Sudan",
+    "dataLevel": "minimal",
+    "summary": "Гражданская война с 2023. SIPRI/WDI: нет сопоставимых оценок военных расходов за 2022–2024.",
+    "defenseBudget": [
+      {
+        "year": 2022,
+        "usdMillion": null,
+        "note": "Нет данных (WDI/SIPRI)"
+      },
+      {
+        "year": 2023,
+        "usdMillion": null,
+        "note": "Нет данных"
+      },
+      {
+        "year": 2024,
+        "usdMillion": null,
+        "note": "Нет данных"
+      },
+      {
+        "year": 2025,
+        "usdMillion": null,
+        "note": "Нет данных"
+      }
+    ],
+    "suppliers": [
+      {
+        "country": "Связь с ДРК",
+        "items": "Нет данных",
+        "confidence": "none"
+      }
+    ],
+    "products": [
+      "Нет данных"
+    ],
+    "economy": [
+      {
+        "label": "Профиль",
+        "value": "Война разрушила фискальную и торговую статистику",
+        "note": "Оценки крайне фрагментарны"
+      }
+    ],
+    "trade": [
+      {
+        "role": "export",
+        "partners": "Нет надёжных агрегированных данных за период конфликта",
+        "note": "Нет данных"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "name": "Нет единой подтверждённой гражданской структуры",
+        "role": "Конфликт SAF / RSF",
+        "confidence": "medium",
+        "note": "Не фиксируем спорные персоналии без нужды"
+      }
+    ],
+    "agreements": [
+      {
+        "title": "ВТС с ДРК",
+        "status": "Нет данных",
+        "confidence": "none"
+      }
+    ],
+    "sources": [
+      "SIPRI/WDI (пропуски)",
+      "ООН/СМИ о конфликте"
+    ],
+    "caveats": [
+      "Все количественные ряды — «нет данных»."
+    ],
+    "cooperationTop5": [
+      {
+        "rank": 1,
+        "country": "—",
+        "kind": "trade",
+        "year": "2022–2025",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных (война)",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "нет данных",
+        "confidence": "none",
+        "source": "SIPRI/WDI пропуски",
+        "note": "Статистика разрушена конфликтом"
+      },
+      {
+        "rank": 2,
+        "country": "—",
+        "kind": "trade",
+        "year": "—",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "нет данных",
+        "confidence": "none",
+        "source": "—"
+      },
+      {
+        "rank": 3,
+        "country": "—",
+        "kind": "trade",
+        "year": "—",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "нет данных",
+        "confidence": "none",
+        "source": "—"
+      },
+      {
+        "rank": 4,
+        "country": "—",
+        "kind": "trade",
+        "year": "—",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "нет данных",
+        "confidence": "none",
+        "source": "—"
+      },
+      {
+        "rank": 5,
+        "country": "—",
+        "kind": "defense",
+        "year": "—",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "нет данных",
+        "confidence": "none",
+        "source": "—"
+      }
+    ],
+    "energy": {
+      "summary": "Судан — нефть и транзит южносуданской нефти; статистика разрушена войной 2023–.",
+      "oilProduction": "снижена конфликтом — нет надёжных цифр в наборе",
+      "gasProduction": "нет данных",
+      "reserves": "нет данных",
+      "exploration": "нет данных",
+      "exportShare": "нет данных (война)",
+      "minerals": "золото — с оговоркой",
+      "electricity": "нет данных",
+      "infrastructure": "трубопроводы/Порт-Судан — статус под ударом конфликта",
+      "buyers": [
+        {
+          "name": "—",
+          "role": "нет данных",
+          "confidence": "none"
+        }
+      ],
+      "suppliers": [
+        {
+          "name": "—",
+          "role": "нет данных",
+          "confidence": "none"
+        }
+      ],
+      "keyProjects": [
+        {
+          "name": "—",
+          "status": "нет данных"
+        }
+      ],
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет данных",
+          "confidence": "none"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Статус данных",
+          "value": "война разрушила статистику",
+          "year": "2023–2025"
+        }
+      ],
+      "confidence": "none",
+      "sources": [
+        "SIPRI/WDI пропуски"
+      ],
+      "note": "Не выдумывать объёмы."
+    }
+  },
+  {
+    "iso3": "SSD",
+    "isoNumeric": "728",
+    "nameRu": "Южный Судан",
+    "nameEn": "South Sudan",
+    "dataLevel": "partial",
+    "summary": "Ограниченный вклад в EACRF. SIPRI via WDI показывает резкий рост milex в текущих USD — интерпретировать с оговоркой.",
+    "defenseBudget": [
+      {
+        "year": 2022,
+        "usdMillion": 520,
+        "note": "SIPRI via WDI"
+      },
+      {
+        "year": 2023,
+        "usdMillion": 1076,
+        "note": "SIPRI via WDI"
+      },
+      {
+        "year": 2024,
+        "usdMillion": 2028,
+        "note": "SIPRI via WDI; с оговоркой (валюта/отчётность)"
+      },
+      {
+        "year": 2025,
+        "usdMillion": null,
+        "note": "Нет данных"
+      }
+    ],
+    "suppliers": [
+      {
+        "country": "Для ДРК",
+        "items": "EACRF — миссия, не поставщик оружия",
+        "confidence": "high"
+      }
+    ],
+    "products": [
+      "Нет данных как поставщик FARDC"
+    ],
+    "economy": [
+      {
+        "label": "Профиль",
+        "value": "Нефть; высокая зависимость от трубопровода через Судан",
+        "note": "МВФ/ВБ"
+      }
+    ],
+    "trade": [
+      {
+        "role": "export",
+        "partners": "Китай и др.",
+        "goods": "Нефть",
+        "note": "С оговоркой"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "name": "Сальва Киир",
+        "role": "Президент",
+        "confidence": "high"
+      },
+      {
+        "name": "SSPDF",
+        "role": "Народные силы обороны Южного Судана",
+        "confidence": "high"
+      }
+    ],
+    "agreements": [
+      {
+        "title": "EACRF",
+        "year": "2022–2024",
+        "status": "Ограниченный вклад",
+        "confidence": "high"
+      }
+    ],
+    "sources": [
+      "docs/vts-dr-congo.md",
+      "SIPRI via WDI"
+    ],
+    "caveats": [
+      "Резкий рост USD-оценок 2023–2024 может отражать отчётность/курс, не только «реальный» скачок."
+    ],
+    "cooperationTop5": [
+      {
+        "rank": 1,
+        "country": "Китай",
+        "kind": "trade",
+        "year": "типично",
+        "exportValue": "нефть — основной поток",
+        "importValue": "нет данных",
+        "turnover": "нефтезависимость",
+        "tradeGoods": "нефть",
+        "militaryProducts": "нет данных",
+        "confidence": "medium",
+        "source": "—"
+      },
+      {
+        "rank": 2,
+        "country": "ДРК",
+        "kind": "defense",
+        "year": "2022–2024",
+        "exportValue": "н/п",
+        "importValue": "н/п",
+        "turnover": "миссия EACRF",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "ограниченный вклад в EACRF, не поставщик оружия",
+        "confidence": "high",
+        "source": "docs VTS"
+      },
+      {
+        "rank": 3,
+        "country": "—",
+        "kind": "trade",
+        "year": "—",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "нет данных",
+        "confidence": "none",
+        "source": "—"
+      },
+      {
+        "rank": 4,
+        "country": "—",
+        "kind": "trade",
+        "year": "—",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "нет данных",
+        "confidence": "none",
+        "source": "—"
+      },
+      {
+        "rank": 5,
+        "country": "—",
+        "kind": "trade",
+        "year": "—",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "нет данных",
+        "confidence": "none",
+        "source": "—"
+      }
+    ],
+    "energy": {
+      "summary": "Южный Судан — крайне нефтезависимый бюджет и экспорт; трубопровод через Судан.",
+      "oilProduction": "основная отрасль; объёмы колеблются из‑за конфликта/трубопровода — цифр года в наборе нет",
+      "gasProduction": "нет данных",
+      "reserves": "нефтяные — да (качественно)",
+      "exploration": "ограничено конфликтом",
+      "exportShare": "нефть ≈ почти весь экспорт",
+      "minerals": "нет данных",
+      "electricity": "нет данных",
+      "infrastructure": "трубопровод в Судан / Порт-Судан — критическая зависимость",
+      "buyers": [
+        {
+          "name": "Китай (типично)",
+          "role": "нефть",
+          "confidence": "medium"
+        }
+      ],
+      "suppliers": [
+        {
+          "name": "сервисные / совместные операторы",
+          "role": "добыча",
+          "confidence": "low"
+        }
+      ],
+      "keyProjects": [
+        {
+          "name": "Экспортный нефтепровод через SDN",
+          "status": "действующий / перебои",
+          "note": "политический риск"
+        }
+      ],
+      "decisionMakers": [
+        {
+          "name": "Nilepet / миннефти",
+          "role": "госнефть",
+          "confidence": "medium"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Зависимость",
+          "value": "нефть + транзит через Судан",
+          "year": "типично"
+        }
+      ],
+      "confidence": "medium",
+      "sources": [
+        "открытые обзоры"
+      ]
+    }
+  },
+  {
+    "iso3": "MAR",
+    "isoNumeric": "504",
+    "nameRu": "Марокко",
+    "nameEn": "Morocco",
+    "dataLevel": "partial",
+    "summary": "Второй крупнейший военный бюджет Африки (2025, SIPRI). Связь с ДРК — нет данных.",
+    "defenseBudget": [
+      {
+        "year": 2022,
+        "usdMillion": 5000,
+        "note": "SIPRI Fact Sheet"
+      },
+      {
+        "year": 2023,
+        "usdMillion": 5200,
+        "note": "SIPRI Fact Sheet"
+      },
+      {
+        "year": 2024,
+        "usdMillion": 5500,
+        "note": "SIPRI Fact Sheet"
+      },
+      {
+        "year": 2025,
+        "usdMillion": 6300,
+        "note": "SIPRI Fact Sheet"
+      }
+    ],
+    "suppliers": [
+      {
+        "country": "Связь с ДРК",
+        "items": "Нет данных",
+        "confidence": "none"
+      }
+    ],
+    "products": [
+      "Нет данных по ДРК"
+    ],
+    "economy": [
+      {
+        "label": "Профиль",
+        "value": "Диверсифицированная экономика С. Африки; фосфаты, автопром, туризм",
+        "note": "МВФ"
+      }
+    ],
+    "trade": [
+      {
+        "role": "export",
+        "partners": "Испания, Франция, Индия и др.",
+        "goods": "Автомобили, фосфаты, текстиль",
+        "note": "С оговоркой"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "name": "Мухаммед VI",
+        "role": "Король / Верховный главнокомандующий",
+        "confidence": "high"
+      },
+      {
+        "name": "Королевские вооружённые силы / МО",
+        "role": "Ключевые структуры",
+        "confidence": "high"
+      }
+    ],
+    "agreements": [
+      {
+        "title": "ВТС с ДРК",
+        "status": "Нет данных",
+        "confidence": "none"
+      }
+    ],
+    "sources": [
+      "SIPRI Fact Sheets 2022–2025"
+    ],
+    "cooperationTop5": [
+      {
+        "rank": 1,
+        "country": "Испания",
+        "kind": "trade",
+        "year": "типично",
+        "exportValue": "часто топ",
+        "importValue": "часто топ",
+        "turnover": "крупнейший ЕС-партнёр",
+        "tradeGoods": "авто, фосфаты, текстиль",
+        "militaryProducts": "нет данных",
+        "confidence": "medium",
+        "source": "типовой WITS"
+      },
+      {
+        "rank": 2,
+        "country": "Франция",
+        "kind": "trade",
+        "year": "типично",
+        "exportValue": "часто топ",
+        "importValue": "часто топ",
+        "turnover": "высокий",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "нет данных",
+        "confidence": "medium",
+        "source": "—"
+      },
+      {
+        "rank": 3,
+        "country": "Китай",
+        "kind": "trade",
+        "year": "типично",
+        "exportValue": "нет данных",
+        "importValue": "часто в топе",
+        "turnover": "нет данных",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "нет данных",
+        "confidence": "low",
+        "source": "—"
+      },
+      {
+        "rank": 4,
+        "country": "США",
+        "kind": "both",
+        "year": "типично",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "крупный ВТС-партнёр Марокко (качественно); цифр партий в наборе нет; связь с ДРК — нет данных",
+        "confidence": "medium",
+        "source": "открытые обзоры"
+      },
+      {
+        "rank": 5,
+        "country": "ДРК",
+        "kind": "trade",
+        "year": "—",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "нет данных",
+        "confidence": "none",
+        "source": "—"
+      }
+    ],
+    "energy": {
+      "summary": "Марокко — импортёр энергии; фосфаты важнее нефти; ВИЭ (ветер/солнце) растут.",
+      "oilProduction": "нет значимой",
+      "gasProduction": "ограниченная / импорт",
+      "reserves": "фосфаты — да; нефть — нет",
+      "exploration": "оффшор интерес — качественно",
+      "exportShare": "фосфаты/авто/текстиль; не нефть",
+      "minerals": "фосфаты",
+      "electricity": "уголь/импорт + ВИЭ",
+      "infrastructure": "СПГ-импорт / связь с Испанией — качественно",
+      "buyers": [
+        {
+          "name": "—",
+          "role": "нет экспорта нефти",
+          "confidence": "none"
+        }
+      ],
+      "suppliers": [
+        {
+          "name": "импорт топлива/газа",
+          "role": "энергоносители",
+          "confidence": "medium"
+        }
+      ],
+      "keyProjects": [
+        {
+          "name": "ВИЭ Noor / ветер",
+          "status": "действующие / рост",
+          "note": "с оговоркой"
+        }
+      ],
+      "decisionMakers": [
+        {
+          "name": "ONEE / минэнерго",
+          "role": "электро",
+          "confidence": "medium"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Профиль",
+          "value": "энергоимпортёр + фосфаты",
+          "year": "типично"
+        }
+      ],
+      "confidence": "medium",
+      "sources": [
+        "типовой профиль"
+      ]
+    }
+  },
+  {
+    "iso3": "MWI",
+    "isoNumeric": "454",
+    "nameRu": "Малави",
+    "nameEn": "Malawi",
+    "dataLevel": "partial",
+    "summary": "Контингент SAMIDRC вместе с ЮАР и Танзанией.",
+    "defenseBudget": [
+      {
+        "year": 2022,
+        "usdMillion": 118,
+        "note": "SIPRI via WDI"
+      },
+      {
+        "year": 2023,
+        "usdMillion": 150,
+        "note": "SIPRI via WDI"
+      },
+      {
+        "year": 2024,
+        "usdMillion": 118,
+        "note": "SIPRI via WDI"
+      },
+      {
+        "year": 2025,
+        "usdMillion": null,
+        "note": "Нет данных"
+      }
+    ],
+    "suppliers": [
+      {
+        "country": "Для ДРК",
+        "items": "Контингент SAMIDRC",
+        "confidence": "high"
+      }
+    ],
+    "products": [
+      "Миссия; оружейный экспорт — нет данных"
+    ],
+    "economy": [
+      {
+        "label": "Профиль",
+        "value": "Аграрная экономика",
+        "note": "МВФ/ВБ"
+      }
+    ],
+    "trade": [
+      {
+        "role": "export",
+        "partners": "Бельгия, Египет, ЮАР и др.",
+        "goods": "Табак, чай, сахар",
+        "note": "С оговоркой"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "name": "Вооружённые силы Малави / МО",
+        "role": "Ключевые структуры",
+        "confidence": "medium",
+        "note": "Персоналии главы государства сверять по актуальным выборам"
+      }
+    ],
+    "agreements": [
+      {
+        "title": "SAMIDRC",
+        "year": "2023+",
+        "status": "Контингент",
+        "confidence": "high"
+      }
+    ],
+    "sources": [
+      "docs/vts-dr-congo.md",
+      "SIPRI via WDI"
+    ],
+    "cooperationTop5": [
+      {
+        "rank": 1,
+        "country": "Бельгия",
+        "kind": "trade",
+        "year": "типично",
+        "exportValue": "часто топ (табак)",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "табак",
+        "militaryProducts": "нет данных",
+        "confidence": "medium",
+        "source": "—"
+      },
+      {
+        "rank": 2,
+        "country": "ЮАР",
+        "kind": "trade",
+        "year": "типично",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "региональный",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "нет данных",
+        "confidence": "low",
+        "source": "—"
+      },
+      {
+        "rank": 3,
+        "country": "ДРК",
+        "kind": "defense",
+        "year": "2023+",
+        "exportValue": "н/п",
+        "importValue": "н/п",
+        "turnover": "миссия",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "контингент SAMIDRC",
+        "confidence": "high",
+        "source": "docs VTS"
+      },
+      {
+        "rank": 4,
+        "country": "Египет",
+        "kind": "trade",
+        "year": "типично",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "нет данных",
+        "confidence": "low",
+        "source": "—"
+      },
+      {
+        "rank": 5,
+        "country": "—",
+        "kind": "trade",
+        "year": "—",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "нет данных",
+        "confidence": "none",
+        "source": "—"
+      }
+    ],
+    "energy": {
+      "summary": "Малави — нет нефти; гидро/импорт электро; сельхозэкспорт.",
+      "oilProduction": "нет",
+      "gasProduction": "нет",
+      "reserves": "нет данных",
+      "exploration": "нет данных",
+      "exportShare": "табак и др.",
+      "minerals": "нет данных",
+      "electricity": "гидро + дефицит — качественно",
+      "infrastructure": "нет данных",
+      "buyers": [
+        {
+          "name": "—",
+          "role": "нет данных",
+          "confidence": "none"
+        }
+      ],
+      "suppliers": [
+        {
+          "name": "импорт топлива",
+          "role": "нефтепродукты",
+          "confidence": "low"
+        }
+      ],
+      "keyProjects": [
+        {
+          "name": "—",
+          "status": "нет данных"
+        }
+      ],
+      "decisionMakers": [
+        {
+          "name": "ESCOM",
+          "role": "электро",
+          "confidence": "low"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Связь с ДРК",
+          "value": "SAMIDRC — ВТС",
+          "year": "2023+"
+        }
+      ],
+      "confidence": "low",
+      "sources": [
+        "типовой профиль"
+      ]
+    }
+  },
+  {
+    "iso3": "COG",
+    "isoNumeric": "178",
+    "nameRu": "Респ. Конго",
+    "nameEn": "Congo (Brazzaville)",
+    "neighbor": true,
+    "dataLevel": "minimal",
+    "summary": "Сосед ДРК по реке Конго. Детальных рядов ВТС/milex в источниках проекта нет.",
+    "defenseBudget": [
+      {
+        "year": 2022,
+        "usdMillion": null,
+        "note": "Нет данных в собранном наборе"
+      },
+      {
+        "year": 2023,
+        "usdMillion": null,
+        "note": "Нет данных"
+      },
+      {
+        "year": 2024,
+        "usdMillion": null,
+        "note": "Нет данных"
+      },
+      {
+        "year": 2025,
+        "usdMillion": null,
+        "note": "Нет данных"
+      }
+    ],
+    "suppliers": [
+      {
+        "country": "Связь с ДРК",
+        "items": "Нет данных",
+        "confidence": "none"
+      }
+    ],
+    "products": [
+      "Нет данных"
+    ],
+    "economy": [
+      {
+        "label": "Профиль",
+        "value": "Нефть",
+        "note": "Кратко"
+      }
+    ],
+    "trade": [
+      {
+        "role": "export",
+        "partners": "Китай и др.",
+        "goods": "Нефть",
+        "note": "С оговоркой"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "name": "Дени Сассу-Нгессо",
+        "role": "Президент",
+        "confidence": "high"
+      }
+    ],
+    "agreements": [
+      {
+        "title": "ВТС с ДРК",
+        "status": "Нет данных",
+        "confidence": "none"
+      }
+    ],
+    "sources": [
+      "открытые справочники"
+    ],
+    "cooperationTop5": [
+      {
+        "rank": 1,
+        "country": "Китай",
+        "kind": "trade",
+        "year": "типично",
+        "exportValue": "нефть — основной",
+        "importValue": "нет данных",
+        "turnover": "нефтеэкспорт",
+        "tradeGoods": "нефть",
+        "militaryProducts": "нет данных",
+        "confidence": "medium",
+        "source": "—"
+      },
+      {
+        "rank": 2,
+        "country": "ДРК",
+        "kind": "trade",
+        "year": "—",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "сосед по реке — нет цифр",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "нет данных",
+        "confidence": "none",
+        "source": "—"
+      },
+      {
+        "rank": 3,
+        "country": "—",
+        "kind": "trade",
+        "year": "—",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "нет данных",
+        "confidence": "none",
+        "source": "—"
+      },
+      {
+        "rank": 4,
+        "country": "—",
+        "kind": "trade",
+        "year": "—",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "нет данных",
+        "confidence": "none",
+        "source": "—"
+      },
+      {
+        "rank": 5,
+        "country": "—",
+        "kind": "defense",
+        "year": "—",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "нет данных",
+        "confidence": "none",
+        "source": "—"
+      }
+    ],
+    "energy": {
+      "summary": "Республика Конго — нефтезависимый экспортёр; сосед ДРК по реке Конго.",
+      "oilProduction": "существенная относительно ВВП (типовой профиль); барр./сутки — нет данных в наборе",
+      "gasProduction": "ограниченно / попутный — нет данных",
+      "reserves": "нет данных (цифры баррелей)",
+      "exploration": "шельфовые блоки — качественно",
+      "exportShare": "нефть — основа экспорта",
+      "minerals": "нет данных",
+      "electricity": "нет данных",
+      "infrastructure": "нефтяные терминалы; СПГ — нет данных",
+      "buyers": [
+        {
+          "name": "Китай / ЕС (типично)",
+          "role": "нефть",
+          "confidence": "low"
+        }
+      ],
+      "suppliers": [
+        {
+          "name": "IOCs / SNPC",
+          "role": "добыча",
+          "confidence": "medium"
+        }
+      ],
+      "keyProjects": [
+        {
+          "name": "Нефтяные блоки шельфа",
+          "status": "добыча",
+          "note": "деталей нет"
+        }
+      ],
+      "decisionMakers": [
+        {
+          "name": "SNPC",
+          "role": "госнефтяная компания",
+          "confidence": "medium"
+        },
+        {
+          "name": "Мин. углеводородов",
+          "role": "политика",
+          "confidence": "medium"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Профиль",
+          "value": "нефтеэкспортёр",
+          "year": "типично"
+        }
+      ],
+      "confidence": "medium",
+      "sources": [
+        "типовой профиль / открытые обзоры"
+      ]
+    }
+  },
+  {
+    "iso3": "ZMB",
+    "isoNumeric": "894",
+    "nameRu": "Замбия",
+    "nameEn": "Zambia",
+    "neighbor": true,
+    "dataLevel": "minimal",
+    "summary": "Сосед «медного пояса»; торговый партнёр ДРК по импорту. Классическое ВТС с FARDC — нет данных.",
+    "defenseBudget": [
+      {
+        "year": 2022,
+        "usdMillion": null,
+        "note": "Нет данных в собранном наборе"
+      },
+      {
+        "year": 2023,
+        "usdMillion": null,
+        "note": "Нет данных"
+      },
+      {
+        "year": 2024,
+        "usdMillion": null,
+        "note": "Нет данных"
+      },
+      {
+        "year": 2025,
+        "usdMillion": null,
+        "note": "Нет данных"
+      }
+    ],
+    "suppliers": [
+      {
+        "country": "Связь с ДРК",
+        "items": "Торговля (не ВТС); оружие — нет данных",
+        "confidence": "none"
+      }
+    ],
+    "products": [
+      "Нет данных"
+    ],
+    "economy": [
+      {
+        "label": "Профиль",
+        "value": "Медь — основа экспорта",
+        "note": "Связка с ДРК через Copperbelt"
+      }
+    ],
+    "trade": [
+      {
+        "role": "import",
+        "partners": "ДРК указывает Замбию среди устойчивых источников импорта (2024–25 агрегаторы)",
+        "note": "docs/drc-vts-economy — импорт ДРК"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "name": "Хакаинде Хичилема",
+        "role": "Президент",
+        "confidence": "high"
+      }
+    ],
+    "agreements": [
+      {
+        "title": "ВТС с ДРК",
+        "status": "Нет данных",
+        "confidence": "none"
+      }
+    ],
+    "sources": [
+      "docs/drc-vts-economy-2022-2026.md"
+    ],
+    "cooperationTop5": [
+      {
+        "rank": 1,
+        "country": "Китай / Швейцария",
+        "kind": "trade",
+        "year": "типично",
+        "exportValue": "медь — основной экспорт",
+        "importValue": "нет данных",
+        "turnover": "медный пояс",
+        "tradeGoods": "медь",
+        "militaryProducts": "нет данных",
+        "confidence": "medium",
+        "source": "—"
+      },
+      {
+        "rank": 2,
+        "country": "ДРК",
+        "kind": "trade",
+        "year": "2024–25",
+        "exportValue": "нет данных",
+        "importValue": "ДРК указывает Замбию среди источников импорта",
+        "turnover": "Copperbelt",
+        "tradeGoods": "связанные mining-потоки",
+        "militaryProducts": "нет данных по ВТС",
+        "confidence": "medium",
+        "source": "docs economy ДРК"
+      },
+      {
+        "rank": 3,
+        "country": "ЮАР",
+        "kind": "trade",
+        "year": "типично",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "нет данных",
+        "confidence": "low",
+        "source": "—"
+      },
+      {
+        "rank": 4,
+        "country": "—",
+        "kind": "trade",
+        "year": "—",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "нет данных",
+        "confidence": "none",
+        "source": "—"
+      },
+      {
+        "rank": 5,
+        "country": "—",
+        "kind": "defense",
+        "year": "—",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "нет данных",
+        "confidence": "none",
+        "source": "—"
+      }
+    ],
+    "energy": {
+      "summary": "Замбия — медный пояс (связь с ДРК), уголь/гидроэлектроэнергия; не нефтеэкспортёр. Критичный коридор для меди ДРК.",
+      "oilProduction": "нет значимой",
+      "gasProduction": "нет данных / нет",
+      "reserves": "медь — да; нефть — нет данных",
+      "exploration": "mining exploration медь/кобальт",
+      "exportShare": "медь доминирует в экспорте",
+      "minerals": "медь (Copperbelt); связь с потоками ДРК",
+      "electricity": "гидро (Kariba и др.) + уголь; дефициты в засухи — качественно",
+      "infrastructure": "ж/д и автокоридор для меди; нет нефтяных экспортных ТП",
+      "buyers": [
+        {
+          "name": "Швейцария / Китай (типично)",
+          "role": "медь",
+          "confidence": "medium"
+        }
+      ],
+      "suppliers": [
+        {
+          "name": "импорт топлива",
+          "role": "нефтепродукты",
+          "confidence": "medium"
+        }
+      ],
+      "keyProjects": [
+        {
+          "name": "Copperbelt mining",
+          "status": "действующий",
+          "note": "связка с ДРК"
+        }
+      ],
+      "decisionMakers": [
+        {
+          "name": "ZESCO",
+          "role": "электроэнергия",
+          "confidence": "medium"
+        },
+        {
+          "name": "минэнерго / горное",
+          "role": "политика",
+          "confidence": "medium"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Связь с ДРК",
+          "value": "импортёры/коридор Copperbelt; ДРК указывает Замбию среди источников импорта",
+          "year": "2024–25"
+        }
+      ],
+      "confidence": "medium",
+      "sources": [
+        "docs economy ДРК",
+        "типовой профиль"
+      ]
+    }
+  },
+  {
+    "iso3": "CAF",
+    "isoNumeric": "140",
+    "nameRu": "ЦАР",
+    "nameEn": "Central African Republic",
+    "neighbor": true,
+    "dataLevel": "minimal",
+    "summary": "Сосед ДРК. Детальных данных ВТС/бюджета в наборе приложения нет.",
+    "defenseBudget": [
+      {
+        "year": 2022,
+        "usdMillion": null,
+        "note": "Нет данных"
+      },
+      {
+        "year": 2023,
+        "usdMillion": null,
+        "note": "Нет данных"
+      },
+      {
+        "year": 2024,
+        "usdMillion": null,
+        "note": "Нет данных"
+      },
+      {
+        "year": 2025,
+        "usdMillion": null,
+        "note": "Нет данных"
+      }
+    ],
+    "suppliers": [
+      {
+        "country": "Связь с ДРК",
+        "items": "Нет данных",
+        "confidence": "none"
+      }
+    ],
+    "products": [
+      "Нет данных"
+    ],
+    "economy": [
+      {
+        "label": "Профиль",
+        "value": "Ограниченная экономика; минералы; миссии ООН",
+        "note": "С оговоркой"
+      }
+    ],
+    "trade": [
+      {
+        "role": "export",
+        "partners": "Нет данных в наборе",
+        "note": "Нет данных"
+      }
+    ],
+    "decisionMakers": [
+      {
+        "name": "Фостен-Арканж Туадера",
+        "role": "Президент",
+        "confidence": "high"
+      }
+    ],
+    "agreements": [
+      {
+        "title": "ВТС с ДРК",
+        "status": "Нет данных",
+        "confidence": "none"
+      }
+    ],
+    "sources": [
+      "открытые справочники"
+    ],
+    "cooperationTop5": [
+      {
+        "rank": 1,
+        "country": "—",
+        "kind": "trade",
+        "year": "—",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "нет данных",
+        "confidence": "none",
+        "source": "—"
+      },
+      {
+        "rank": 2,
+        "country": "ДРК",
+        "kind": "trade",
+        "year": "—",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "сосед — нет цифр",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "нет данных",
+        "confidence": "none",
+        "source": "—"
+      },
+      {
+        "rank": 3,
+        "country": "—",
+        "kind": "trade",
+        "year": "—",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "нет данных",
+        "confidence": "none",
+        "source": "—"
+      },
+      {
+        "rank": 4,
+        "country": "—",
+        "kind": "trade",
+        "year": "—",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "нет данных",
+        "confidence": "none",
+        "source": "—"
+      },
+      {
+        "rank": 5,
+        "country": "—",
+        "kind": "defense",
+        "year": "—",
+        "exportValue": "нет данных",
+        "importValue": "нет данных",
+        "turnover": "нет данных",
+        "tradeGoods": "нет данных",
+        "militaryProducts": "нет данных",
+        "confidence": "none",
+        "source": "—"
+      }
+    ],
+    "energy": {
+      "summary": "ЦАР — нет промышленной нефти; слабая энергосистема; mining (алмазы/золото) с оговорками.",
+      "oilProduction": "нет данных / нет",
+      "gasProduction": "нет",
+      "reserves": "нет данных",
+      "exploration": "нет данных",
+      "exportShare": "нет данных",
+      "minerals": "алмазы/золото — с оговоркой",
+      "electricity": "нет данных",
+      "infrastructure": "нет данных",
+      "buyers": [
+        {
+          "name": "—",
+          "role": "нет данных",
+          "confidence": "none"
+        }
+      ],
+      "suppliers": [
+        {
+          "name": "—",
+          "role": "нет данных",
+          "confidence": "none"
+        }
+      ],
+      "keyProjects": [
+        {
+          "name": "—",
+          "status": "нет данных"
+        }
+      ],
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет данных",
+          "confidence": "none"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Статус",
+          "value": "нет данных",
+          "year": "—"
+        }
+      ],
+      "confidence": "none",
+      "sources": [
+        "—"
+      ]
+    }
+  }
+]

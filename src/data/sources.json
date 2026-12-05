@@ -1,0 +1,56 @@
+{
+  "updated": "2026-12",
+  "disclaimer": "Только открытые источники. Где цифр нет — «нет данных» / «с оговоркой». Не разведывательное заключение.",
+  "primary": [
+    {
+      "id": "project-docs",
+      "label": "Справки проекта по ДРК (ВТС, экономика, посредники, one-pager входа на рынок)",
+      "years": "2022–2026"
+    },
+    {
+      "id": "sipri-fs",
+      "label": "SIPRI Trends in World Military Expenditure (Fact Sheets)",
+      "years": "2022–2025",
+      "url": "https://www.sipri.org/databases/milex"
+    },
+    {
+      "id": "sipri-wdi",
+      "label": "SIPRI via World Bank WDI (MS.MIL.XPND.CD)",
+      "years": "2022–2024",
+      "note": "Используется, когда Fact Sheet не даёт страновую цифру"
+    },
+    {
+      "id": "unroca",
+      "label": "UNROCA (Болгария, Сербия → ДРК)",
+      "years": "2023",
+      "url": "https://www.unroca.org/"
+    },
+    {
+      "id": "un-goe",
+      "label": "Группа экспертов ООН по ДРК / СБ ООН 1533",
+      "years": "2022–2025"
+    },
+    {
+      "id": "wits",
+      "label": "WITS / WTO / UN Comtrade",
+      "years": "2022–2025"
+    },
+    {
+      "id": "imf-wb",
+      "label": "МВФ / Всемирный банк (фиск ДРК)",
+      "years": "2022–2026"
+    },
+    {
+      "id": "coop-top5",
+      "label": "Топ‑5 партнёров: WITS/Comtrade + SIPRI/UNROCA/docs (ВТС)",
+      "years": "2022–2025",
+      "note": "Где нет цифр — «нет данных»; не выдумывать обороты"
+    },
+    {
+      "id": "energy",
+      "label": "Энергетика: docs ДРК + открытые обзоры (нефть/газ/гидро/mining)",
+      "years": "2022–2026",
+      "note": "INS/CTCPM по меди-кобальту ДРК; углеводороды соседей — качественно, без выдуманных баррелей"
+    }
+  ]
+}

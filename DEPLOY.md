@@ -1,0 +1,94 @@
+# Деплой карты ВТС на arm.gorelikov.ae
+
+Прод: **https://arm.gorelikov.ae/**  
+Сервер (Reg.ru / Ubuntu): **161.104.29.220** — тот же, где хаб, Радар, Quiz, Расписалка.  
+Стек: статика Vite (`dist/`) + nginx + **свой** мини-счётчик на Node (`127.0.0.1:4317`, systemd `arm-visit-counter`).
+
+Из среды облачного агента SSH к `161.104.29.220` недоступен (таймаут). Выкладку делает владелец из **обычного Терминала Mac** (пароль/ключ SSH), как Quiz и хаб.
+
+## Свой счётчик посещений (не Яндекс)
+
+`install.sh` поднимает службу `arm-visit-counter.service`. Фронт шлёт хит на `/api/visit`; в футере — публичные итоги.
+
+**Как смотреть (лучше всего):**
+
+```sh
+ssh root@161.104.29.220 'cat /etc/arm-visit-counter/token'
+# откройте в браузере:
+# https://arm.gorelikov.ae/stats/?token=ТОКЕН
+# JSON: https://arm.gorelikov.ae/api/stats?token=ТОКЕН
+```
+
+На странице: всего / уник. / по дням / страницы / рефереры / открытия стран в панели. Токен не светить публично.
+
+Данные: `/var/lib/arm-visit-counter/data.json`.
+
+## 0. DNS (один раз)
+
+В панели Reg.ru для зоны `gorelikov.ae`:
+
+| Тип | Имя | Значение |
+|---|---|---|
+| A | `arm` | `161.104.29.220` |
+
+Пока запись не указывает на сервер, certbot не выпустит сертификат.
+
+## 1. На Mac — сборка и загрузка
+
+Локальная копия (или свежий zip из Project store):
+
+```sh
+cd "/Users/artem/Documents/Artem/cursor all topics/DRC/africa-defense-map"
+# если внутри вложенная папка africa-defense-map — зайдите в неё (где package.json)
+npm install
+bash deploy/package-release.sh /tmp/arm.gorelikov.ae-release.tar.gz
+
+scp /tmp/arm.gorelikov.ae-release.tar.gz root@161.104.29.220:/tmp/
+scp deploy/install.sh root@161.104.29.220:/tmp/arm-install.sh
+```
+
+## 2. На сервере (ssh root@161.104.29.220)
+
+```sh
+mkdir -p /opt/arm.gorelikov.ae
+tar -C /opt/arm.gorelikov.ae -xzf /tmp/arm.gorelikov.ae-release.tar.gz
+bash /opt/arm.gorelikov.ae/deploy/install.sh
+# или: bash /tmp/arm-install.sh  — если скрипт скопирован отдельно,
+#      но он ожидает dist рядом: лучше запускать из /opt/.../deploy/install.sh
+```
+
+Скрипт:
+
+- кладёт статику только в `/var/www/arm.gorelikov.ae`;
+- пишет vhost только `arm.gorelikov.ae`;
+- перед `reload nginx` проверяет, что `radardoma-panel` / `radardoma-bot` active;
+- выпускает LE-сертификат на имя `arm.gorelikov.ae` (webroot `/var/www/certbot`);
+- **не** трогает конфиги/каталоги хаба, Quiz, Радара, Расписалки.
+
+## 3. Проверка
+
+```sh
+curl -sI https://arm.gorelikov.ae/ | head
+curl -sI https://quiz.gorelikov.ae/ | head
+curl -sI https://gorelikov.ae/ | head
+curl -sI https://radardoma.ru/ | head
+```
+
+В браузере: карта, hover по ДРК, клик — панель с потребностями/каналами/красными флагами.
+
+## Обновление контента
+
+Повторить п.1–2. `install.sh` с `--delete` обновляет только `/var/www/arm.gorelikov.ae`.
+
+## Границы
+
+| Путь | Назначение |
+|---|---|
+| `/var/www/arm.gorelikov.ae` | Публичная статика |
+| `/opt/arm.gorelikov.ae` | Копия dist + deploy-скрипты |
+| `/var/lib/arm-visit-counter` | Данные своего счётчика |
+| `/etc/arm-visit-counter/token` | Секрет для /stats/ |
+| `/etc/nginx/sites-*/arm.gorelikov.ae` | Только этот поддомен |
+| `/etc/letsencrypt/live/arm.gorelikov.ae` | Свой сертификат |
+
+Не трогать: `/var/www/gorelikov-hub`, `/var/www/raspisalka.ru`, `/opt/quiz.gorelikov.ae`, `/opt/radardoma*`, их systemd и сертификаты.

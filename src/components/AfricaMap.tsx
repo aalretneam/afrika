@@ -1,0 +1,152 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { geoMercator, geoPath, type GeoPermissibleObjects } from 'd3-geo'
+import { feature } from 'topojson-client'
+import type { Topology, GeometryCollection } from 'topojson-specification'
+import type { Feature, FeatureCollection, Geometry } from 'geojson'
+import { AFRICA_ISO, AFRICA_NUMERIC_IDS } from '../data/africaIso'
+import { byIsoNumeric, resolveCountry } from '../data'
+import type { CountryProfile } from '../types'
+import { MapTooltip } from './MapTooltip'
+
+interface Props {
+  selectedIso: string | null
+  onSelect: (country: CountryProfile) => void
+}
+
+type Topo = Topology<{ countries: GeometryCollection }>
+
+export function AfricaMap({ selectedIso, onSelect }: Props) {
+  const svgRef = useRef<SVGSVGElement>(null)
+  const [topo, setTopo] = useState<FeatureCollection<Geometry> | null>(null)
+  const [hover, setHover] = useState<{
+    country: CountryProfile
+    x: number
+    y: number
+  } | null>(null)
+  const [size, setSize] = useState({ w: 960, h: 780 })
+
+  useEffect(() => {
+    let cancelled = false
+    fetch('/countries-110m.json')
+      .then((r) => r.json())
+      .then((raw: Topo) => {
+        if (cancelled) return
+        const fc = feature(
+          raw,
+          raw.objects.countries,
+        ) as unknown as FeatureCollection<Geometry>
+        setTopo({
+          type: 'FeatureCollection',
+          features: fc.features.filter((f) =>
+            AFRICA_NUMERIC_IDS.has(String(f.id ?? '')),
+          ),
+        })
+      })
+      .catch((err) => console.error('TopoJSON load failed', err))
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  useEffect(() => {
+    const el = svgRef.current?.parentElement
+    if (!el) return
+    const ro = new ResizeObserver((entries) => {
+      const { width } = entries[0].contentRect
+      const w = Math.max(320, width)
+      const h = Math.min(820, Math.max(420, w * 0.85))
+      setSize({ w, h })
+    })
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+
+  const pathGen = useMemo(() => {
+    if (!topo) return null
+    const projection = geoMercator().fitSize([size.w, size.h], topo)
+    return geoPath(projection)
+  }, [topo, size])
+
+  const features: Feature<Geometry>[] = topo?.features ?? []
+
+  return (
+    <div className="map-wrap">
+      <svg
+        ref={svgRef}
+        viewBox={`0 0 ${size.w} ${size.h}`}
+        className="map-svg"
+        role="img"
+        aria-label="Интерактивная карта Африки"
+      >
+        <defs>
+          <radialGradient id="mapGlow" cx="50%" cy="40%" r="65%">
+            <stop offset="0%" stopColor="#1a3a32" stopOpacity="0.9" />
+            <stop offset="100%" stopColor="#0a1210" stopOpacity="0" />
+          </radialGradient>
+          <filter id="focusGlow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow
+              dx="0"
+              dy="0"
+              stdDeviation="3"
+              floodColor="#e0b15a"
+              floodOpacity="0.55"
+            />
+          </filter>
+        </defs>
+        <rect width={size.w} height={size.h} fill="url(#mapGlow)" />
+        {pathGen &&
+          features.map((f) => {
+            const id = String(f.id ?? '')
+            const meta = AFRICA_ISO[id]
+            const profile = byIsoNumeric.get(id)
+            const isFocus = profile?.focus
+            const hasData = Boolean(profile)
+            const isSelected = selectedIso === id
+            const d = pathGen(f as GeoPermissibleObjects) ?? ''
+            return (
+              <path
+                key={id}
+                d={d}
+                className={[
+                  'country',
+                  isFocus ? 'country--focus' : '',
+                  hasData && !isFocus ? 'country--data' : '',
+                  !hasData ? 'country--empty' : '',
+                  isSelected ? 'country--selected' : '',
+                  profile?.neighbor ? 'country--neighbor' : '',
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
+                filter={isFocus ? 'url(#focusGlow)' : undefined}
+                onMouseEnter={(e) => {
+                  const c = resolveCountry(id)
+                  if (!c) return
+                  setHover({ country: c, x: e.clientX, y: e.clientY })
+                }}
+                onMouseMove={(e) => {
+                  setHover((h) =>
+                    h ? { ...h, x: e.clientX, y: e.clientY } : h,
+                  )
+                }}
+                onMouseLeave={() => setHover(null)}
+                onClick={() => {
+                  const c = resolveCountry(id)
+                  if (c) onSelect(c)
+                }}
+              >
+                <title>{meta?.nameRu ?? id}</title>
+              </path>
+            )
+          })}
+      </svg>
+      {hover && (
+        <MapTooltip
+          country={hover.country}
+          x={hover.x}
+          y={hover.y}
+          visible
+        />
+      )}
+    </div>
+  )
+}
