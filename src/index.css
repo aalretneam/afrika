@@ -1,20 +1,70 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap');
 
-:root {
+:root,
+[data-theme='light'] {
   --font-display: 'Syne', sans-serif;
   --font-body: 'Manrope', sans-serif;
-  --bg: #07110e;
-  --text: #e8ebe4;
-  --muted: #8a9a8e;
-  --copper: #d4894a;
-  --mint: #7eb8a0;
-  --gold: #e0b15a;
+  --bg: #f3efe6;
+  --bg-deep: #e7e1d4;
+  --text: #1a2420;
+  --muted: #5c6b62;
+  --copper: #b86a2e;
+  --mint: #2f6f5a;
+  --gold: #9a7428;
+  --surface: rgba(255, 252, 245, 0.78);
+  --surface-strong: #fffdf8;
+  --stroke: rgba(26, 36, 32, 0.14);
+  --stroke-strong: rgba(184, 106, 46, 0.45);
+  --map-frame: rgba(47, 111, 90, 0.22);
+  --map-bg-top: rgba(255, 252, 245, 0.92);
+  --map-bg-bottom: rgba(231, 225, 212, 0.85);
+  --map-glow-0: #d7ebe2;
+  --map-glow-1: #f3efe6;
+  --label-fill: rgba(18, 28, 24, 0.9);
+  --label-stroke: rgba(255, 252, 245, 0.92);
+  --panel-bg-top: #fffdf8;
+  --panel-bg-bottom: #f4efe6;
+  --atmosphere-1: rgba(212, 137, 74, 0.18);
+  --atmosphere-2: rgba(47, 111, 90, 0.14);
+  --atmosphere-3: rgba(231, 225, 212, 0.9);
+  --atmosphere-base: linear-gradient(165deg, #f7f3ea 0%, #efe8db 45%, #e4ddd0 100%);
+  --shadow: 0 18px 40px rgba(40, 32, 18, 0.12);
   color: var(--text);
   background: var(--bg);
   font-family: var(--font-body);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg: #07110e;
+  --bg-deep: #0a1612;
+  --text: #e8ebe4;
+  --muted: #8a9a8e;
+  --copper: #d4894a;
+  --mint: #7eb8a0;
+  --gold: #e0b15a;
+  --surface: rgba(8, 18, 15, 0.55);
+  --surface-strong: #101c18;
+  --stroke: rgba(126, 184, 160, 0.18);
+  --stroke-strong: rgba(212, 137, 74, 0.45);
+  --map-frame: rgba(126, 184, 160, 0.18);
+  --map-bg-top: rgba(8, 18, 15, 0.55);
+  --map-bg-bottom: rgba(10, 22, 18, 0.35);
+  --map-glow-0: #1a3a32;
+  --map-glow-1: #0a1210;
+  --label-fill: rgba(232, 235, 228, 0.88);
+  --label-stroke: rgba(8, 18, 15, 0.75);
+  --panel-bg-top: #101c18;
+  --panel-bg-bottom: #0b1512;
+  --atmosphere-1: rgba(212, 137, 74, 0.14);
+  --atmosphere-2: rgba(62, 120, 104, 0.22);
+  --atmosphere-3: rgba(12, 40, 34, 0.7);
+  --atmosphere-base: linear-gradient(165deg, #07110e 0%, #0f1c18 42%, #13241f 100%);
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
 }
 
 *,
@@ -32,6 +82,8 @@ body,
 
 body {
   min-width: 320px;
+  background: var(--bg);
+  color: var(--text);
 }
 
 a {

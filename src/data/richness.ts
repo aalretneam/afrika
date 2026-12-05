@@ -66,6 +66,7 @@ export function dataRichness(c: CountryProfile | null | undefined): number {
   n += (c.marketNeeds ?? []).length
   n += (c.marketChannels ?? []).length
   n += (c.redFlags ?? []).length
+  n += (c.interestingFacts ?? []).filter((f) => !isEmpty(f.value)).length * 2
   n += Math.min(
     (c.sources ?? []).filter((s) => !s.toLowerCase().includes('заглушка')).length,
     6,
@@ -87,11 +88,16 @@ export function richnessNorm(score: number, ceiling = 70): number {
 }
 
 /**
- * Одна палитра (зелёный/мятный): мало данных → тёмнее, много → насыщеннее.
- * t ∈ [0, 1]
+ * Одна палитра (зелёный/мятный): мало данных → слабее, много → насыщеннее.
+ * t ∈ [0, 1]; theme влияет на яркость подложки карты.
  */
-export function fillFromRichness(t: number): string {
+export function fillFromRichness(t: number, theme: 'light' | 'dark' = 'light'): string {
   const h = 158
+  if (theme === 'light') {
+    const s = 28 + t * 42
+    const l = 88 - t * 42
+    return `hsl(${h} ${s}% ${l}%)`
+  }
   const s = 22 + t * 38
   const l = 11 + t * 30
   return `hsl(${h} ${s}% ${l}%)`

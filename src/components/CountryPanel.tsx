@@ -41,6 +41,26 @@ export function CountryPanel({ country, tab, onClose }: Props) {
       </header>
 
       <div className="panel__body">
+        {(country.interestingFacts?.length ?? 0) > 0 && (
+          <section className="panel__facts-highlight">
+            <h3>Интересные факты</h3>
+            <dl className="facts">
+              {country.interestingFacts!.map((e, i) => (
+                <div key={i}>
+                  <dt>
+                    {e.label}
+                    {e.year ? ` (${e.year})` : ''}
+                  </dt>
+                  <dd>
+                    {e.value}
+                    {e.note ? <span className="muted"> — {e.note}</span> : null}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
+
         {tab === 'trade' && (
           <>
             <section>

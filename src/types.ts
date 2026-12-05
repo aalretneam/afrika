@@ -139,6 +139,8 @@ export interface CountryProfile {
   marketChannels?: MarketChannel[]
   marketNeeds?: MarketNeed[]
   redFlags?: string[]
+  /** Короткие проверяемые факты (зависимости, узкие места, малоизвестное) */
+  interestingFacts?: EconomyFact[]
   sources: string[]
   caveats?: string[]
 }

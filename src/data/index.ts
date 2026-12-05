@@ -71,6 +71,12 @@ export function resolveCountry(isoNumeric: string): CountryProfile | null {
       { title: 'Соглашения ВТС', status: 'Нет данных', confidence: 'none' },
     ],
     sources: ['Карточка-заглушка'],
+    interestingFacts: [
+      {
+        label: 'Статус карточки',
+        value: 'Минимальная заглушка — детального набора по стране в приложении нет',
+      },
+    ],
   }
 }
 

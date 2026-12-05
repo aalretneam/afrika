@@ -16,11 +16,12 @@ import { MapTooltip } from './MapTooltip'
 interface Props {
   selectedIso: string | null
   onSelect: (country: CountryProfile) => void
+  theme?: 'light' | 'dark'
 }
 
 type Topo = Topology<{ countries: GeometryCollection }>
 
-export function AfricaMap({ selectedIso, onSelect }: Props) {
+export function AfricaMap({ selectedIso, onSelect, theme = 'light' }: Props) {
   const svgRef = useRef<SVGSVGElement>(null)
   const [topo, setTopo] = useState<FeatureCollection<Geometry> | null>(null)
   const [hover, setHover] = useState<{
@@ -85,8 +86,16 @@ export function AfricaMap({ selectedIso, onSelect }: Props) {
       >
         <defs>
           <radialGradient id="mapGlow" cx="50%" cy="40%" r="65%">
-            <stop offset="0%" stopColor="#1a3a32" stopOpacity="0.9" />
-            <stop offset="100%" stopColor="#0a1210" stopOpacity="0" />
+            <stop
+              offset="0%"
+              stopColor={theme === 'light' ? '#d7ebe2' : '#1a3a32'}
+              stopOpacity="0.9"
+            />
+            <stop
+              offset="100%"
+              stopColor={theme === 'light' ? '#f3efe6' : '#0a1210'}
+              stopOpacity="0"
+            />
           </radialGradient>
         </defs>
         <rect width={size.w} height={size.h} fill="url(#mapGlow)" />
@@ -96,7 +105,7 @@ export function AfricaMap({ selectedIso, onSelect }: Props) {
             const meta = AFRICA_ISO[id]
             const profile = byIsoNumeric.get(id)
             const score = dataRichness(profile)
-            const fill = fillFromRichness(richnessNorm(score))
+            const fill = fillFromRichness(richnessNorm(score), theme)
             const isSelected = selectedIso === id
             const d = pathGen(f as GeoPermissibleObjects) ?? ''
             const label = profile?.nameRu ?? meta?.nameRu ?? id

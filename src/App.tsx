@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { AfricaMap } from './components/AfricaMap'
 import { CountryPanel } from './components/CountryPanel'
+import { ThemeToggle } from './components/ThemeToggle'
 import { VisitBeacon } from './components/VisitBeacon'
 import { byIso3, countries, sources } from './data'
 import type { CountryProfile, MapTab } from './types'
@@ -12,10 +13,23 @@ const TABS: { id: MapTab; label: string; hint: string }[] = [
   { id: 'energy', label: 'Энергетика', hint: 'Нефть, газ, ГРР, проекты' },
 ]
 
+type Theme = 'light' | 'dark'
+
+function readTheme(): Theme {
+  try {
+    const saved = localStorage.getItem('arm-theme')
+    if (saved === 'dark' || saved === 'light') return saved
+  } catch {
+    /* ignore */
+  }
+  return 'light'
+}
+
 export default function App() {
   const focus = byIso3.get('COD') ?? null
   const [selected, setSelected] = useState<CountryProfile | null>(null)
   const [tab, setTab] = useState<MapTab>('trade')
+  const [theme, setTheme] = useState<Theme>(() => readTheme())
 
   const onSelect = useCallback((c: CountryProfile) => {
     setSelected(c)
@@ -28,6 +42,19 @@ export default function App() {
     },
     [focus],
   )
+
+  const onTheme = useCallback((next: Theme) => {
+    setTheme(next)
+    try {
+      localStorage.setItem('arm-theme', next)
+    } catch {
+      /* ignore */
+    }
+  }, [])
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme)
+  }, [theme])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -68,6 +95,7 @@ export default function App() {
           </div>
         </div>
         <div className="hero__meta">
+          <ThemeToggle theme={theme} onChange={onTheme} />
           <div className="stat">
             <span className="stat__n">{richCount}</span>
             <span className="stat__l">карточек с данными</span>
@@ -80,7 +108,11 @@ export default function App() {
       </header>
 
       <main className="stage">
-        <AfricaMap selectedIso={selected?.isoNumeric ?? null} onSelect={onSelect} />
+        <AfricaMap
+          selectedIso={selected?.isoNumeric ?? null}
+          onSelect={onSelect}
+          theme={theme}
+        />
         <CountryPanel
           country={selected}
           tab={tab}
