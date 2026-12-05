@@ -90,9 +90,9 @@ export default function App() {
 
       <footer id="legend" className="footer">
         <div className="legend">
-          <span className="swatch swatch--focus" /> Фокус (ДРК)
-          <span className="swatch swatch--data" /> Есть карточка
-          <span className="swatch swatch--empty" /> Только контур / нет данных
+          <span className="swatch swatch--rich-low" /> Мало данных
+          <span className="swatch swatch--rich-mid" /> Средне
+          <span className="swatch swatch--rich-high" /> Много данных в карточке
         </div>
         <p className="footer__note">
           {sources.disclaimer} Обновление набора: {sources.updated}. Источники:{' '}

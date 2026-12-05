@@ -1,5 +1,6 @@
 import type { CountryProfile } from '../types'
 import { formatUsdMillion } from '../data'
+import { dataRichness } from '../data/richness'
 
 interface Props {
   country: CountryProfile
@@ -21,6 +22,7 @@ export function MapTooltip({ country, x, y, visible }: Props) {
   const coop = (country.cooperationTop5 ?? [])
     .filter((p) => p.country && p.country !== '—')
     .slice(0, 3)
+  const richness = dataRichness(country)
 
   return (
     <div
@@ -33,9 +35,8 @@ export function MapTooltip({ country, x, y, visible }: Props) {
     >
       <div className="tooltip__head">
         <strong>{country.nameRu}</strong>
-        {country.focus && <span className="badge badge--focus">фокус</span>}
-        {country.neighbor && !country.focus && (
-          <span className="badge badge--neighbor">сосед ДРК</span>
+        {richness > 0 && (
+          <span className="badge badge--rich">данные · {richness}</span>
         )}
       </div>
       <p className="tooltip__budget">

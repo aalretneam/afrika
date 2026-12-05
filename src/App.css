@@ -197,48 +197,38 @@
 }
 
 .country {
-  fill: #1c322c;
+  fill: #162821;
   stroke: #0a1411;
   stroke-width: 0.6;
   cursor: pointer;
   transition:
     fill 0.25s ease,
     stroke 0.25s ease,
-    transform 0.25s ease;
-  transform-origin: center;
-  transform-box: fill-box;
-}
-
-.country--data {
-  fill: #274a40;
-}
-
-.country--neighbor {
-  fill: #2f5649;
-}
-
-.country--empty {
-  fill: #162821;
-}
-
-.country--focus {
-  fill: #c4782f;
-  stroke: #f0c56d;
-  stroke-width: 1.1;
+    filter 0.2s ease;
 }
 
 .country:hover {
-  fill: #3d7a66;
   stroke: #9fd4bf;
-}
-
-.country--focus:hover {
-  fill: #dda056;
+  stroke-width: 1;
+  filter: brightness(1.18);
 }
 
 .country--selected {
   stroke: #f3e2b0;
   stroke-width: 1.4;
+  filter: brightness(1.08);
+}
+
+.country-label {
+  fill: rgba(232, 235, 228, 0.88);
+  stroke: rgba(8, 18, 15, 0.75);
+  stroke-width: 2.5px;
+  paint-order: stroke fill;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+  user-select: none;
 }
 
 .tooltip {
@@ -286,11 +276,7 @@
   border: 1px solid currentColor;
 }
 
-.badge--focus {
-  color: var(--gold);
-}
-
-.badge--neighbor {
+.badge--rich {
   color: var(--mint);
 }
 
@@ -534,16 +520,16 @@
   border: 1px solid rgba(0, 0, 0, 0.35);
 }
 
-.swatch--focus {
-  background: #c4782f;
+.swatch--rich-low {
+  background: hsl(158 22% 11%);
 }
 
-.swatch--data {
-  background: #274a40;
+.swatch--rich-mid {
+  background: hsl(158 41% 26%);
 }
 
-.swatch--empty {
-  background: #162821;
+.swatch--rich-high {
+  background: hsl(158 60% 41%);
 }
 
 .footer__note {

@@ -30,12 +30,7 @@ export function CountryPanel({ country, tab, onClose }: Props) {
         <div>
           <p className="eyebrow">
             {TAB_EYEBROW[tab]}
-            {' · '}
-            {country.focus
-              ? 'Фокус'
-              : country.neighbor
-                ? 'Сосед ДРК'
-                : 'Африка'}
+            {' · Африка'}
           </p>
           <h2>{country.nameRu}</h2>
           <p className="panel__en">{country.nameEn}</p>

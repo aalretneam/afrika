@@ -5,6 +5,11 @@ import type { Topology, GeometryCollection } from 'topojson-specification'
 import type { Feature, FeatureCollection, Geometry } from 'geojson'
 import { AFRICA_ISO, AFRICA_NUMERIC_IDS } from '../data/africaIso'
 import { byIsoNumeric, resolveCountry } from '../data'
+import {
+  dataRichness,
+  fillFromRichness,
+  richnessNorm,
+} from '../data/richness'
 import type { CountryProfile } from '../types'
 import { MapTooltip } from './MapTooltip'
 
@@ -83,15 +88,6 @@ export function AfricaMap({ selectedIso, onSelect }: Props) {
             <stop offset="0%" stopColor="#1a3a32" stopOpacity="0.9" />
             <stop offset="100%" stopColor="#0a1210" stopOpacity="0" />
           </radialGradient>
-          <filter id="focusGlow" x="-20%" y="-20%" width="140%" height="140%">
-            <feDropShadow
-              dx="0"
-              dy="0"
-              stdDeviation="3"
-              floodColor="#e0b15a"
-              floodOpacity="0.55"
-            />
-          </filter>
         </defs>
         <rect width={size.w} height={size.h} fill="url(#mapGlow)" />
         {pathGen &&
@@ -99,25 +95,22 @@ export function AfricaMap({ selectedIso, onSelect }: Props) {
             const id = String(f.id ?? '')
             const meta = AFRICA_ISO[id]
             const profile = byIsoNumeric.get(id)
-            const isFocus = profile?.focus
-            const hasData = Boolean(profile)
+            const score = dataRichness(profile)
+            const fill = fillFromRichness(richnessNorm(score))
             const isSelected = selectedIso === id
             const d = pathGen(f as GeoPermissibleObjects) ?? ''
+            const label = profile?.nameRu ?? meta?.nameRu ?? id
             return (
               <path
                 key={id}
                 d={d}
                 className={[
                   'country',
-                  isFocus ? 'country--focus' : '',
-                  hasData && !isFocus ? 'country--data' : '',
-                  !hasData ? 'country--empty' : '',
                   isSelected ? 'country--selected' : '',
-                  profile?.neighbor ? 'country--neighbor' : '',
                 ]
                   .filter(Boolean)
                   .join(' ')}
-                filter={isFocus ? 'url(#focusGlow)' : undefined}
+                style={{ fill }}
                 onMouseEnter={(e) => {
                   const c = resolveCountry(id)
                   if (!c) return
@@ -134,8 +127,34 @@ export function AfricaMap({ selectedIso, onSelect }: Props) {
                   if (c) onSelect(c)
                 }}
               >
-                <title>{meta?.nameRu ?? id}</title>
+                <title>{label}</title>
               </path>
+            )
+          })}
+        {pathGen &&
+          features.map((f) => {
+            const id = String(f.id ?? '')
+            const meta = AFRICA_ISO[id]
+            const profile = byIsoNumeric.get(id)
+            const label = profile?.nameRu ?? meta?.nameRu
+            if (!label) return null
+            const area = pathGen.area(f as GeoPermissibleObjects)
+            if (area < 90) return null
+            const [x, y] = pathGen.centroid(f as GeoPermissibleObjects)
+            if (!Number.isFinite(x) || !Number.isFinite(y)) return null
+            const fontSize = Math.min(13, Math.max(7.5, Math.sqrt(area) * 0.28))
+            return (
+              <text
+                key={`label-${id}`}
+                className="country-label"
+                x={x}
+                y={y}
+                textAnchor="middle"
+                dominantBaseline="middle"
+                fontSize={fontSize}
+              >
+                {label}
+              </text>
             )
           })}
       </svg>

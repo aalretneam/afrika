@@ -20,7 +20,7 @@ export function resolveCountry(isoNumeric: string): CountryProfile | null {
     nameRu: meta.nameRu,
     nameEn: meta.iso3,
     dataLevel: 'minimal',
-    summary: 'В собранном наборе нет детальной карточки. Наведите на страны с подсветкой данных или откройте ДРК (фокус).',
+    summary: 'В собранном наборе нет детальной карточки. Насыщенность заливки на карте отражает объём данных в карточке.',
     defenseBudget: [
       { year: 2022, usdMillion: null, note: 'Нет данных' },
       { year: 2023, usdMillion: null, note: 'Нет данных' },
