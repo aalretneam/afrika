@@ -38,20 +38,26 @@ function formatTick(v: number, unit: string): string {
   return num
 }
 
+/** Какие точки подписывать: края + экстремум при длинном ряде. */
+function labelPointIndexes(n: number): Set<number> {
+  if (n <= 5) return new Set(Array.from({ length: n }, (_, i) => i))
+  return new Set([0, Math.floor(n / 2), n - 1])
+}
+
 /** Линейный SVG-график (print-friendly, без JS-анимации) */
 export function LineChart({
   series,
   width = 420,
-  height = 160,
+  height = 118,
   className = '',
 }: LineChartProps) {
   const pts = [...(series.points ?? [])].sort((a, b) => a.year - b.year)
   if (pts.length < 2) return null
 
-  const padL = 44
-  const padR = 12
-  const padT = 16
-  const padB = 28
+  const padL = 36
+  const padR = 28
+  const padT = 14
+  const padB = 22
   const iw = width - padL - padR
   const ih = height - padT - padB
   const [ymin, ymax] = niceDomain(pts)
@@ -71,11 +77,18 @@ export function LineChart({
     `${line} L${coords[coords.length - 1].x.toFixed(1)} ${(padT + ih).toFixed(1)}` +
     ` L${coords[0].x.toFixed(1)} ${(padT + ih).toFixed(1)} Z`
 
-  const yTicks = [ymin, (ymin + ymax) / 2, ymax]
+  const yTicks = [ymin, ymax]
   const xTicks =
     pts.length <= 6
       ? pts.map((p) => p.year)
       : [pts[0].year, pts[Math.floor(pts.length / 2)].year, pts[pts.length - 1].year]
+  const labeled = labelPointIndexes(pts.length)
+  // также подписать максимум, если не попал в края/середину
+  let maxIdx = 0
+  for (let i = 1; i < pts.length; i++) {
+    if (pts[i].value > pts[maxIdx].value) maxIdx = i
+  }
+  labeled.add(maxIdx)
 
   return (
     <figure className={`chart chart--line ${className}`.trim()}>
@@ -103,7 +116,7 @@ export function LineChart({
                 y2={y}
                 className="chart__grid"
               />
-              <text x={padL - 6} y={y + 3} textAnchor="end" className="chart__tick">
+              <text x={padL - 4} y={y + 3} textAnchor="end" className="chart__tick">
                 {formatTick(v, series.unit)}
               </text>
             </g>
@@ -112,7 +125,19 @@ export function LineChart({
         <path d={area} className="chart__area" />
         <path d={line} className="chart__path" fill="none" />
         {coords.map((c, i) => (
-          <circle key={i} cx={c.x} cy={c.y} r={2.4} className="chart__dot" />
+          <g key={i}>
+            <circle cx={c.x} cy={c.y} r={2.2} className="chart__dot" />
+            {labeled.has(i) ? (
+              <text
+                x={c.x}
+                y={c.y - 6}
+                textAnchor="middle"
+                className="chart__value"
+              >
+                {formatTick(pts[i].value, series.unit)}
+              </text>
+            ) : null}
+          </g>
         ))}
         {xTicks.map((y, i) => {
           const x = padL + ((y - xmin) / xSpan) * iw
@@ -120,7 +145,7 @@ export function LineChart({
             <text
               key={`x-${i}`}
               x={x}
-              y={height - 8}
+              y={height - 4}
               textAnchor="middle"
               className="chart__tick"
             >
@@ -166,11 +191,11 @@ export function BarChart({
   const rows = (bars ?? []).filter((b) => b.pct != null && !Number.isNaN(b.pct)).slice(0, 8)
   if (!rows.length) return null
 
-  const rowH = 22
-  const padL = 110
-  const padR = 48
-  const padT = 8
-  const padB = 8
+  const rowH = 18
+  const padL = 96
+  const padR = 52
+  const padT = 4
+  const padB = 4
   const h = height ?? padT + padB + rows.length * rowH
   const iw = width - padL - padR
   const maxPct = Math.max(100, ...rows.map((b) => b.pct))
@@ -192,12 +217,12 @@ export function BarChart({
           const y = padT + i * rowH
           const w = Math.max(2, (b.pct / maxPct) * iw)
           const label =
-            b.name.length > 16 ? `${b.name.slice(0, 15)}…` : b.name
+            b.name.length > 14 ? `${b.name.slice(0, 13)}…` : b.name
           return (
             <g key={i}>
               <text
-                x={padL - 8}
-                y={y + 14}
+                x={padL - 6}
+                y={y + 12}
                 textAnchor="end"
                 className="chart__tick"
               >
@@ -205,16 +230,16 @@ export function BarChart({
               </text>
               <rect
                 x={padL}
-                y={y + 4}
+                y={y + 3}
                 width={w}
-                height={12}
+                height={10}
                 rx={2}
                 className="chart__bar"
               />
               <text
-                x={padL + w + 6}
-                y={y + 14}
-                className="chart__tick"
+                x={padL + w + 4}
+                y={y + 12}
+                className="chart__value"
               >
                 {b.pct.toFixed(1)}%
                 {b.valueLabel ? ` · ${b.valueLabel}` : ''}

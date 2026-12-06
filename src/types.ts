@@ -192,6 +192,8 @@ export interface SocioProfile {
   exportPartnerBars?: ShareBar[]
   /** Commodity shares экспорта (топливо / еда / руды) */
   commodityBars?: ShareBar[]
+  /** ЛПР макро / финансы / статистика */
+  decisionMakers?: DecisionMaker[]
   confidence: Confidence
   sources?: string[]
   note?: string
@@ -213,6 +215,8 @@ export interface AgroProfile {
   /** Риски (засуха, вредители, конфликт, цены) */
   risks: string | null
   facts: EconomyFact[]
+  /** ЛПР АПК / продовольственной безопасности */
+  decisionMakers?: DecisionMaker[]
   confidence: Confidence
   sources?: string[]
   note?: string
@@ -238,6 +242,8 @@ export interface LogisticsProfile {
   /** Связка с mining / oil / gas экспортом */
   miningOilLink: string | null
   facts: EconomyFact[]
+  /** ЛПР транспорта / портов / коридоров */
+  decisionMakers?: DecisionMaker[]
   confidence: Confidence
   sources?: string[]
   note?: string
@@ -259,6 +265,8 @@ export interface CountryProfile {
   products: string[]
   economy: EconomyFact[]
   trade: TradePartner[]
+  /** ЛПР торговли / таможни / внешней коммерции */
+  tradeDecisionMakers?: DecisionMaker[]
   /** Социоэкономика / макро (WDI + честные прокси для ESH) */
   socioeconomics?: SocioProfile
   /** Топ‑5 стран сотрудничества (торговля + ВТС, где известно) */
@@ -266,6 +274,7 @@ export interface CountryProfile {
   energy: EnergyProfile
   agriculture?: AgroProfile
   logistics?: LogisticsProfile
+  /** ЛПР / структуры ВТС (оборона) */
   decisionMakers: DecisionMaker[]
   agreements: Agreement[]
   marketChannels?: MarketChannel[]

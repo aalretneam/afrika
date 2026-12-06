@@ -37,7 +37,14 @@ export function dataRichness(c: CountryProfile | null | undefined): number {
     n += (socio.series ?? []).filter((s) => (s.points?.length ?? 0) >= 2).length
     n += Math.min(socio.exportPartnerBars?.length ?? 0, 5)
     n += Math.min(socio.commodityBars?.length ?? 0, 3)
+    n += (socio.decisionMakers ?? []).filter(
+      (d) => d.confidence !== 'none' && !isEmpty(d.name) && d.name !== '—',
+    ).length
   }
+
+  n += (c.tradeDecisionMakers ?? []).filter(
+    (d) => d.confidence !== 'none' && !isEmpty(d.name) && d.name !== '—',
+  ).length
 
   const e = c.energy
   if (e) {
@@ -82,6 +89,9 @@ export function dataRichness(c: CountryProfile | null | undefined): number {
       (x) => !isEmpty(x),
     ).length
     n += (ag.facts ?? []).filter((f) => !isEmpty(f.value)).length
+    n += (ag.decisionMakers ?? []).filter(
+      (d) => d.confidence !== 'none' && !isEmpty(d.name) && d.name !== '—',
+    ).length
   }
 
   const lg = c.logistics
@@ -93,6 +103,9 @@ export function dataRichness(c: CountryProfile | null | undefined): number {
     n += (lg.bottlenecks ?? []).length
     if (!isEmpty(lg.miningOilLink)) n += 1
     n += (lg.facts ?? []).filter((f) => !isEmpty(f.value)).length
+    n += (lg.decisionMakers ?? []).filter(
+      (d) => d.confidence !== 'none' && !isEmpty(d.name) && d.name !== '—',
+    ).length
   }
 
   n += (c.interestingFacts ?? []).filter((f) => !isEmpty(f.value)).length * 2

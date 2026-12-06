@@ -6,6 +6,26 @@
   },
   "events": [
     {
+      "id": "t27-brief-ux-lpr-2026-12-06",
+      "date": "2026-12-06",
+      "iso3": [
+        "COD",
+        "AGO",
+        "RWA",
+        "UGA",
+        "TZA",
+        "ZMB",
+        "NGA",
+        "ZAF"
+      ],
+      "kind": "risk",
+      "text": {
+        "ru": "T-27: подробная справка — без дублей чисел с графиков; компактные SVG с подписями значений; ЛПР по доменам (торговля/макро/энергия/ВТС/АПК/логистика) для ключевых стран, иначе «нет открытых данных».",
+        "en": "T-27: detailed brief drops chart-duplicated figures; compact SVG value labels; per-domain decision-makers for key countries, else honest no-open-data gaps."
+      },
+      "sourceUrl": "https://www.cia.gov/resources/world-leaders/"
+    },
+    {
       "id": "t26-socioeconomics-charts-2026-12-06",
       "date": "2026-12-06",
       "iso3": [

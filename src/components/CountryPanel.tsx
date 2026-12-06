@@ -4,6 +4,7 @@ import { useLocale } from '../i18n/LocaleContext'
 import { countryDisplayName } from '../lib/metrics'
 import type { MessageKey } from '../i18n/messages'
 import { Sparkline } from './Charts'
+import { DecisionMakersList } from './DecisionMakersList'
 
 interface Props {
   country: CountryProfile | null
@@ -210,6 +211,10 @@ export function CountryPanel({
                 })}
               </dl>
             </section>
+            <section>
+              <h3>{t('decisionMakersSocio')}</h3>
+              <DecisionMakersList makers={socio?.decisionMakers} />
+            </section>
             {(socio?.sources?.length ?? 0) > 0 ? (
               <section>
                 <h3>{t('sources')}</h3>
@@ -331,6 +336,11 @@ export function CountryPanel({
             </section>
 
             <section>
+              <h3>{t('decisionMakersTrade')}</h3>
+              <DecisionMakersList makers={country.tradeDecisionMakers} />
+            </section>
+
+            <section>
               <h3>{t('sources')}</h3>
               <p className="muted small">{country.sources.join(' · ')}</p>
             </section>
@@ -449,28 +459,7 @@ export function CountryPanel({
 
             <section>
               <h3>{t('decisionMakersVts')}</h3>
-              <ul className="stack-list">
-                {country.decisionMakers.map((d, i) => (
-                  <li key={i}>
-                    <strong>{d.name}</strong> — {d.role}
-                    <span className="chip">{t('confShort')} {conf(d.confidence)}</span>
-                    {d.note ? <span className="muted"> · {d.note}</span> : null}
-                    {d.sourceUrl ? (
-                      <>
-                        {' '}
-                        <a
-                          className="fact-source"
-                          href={d.sourceUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          {t('source')}
-                        </a>
-                      </>
-                    ) : null}
-                  </li>
-                ))}
-              </ul>
+              <DecisionMakersList makers={country.decisionMakers} />
             </section>
 
             {(country.agreements?.length ?? 0) > 0 && (
@@ -692,15 +681,7 @@ export function CountryPanel({
 
             <section>
               <h3>{t('energyDms')}</h3>
-              <ul className="stack-list">
-                {(energy.decisionMakers ?? []).map((d, i) => (
-                  <li key={i}>
-                    <strong>{d.name}</strong> — {d.role}
-                    <span className="chip">{t('confShort')} {conf(d.confidence)}</span>
-                    {d.note ? <span className="muted"> · {d.note}</span> : null}
-                  </li>
-                ))}
-              </ul>
+              <DecisionMakersList makers={energy.decisionMakers} />
             </section>
 
             <section>
@@ -768,6 +749,10 @@ export function CountryPanel({
                 </dl>
               </section>
             ) : null}
+            <section>
+              <h3>{t('decisionMakersAgro')}</h3>
+              <DecisionMakersList makers={agro?.decisionMakers} />
+            </section>
             <section>
               <h3>{t('sources')}</h3>
               <p className="muted small">
@@ -891,6 +876,10 @@ export function CountryPanel({
                 </dl>
               </section>
             ) : null}
+            <section>
+              <h3>{t('decisionMakersLogistics')}</h3>
+              <DecisionMakersList makers={logistics?.decisionMakers} />
+            </section>
             <section>
               <h3>{t('sources')}</h3>
               <p className="muted small">
