@@ -1,0 +1,112 @@
+{
+  "updated": "2026-12-06",
+  "disclaimer": "Только открытые источники. Где цифр нет — «нет данных» / «с оговоркой». Не разведывательное заключение.",
+  "methodology": "Этапы 1–8 + T-25/T-26/T-27: макро+SVG в справке; T-27 — компактные графики с подписями, без дублей чисел; ЛПР по доменам (trade/socio/energy/VTS/agro/logistics) для ключевых стран, иначе «нет открытых данных». ESH — честные прокси без фейкового GDP/BACI. EN-контент карточек не переводился.",
+  "primary": [
+    {
+      "id": "project-docs",
+      "label": "Справки проекта по ДРК (ВТС, экономика, посредники, one-pager входа на рынок)",
+      "years": "2022–2026"
+    },
+    {
+      "id": "sipri-fs",
+      "label": "SIPRI Trends in World Military Expenditure (Fact Sheets)",
+      "years": "2022–2025",
+      "url": "https://www.sipri.org/databases/milex"
+    },
+    {
+      "id": "sipri-wdi",
+      "label": "SIPRI via World Bank WDI (MS.MIL.XPND.CD)",
+      "years": "2022–2024",
+      "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD",
+      "note": "Используется, когда Fact Sheet не даёт страновую цифру"
+    },
+    {
+      "id": "wdi-energy",
+      "label": "World Bank WDI: access to electricity, fuel imports, renewables, oil rents",
+      "years": "2019–2024",
+      "url": "https://data.worldbank.org/",
+      "note": "EG.ELC.ACCS.ZS, TM.VAL.FUEL.ZS.UN, EG.FEC.RNEW.ZS, NY.GDP.PETR.RT.ZS — срез API 2026-12-06"
+    },
+    {
+      "id": "eia",
+      "label": "EIA Country Analysis / International Energy Statistics",
+      "years": "2022–2025",
+      "url": "https://www.eia.gov/international/"
+    },
+    {
+      "id": "opec",
+      "label": "OPEC Annual Statistical Bulletin / open production notes",
+      "years": "2023–2024",
+      "url": "https://www.opec.org/"
+    },
+    {
+      "id": "unroca",
+      "label": "UNROCA (Болгария, Сербия → ДРК)",
+      "years": "2023",
+      "url": "https://www.unroca.org/"
+    },
+    {
+      "id": "un-goe",
+      "label": "Группа экспертов ООН по ДРК / СБ ООН 1533",
+      "years": "2022–2025"
+    },
+    {
+      "id": "wits",
+      "label": "WITS / WTO / UN Comtrade",
+      "years": "2022–2025",
+      "url": "https://wits.worldbank.org/"
+    },
+    {
+      "id": "imf-wb",
+      "label": "МВФ / Всемирный банк (фиск ДРК и страновые notes)",
+      "years": "2022–2026"
+    },
+    {
+      "id": "coop-top5",
+      "label": "Топ‑5 партнёров: WITS/Comtrade + SIPRI/UNROCA/docs (ВТС)",
+      "years": "2022–2025",
+      "note": "Где нет цифр — «нет данных»; не выдумывать обороты. Полная заливка top‑5 вне COD — не цель этапа 1."
+    },
+    {
+      "id": "energy",
+      "label": "Энергетика: EIA, OPEC, NUPRC, ANPG, Sonatrach, PIAC, Woodside, BP GTA, USGS, IRENA, WITS, WDI + docs ДРК",
+      "years": "2022–2026",
+      "note": "Этап 1: все 55 стран с energy-блоком и цитируемыми фактами; нефтегазёры — глубина ~NGA/AGO где open data позволяет; без углеводородов — electricity access / fuel import / hydro-solar / milex."
+    },
+    {
+      "id": "baci-oec",
+      "label": "BACI HS6 (CEPII) через OEC API — доли топ-партнёров экспорта/импорта",
+      "years": "2022",
+      "url": "https://oec.world/",
+      "note": "Доли от суммы партнёров в срезе; ESH вне BACI"
+    },
+    {
+      "id": "wdi-trade-agro",
+      "label": "World Bank WDI: trade volumes, fuel/food/metals shares, agri GDP/land/fertilizer, undernourishment, TEU, LPI, electricity series",
+      "years": "2018–2024",
+      "url": "https://data.worldbank.org/",
+      "note": "T-25 numeric deepen; scripts/wb_trade_agro_cache.json"
+    },
+    {
+      "id": "agro-logistics",
+      "label": "АПК и транспорт/коридоры: WDI + AfDB corridor notes + портовые администрации + EIA logistics",
+      "years": "2018–2024",
+      "note": "Культуры/коридоры — качественный открытый профиль; кг/га, % еды, TEU/LPI — только при наличии WDI"
+    },
+    {
+      "id": "wdi-socio",
+      "label": "World Bank WDI: GDP USD/PPP/pc, population, unemployment, poverty, CPI, debt, FDI, life expectancy, urbanisation, electricity, milex",
+      "years": "2015–2024",
+      "url": "https://data.worldbank.org/",
+      "note": "T-26 socioeconomics; scripts/wb_socio_cache.json; ESH skipped"
+    },
+    {
+      "id": "hdi-owid",
+      "label": "Human Development Index (UNDP via Our World in Data)",
+      "years": "2015–2022+",
+      "url": "https://ourworldindata.org/grapher/human-development-index",
+      "note": "scripts/hdi_owid.csv / hdi_cache.json; ESH нет"
+    }
+  ]
+}

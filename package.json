@@ -14,7 +14,8 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "enrich:trade": "python3 scripts/enrich_trade_agro_logistics.py --fetch --apply",
-    "enrich:socio": "python3 scripts/enrich_socioeconomics.py --fetch --apply"
+    "enrich:socio": "python3 scripts/enrich_socioeconomics.py --fetch --apply",
+    "enrich:dms": "python3 scripts/enrich_decision_makers.py --apply"
   },
   "dependencies": {
     "d3-geo": "^3.1.2",

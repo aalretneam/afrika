@@ -960,7 +960,24 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "Мухиндо Нзанги Бутондо",
+          "role": "Министр сельского хозяйства и продовольственной безопасности",
+          "confidence": "high",
+          "asOf": "2025",
+          "sourceUrl": "https://www.cia.gov/resources/world-leaders/foreign-governments/congo-democratic-republic-of-the",
+          "note": "Suminwa II, авг. 2025"
+        },
+        {
+          "name": "Министерство сельского развития",
+          "role": "Сельское развитие / продбезопасность (смежный мандат)",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.primature.gouv.cd/gouvernement/membres-gouvernement-2/"
+        }
+      ]
     },
     "logistics": {
       "summary": "ДРК — континентальная логистика: медь/кобальт уходят через Замбию–Дарбиан/Лобито и через восток на Момбасу/Дар-эс-Салам; запад — Матади/Банана.",
@@ -1032,7 +1049,31 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "Жан-Пьер Бемба",
+          "role": "Вице-премьер, министр транспорта и путей сообщения",
+          "confidence": "high",
+          "asOf": "2025",
+          "sourceUrl": "https://www.cia.gov/resources/world-leaders/foreign-governments/congo-democratic-republic-of-the"
+        },
+        {
+          "name": "SCTP",
+          "role": "Порты Матади / морской экспорт",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.sctp.cd/",
+          "note": "Оператор портовой инфраструктуры"
+        },
+        {
+          "name": "SNCC",
+          "role": "Ж/д коридоры добычи",
+          "confidence": "medium",
+          "asOf": "2025",
+          "note": "Национальная ж/д компания; состояние сети — bottleneck"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $75.72 млрд (2024); население 109.28 млн (2024); безработица 4.4% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -1731,8 +1772,63 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "Дуду Фвамба",
+          "role": "Министр финансов",
+          "confidence": "high",
+          "asOf": "2025",
+          "sourceUrl": "https://www.primature.gouv.cd/gouvernement/membres-gouvernement-2/"
+        },
+        {
+          "name": "Адольф Музито",
+          "role": "Вице-премьер, министр бюджета",
+          "confidence": "high",
+          "asOf": "2025",
+          "sourceUrl": "https://www.cia.gov/resources/world-leaders/foreign-governments/congo-democratic-republic-of-the"
+        },
+        {
+          "name": "BCC (Banque Centrale du Congo)",
+          "role": "Денежно-кредитная политика / статистика",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.bcc.cd/"
+        },
+        {
+          "name": "INS",
+          "role": "Национальная статистика",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.ins.cd/"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "Жюльен Палуку Кахонгья",
+        "role": "Министр внешней торговли",
+        "confidence": "high",
+        "asOf": "2025",
+        "sourceUrl": "https://www.cia.gov/resources/world-leaders/foreign-governments/congo-democratic-republic-of-the",
+        "note": "Правительство Suminwa II (авг. 2025)"
+      },
+      {
+        "name": "Даниэль Мукоко Самба",
+        "role": "Вице-премьер, министр нац. экономики",
+        "confidence": "high",
+        "asOf": "2025",
+        "sourceUrl": "https://www.primature.gouv.cd/gouvernement/membres-gouvernement-2/"
+      },
+      {
+        "name": "DGDA",
+        "role": "Таможня / администрирование внешней торговли",
+        "confidence": "medium",
+        "asOf": "2025",
+        "sourceUrl": "https://dgda.gouv.cd/",
+        "note": "Институциональный узел; персоналии сверять по указам"
+      }
+    ]
   },
   {
     "iso3": "AGO",
@@ -2467,7 +2563,23 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "Исаак Франсишку Мария душ Анжуш",
+          "role": "Министр сельского хозяйства и лесов",
+          "confidence": "high",
+          "asOf": "2025",
+          "sourceUrl": "https://governo.gov.ao/ministro"
+        },
+        {
+          "name": "Кармен ду Сакраменту Нето",
+          "role": "Министр рыболовства и морских ресурсов",
+          "confidence": "high",
+          "asOf": "2025",
+          "sourceUrl": "https://governo.gov.ao/ministro"
+        }
+      ]
     },
     "logistics": {
       "summary": "Ангола: нефть — танкерный экспорт; руда/медь соседей — через Лобито; агро/потреб — порт Луанда.",
@@ -2538,7 +2650,23 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "Рикарду Виегаш д’Абреу",
+          "role": "Министр транспорта",
+          "confidence": "high",
+          "asOf": "2025",
+          "sourceUrl": "https://governo.gov.ao/ministro"
+        },
+        {
+          "name": "Lobito Corridor / CFB",
+          "role": "Коридор Лобиту (ж/д + порт)",
+          "confidence": "medium",
+          "asOf": "2025",
+          "note": "Ключевой экспортный коридор сырья в регион ВКЛ"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $103.08 млрд (2024); население 37.89 млн (2024); безработица 14.0% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -3261,8 +3389,33 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "Вера Давеш де Соуза",
+          "role": "Министр финансов",
+          "confidence": "high",
+          "asOf": "2025",
+          "sourceUrl": "https://governo.gov.ao/ministro"
+        },
+        {
+          "name": "BNA (Banco Nacional de Angola)",
+          "role": "Центральный банк",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.bna.ao/"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "Руи Мигенш де Оливейра",
+        "role": "Министр промышленности и торговли",
+        "confidence": "high",
+        "asOf": "2025",
+        "sourceUrl": "https://governo.gov.ao/ministro"
+      }
+    ]
   },
   {
     "iso3": "BDI",
@@ -3887,7 +4040,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "Министерство окружающей среды, сельского хозяйства и животноводства",
+          "role": "АПК",
+          "confidence": "medium",
+          "asOf": "2025"
+        }
+      ]
     },
     "logistics": {
       "summary": "Бурунди: Central Corridor к Дар-эс-Салам.",
@@ -3938,7 +4099,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "Министерство инфраструктуры, оборудования и обустройства территории",
+          "role": "Инфраструктура / коридоры",
+          "confidence": "low",
+          "asOf": "2025"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $3.04 млрд (2024); население 14.05 млн (2024); безработица 0.9% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -4661,8 +4830,32 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "Министерство финансов, бюджета и экономического планирования",
+          "role": "Макро / бюджет",
+          "confidence": "medium",
+          "asOf": "2025"
+        },
+        {
+          "name": "BRB",
+          "role": "Banque de la République du Burundi",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.brb.bi/"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "Министерство торговли, транспорта, промышленности и туризма",
+        "role": "Торговля / транспорт (смежный портфель)",
+        "confidence": "medium",
+        "asOf": "2025",
+        "note": "Структура портфелей менялась — сверять актуальный кабинет"
+      }
+    ]
   },
   {
     "iso3": "BEN",
@@ -5259,7 +5452,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "logistics": {
       "summary": "Бенин: транзит для Нигера/Буркина; коридор Котону–Ниамей.",
@@ -5319,7 +5520,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $21.48 млрд (2024); население 14.46 млн (2024); безработица 1.6% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -6042,8 +6251,24 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "—",
+        "role": "нет открытых данных",
+        "confidence": "none",
+        "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+      }
+    ]
   },
   {
     "iso3": "BFA",
@@ -6665,7 +6890,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "logistics": {
       "summary": "Буркина-Фасо: коридоры Ломе/Тема/Абиджан; золото — авиа/охрана.",
@@ -6716,7 +6949,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $23.14 млрд (2024); население 23.55 млн (2024); безработица 3.4% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -7447,8 +7688,24 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "—",
+        "role": "нет открытых данных",
+        "confidence": "none",
+        "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+      }
+    ]
   },
   {
     "iso3": "BWA",
@@ -8059,7 +8316,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "logistics": {
       "summary": "Ботсвана: транзит через Дурбан/Уолфиш; алмазы — авиа/охраняемые коридоры.",
@@ -8110,7 +8375,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $19.29 млрд (2024); население 2.52 млн (2024); безработица 23.8% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -8841,8 +9114,24 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "—",
+        "role": "нет открытых данных",
+        "confidence": "none",
+        "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+      }
+    ]
   },
   {
     "iso3": "CAF",
@@ -9534,7 +9823,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "Министерство сельского хозяйства и сельского развития",
+          "role": "АПК",
+          "confidence": "low",
+          "asOf": "2025"
+        }
+      ]
     },
     "logistics": {
       "summary": "ЦАР: транзит через Камерун (Дуала); хрупкие дороги.",
@@ -9585,7 +9882,16 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "Министерство транспорта и гражданской авиации",
+          "role": "Транспорт (без моря)",
+          "confidence": "low",
+          "asOf": "2025",
+          "note": "Логистика через коридоры соседей"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $2.75 млрд (2024); население 5.33 млн (2024); безработица 6.3% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -10308,8 +10614,25 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "Министерство финансов и бюджета",
+          "role": "Макро / бюджет",
+          "confidence": "low",
+          "asOf": "2025"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "Министерство торговли и промышленности",
+        "role": "Торговая политика",
+        "confidence": "low",
+        "asOf": "2025",
+        "note": "Персоналии часто меняются — сверять указы"
+      }
+    ]
   },
   {
     "iso3": "CIV",
@@ -10947,7 +11270,21 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "Ministère d'État, Ministère de l'Agriculture…",
+          "role": "АПК / какао-контур",
+          "confidence": "medium",
+          "asOf": "2025"
+        },
+        {
+          "name": "Conseil Café-Cacao",
+          "role": "Регулирование какао/кофе",
+          "confidence": "medium",
+          "asOf": "2025"
+        }
+      ]
     },
     "logistics": {
       "summary": "Кот-д’Ивуар: порт Абиджан — хаб франкоязычной Западной Африки; какао/каучук.",
@@ -11007,7 +11344,21 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "Ministère des Transports",
+          "role": "Транспорт",
+          "confidence": "medium",
+          "asOf": "2025"
+        },
+        {
+          "name": "Port autonome d'Abidjan / San-Pédro",
+          "role": "Порты",
+          "confidence": "medium",
+          "asOf": "2025"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $87.11 млрд (2024); население 31.93 млн (2024); безработица 2.3% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -11730,8 +12081,30 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "Ministère de l'Économie, du Plan et des Finances",
+          "role": "Макро / бюджет",
+          "confidence": "medium",
+          "asOf": "2025"
+        },
+        {
+          "name": "BCEAO (контур UEMOA)",
+          "role": "Региональный ЦБ",
+          "confidence": "low",
+          "asOf": "2025"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "Ministère du Commerce et de l'Industrie",
+        "role": "Торговая политика",
+        "confidence": "medium",
+        "asOf": "2025"
+      }
+    ]
   },
   {
     "iso3": "CMR",
@@ -12373,7 +12746,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "logistics": {
       "summary": "Камерун: Дуала — генгруз; Криби — нефть Chad–Cameroon.",
@@ -12439,7 +12820,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $53.30 млрд (2024); население 29.12 млн (2024); безработица 3.6% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -13162,8 +13551,24 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "—",
+        "role": "нет открытых данных",
+        "confidence": "none",
+        "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+      }
+    ]
   },
   {
     "iso3": "COG",
@@ -13752,7 +14157,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "Министерство сельского хозяйства, животноводства и рыболовства",
+          "role": "АПК",
+          "confidence": "medium",
+          "asOf": "2025"
+        }
+      ]
     },
     "logistics": {
       "summary": "Респ. Конго: нефть + калий/железо проекты через атлантический порт.",
@@ -13812,7 +14225,21 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "Министерство транспорта, гражданской авиации и торгового флота",
+          "role": "Транспорт / порты",
+          "confidence": "medium",
+          "asOf": "2025"
+        },
+        {
+          "name": "Port autonome de Pointe-Noire",
+          "role": "Главный морской порт",
+          "confidence": "medium",
+          "asOf": "2025"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $15.72 млрд (2024); население 6.33 млн (2024); безработица 19.9% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -14507,8 +14934,31 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "Министерство финансов и бюджета",
+          "role": "Макро / бюджет",
+          "confidence": "medium",
+          "asOf": "2025"
+        },
+        {
+          "name": "BEAC (национальный контур)",
+          "role": "Денежная политика зоны CEMAC",
+          "confidence": "low",
+          "asOf": "2025",
+          "note": "Региональный ЦБ; локальные ЛПР — через Минфин"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "Министерство торговли, снабжения и потребления",
+        "role": "Торговая политика",
+        "confidence": "medium",
+        "asOf": "2025"
+      }
+    ]
   },
   {
     "iso3": "COM",
@@ -15102,7 +15552,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "logistics": {
       "summary": "Коморы: островной порт; импорт доминирует.",
@@ -15162,7 +15620,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $1.61 млрд (2024); население 866.6 тыс. (2024); безработица 3.8% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -15827,8 +16293,24 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "—",
+        "role": "нет открытых данных",
+        "confidence": "none",
+        "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+      }
+    ]
   },
   {
     "iso3": "CPV",
@@ -16445,7 +16927,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "logistics": {
       "summary": "Кабо-Верде: островные порты; бункеровка/транзит.",
@@ -16497,7 +16987,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $2.71 млрд (2024); население 524.9 тыс. (2024); безработица 11.9% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -17220,8 +17718,24 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "—",
+        "role": "нет открытых данных",
+        "confidence": "none",
+        "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+      }
+    ]
   },
   {
     "iso3": "DJI",
@@ -17838,7 +18352,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "logistics": {
       "summary": "Джибути: порты Джибути — логистические ворота Эфиопии.",
@@ -17898,7 +18420,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $4.15 млрд (2024); население 1.17 млн (2024); безработица 26.0% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -18563,8 +19093,24 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "—",
+        "role": "нет открытых данных",
+        "confidence": "none",
+        "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+      }
+    ]
   },
   {
     "iso3": "DZA",
@@ -19280,7 +19826,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "logistics": {
       "summary": "Алжир: нефть/газ — трубопроводы в ЕС + СПГ-терминалы; руда/фосфаты — порты Средиземного моря.",
@@ -19345,7 +19899,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $269.32 млрд (2024); население 46.81 млн (2024); безработица 11.7% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -20044,8 +20606,24 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "—",
+        "role": "нет открытых данных",
+        "confidence": "none",
+        "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+      }
+    ]
   },
   {
     "iso3": "EGY",
@@ -20788,7 +21366,16 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "Ministry of Agriculture and Land Reclamation",
+          "role": "АПК",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://moa.gov.eg/"
+        }
+      ]
     },
     "logistics": {
       "summary": "Египет — Суэц + порты Средиземного/Красного моря; газ/нефть по трубопроводам и танкерам; зерно — импорт через порты.",
@@ -20854,7 +21441,22 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "Ministry of Transport",
+          "role": "Транспорт / Суэц (смежно)",
+          "confidence": "medium",
+          "asOf": "2025"
+        },
+        {
+          "name": "Suez Canal Authority",
+          "role": "Суэцкий канал",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.suezcanal.gov.eg/"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $389.06 млрд (2024); население 116.54 млн (2024); безработица 6.8% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -21577,8 +22179,33 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "Ministry of Finance",
+          "role": "Макро / бюджет",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://mof.gov.eg/"
+        },
+        {
+          "name": "CBE",
+          "role": "Central Bank of Egypt",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.cbe.org.eg/"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "Ministry of Trade and Industry",
+        "role": "Торговая политика",
+        "confidence": "medium",
+        "asOf": "2025",
+        "sourceUrl": "https://www.mti.gov.eg/"
+      }
+    ]
   },
   {
     "iso3": "ERI",
@@ -22039,7 +22666,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "logistics": {
       "summary": "Эритрея: потенциальный outlet для ETH; санкционно-политические оговорки.",
@@ -22099,7 +22734,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: население 3.54 млн (2024); безработица 5.9% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -22487,8 +23130,24 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2015–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "—",
+        "role": "нет открытых данных",
+        "confidence": "none",
+        "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+      }
+    ]
   },
   {
     "iso3": "ESH",
@@ -23071,7 +23730,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "logistics": {
       "summary": "Западная Сахара: логистика фосфатов Bou Craa (конвейер к Эль-Аюну) и рыболовство; правовой статус оспаривается.",
@@ -23112,7 +23779,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Западная Сахара (НЕСГТ): отдельного макроконтура World Bank нет. В блоке — честные прокси (фосфаты WSRW, рыба EC SWD, беженцы UNHCR) и явные gap по ВВП/населению/безработице/бедности без подстановки марокканских рядов.",
@@ -23178,8 +23853,24 @@
       ],
       "note": "Нет WDI ISO ESH; прокси с caveat суверенитета; без фейкового BACI/GDP",
       "asOf": "2022–2025",
-      "sourceUrl": "https://www.un.org/dppa/decolonization/en/nsgt/western-sahara"
-    }
+      "sourceUrl": "https://www.un.org/dppa/decolonization/en/nsgt/western-sahara",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "—",
+        "role": "нет открытых данных",
+        "confidence": "none",
+        "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+      }
+    ]
   },
   {
     "iso3": "ETH",
@@ -23836,7 +24527,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "Ministry of Agriculture",
+          "role": "АПК",
+          "confidence": "medium",
+          "asOf": "2025"
+        }
+      ]
     },
     "logistics": {
       "summary": "Эфиопия: зависимость от Джибути; ж/д Addis–Djibouti.",
@@ -23878,7 +24577,22 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "Ministry of Transport and Logistics",
+          "role": "Транспорт (без моря)",
+          "confidence": "medium",
+          "asOf": "2025",
+          "note": "Выход к морю через Джибути"
+        },
+        {
+          "name": "Ethiopian Railways / Djibouti corridor",
+          "role": "Коридор к порту Джибути",
+          "confidence": "medium",
+          "asOf": "2025"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $149.74 млрд (2024); население 132.06 млн (2024); безработица 3.4% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -24609,8 +25323,31 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "Ministry of Finance",
+          "role": "Макро / бюджет",
+          "confidence": "medium",
+          "asOf": "2025"
+        },
+        {
+          "name": "National Bank of Ethiopia",
+          "role": "Центральный банк",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://nbe.gov.et/"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "Ministry of Trade and Regional Integration",
+        "role": "Торговая политика",
+        "confidence": "medium",
+        "asOf": "2025"
+      }
+    ]
   },
   {
     "iso3": "GAB",
@@ -25264,7 +26001,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "logistics": {
       "summary": "Габон: нефть танкерный экспорт; марганец via Owendo/COMILOG.",
@@ -25330,7 +26075,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $20.90 млрд (2024); население 2.54 млн (2024); безработица 20.1% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -26053,8 +26806,24 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "—",
+        "role": "нет открытых данных",
+        "confidence": "none",
+        "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+      }
+    ]
   },
   {
     "iso3": "GHA",
@@ -26719,7 +27488,16 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "Ministry of Food and Agriculture",
+          "role": "АПК",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://mofa.gov.gh/"
+        }
+      ]
     },
     "logistics": {
       "summary": "Гана: Аккра/Тема — какао/контейнеры; нефть FPSO — танкерный экспорт.",
@@ -26785,7 +27563,21 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "Ministry of Transport",
+          "role": "Транспорт",
+          "confidence": "medium",
+          "asOf": "2025"
+        },
+        {
+          "name": "GPHA / Port of Tema",
+          "role": "Порты",
+          "confidence": "medium",
+          "asOf": "2025"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $83.29 млрд (2024); население 34.43 млн (2024); безработица 2.8% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -27508,8 +28300,33 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "Ministry of Finance",
+          "role": "Макро / бюджет",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://mofep.gov.gh/"
+        },
+        {
+          "name": "Bank of Ghana",
+          "role": "Центральный банк",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.bog.gov.gh/"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "Ministry of Trade and Industry",
+        "role": "Торговая политика",
+        "confidence": "medium",
+        "asOf": "2025",
+        "sourceUrl": "https://www.moti.gov.gh/"
+      }
+    ]
   },
   {
     "iso3": "GIN",
@@ -28032,7 +28849,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "logistics": {
       "summary": "Гвинея: бокситы — порты и specialized terminals.",
@@ -28092,7 +28917,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $25.01 млрд (2024); население 14.75 млн (2024); безработица 5.1% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -28802,8 +29635,24 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "—",
+        "role": "нет открытых данных",
+        "confidence": "none",
+        "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+      }
+    ]
   },
   {
     "iso3": "GMB",
@@ -29401,7 +30250,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "logistics": {
       "summary": "Гамбия: речной/морской; реэкспорт.",
@@ -29461,7 +30318,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $2.40 млрд (2024); население 2.76 млн (2024); безработица 6.5% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -30176,8 +31041,24 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "—",
+        "role": "нет открытых данных",
+        "confidence": "none",
+        "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+      }
+    ]
   },
   {
     "iso3": "GNB",
@@ -30767,7 +31648,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "logistics": {
       "summary": "Гвинея-Бисау: орех кешью — главный экспортный поток.",
@@ -30827,7 +31716,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $2.20 млрд (2024); население 2.20 млн (2024); безработица 2.6% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -31542,8 +32439,24 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "—",
+        "role": "нет открытых данных",
+        "confidence": "none",
+        "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+      }
+    ]
   },
   {
     "iso3": "GNQ",
@@ -32079,7 +32992,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "logistics": {
       "summary": "Экватор. Гвинея: нефть/СПГ — оффшор и островные терминалы.",
@@ -32139,7 +33060,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $13.25 млрд (2024); население 1.89 млн (2024); безработица 8.3% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -32849,8 +33778,24 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "—",
+        "role": "нет открытых данных",
+        "confidence": "none",
+        "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+      }
+    ]
   },
   {
     "iso3": "KEN",
@@ -33528,7 +34473,16 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "Ministry of Agriculture and Livestock Development",
+          "role": "АПК",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://kilimo.go.ke/"
+        }
+      ]
     },
     "logistics": {
       "summary": "Кения — ворота Northern Corridor: порт Момбаса обслуживает Uganda/Rwanda/DRC/SSD.",
@@ -33588,7 +34542,22 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "Ministry of Roads and Transport",
+          "role": "Транспорт / коридоры",
+          "confidence": "medium",
+          "asOf": "2025"
+        },
+        {
+          "name": "KPA / Port of Mombasa",
+          "role": "Главный порт Восточной Африки",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.kpa.co.ke/"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $120.40 млрд (2024); население 56.43 млн (2024); безработица 5.5% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -34311,8 +35280,47 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "The National Treasury",
+          "role": "Макро / бюджет",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.treasury.go.ke/"
+        },
+        {
+          "name": "CBK",
+          "role": "Central Bank of Kenya",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.centralbank.go.ke/"
+        },
+        {
+          "name": "KNBS",
+          "role": "Статистика",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.knbs.or.ke/"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "State Department for Trade",
+        "role": "Торговая политика",
+        "confidence": "medium",
+        "asOf": "2025",
+        "sourceUrl": "https://www.trade.go.ke/"
+      },
+      {
+        "name": "KRA Customs",
+        "role": "Таможня",
+        "confidence": "medium",
+        "asOf": "2025",
+        "sourceUrl": "https://www.kra.go.ke/"
+      }
+    ]
   },
   {
     "iso3": "LBR",
@@ -34909,7 +35917,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "logistics": {
       "summary": "Либерия: руда/каучук.",
@@ -34969,7 +35985,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $4.78 млрд (2024); население 5.61 млн (2024); безработица 2.9% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -35692,8 +36716,24 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "—",
+        "role": "нет открытых данных",
+        "confidence": "none",
+        "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+      }
+    ]
   },
   {
     "iso3": "LBY",
@@ -36343,7 +37383,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "logistics": {
       "summary": "Ливия: нефть — терминалы; безопасность фрагментирована.",
@@ -36403,7 +37451,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $48.49 млрд (2024); население 7.38 млн (2024); безработица 19.1% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -37062,8 +38118,24 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "—",
+        "role": "нет открытых данных",
+        "confidence": "none",
+        "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+      }
+    ]
   },
   {
     "iso3": "LSO",
@@ -37666,7 +38738,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "logistics": {
       "summary": "Лесото: через ЮАР (Дурбан); вода/текстиль.",
@@ -37717,7 +38797,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $2.39 млрд (2024); население 2.34 млн (2024); безработица 16.3% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -38448,8 +39536,24 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "—",
+        "role": "нет открытых данных",
+        "confidence": "none",
+        "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+      }
+    ]
   },
   {
     "iso3": "MAR",
@@ -39126,7 +40230,16 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "Ministère de l'Agriculture, de la Pêche Maritime…",
+          "role": "АПК / рыболовство",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.agriculture.gov.ma/"
+        }
+      ]
     },
     "logistics": {
       "summary": "Марокко: фосфаты OCP — порты Джорф-Ласфар/Касабланка; контейнеры Tanger Med — региональный хаб.",
@@ -39191,7 +40304,22 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "Ministère du Transport et de la Logistique",
+          "role": "Транспорт / логистика",
+          "confidence": "medium",
+          "asOf": "2025"
+        },
+        {
+          "name": "ANP / Tanger Med",
+          "role": "Порты",
+          "confidence": "medium",
+          "asOf": "2025",
+          "note": "Tanger Med — ключевой хаб"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $160.61 млрд (2024); население 38.08 млн (2024); безработица 9.1% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -39898,8 +41026,33 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "Ministère de l'Économie et des Finances",
+          "role": "Макро / бюджет",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.finances.gov.ma/"
+        },
+        {
+          "name": "Bank Al-Maghrib",
+          "role": "Центральный банк",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.bkam.ma/"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "Ministère de l'Industrie et du Commerce",
+        "role": "Торговая / промполитика",
+        "confidence": "medium",
+        "asOf": "2025",
+        "sourceUrl": "https://www.mcinet.gov.ma/"
+      }
+    ]
   },
   {
     "iso3": "MDG",
@@ -40504,7 +41657,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "logistics": {
       "summary": "Мадагаскар: ваниль/гвоздика/никель через Toamasina.",
@@ -40564,7 +41725,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $17.59 млрд (2024); население 31.96 млн (2024); безработица 3.1% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -41287,8 +42456,24 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "—",
+        "role": "нет открытых данных",
+        "confidence": "none",
+        "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+      }
+    ]
   },
   {
     "iso3": "MLI",
@@ -41897,7 +43082,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "logistics": {
       "summary": "Мали: коридоры Дакар–Бамако / Котону–Ниамей ветки; безопасность Sahel.",
@@ -41948,7 +43141,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $26.76 млрд (2024); население 24.48 млн (2024); безработица 2.9% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -42671,8 +43872,24 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "—",
+        "role": "нет открытых данных",
+        "confidence": "none",
+        "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+      }
+    ]
   },
   {
     "iso3": "MOZ",
@@ -43367,7 +44584,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "Ministério da Agricultura e Desenvolvimento Rural",
+          "role": "АПК",
+          "confidence": "medium",
+          "asOf": "2025"
+        }
+      ]
     },
     "logistics": {
       "summary": "Мозамбик: уголь Nacala/Beira; газ/СПГ Cabo Delgado; коридоры к Малави/Зимбабве/Замбии.",
@@ -43437,7 +44662,21 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "Ministério dos Transportes e Comunicações",
+          "role": "Транспорт / коридоры",
+          "confidence": "medium",
+          "asOf": "2025"
+        },
+        {
+          "name": "CFM / порты Maputo–Beira–Nacala",
+          "role": "Ж/д и портовые коридоры",
+          "confidence": "medium",
+          "asOf": "2025"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $22.75 млрд (2024); население 34.63 млн (2024); безработица 6.7% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -44168,8 +45407,31 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "Ministério da Economia e Finanças",
+          "role": "Макро / бюджет",
+          "confidence": "medium",
+          "asOf": "2025"
+        },
+        {
+          "name": "Banco de Moçambique",
+          "role": "Центральный банк",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.bancomoc.mz/"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "Ministério da Indústria e Comércio",
+        "role": "Торговая политика",
+        "confidence": "medium",
+        "asOf": "2025"
+      }
+    ]
   },
   {
     "iso3": "MRT",
@@ -44783,7 +46045,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "logistics": {
       "summary": "Мавритания: руда SNIM — ж/д к Нуадибу; газ GTA — оффшор.",
@@ -44843,7 +46113,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $10.88 млрд (2024); население 5.17 млн (2024); безработица 10.3% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -45566,8 +46844,24 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "—",
+        "role": "нет открытых данных",
+        "confidence": "none",
+        "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+      }
+    ]
   },
   {
     "iso3": "MUS",
@@ -46164,7 +47458,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "logistics": {
       "summary": "Маврикий: контейнерный хаб/реэкспорт Индийского океана.",
@@ -46224,7 +47526,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $14.94 млрд (2024); население 1.25 млн (2024); безработица 5.5% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -46955,8 +48265,24 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "—",
+        "role": "нет открытых данных",
+        "confidence": "none",
+        "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+      }
+    ]
   },
   {
     "iso3": "MWI",
@@ -47582,7 +48908,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "logistics": {
       "summary": "Малави: Nacala/Beira corridors.",
@@ -47633,7 +48967,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $11.31 млрд (2024); население 21.66 млн (2024); безработица 5.1% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -48364,8 +49706,24 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "—",
+        "role": "нет открытых данных",
+        "confidence": "none",
+        "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+      }
+    ]
   },
   {
     "iso3": "NAM",
@@ -48987,7 +50345,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "logistics": {
       "summary": "Намибия: уран/алмазы/рыба; потенциальный green hydrogen export.",
@@ -49047,7 +50413,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $13.64 млрд (2024); население 3.03 млн (2024); безработица 19.2% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -49770,8 +51144,24 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "—",
+        "role": "нет открытых данных",
+        "confidence": "none",
+        "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+      }
+    ]
   },
   {
     "iso3": "NER",
@@ -50383,7 +51773,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "logistics": {
       "summary": "Нигер: уран Arlit — длинный автокоридор; нефть через Бенин.",
@@ -50434,7 +51832,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $19.73 млрд (2024); население 27.03 млн (2024); безработица 0.4% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -51153,8 +52559,24 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "—",
+        "role": "нет открытых данных",
+        "confidence": "none",
+        "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+      }
+    ]
   },
   {
     "iso3": "NGA",
@@ -51900,7 +53322,16 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "Federal Ministry of Agriculture and Food Security",
+          "role": "АПК / продбезопасность",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://fmard.gov.ng/"
+        }
+      ]
     },
     "logistics": {
       "summary": "Нигерия: нефть/СПГ — терминалы дельты и Бонни; контейнеры — Лагос (Apapa/Tincan); узкость автодорог и портовые заторы.",
@@ -51966,7 +53397,22 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "Federal Ministry of Transportation",
+          "role": "Транспорт",
+          "confidence": "medium",
+          "asOf": "2025"
+        },
+        {
+          "name": "NPA / ports (Lagos, Onne…)",
+          "role": "Портовые операторы",
+          "confidence": "medium",
+          "asOf": "2025",
+          "note": "Nigeria Ports Authority и концессионеры"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $252.26 млрд (2024); население 232.68 млн (2024); безработица 3.0% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -52689,8 +54135,47 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "Federal Ministry of Finance",
+          "role": "Макро / бюджет",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.finance.gov.ng/"
+        },
+        {
+          "name": "CBN",
+          "role": "Central Bank of Nigeria",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.cbn.gov.ng/"
+        },
+        {
+          "name": "NBS",
+          "role": "National Bureau of Statistics",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://nigerianstat.gov.ng/"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "Federal Ministry of Industry, Trade and Investment",
+        "role": "Торговая / промполитика",
+        "confidence": "medium",
+        "asOf": "2025",
+        "sourceUrl": "https://fmiti.gov.ng/"
+      },
+      {
+        "name": "Nigeria Customs Service",
+        "role": "Таможня",
+        "confidence": "medium",
+        "asOf": "2025",
+        "sourceUrl": "https://customs.gov.ng/"
+      }
+    ]
   },
   {
     "iso3": "RWA",
@@ -53394,7 +54879,16 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "Министерство сельского хозяйства и животноводства",
+          "role": "АПК / продбезопасность",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.minagri.gov.rw/"
+        }
+      ]
     },
     "logistics": {
       "summary": "Руанда: Northern Corridor через Кению; Central через Танзанию.",
@@ -53445,7 +54939,16 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "Министерство инфраструктуры",
+          "role": "Транспорт / коридоры",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.mininfra.gov.rw/"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $15.11 млрд (2024); население 14.26 млн (2024); безработица 11.3% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -54168,8 +55671,33 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "Министерство финансов и экономического планирования",
+          "role": "Макро / бюджет",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.minecofin.gov.rw/"
+        },
+        {
+          "name": "BNR",
+          "role": "Национальный банк Руанды",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.bnr.rw/"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "Министерство торговли и промышленности",
+        "role": "Торговая политика / AfCFTA",
+        "confidence": "medium",
+        "asOf": "2025",
+        "sourceUrl": "https://www.minicom.gov.rw/"
+      }
+    ]
   },
   {
     "iso3": "SDN",
@@ -54788,7 +56316,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "logistics": {
       "summary": "Судан: нефть/генгруз; война ломает коридоры.",
@@ -54848,7 +56384,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $49.67 млрд (2024); население 50.45 млн (2024); безработица 7.5% (2022). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -55519,8 +57063,24 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "—",
+        "role": "нет открытых данных",
+        "confidence": "none",
+        "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+      }
+    ]
   },
   {
     "iso3": "SEN",
@@ -56186,7 +57746,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "Ministère de l'Agriculture, de la Souveraineté alimentaire…",
+          "role": "АПК",
+          "confidence": "medium",
+          "asOf": "2025"
+        }
+      ]
     },
     "logistics": {
       "summary": "Сенегал: порт Дакар — ворота Сахеля; нефть Sangomar — танкерный экспорт.",
@@ -56246,7 +57814,21 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "Ministère des Infrastructures, des Transports terrestres…",
+          "role": "Транспорт",
+          "confidence": "medium",
+          "asOf": "2025"
+        },
+        {
+          "name": "PAD / Port de Dakar",
+          "role": "Главный порт",
+          "confidence": "medium",
+          "asOf": "2025"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $32.17 млрд (2024); население 18.50 млн (2024); безработица 2.8% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -56969,8 +58551,31 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "Ministère des Finances et du Budget",
+          "role": "Макро / бюджет",
+          "confidence": "medium",
+          "asOf": "2025"
+        },
+        {
+          "name": "BCEAO (контур UEMOA)",
+          "role": "Региональный ЦБ",
+          "confidence": "low",
+          "asOf": "2025",
+          "note": "Нац. ЛПР — через Минфин / национальное казначейство"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "Ministère du Commerce, de la Consommation et des PME",
+        "role": "Торговая политика",
+        "confidence": "medium",
+        "asOf": "2025"
+      }
+    ]
   },
   {
     "iso3": "SLE",
@@ -57592,7 +59197,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "logistics": {
       "summary": "Сьерра-Леоне: рутил/бокситы/алмазы через порт Фритаун.",
@@ -57652,7 +59265,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $6.97 млрд (2024); население 8.64 млн (2024); безработица 3.1% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -58375,8 +59996,24 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "—",
+        "role": "нет открытых данных",
+        "confidence": "none",
+        "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+      }
+    ]
   },
   {
     "iso3": "SOM",
@@ -58884,7 +60521,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "logistics": {
       "summary": "Сомали: Бербера — коридор к Эфиопии; безопасность.",
@@ -58950,7 +60595,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $11.97 млрд (2024); население 19.01 млн (2024); безработица 18.9% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -59582,8 +61235,24 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "—",
+        "role": "нет открытых данных",
+        "confidence": "none",
+        "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+      }
+    ]
   },
   {
     "iso3": "SSD",
@@ -60133,7 +61802,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "logistics": {
       "summary": "Южный Судан: нефть — трубопровод через Судан к Порт-Судану; остальная логистика — авто/река, крайне хрупкая.",
@@ -60176,7 +61853,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $12.00 млрд (2015); население 11.94 млн (2024); безработица 12.4% (2023). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -60724,8 +62409,24 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2015",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "—",
+        "role": "нет открытых данных",
+        "confidence": "none",
+        "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+      }
+    ]
   },
   {
     "iso3": "STP",
@@ -61319,7 +63020,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "logistics": {
       "summary": "Сан-Томе и Принсипи: малый порт; нефтеразведка — оффшорный сюжет.",
@@ -61379,7 +63088,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $825.0 млн (2024); население 235.5 тыс. (2024); безработица 9.1% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -62044,8 +63761,24 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "—",
+        "role": "нет открытых данных",
+        "confidence": "none",
+        "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+      }
+    ]
   },
   {
     "iso3": "SWZ",
@@ -62643,7 +64376,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "logistics": {
       "summary": "Эсватини: через ЮАР/Мозамбик; сахар.",
@@ -62685,7 +64426,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $4.86 млрд (2024); население 1.24 млн (2024); безработица 34.6% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -63396,8 +65145,24 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "—",
+        "role": "нет открытых данных",
+        "confidence": "none",
+        "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+      }
+    ]
   },
   {
     "iso3": "SYC",
@@ -63986,7 +65751,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "logistics": {
       "summary": "Сейшелы: островная логистика; рыба/туризм.",
@@ -64038,7 +65811,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $2.23 млрд (2024); население 121.4 тыс. (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -64695,8 +66476,24 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "—",
+        "role": "нет открытых данных",
+        "confidence": "none",
+        "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+      }
+    ]
   },
   {
     "iso3": "TCD",
@@ -65285,7 +67082,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "logistics": {
       "summary": "Чад: landlocked; нефть — трубопровод Chad–Cameroon к Криби.",
@@ -65337,7 +67142,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $19.91 млрд (2024); население 20.30 млн (2024); безработица 1.1% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -66047,8 +67860,24 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "—",
+        "role": "нет открытых данных",
+        "confidence": "none",
+        "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+      }
+    ]
   },
   {
     "iso3": "TGO",
@@ -66651,7 +68480,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "logistics": {
       "summary": "Того: контейнерный трансшипмент Западной Африки.",
@@ -66711,7 +68548,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $10.64 млрд (2024); население 8.41 млн (2024); безработица 1.9% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -67434,8 +69279,24 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "—",
+        "role": "нет открытых данных",
+        "confidence": "none",
+        "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+      }
+    ]
   },
   {
     "iso3": "TUN",
@@ -68074,7 +69935,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "logistics": {
       "summary": "Тунис: контейнеры/генгруз; газ/нефтепродукты.",
@@ -68134,7 +70003,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $51.41 млрд (2024); население 12.28 млн (2024); безработица 15.3% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -68857,8 +70734,24 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "—",
+        "role": "нет открытых данных",
+        "confidence": "none",
+        "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+      }
+    ]
   },
   {
     "iso3": "TZA",
@@ -69532,7 +71425,16 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "Министерство сельского хозяйства",
+          "role": "АПК",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.kilimo.go.tz/"
+        }
+      ]
     },
     "logistics": {
       "summary": "Танзания — Central Corridor: Дар-эс-Салам для Замбии/ДРК/Бурundi/Руанды; порт Багамойо в планах.",
@@ -69584,7 +71486,23 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "Министерство работ и транспорта",
+          "role": "Транспорт / порты",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.mwtc.go.tz/"
+        },
+        {
+          "name": "TPA (Tanzania Ports Authority)",
+          "role": "Порты Дар-эс-Салам / Танга",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.ports.go.tz/"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $79.24 млрд (2024); население 68.56 млн (2024); безработица 1.6% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -70307,8 +72225,33 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "Министерство финансов",
+          "role": "Макро / бюджет",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.mof.go.tz/"
+        },
+        {
+          "name": "Bank of Tanzania",
+          "role": "Центральный банк",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.bot.go.tz/"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "Министерство промышленности и торговли",
+        "role": "Торговая политика",
+        "confidence": "medium",
+        "asOf": "2025",
+        "sourceUrl": "https://www.mit.go.tz/"
+      }
+    ]
   },
   {
     "iso3": "UGA",
@@ -71014,7 +72957,16 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "Министерство сельского хозяйства, животноводства и рыболовства",
+          "role": "АПК",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.agriculture.go.ug/"
+        }
+      ]
     },
     "logistics": {
       "summary": "Уганда: Момбаса + нефтяной проект EACOP к Танге.",
@@ -71065,7 +73017,23 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "Министерство работ и транспорта",
+          "role": "Транспорт / коридоры",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.works.go.ug/"
+        },
+        {
+          "name": "Uganda Railways / Northern Corridor",
+          "role": "Ж/д и северный коридор",
+          "confidence": "low",
+          "asOf": "2025",
+          "note": "Оператор/режим меняются — сверять актуальный статус"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $53.91 млрд (2024); население 50.02 млн (2024); безработица 2.7% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -71796,8 +73764,33 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "Министерство финансов, планирования и экономического развития",
+          "role": "Макро / бюджет",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.finance.go.ug/"
+        },
+        {
+          "name": "Bank of Uganda",
+          "role": "Центральный банк",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.bou.or.ug/"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "Министерство торговли, промышленности и кооперативов",
+        "role": "Торговая политика",
+        "confidence": "medium",
+        "asOf": "2025",
+        "sourceUrl": "https://www.mtic.go.ug/"
+      }
+    ]
   },
   {
     "iso3": "ZAF",
@@ -72510,7 +74503,16 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "Department of Agriculture, Land Reform and Rural Development",
+          "role": "АПК",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.dalrrd.gov.za/"
+        }
+      ]
     },
     "logistics": {
       "summary": "ЮАР — хаб портов и ж/д региона; Transnet rail/ports — системный bottleneck для угля, железа, хрома, контейнеров.",
@@ -72582,7 +74584,23 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "Department of Transport",
+          "role": "Транспортная политика",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.transport.gov.za/"
+        },
+        {
+          "name": "Transnet",
+          "role": "Порты / ж/д / трубопроводы",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.transnet.net/"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $401.14 млрд (2024); население 64.01 млн (2024); безработица 32.3% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -73313,8 +75331,47 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "National Treasury",
+          "role": "Макро / бюджет",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.treasury.gov.za/"
+        },
+        {
+          "name": "SARB",
+          "role": "South African Reserve Bank",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.resbank.co.za/"
+        },
+        {
+          "name": "Stats SA",
+          "role": "Статистика",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.statssa.gov.za/"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "Department of Trade, Industry and Competition (DTIC)",
+        "role": "Торговая политика",
+        "confidence": "medium",
+        "asOf": "2025",
+        "sourceUrl": "https://www.thedtic.gov.za/"
+      },
+      {
+        "name": "SARS Customs",
+        "role": "Таможня",
+        "confidence": "medium",
+        "asOf": "2025",
+        "sourceUrl": "https://www.sars.gov.za/"
+      }
+    ]
   },
   {
     "iso3": "ZMB",
@@ -73988,7 +76045,16 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "Министерство сельского хозяйства",
+          "role": "АПК",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.agriculture.gov.zm/"
+        }
+      ]
     },
     "logistics": {
       "summary": "Замбия — landlocked copperbelt: экспорт через Дарбиан/Дурбан/Бейра/Лобито; импорт топлива и удобрений теми же коридорами.",
@@ -74040,7 +76106,22 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "Министерство транспорта и логистики",
+          "role": "Транспорт / коридоры",
+          "confidence": "medium",
+          "asOf": "2025"
+        },
+        {
+          "name": "Zambia Railways / TAZARA",
+          "role": "Ж/д экспорт меди",
+          "confidence": "medium",
+          "asOf": "2025",
+          "note": "Связка с коридорами Дар/Лобиту"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $25.30 млрд (2024); население 21.31 млн (2024); безработица 5.9% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -74771,8 +76852,33 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "Министерство финансов и национального планирования",
+          "role": "Макро / бюджет",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.mofnp.gov.zm/"
+        },
+        {
+          "name": "Bank of Zambia",
+          "role": "Центральный банк",
+          "confidence": "medium",
+          "asOf": "2025",
+          "sourceUrl": "https://www.boz.zm/"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "Ministry of Commerce, Trade and Industry",
+        "role": "Торговая политика",
+        "confidence": "medium",
+        "asOf": "2025",
+        "note": "Сверять актуальное название портфеля на gov.zm"
+      }
+    ]
   },
   {
     "iso3": "ZWE",
@@ -75441,7 +77547,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность."
+      "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "logistics": {
       "summary": "Зимбабве: Beira/Durban corridors; литий/феррохром растут.",
@@ -75492,7 +77606,15 @@
       ],
       "asOf": "2018–2024",
       "sourceUrl": "https://data.worldbank.org/",
-      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей."
+      "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
     },
     "socioeconomics": {
       "summary": "Макропрофиль по World Bank WDI: ВВП $41.52 млрд (2024); население 16.63 млн (2024); безработица 9.4% (2024). Бедность и госдолг — где ряд опубликован; иначе gap.",
@@ -76207,7 +78329,23 @@
       ],
       "note": "WDI keyless API; poverty/debt coverage неполное по странам",
       "asOf": "2020–2024",
-      "sourceUrl": "https://data.worldbank.org/"
-    }
+      "sourceUrl": "https://data.worldbank.org/",
+      "decisionMakers": [
+        {
+          "name": "—",
+          "role": "нет открытых данных",
+          "confidence": "none",
+          "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+        }
+      ]
+    },
+    "tradeDecisionMakers": [
+      {
+        "name": "—",
+        "role": "нет открытых данных",
+        "confidence": "none",
+        "note": "Персоналии/мандаты не курировались в открытых источниках среза"
+      }
+    ]
   }
 ]
