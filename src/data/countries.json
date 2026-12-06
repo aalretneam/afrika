@@ -285,7 +285,9 @@
       "Reuters (Prince); DefenceWeb / Open Secrets",
       "SIPRI Arms Transfers / Milex",
       "SIPRI via WDI",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "World Bank WDI",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "caveats": [
       "Фискальные «security» строки ВБ шире SIPRI — расхождение методологическое.",
@@ -468,7 +470,7 @@
       "exportShare": "медь+кобальт ≈ до ~90% товарного экспорта (BCC/пересказ 2024: медь ~79%, кобальт ~11%); нефть сырая — малая доля. Импорт нефтепродуктов ≈ $9,0 млрд (2023, WITS) — №1 статья импорта",
       "minerals": "Медь: 2,39→3,41 млн т (INS 2022–2025); экспорт меди ~3,40 млн т (CTCPM 2025). Кобальт: произв. 115→201 тыс. т; экспорт кобальта 2025 обвален запретом ARECOMS (~44,3 тыс. т vs ~199 в 2024)",
       "electricity": "гидро Inga I/II + планы Grand Inga; дефицит надёжного электроснабжения рудников и городов; оператор SNEL",
-      "infrastructure": "экспорт руды/металла через Замбию/ЮАР/порты; нефтепродукты — импорт через хабы (в т.ч. региональные); трубопроводы нефти экспортные — не релевантны как у Анголы; СПГ — нет",
+      "infrastructure": "экспорт руды/металла через Замбию/ЮАР/порты; нефтепродукты — импорт через хабы (в т.ч. региональные); трубопроводы нефти экспортные — не релевантны как у Анголы; СПГ — нет Bottleneck: импорт топлива №1 в импорте при mining-экспорте; Inga — потенциал vs текущий дефицит SNEL.",
       "buyers": [
         {
           "name": "Китай",
@@ -527,6 +529,12 @@
           "name": "Муанда / прибрежная нефть",
           "status": "ограниченная добыча",
           "note": "не драйвер бюджета"
+        },
+        {
+          "name": "Inga I/II + планы Grand Inga",
+          "status": "действует / планы",
+          "asOf": "2024–2025",
+          "note": "гидро для mining и экспорта"
         }
       ],
       "decisionMakers": [
@@ -637,6 +645,14 @@
           "asOf": "2021",
           "note": "World Bank",
           "sourceUrl": "https://data.worldbank.org/indicator/NY.GDP.PETR.RT.ZS"
+        },
+        {
+          "label": "Военные расходы (SIPRI/WDI)",
+          "value": "≈$899 млн",
+          "asOf": "2024",
+          "year": "2024",
+          "note": "World Bank WDI",
+          "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
       "confidence": "high",
@@ -809,7 +825,9 @@
     "sources": [
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "World Bank WDI",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -889,7 +907,7 @@
       "exportShare": "Нефть — доминирующая статья экспорта. 2025: Китай ~58,6% нефти, Индия ~11%. СПГ 2024 (WITS): Индия ~$1,1 млрд (~половина), Таиланд, Кувейт, UK/ЕС.",
       "minerals": "Алмазы; медь — растущий интерес (не масштаб нефти). Связь с медным поясом ДРК — логистическая, не нефтяная.",
       "electricity": "Гидро + тепловая на нефти/газе; точные МВт — нет данных.",
-      "infrastructure": "Терминалы экспорта нефти; Angola LNG Soyo; проекты НПЗ (Soyo и др.) — сроки/финансы с оговоркой.",
+      "infrastructure": "Терминалы экспорта нефти; Angola LNG Soyo; проекты НПЗ (Soyo и др.) — сроки/финансы с оговоркой. Bottleneck: концентрация экспорта нефти; СПГ Soyo — отдельный канал.",
       "buyers": [
         {
           "name": "Китай",
@@ -1046,6 +1064,14 @@
           "asOf": "2021",
           "note": "World Bank",
           "sourceUrl": "https://data.worldbank.org/indicator/NY.GDP.PETR.RT.ZS"
+        },
+        {
+          "label": "Военные расходы (SIPRI/WDI)",
+          "value": "≈$924 млн",
+          "asOf": "2024",
+          "year": "2024",
+          "note": "World Bank WDI",
+          "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
       "confidence": "high",
@@ -1181,6 +1207,12 @@
         "value": "Аграрная экономика; ограниченные фискальные ресурсы",
         "note": "Детали — МВФ",
         "asOf": "2024–2025"
+      },
+      {
+        "label": "Энергопрофиль",
+        "value": "20,1%",
+        "asOf": "2024",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
       }
     ],
     "trade": [
@@ -1235,7 +1267,9 @@
       "docs/vts-dr-congo.md",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "World Bank WDI",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -1313,13 +1347,13 @@
       "exportShare": "экспорт: кофе/чай и др.; топливо — импорт",
       "minerals": "ограниченно (никель и др. — с оговоркой)",
       "electricity": "дефицит; гидро/импорт. Точные МВт — нет данных",
-      "infrastructure": "нет НПЗ/СПГ; топливные склады",
+      "infrastructure": "Bottleneck: landlocked импорт топлива; дефицит генерации.",
       "buyers": [
         {
-          "name": "—",
-          "role": "экспорт энергии",
-          "confidence": "none",
-          "note": "нет"
+          "name": "Бужумбура",
+          "role": "спрос",
+          "confidence": "high",
+          "asOf": "2024–2025"
         }
       ],
       "suppliers": [
@@ -1332,6 +1366,12 @@
           "name": "REGIDESO",
           "role": "электро/вода",
           "confidence": "medium"
+        },
+        {
+          "name": "Импорт топлива",
+          "role": "коридоры",
+          "confidence": "high",
+          "asOf": "2024–2025"
         }
       ],
       "keyProjects": [
@@ -1339,6 +1379,18 @@
           "name": "Гидроминипроекты / импорт электро",
           "status": "ограниченно",
           "note": "нет данных по крупным FID"
+        },
+        {
+          "name": "Гидро/региональные interconnections",
+          "status": "частично",
+          "asOf": "2024–2025",
+          "note": "дефицит мощности"
+        },
+        {
+          "name": "Солнечные мини-сети",
+          "status": "рост",
+          "asOf": "2024–2025",
+          "note": "off-grid"
         }
       ],
       "decisionMakers": [
@@ -1389,6 +1441,21 @@
           "asOf": "2022",
           "note": "World Bank (доля часто включает биомассу)",
           "sourceUrl": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS"
+        },
+        {
+          "label": "Военные расходы (SIPRI/WDI)",
+          "value": "≈$172 млн",
+          "asOf": "2024",
+          "year": "2024",
+          "note": "World Bank WDI",
+          "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
+        },
+        {
+          "label": "Нет нефти",
+          "value": "0 промышленной добычи",
+          "asOf": "2024",
+          "year": "2024",
+          "sourceUrl": "https://www.eia.gov/"
         }
       ],
       "confidence": "medium",
@@ -1405,6 +1472,33 @@
         "label": "Энергия = импорт",
         "value": "Любой шок валюты сразу бьёт по топливу и генерации",
         "asOf": "2024–2025"
+      },
+      {
+        "label": "Доступ к электроэнергии",
+        "value": "20,1%",
+        "asOf": "2024",
+        "year": "2024",
+        "note": "WDI",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
+      },
+      {
+        "label": "Импорт топлива",
+        "value": "Критичен для столицы",
+        "asOf": "2024",
+        "year": "2024"
+      },
+      {
+        "label": "Региональные связи",
+        "value": "Импорт электро/топлива из соседей ВКВ",
+        "asOf": "2024–2025",
+        "year": "2024–2025"
+      },
+      {
+        "label": "Нет нефти",
+        "value": "0 промышленной добычи",
+        "asOf": "2024",
+        "year": "2024",
+        "sourceUrl": "https://www.eia.gov/"
       }
     ],
     "caveats": [
@@ -1416,7 +1510,7 @@
     "isoNumeric": "204",
     "nameRu": "Бенин",
     "nameEn": "Benin",
-    "dataLevel": "minimal",
+    "dataLevel": "partial",
     "summary": "Импортёр топлива и транзитный коридор (порт Котону). Нефти почти нет; электроэнергия — импорт/газ/гидрорегион WAPP.",
     "defenseBudget": [
       {
@@ -1466,6 +1560,12 @@
         "label": "Профиль",
         "value": "Импортёр топлива и транзитный коридор (порт Котону). Нефти почти нет; электроэнергия — импорт/газ/гидрорегион WAPP.",
         "asOf": "2024–2026"
+      },
+      {
+        "label": "Энергопрофиль",
+        "value": "см. WDI",
+        "asOf": "2024",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
       }
     ],
     "trade": [
@@ -1503,7 +1603,8 @@
       "открытые обзоры",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -1574,26 +1675,41 @@
       "exportShare": "См. minerals и WDI-факты по топливному импорту.",
       "minerals": "Не драйвер vs хлопок/реэкспорт.",
       "electricity": "Доступ умеренный; зависимость от импорта электроэнергии/топлива.",
-      "infrastructure": "Порт Котону как топливный/торговый хаб; связи WAPP.",
+      "infrastructure": "Bottleneck: зависимость от импорта через Котону и региональных связей WAPP; своей нефти нет.",
       "buyers": [
         {
-          "name": "Внутренний рынок / соседи",
-          "role": "энергия и сырьё",
-          "confidence": "low"
+          "name": "Реэкспортёры / внутренний рынок",
+          "role": "топливо через Котону",
+          "confidence": "high",
+          "asOf": "2024–2025"
         }
       ],
       "suppliers": [
         {
-          "name": "Импорт топлива / локальные utility",
-          "role": "снабжение",
-          "confidence": "medium"
+          "name": "Импорт топлива/электро (WAPP)",
+          "role": "энергобаланс",
+          "confidence": "high",
+          "asOf": "2024–2025"
+        },
+        {
+          "name": "SBEE",
+          "role": "utility",
+          "confidence": "medium",
+          "asOf": "2024–2025"
         }
       ],
       "keyProjects": [
         {
-          "name": "Электрификация / ВИЭ / mining power",
-          "status": "приоритет развития",
-          "note": "без углеводородного мегапроекта"
+          "name": "Порт Котону — топливный хаб",
+          "status": "действует",
+          "asOf": "2024–2025",
+          "note": "логистический якорь"
+        },
+        {
+          "name": "WAPP interconnections",
+          "status": "развитие",
+          "asOf": "2024–2025",
+          "note": "импорт/обмен"
         }
       ],
       "decisionMakers": [
@@ -1656,6 +1772,33 @@
         "label": "Малоизвестный акцент",
         "value": "Порт Котону зарабатывает на чужих потоках топлива и товаров сильнее, чем на своей добыче",
         "asOf": "2024–2025"
+      },
+      {
+        "label": "Доступ к электроэнергии",
+        "value": "59%",
+        "asOf": "2024",
+        "year": "2024",
+        "note": "World Bank WDI",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
+      },
+      {
+        "label": "Порт Котону",
+        "value": "Транзит топлива и товаров важнее собственной добычи",
+        "asOf": "2024–2025",
+        "year": "2024–2025"
+      },
+      {
+        "label": "WAGP-контекст",
+        "value": "Региональный газ/электроимпорт — качественно",
+        "asOf": "2024",
+        "year": "2024"
+      },
+      {
+        "label": "Нефть",
+        "value": "Нет значимой промышленной добычи",
+        "asOf": "2024",
+        "year": "2024",
+        "sourceUrl": "https://www.eia.gov/"
       }
     ],
     "caveats": [
@@ -1667,7 +1810,7 @@
     "isoNumeric": "854",
     "nameRu": "Буркина-Фасо",
     "nameEn": "Burkina Faso",
-    "dataLevel": "minimal",
+    "dataLevel": "partial",
     "summary": "Сахель, золото, без нефти. Энергия — дизель и импорт; security влияет на топливную логистику.",
     "defenseBudget": [
       {
@@ -1725,6 +1868,12 @@
         "label": "Профиль",
         "value": "Сахель, золото, без нефти. Энергия — дизель и импорт; security влияет на топливную логистику.",
         "asOf": "2024–2026"
+      },
+      {
+        "label": "Энергопрофиль",
+        "value": "34,0%",
+        "asOf": "2024",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
       }
     ],
     "trade": [
@@ -1757,7 +1906,8 @@
       "открытые обзоры",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -1831,26 +1981,47 @@
       "exportShare": "См. minerals и WDI-факты по топливному импорту.",
       "minerals": "Золото — ключевой экспорт.",
       "electricity": "Низкий доступ (WDI); дизель.",
-      "infrastructure": "Слабая сеть; импорт топлива.",
+      "infrastructure": "Bottleneck: сухопутный импорт топлива через соседей при security-риске; нет портов.",
       "buyers": [
         {
-          "name": "Внутренний рынок / соседи",
-          "role": "энергия и сырьё",
-          "confidence": "low"
+          "name": "Золотодобыча",
+          "role": "captive power",
+          "confidence": "high",
+          "asOf": "2024–2025"
+        },
+        {
+          "name": "Уагадугу",
+          "role": "сеть",
+          "confidence": "medium",
+          "asOf": "2024–2025"
         }
       ],
       "suppliers": [
         {
-          "name": "Импорт топлива / локальные utility",
-          "role": "снабжение",
-          "confidence": "medium"
+          "name": "SONABEL",
+          "role": "utility",
+          "confidence": "medium",
+          "asOf": "2024–2025"
+        },
+        {
+          "name": "Импорт топлива по коридорам",
+          "role": "критический",
+          "confidence": "high",
+          "asOf": "2024–2025"
         }
       ],
       "keyProjects": [
         {
-          "name": "Электрификация / ВИЭ / mining power",
-          "status": "приоритет развития",
-          "note": "без углеводородного мегапроекта"
+          "name": "Solar parks / дизель-гибриды",
+          "status": "расширение",
+          "asOf": "2024–2025",
+          "note": "снижение импорта"
+        },
+        {
+          "name": "Охрана топливных коридоров",
+          "status": "ongoing",
+          "asOf": "2024–2025",
+          "note": "security bottleneck"
         }
       ],
       "decisionMakers": [
@@ -1898,6 +2069,13 @@
           "asOf": "2024",
           "note": "текущие USD; не ВТС-глубина",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
+        },
+        {
+          "label": "Разворот ВТС",
+          "value": "После 2022 — РФ/Турция в поставках (качественно)",
+          "asOf": "2022–2025",
+          "year": "2022–2025",
+          "sourceUrl": "https://www.sipri.org/databases/armstransfers"
         }
       ],
       "confidence": "low",
@@ -1913,6 +2091,34 @@
         "label": "Малоизвестный акцент",
         "value": "Золотой экспортёр Сахеля, у которого бензовоз — объект security",
         "asOf": "2024–2025"
+      },
+      {
+        "label": "Доступ к электроэнергии",
+        "value": "34,0%",
+        "asOf": "2024",
+        "year": "2024",
+        "note": "WDI",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
+      },
+      {
+        "label": "Золото",
+        "value": "Ключевой экспорт при отсутствии нефти",
+        "asOf": "2024–2025",
+        "year": "2024–2025",
+        "sourceUrl": "https://www.usgs.gov/centers/national-minerals-information-center"
+      },
+      {
+        "label": "Топливная логистика = security",
+        "value": "Бензовозы — стратегический актив Сахеля",
+        "asOf": "2024–2025",
+        "year": "2024–2025"
+      },
+      {
+        "label": "Разворот ВТС",
+        "value": "После 2022 — РФ/Турция в поставках (качественно)",
+        "asOf": "2022–2025",
+        "year": "2022–2025",
+        "sourceUrl": "https://www.sipri.org/databases/armstransfers"
       }
     ],
     "caveats": [
@@ -1921,7 +2127,9 @@
     ],
     "redFlags": [
       "Переходный период",
-      "Высокий риск diversion"
+      "Высокий риск diversion",
+      "Переходный период / Alliance of Sahel States",
+      "Высокий риск diversion топлива и ВВТ"
     ]
   },
   {
@@ -1929,7 +2137,7 @@
     "isoNumeric": "072",
     "nameRu": "Ботсвана",
     "nameEn": "Botswana",
-    "dataLevel": "minimal",
+    "dataLevel": "partial",
     "summary": "Ботсвана — mining (алмазы) без промышленной нефти. Электроэнергия частично из угля и импорта SAPP; интерес к ВИЭ растёт.",
     "defenseBudget": [
       {
@@ -1979,6 +2187,12 @@
         "label": "Профиль",
         "value": "Ботсвана — mining (алмазы) без промышленной нефти. Электроэнергия частично из угля и импорта SAPP; интерес к ВИЭ растёт.",
         "asOf": "2024–2026"
+      },
+      {
+        "label": "Энергопрофиль",
+        "value": "80,2%",
+        "asOf": "2024",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
       }
     ],
     "trade": [
@@ -2016,7 +2230,8 @@
       "открытые обзоры",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -2087,26 +2302,47 @@
       "exportShare": "См. minerals и WDI-факты по топливному импорту.",
       "minerals": "Алмазы — якорь экспорта и фиска; уголь для генерации.",
       "electricity": "Уголь + импорт SAPP; доступ — см. WDI.",
-      "infrastructure": "Связи SAPP; угольные ТЭС; нет нефтегазовой экспортной инфраструктуры.",
+      "infrastructure": "Bottleneck: угольная концентрация + зависимость от SAPP при пиках; нет нефтегазовой инфры.",
       "buyers": [
         {
-          "name": "Внутренний рынок / соседи",
-          "role": "энергия и сырьё",
-          "confidence": "low"
+          "name": "Debswana / mining",
+          "role": "крупный энергопотребитель",
+          "confidence": "high",
+          "asOf": "2024–2025"
+        },
+        {
+          "name": "Городской спрос",
+          "role": "электро",
+          "confidence": "medium",
+          "asOf": "2024–2025"
         }
       ],
       "suppliers": [
         {
-          "name": "Импорт топлива / локальные utility",
-          "role": "снабжение",
-          "confidence": "medium"
+          "name": "Morupule / угольные ТЭС",
+          "role": "базовая генерация",
+          "confidence": "high",
+          "asOf": "2024–2025"
+        },
+        {
+          "name": "SAPP импорт",
+          "role": "баланс",
+          "confidence": "medium",
+          "asOf": "2024–2025"
         }
       ],
       "keyProjects": [
         {
-          "name": "Электрификация / ВИЭ / mining power",
-          "status": "приоритет развития",
-          "note": "без углеводородного мегапроекта"
+          "name": "Morupule power",
+          "status": "действует",
+          "asOf": "2024–2025",
+          "note": "угольный якорь"
+        },
+        {
+          "name": "ВИЭ auctions / solar",
+          "status": "расширение",
+          "asOf": "2024–2025",
+          "note": "диверсификация от угля"
         }
       ],
       "decisionMakers": [
@@ -2155,6 +2391,13 @@
           "asOf": "2024",
           "note": "текущие USD; не ВТС-глубина",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
+        },
+        {
+          "label": "Нет нефти",
+          "value": "0 промышленной добычи",
+          "asOf": "2024",
+          "year": "2024",
+          "sourceUrl": "https://www.eia.gov/"
         }
       ],
       "confidence": "medium",
@@ -2170,6 +2413,33 @@
         "label": "Малоизвестный акцент",
         "value": "Алмазы, не баррели: фиск Ботсваны сидит на mining, а энергия — на угле и импорте SAPP",
         "asOf": "2024–2025"
+      },
+      {
+        "label": "Доступ к электроэнергии",
+        "value": "80,2%",
+        "asOf": "2024",
+        "year": "2024",
+        "note": "WDI",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
+      },
+      {
+        "label": "Алмазы, не баррели",
+        "value": "Фиск и экспорт — mining (Debswana и др.)",
+        "asOf": "2024–2025",
+        "year": "2024–2025"
+      },
+      {
+        "label": "Уголь + SAPP",
+        "value": "Генерация на угле и импорт из региона",
+        "asOf": "2024",
+        "year": "2024"
+      },
+      {
+        "label": "Нет нефти",
+        "value": "0 промышленной добычи",
+        "asOf": "2024",
+        "year": "2024",
+        "sourceUrl": "https://www.eia.gov/"
       }
     ],
     "caveats": [
@@ -2241,6 +2511,12 @@
         "value": "Ограниченная экономика; минералы; миссии ООН",
         "note": "С оговоркой",
         "asOf": "2024–2025"
+      },
+      {
+        "label": "Энергопрофиль",
+        "value": "EIA: нет промышленной добычи — факт, не пробел",
+        "asOf": "2024",
+        "sourceUrl": "https://www.eia.gov/"
       }
     ],
     "trade": [
@@ -2286,7 +2562,8 @@
       "EIA",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -2360,12 +2637,18 @@
       "exportShare": "Нефти в экспорте нет. Топливо ~26,5% товарного импорта (2024 WDI).",
       "minerals": "алмазы, золото — artisanal + промышленные концессии (контроль фрагментирован)",
       "electricity": "Доступ 18,2% (2024 WDI). Гидро доминирует в генерации (~96%, IRENA-профиль); Банги критически зависит от импортного топлива/дизеля.",
-      "infrastructure": "нет НПЗ/труб; логистика через Камерун/ДРК — уязвима",
+      "infrastructure": "Bottleneck: любой сбой коридора топлива = блэкаут столицы; нет нефти.",
       "buyers": [
         {
           "name": "Международные алмазные/золот. цепочки",
           "role": "сырьё",
           "confidence": "medium"
+        },
+        {
+          "name": "Банги / госсектор",
+          "role": "дизель-спрос",
+          "confidence": "high",
+          "asOf": "2024–2025"
         }
       ],
       "suppliers": [
@@ -2378,6 +2661,18 @@
           "name": "ENERCA",
           "role": "электро (ограниченно)",
           "confidence": "medium"
+        },
+        {
+          "name": "Импорт топлива (коридоры)",
+          "role": "критический",
+          "confidence": "high",
+          "asOf": "2024–2025"
+        },
+        {
+          "name": "Гидростанции",
+          "role": "база генерации",
+          "confidence": "medium",
+          "asOf": "2024–2025"
         }
       ],
       "keyProjects": [
@@ -2385,6 +2680,18 @@
           "name": "Расширение доступа к электро",
           "status": "донорские/малые",
           "note": "нет крупного FID"
+        },
+        {
+          "name": "Гидро + дизель Банги",
+          "status": "хронический дефицит",
+          "asOf": "2024–2025",
+          "note": "логистика топлива"
+        },
+        {
+          "name": "Режим ограничений СБ ООН (ВТС)",
+          "status": "ограничивает легальный рынок",
+          "asOf": "2024–2025",
+          "sourceUrl": "https://www.un.org/securitycouncil/sanctions/"
         }
       ],
       "decisionMakers": [
@@ -2437,6 +2744,30 @@
           "asOf": "2024",
           "note": "SIPRI via WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
+        },
+        {
+          "label": "Топливо в товарном импорте",
+          "value": "26,5%",
+          "asOf": "2024",
+          "year": "2024",
+          "note": "World Bank WDI",
+          "sourceUrl": "https://data.worldbank.org/indicator/TM.VAL.FUEL.ZS.UN"
+        },
+        {
+          "label": "ВИЭ в конечном энергопотреблении",
+          "value": "90,9%",
+          "asOf": "2022",
+          "year": "2022",
+          "note": "World Bank WDI",
+          "sourceUrl": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS"
+        },
+        {
+          "label": "Военные расходы (SIPRI/WDI)",
+          "value": "≈$71 млн",
+          "asOf": "2024",
+          "year": "2024",
+          "note": "World Bank WDI",
+          "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
       "confidence": "medium",
@@ -2471,6 +2802,34 @@
       {
         "label": "Fuel import 26%",
         "value": "Топливо ~26,5% товарного импорта при нулевой нефти (2024 WDI)",
+        "asOf": "2024",
+        "year": "2024",
+        "sourceUrl": "https://data.worldbank.org/indicator/TM.VAL.FUEL.ZS.UN"
+      },
+      {
+        "label": "0 kb/d нефти",
+        "value": "EIA: нет промышленной добычи — факт, не пробел",
+        "asOf": "2024",
+        "year": "2024",
+        "sourceUrl": "https://www.eia.gov/"
+      },
+      {
+        "label": "Доступ 18,2%",
+        "value": "Один из худших в Африке",
+        "asOf": "2024",
+        "year": "2024",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
+      },
+      {
+        "label": "Гидро ~96% генерации",
+        "value": "При этом домохозяйства без сети",
+        "asOf": "2024",
+        "year": "2024",
+        "note": "IRENA/открытые"
+      },
+      {
+        "label": "Fuel import ~26%",
+        "value": "Банги на импортном топливе",
         "asOf": "2024",
         "year": "2024",
         "sourceUrl": "https://data.worldbank.org/indicator/TM.VAL.FUEL.ZS.UN"
@@ -2615,7 +2974,8 @@
       "World Bank WDI",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -2698,7 +3058,7 @@
       "exportShare": "Какао доминирует в экспорте; нефть не главный якорь. Топливо — заметная статья импорта (WDI).",
       "minerals": "Марганец/др. — вторично vs какао.",
       "electricity": "Относительно сильная система WAPP; доступ — см. WDI. Газ+гидро+ВИЭ.",
-      "infrastructure": "ТЭС на газе; порты Abidjan/San Pedro; межсистемные связи WAPP.",
+      "infrastructure": "ТЭС на газе; порты Abidjan/San Pedro; межсистемные связи WAPP. Bottleneck: какао-валюта vs умеренная нефть; ставка на газовую генерацию/WAPP.",
       "buyers": [
         {
           "name": "Соседи WAPP",
@@ -2986,7 +3346,8 @@
       "SIPRI via WDI",
       "открытые обзоры SNH/COTCO",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -3069,7 +3430,7 @@
       "exportShare": "Нефть + с.-х. (какао и др.) + транзит. Топливный импорт присутствует (см. WDI).",
       "minerals": "Бокситы/др. — потенциал; не главный текущий экспорт vs нефть/какао.",
       "electricity": "Гидробаза; доступ — см. WDI-факт. Дефициты в пике нагрузки — качественно.",
-      "infrastructure": "COTCO pipeline → Kribi; порты Douala/Kribi; гидростанции.",
+      "infrastructure": "COTCO pipeline → Kribi; порты Douala/Kribi; гидростанции. Bottleneck: транзит чадской нефти через Kribi критичен для соседа и для фиска транзита.",
       "buyers": [
         {
           "name": "Глобальные покупатели нефти",
@@ -3329,7 +3690,9 @@
       "открытые справочники",
       "SIPRI Arms Transfers / Milex",
       "SIPRI via WDI",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "World Bank WDI",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -3503,6 +3866,14 @@
           "asOf": "2021",
           "note": "World Bank",
           "sourceUrl": "https://data.worldbank.org/indicator/NY.GDP.PETR.RT.ZS"
+        },
+        {
+          "label": "Военные расходы (SIPRI/WDI)",
+          "value": "≈$182 млн",
+          "asOf": "2024",
+          "year": "2024",
+          "note": "World Bank WDI",
+          "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
       "confidence": "medium",
@@ -3543,7 +3914,7 @@
     "isoNumeric": "174",
     "nameRu": "Коморы",
     "nameEn": "Comoros",
-    "dataLevel": "minimal",
+    "dataLevel": "partial",
     "summary": "Малые острова без углеводородов. Дизельная генерация + зачатки ВИЭ; критическая зависимость от импорта топлива.",
     "defenseBudget": [
       {
@@ -3592,6 +3963,12 @@
         "label": "Профиль",
         "value": "Малые острова без углеводородов. Дизельная генерация + зачатки ВИЭ; критическая зависимость от импорта топлива.",
         "asOf": "2024–2026"
+      },
+      {
+        "label": "Энергопрофиль",
+        "value": "91,7%",
+        "asOf": "2024",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
       }
     ],
     "trade": [
@@ -3623,7 +4000,8 @@
       "открытые обзоры",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -3694,26 +4072,41 @@
       "exportShare": "См. minerals и WDI-факты по топливному импорту.",
       "minerals": "Не драйвер (ваниль/гвоздика — с.-х. экспорт).",
       "electricity": "Низкий/средний доступ; дизель доминирует.",
-      "infrastructure": "Островные дизель-станции.",
+      "infrastructure": "Нет единого грида; каждый остров — свой ТЭС/склад топлива. Logistics bottleneck: морской импорт нефтепродуктов.",
       "buyers": [
         {
-          "name": "Внутренний рынок / соседи",
-          "role": "энергия и сырьё",
-          "confidence": "low"
+          "name": "Бытовые/госсектор трёх островов",
+          "role": "электроэнергия",
+          "confidence": "high",
+          "asOf": "2024–2025"
         }
       ],
       "suppliers": [
         {
-          "name": "Импорт топлива / локальные utility",
-          "role": "снабжение",
-          "confidence": "medium"
+          "name": "Импортёры нефтепродуктов",
+          "role": "дизель для ТЭС",
+          "confidence": "high",
+          "asOf": "2024–2025"
+        },
+        {
+          "name": "Операторы островных сетей",
+          "role": "генерация",
+          "confidence": "medium",
+          "asOf": "2024–2025"
         }
       ],
       "keyProjects": [
         {
-          "name": "Электрификация / ВИЭ / mining power",
-          "status": "приоритет развития",
-          "note": "без углеводородного мегапроекта"
+          "name": "Островные солнечные/гибридные мини-сети",
+          "status": "расширение",
+          "asOf": "2024–2025",
+          "note": "снижение дизельной зависимости"
+        },
+        {
+          "name": "Межостровная логистика топлива",
+          "status": "хронический риск",
+          "asOf": "2024–2025",
+          "note": "штормы = перебои"
         }
       ],
       "decisionMakers": [
@@ -3753,6 +4146,14 @@
           "asOf": "2022",
           "note": "World Bank (доля часто включает биомассу)",
           "sourceUrl": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS"
+        },
+        {
+          "label": "Топливо в импорте",
+          "value": "10,2%",
+          "asOf": "2023",
+          "year": "2023",
+          "note": "WDI",
+          "sourceUrl": "https://data.worldbank.org/indicator/TM.VAL.FUEL.ZS.UN"
         }
       ],
       "confidence": "low",
@@ -3768,6 +4169,35 @@
         "label": "Малоизвестный акцент",
         "value": "Три острова — три почти автономные дизельные энергосистемы",
         "asOf": "2024–2025"
+      },
+      {
+        "label": "Доступ к электроэнергии",
+        "value": "91,7%",
+        "asOf": "2024",
+        "year": "2024",
+        "note": "WDI — высоко для островов, но качество сети слабое",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
+      },
+      {
+        "label": "Топливо в импорте",
+        "value": "10,2%",
+        "asOf": "2023",
+        "year": "2023",
+        "note": "WDI",
+        "sourceUrl": "https://data.worldbank.org/indicator/TM.VAL.FUEL.ZS.UN"
+      },
+      {
+        "label": "Три энергоострова",
+        "value": "Нгазиджа / Ндзуани / Мвали — почти автономные дизельные системы",
+        "asOf": "2024–2025",
+        "year": "2024–2025"
+      },
+      {
+        "label": "Нефть/газ",
+        "value": "Нет добычи; 100% зависимость от импортного топлива для ТЭС",
+        "asOf": "2024",
+        "year": "2024",
+        "sourceUrl": "https://www.eia.gov/"
       }
     ],
     "caveats": [
@@ -3780,7 +4210,7 @@
     "isoNumeric": "132",
     "nameRu": "Кабо-Верде",
     "nameEn": "Cabo Verde",
-    "dataLevel": "minimal",
+    "dataLevel": "partial",
     "summary": "Островное государство без углеводородов. Полная зависимость от импорта топлива; активный сдвиг к ветру/солнцу.",
     "defenseBudget": [
       {
@@ -3830,6 +4260,12 @@
         "label": "Профиль",
         "value": "Островное государство без углеводородов. Полная зависимость от импорта топлива; активный сдвиг к ветру/солнцу.",
         "asOf": "2024–2026"
+      },
+      {
+        "label": "Энергопрофиль",
+        "value": "98,4%",
+        "asOf": "2024",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
       }
     ],
     "trade": [
@@ -3867,7 +4303,8 @@
       "открытые обзоры",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -3938,26 +4375,41 @@
       "exportShare": "См. minerals и WDI-факты по топливному импорту.",
       "minerals": "Не драйвер.",
       "electricity": "Высокий доступ; доля ВИЭ растёт (ветер/солнце) при сохранении ТЭС на импортном топливе.",
-      "infrastructure": "Островные ТЭС/ВИЭ; нет трубопроводов.",
+      "infrastructure": "Островные гриды; bottleneck — морской импорт топлива для backup при штиле/ночи.",
       "buyers": [
         {
-          "name": "Внутренний рынок / соседи",
-          "role": "энергия и сырьё",
-          "confidence": "low"
+          "name": "Туризм / острова",
+          "role": "электроспрос",
+          "confidence": "high",
+          "asOf": "2024–2025"
         }
       ],
       "suppliers": [
         {
-          "name": "Импорт топлива / локальные utility",
-          "role": "снабжение",
-          "confidence": "medium"
+          "name": "Electra / ВИЭ IPPs",
+          "role": "генерация",
+          "confidence": "high",
+          "asOf": "2024–2025"
+        },
+        {
+          "name": "Импорт топлива",
+          "role": "резервные ТЭС",
+          "confidence": "high",
+          "asOf": "2024–2025"
         }
       ],
       "keyProjects": [
         {
-          "name": "Электрификация / ВИЭ / mining power",
-          "status": "приоритет развития",
-          "note": "без углеводородного мегапроекта"
+          "name": "Ветропарки / solar + storage",
+          "status": "расширение",
+          "asOf": "2024–2025",
+          "note": "снижение дизеля"
+        },
+        {
+          "name": "Межостровные кабели/автономия",
+          "status": "по островам",
+          "asOf": "2024–2025",
+          "note": "логистика топлива"
         }
       ],
       "decisionMakers": [
@@ -4005,6 +4457,22 @@
           "asOf": "2024",
           "note": "текущие USD; не ВТС-глубина",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
+        },
+        {
+          "label": "Топливо в импорте",
+          "value": "14,4%",
+          "asOf": "2023–2024",
+          "year": "2023–2024",
+          "note": "WDI",
+          "sourceUrl": "https://data.worldbank.org/indicator/TM.VAL.FUEL.ZS.UN"
+        },
+        {
+          "label": "Milex",
+          "value": "≈$17 млн",
+          "asOf": "2024",
+          "year": "2024",
+          "note": "WDI",
+          "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
       "confidence": "medium",
@@ -4021,6 +4489,36 @@
         "value": "100% островной импорт топлива делает каждый шторм и каждый скачок цен на нефтепродукты фискальным событием",
         "asOf": "2024–2025",
         "sourceUrl": "https://data.worldbank.org/"
+      },
+      {
+        "label": "Доступ к электроэнергии",
+        "value": "98,4%",
+        "asOf": "2024",
+        "year": "2024",
+        "note": "WDI",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
+      },
+      {
+        "label": "Топливо в импорте",
+        "value": "14,4%",
+        "asOf": "2023–2024",
+        "year": "2023–2024",
+        "note": "WDI",
+        "sourceUrl": "https://data.worldbank.org/indicator/TM.VAL.FUEL.ZS.UN"
+      },
+      {
+        "label": "Ветер/солнце",
+        "value": "Один из лидеров Африки по доле ветра в генерации (качественно)",
+        "asOf": "2024–2025",
+        "year": "2024–2025"
+      },
+      {
+        "label": "Milex",
+        "value": "≈$17 млн",
+        "asOf": "2024",
+        "year": "2024",
+        "note": "WDI",
+        "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
     ],
     "caveats": [
@@ -4032,7 +4530,7 @@
     "isoNumeric": "262",
     "nameRu": "Джибути",
     "nameEn": "Djibouti",
-    "dataLevel": "minimal",
+    "dataLevel": "partial",
     "summary": "Порт-государство и военный хаб без своей нефти. Полная зависимость от импорта топлива; растёт интерес к геотермии и импорту эфиопской гидроэлектроэнергии.",
     "defenseBudget": [
       {
@@ -4082,6 +4580,12 @@
         "label": "Профиль",
         "value": "Порт-государство и военный хаб без своей нефти. Полная зависимость от импорта топлива; растёт интерес к геотермии и импо",
         "asOf": "2024–2026"
+      },
+      {
+        "label": "Энергопрофиль",
+        "value": "69,2%",
+        "asOf": "2024",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
       }
     ],
     "trade": [
@@ -4120,7 +4624,8 @@
       "открытые обзоры",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -4191,26 +4696,53 @@
       "exportShare": "См. minerals и WDI-факты по топливному импорту.",
       "minerals": "Не драйвер; услуги порта/логистика — якорь.",
       "electricity": "Импорт из Эфиопии + местные ТЭС; доступ относительно высок для города-государства.",
-      "infrastructure": "Порт / бункеровка; линия электропередачи Eth–Dji.",
+      "infrastructure": "Bottleneck: зависимость от эфиопского электроимпорта и морского топлива; внутренняя генерация ограничена.",
       "buyers": [
         {
-          "name": "Внутренний рынок / соседи",
-          "role": "энергия и сырьё",
-          "confidence": "low"
+          "name": "Порт / бункеровка",
+          "role": "нефтепродукты",
+          "confidence": "high",
+          "asOf": "2024–2025"
+        },
+        {
+          "name": "Военные базы / госсектор",
+          "role": "электро + топливо",
+          "confidence": "medium",
+          "asOf": "2024–2025"
         }
       ],
       "suppliers": [
         {
-          "name": "Импорт топлива / локальные utility",
-          "role": "снабжение",
-          "confidence": "medium"
+          "name": "Эфиопия (электроимпорт)",
+          "role": "гидролиния",
+          "confidence": "high",
+          "asOf": "2024–2025"
+        },
+        {
+          "name": "Импорт топлива морем",
+          "role": "ТЭС/бункеровка",
+          "confidence": "high",
+          "asOf": "2024–2025"
         }
       ],
       "keyProjects": [
         {
-          "name": "Электрификация / ВИЭ / mining power",
-          "status": "приоритет развития",
-          "note": "без углеводородного мегапроекта"
+          "name": "Ethiopia–Djibouti power interconnection",
+          "status": "действует",
+          "asOf": "2024–2025",
+          "note": "зависимость от эфиопской гидро"
+        },
+        {
+          "name": "Порт Doraleh / бункеровка",
+          "status": "действует",
+          "asOf": "2024–2025",
+          "note": "логистический якорь"
+        },
+        {
+          "name": "Геотермальные перспективы",
+          "status": "ранняя стадия",
+          "asOf": "2024–2025",
+          "note": "с оговоркой по FID"
         }
       ],
       "decisionMakers": [
@@ -4250,6 +4782,14 @@
           "asOf": "2022",
           "note": "World Bank (доля часто включает биомассу)",
           "sourceUrl": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS"
+        },
+        {
+          "label": "Топливо в импорте",
+          "value": "7,9%",
+          "asOf": "2023",
+          "year": "2023",
+          "note": "WDI — бункеровка/порт искажает картину",
+          "sourceUrl": "https://data.worldbank.org/indicator/TM.VAL.FUEL.ZS.UN"
         }
       ],
       "confidence": "medium",
@@ -4265,11 +4805,43 @@
         "label": "Малоизвестный акцент",
         "value": "Чужая гидроэнергия Эфиопии и чужое топливо кормят один из самых милитаризованных портов Африки",
         "asOf": "2024–2025"
+      },
+      {
+        "label": "Доступ к электроэнергии",
+        "value": "69,2%",
+        "asOf": "2024",
+        "year": "2024",
+        "note": "WDI",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
+      },
+      {
+        "label": "Импорт из Эфиопии",
+        "value": "Линия Eth–Dji — критический внешний источник электроэнергии",
+        "asOf": "2024–2025",
+        "year": "2024–2025"
+      },
+      {
+        "label": "Базы ≠ баррели",
+        "value": "США/Франция/Китай и др. базы создают спрос на топливо/охрану, не добычу",
+        "asOf": "2024–2025",
+        "year": "2024–2025"
+      },
+      {
+        "label": "Топливо в импорте",
+        "value": "7,9%",
+        "asOf": "2023",
+        "year": "2023",
+        "note": "WDI — бункеровка/порт искажает картину",
+        "sourceUrl": "https://data.worldbank.org/indicator/TM.VAL.FUEL.ZS.UN"
       }
     ],
     "caveats": [
       "Этап 1: акцент на энергии; ВТС-глубина не собиралась",
       "Milex в WDI отсутствует — рынок специфический (базы)"
+    ],
+    "redFlags": [
+      "Геополитика баз влияет на энергобезопасность",
+      "Нет milex в WDI"
     ]
   },
   {
@@ -4412,7 +4984,9 @@
       "SIPRI Fact Sheets 2022–2025",
       "SIPRI Arms Transfers / Milex",
       "SIPRI via WDI",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "World Bank WDI",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -4490,7 +5064,7 @@
       "exportShare": "Газ+нефть доминируют в экспорте. 2024: ~48,7 bcm газа всего; Transmed ~21,1 bcm в Италию; Medgaz рекорд ~9,4 bcm в Испанию; СПГ ~14–16 bcm экв. (оценки MEES/аналитика расходятся).",
       "minerals": "Фосфаты/другое вторичны vs углеводороды.",
       "electricity": "Газовая генерация; летний пик кондиционеров снижает экспорт.",
-      "infrastructure": "Transmed (через Тунис), Medgaz (прямо в Испанию), LNG Arzew/Skikda; MEG через Марокко — 0 с 2021.",
+      "infrastructure": "Transmed (через Тунис), Medgaz (прямо в Испанию), LNG Arzew/Skikda; MEG через Марокко — 0 с 2021. Bottleneck: экспорт газа завязан на Transmed/Medgaz и европейский спрос.",
       "buyers": [
         {
           "name": "Италия",
@@ -4508,6 +5082,18 @@
           "name": "Турция / Франция / др.",
           "role": "СПГ",
           "confidence": "high"
+        },
+        {
+          "name": "Италия (Transmed)",
+          "role": "газ",
+          "confidence": "high",
+          "asOf": "2024–2025"
+        },
+        {
+          "name": "Испания (Medgaz)",
+          "role": "газ",
+          "confidence": "high",
+          "asOf": "2024–2025"
         }
       ],
       "suppliers": [
@@ -4630,6 +5216,14 @@
           "asOf": "2021",
           "note": "World Bank",
           "sourceUrl": "https://data.worldbank.org/indicator/NY.GDP.PETR.RT.ZS"
+        },
+        {
+          "label": "Военные расходы (SIPRI/WDI)",
+          "value": "≈$21,8 млрд",
+          "asOf": "2024",
+          "year": "2024",
+          "note": "World Bank WDI",
+          "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
       "confidence": "high",
@@ -4856,7 +5450,9 @@
       "SIPRI via WDI",
       "открытые справочники",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "World Bank WDI",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -4934,7 +5530,7 @@
       "exportShare": "В 2022+ был нетто-экспортёр СПГ; 2024–2025 — нетто-импортёр. Газ критичен для электроэнергетики (~80% генерации на газе, IEA).",
       "minerals": "Не драйвер экспорта vs газ/туризм/Суэц.",
       "electricity": "Газовая генерация доминирует; летние outages 2024 — политический приоритет избежать повтора. ВИЭ растут, но газ остаётся базой.",
-      "infrastructure": "СПГ Idku (~7,2 mtpa) и Damietta (~5 mtpa); до 5 FSRU к концу 2025 (отраслевая пресса); EMG pipeline из Израиля; Суэц.",
+      "infrastructure": "СПГ Idku (~7,2 mtpa) и Damietta (~5 mtpa); до 5 FSRU к концу 2025 (отраслевая пресса); EMG pipeline из Израиля; Суэц. Bottleneck: падение Zohr → импорт СПГ/FSRU и нагрузка на валюту.",
       "buyers": [
         {
           "name": "Европа (исторически)",
@@ -4946,6 +5542,12 @@
           "name": "Внутренний рынок электроэнергии",
           "role": "главный «покупатель» газа",
           "confidence": "high"
+        },
+        {
+          "name": "Внутренние ТЭС (~80% на газе)",
+          "role": "газ для электро",
+          "confidence": "high",
+          "asOf": "2024–2025"
         }
       ],
       "suppliers": [
@@ -5076,6 +5678,14 @@
           "asOf": "2021",
           "note": "World Bank",
           "sourceUrl": "https://data.worldbank.org/indicator/NY.GDP.PETR.RT.ZS"
+        },
+        {
+          "label": "Военные расходы (SIPRI/WDI)",
+          "value": "≈$2,4 млрд",
+          "asOf": "2024",
+          "year": "2024",
+          "note": "World Bank WDI",
+          "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
       "confidence": "high",
@@ -5142,7 +5752,8 @@
     ],
     "redFlags": [
       "Политические условия США/ЕС на поставки",
-      "Валютные/долговые ограничения на новые пакеты"
+      "Валютные/долговые ограничения на новые пакеты",
+      "Валютные ограничения на энергоимпорт"
     ],
     "caveats": [
       "Точные TIV — SIPRI ATDB; здесь — структура поставщиков"
@@ -5153,7 +5764,7 @@
     "isoNumeric": "232",
     "nameRu": "Эритрея",
     "nameEn": "Eritrea",
-    "dataLevel": "minimal",
+    "dataLevel": "partial",
     "summary": "Ограниченные открытые данные. Mining (цинк/медь/золото) важнее нефти; электроэнергия и доступ слабые. Цифры — только где есть WDI.",
     "defenseBudget": [
       {
@@ -5202,6 +5813,12 @@
         "label": "Профиль",
         "value": "Ограниченные открытые данные. Mining (цинк/медь/золото) важнее нефти; электроэнергия и доступ слабые. Цифры — только где",
         "asOf": "2024–2026"
+      },
+      {
+        "label": "Энергопрофиль",
+        "value": "55,3%",
+        "asOf": "2024",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
       }
     ],
     "trade": [
@@ -5234,7 +5851,8 @@
       "открытые обзоры",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -5305,26 +5923,47 @@
       "exportShare": "См. minerals и WDI-факты по топливному импорту.",
       "minerals": "Mining — ключевой валютный сектор (с оговоркой по данным).",
       "electricity": "Низкий доступ (см. WDI, если есть).",
-      "infrastructure": "Ограниченная сеть; порты Massawa/Assab.",
+      "infrastructure": "Порты Massawa/Assab — bottleneck импорта топлива; нацсеть ограничена; mining-сайты часто на автономной генерации.",
       "buyers": [
         {
-          "name": "Внутренний рынок / соседи",
-          "role": "энергия и сырьё",
-          "confidence": "low"
+          "name": "Китай / др. (mining)",
+          "role": "покупатели руд/концентратов",
+          "confidence": "low",
+          "asOf": "2024–2025"
+        },
+        {
+          "name": "Внутренний рынок",
+          "role": "электроэнергия",
+          "confidence": "medium",
+          "asOf": "2024–2025"
         }
       ],
       "suppliers": [
         {
-          "name": "Импорт топлива / локальные utility",
-          "role": "снабжение",
-          "confidence": "medium"
+          "name": "Импорт топлива",
+          "role": "дизель/мазут для ТЭС",
+          "confidence": "medium",
+          "asOf": "2024–2025"
+        },
+        {
+          "name": "Mining operators",
+          "role": "энергоспрос анклавов",
+          "confidence": "medium",
+          "asOf": "2024–2025"
         }
       ],
       "keyProjects": [
         {
-          "name": "Электрификация / ВИЭ / mining power",
-          "status": "приоритет развития",
-          "note": "без углеводородного мегапроекта"
+          "name": "Порты Massawa / Assab — энергологистика",
+          "status": "действует",
+          "asOf": "2024–2025",
+          "note": "узкое место импорта топлива"
+        },
+        {
+          "name": "Электрификация вне Асмэры",
+          "status": "медленно",
+          "asOf": "2024–2025",
+          "note": "низкая прозрачность прогресса"
         }
       ],
       "decisionMakers": [
@@ -5356,6 +5995,21 @@
           "asOf": "2021",
           "note": "World Bank (доля часто включает биомассу)",
           "sourceUrl": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS"
+        },
+        {
+          "label": "ВИЭ в потреблении",
+          "value": "80,7% (часто биомасса)",
+          "asOf": "2021",
+          "year": "2021",
+          "note": "WDI",
+          "sourceUrl": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS"
+        },
+        {
+          "label": "Закрытость статистики",
+          "value": "После снятия санкций СБ ООН (2018) открытый ВТС/energy срез всё ещё скуден",
+          "asOf": "2018–2025",
+          "year": "2018–2025",
+          "sourceUrl": "https://www.un.org/securitycouncil/sanctions/"
         }
       ],
       "confidence": "low",
@@ -5371,6 +6025,35 @@
         "label": "Малоизвестный акцент",
         "value": "Энергетика Эритреи в открытых источниках почти пуста — честный minimal, не «нет страны»",
         "asOf": "2024–2025"
+      },
+      {
+        "label": "Доступ к электроэнергии",
+        "value": "55,3%",
+        "asOf": "2024",
+        "year": "2024",
+        "note": "WDI",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
+      },
+      {
+        "label": "ВИЭ в потреблении",
+        "value": "80,7% (часто биомасса)",
+        "asOf": "2021",
+        "year": "2021",
+        "note": "WDI",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS"
+      },
+      {
+        "label": "Mining vs сеть",
+        "value": "Валюта — mining; электрификация населения отстаёт от ресурсного потенциала",
+        "asOf": "2024–2025",
+        "year": "2024–2025"
+      },
+      {
+        "label": "Закрытость статистики",
+        "value": "После снятия санкций СБ ООН (2018) открытый ВТС/energy срез всё ещё скуден",
+        "asOf": "2018–2025",
+        "year": "2018–2025",
+        "sourceUrl": "https://www.un.org/securitycouncil/sanctions/"
       }
     ],
     "caveats": [
@@ -5378,7 +6061,9 @@
       "Почти нет открытых SIPRI ATDB деталей последних лет"
     ],
     "redFlags": [
-      "Крайне низкая прозрачность"
+      "Крайне низкая прозрачность",
+      "Крайне низкая прозрачность закупок ВВТ и энергии",
+      "Исторические санкции сняты, закрытость сохраняется"
     ]
   },
   {
@@ -5437,6 +6122,12 @@
         "value": "Спорная территория; открытых сопоставимых WDI/EIA рядов почти нет. Фосфаты (Бу-Краа) — известный ресурсный сюжет; углево",
         "asOf": "2024–2026",
         "sourceUrl": "https://www.eia.gov/"
+      },
+      {
+        "label": "Энергопрофиль",
+        "value": "Ключевой известный ресурсный актив территории",
+        "asOf": "2024",
+        "sourceUrl": "https://www.usgs.gov/centers/national-minerals-information-center"
       }
     ],
     "trade": [
@@ -5468,7 +6159,8 @@
       "открытые обзоры",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -5536,26 +6228,30 @@
       "exportShare": "См. minerals и WDI-факты по топливному импорту.",
       "minerals": "Фосфаты — ключевой известный ресурс.",
       "electricity": "Нет сопоставимого WDI-ряда в наборе; качественно — ограничено.",
-      "infrastructure": "Фосфатный конвейер/порт; данные с оговоркой статуса территории.",
+      "infrastructure": "Фосфатный конвейер/порт — главный logistics bottleneck; углеводородной экспортной инфры нет. Статус территории ограничивает сопоставимую статистику.",
       "buyers": [
         {
-          "name": "Внутренний рынок / соседи",
-          "role": "энергия и сырьё",
-          "confidence": "low"
+          "name": "Покупатели фосфатов (глобальный рынок)",
+          "role": "mining export",
+          "confidence": "low",
+          "asOf": "2024–2025",
+          "note": "объёмы/маршруты оспариваются политически"
         }
       ],
       "suppliers": [
         {
-          "name": "Импорт топлива / локальные utility",
-          "role": "снабжение",
-          "confidence": "medium"
+          "name": "Импорт топлива / локальная генерация",
+          "role": "энергоснабжение анклавов",
+          "confidence": "low",
+          "asOf": "2024–2025"
         }
       ],
       "keyProjects": [
         {
-          "name": "Электрификация / ВИЭ / mining power",
-          "status": "приоритет развития",
-          "note": "без углеводородного мегапроекта"
+          "name": "Фосфатная логистика Бу-Краа → побережье",
+          "status": "действует с оговоркой статуса",
+          "asOf": "2024–2025",
+          "note": "конвейер/порт — известный bottleneck"
         }
       ],
       "decisionMakers": [
@@ -5579,18 +6275,48 @@
         "EIA (где применимо)",
         "открытые обзоры",
         "SIPRI via WDI"
-      ]
+      ],
+      "note": "Спорная территория: нет полных WDI/EIA/SIPRI рядов в открытых сопоставимых срезах."
     },
     "interestingFacts": [
       {
         "label": "Малоизвестный акцент",
         "value": "Фосфаты Бу-Краа известнее любой нефтяной статистики по территории",
         "asOf": "2024–2025"
+      },
+      {
+        "label": "Фосфаты Бу-Краа",
+        "value": "Ключевой известный ресурсный актив территории",
+        "asOf": "2024",
+        "year": "2024",
+        "note": "открытые обзоры USGS/UN",
+        "sourceUrl": "https://www.usgs.gov/centers/national-minerals-information-center"
+      },
+      {
+        "label": "Потолок данных",
+        "value": "Нет EG.ELC.ACCS / milex WDI для ISO ESH — честный qualitative ceiling",
+        "asOf": "2024–2026",
+        "year": "2024–2026",
+        "note": "WDI lookup empty",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
+      },
+      {
+        "label": "Энергетика",
+        "value": "Нет подтверждённой промышленной добычи нефти/газа в сопоставимых рядах",
+        "asOf": "2024",
+        "year": "2024",
+        "note": "EIA gap",
+        "sourceUrl": "https://www.eia.gov/"
       }
     ],
     "caveats": [
       "Этап 1: акцент на энергии; ВТС-глубина не собиралась",
-      "Карточка qualitative; milex WDI отсутствует"
+      "Карточка qualitative; milex WDI отсутствует",
+      "Этап 4: open data объективно кончились для сопоставимых цифр"
+    ],
+    "redFlags": [
+      "Спорный суверенитет → санкционные/репутационные риски для контрагентов",
+      "Нет нормального milex/energy WDI ряда"
     ]
   },
   {
@@ -5722,7 +6448,9 @@
       "SIPRI Fact Sheet 2022",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "World Bank WDI",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -5800,7 +6528,7 @@
       "exportShare": "кофе/золото/электро (растущее); не нефть",
       "minerals": "золото и др.",
       "electricity": "GERD + каскад; цель — экспорт в регион. Надёжность сети — узкое место",
-      "infrastructure": "ЛЭП экспортные; нет СПГ; топливные импортные коридоры (Джибути и др.)",
+      "infrastructure": "ЛЭП экспортные; нет СПГ; топливные импортные коридоры (Джибути и др.) Bottleneck: GERD/гидро vs внутренний доступ; импорт топлива landlocked.",
       "buyers": [
         {
           "name": "Кения / Джибути / др.",
@@ -5890,6 +6618,14 @@
           "asOf": "2021",
           "note": "World Bank (доля часто включает биомассу)",
           "sourceUrl": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS"
+        },
+        {
+          "label": "Военные расходы (SIPRI/WDI)",
+          "value": "≈$700 млн",
+          "asOf": "2024",
+          "year": "2024",
+          "note": "World Bank WDI",
+          "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
       "confidence": "medium",
@@ -6014,6 +6750,12 @@
         "label": "Профиль",
         "value": "Зрелый нефтеэкспортёр Центральной Африки (~4-й по добыче в SSA). Нефть даёт порядка 60% экспорта и ~40% бюджетных доходо",
         "asOf": "2024–2026"
+      },
+      {
+        "label": "Энергопрофиль",
+        "value": "4-й производитель SSA (открытые оценки)",
+        "asOf": "2024",
+        "sourceUrl": "https://www.opec.org/"
       }
     ],
     "trade": [
@@ -6061,7 +6803,9 @@
       "WDI",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "World Bank WDI",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -6144,7 +6888,7 @@
       "exportShare": "Нефть ~60% экспорта / ~40% доходов бюджета (World Bank Gabon notes). Топливный импорт относительно низкий (~7% в 2023 WDI).",
       "minerals": "Марганец — заметный не-нефтяной экспорт; урановые темы вторичны vs NAM.",
       "electricity": "Доступ ~95% (2024 WDI) — один из лучших в ЦАфрике. Генерация: гидро + тепловая.",
-      "infrastructure": "Терминалы/НПЗ Cap Lopez и др.; трубопроводная обвязка зрелых полей.",
+      "infrastructure": "Bottleneck: зрелые поля + зависимость бюджета от нефтяного экспорта через ограниченные терминалы.",
       "buyers": [
         {
           "name": "Китай / Азия / Европа",
@@ -6163,6 +6907,12 @@
           "name": "Gabon Oil Company",
           "role": "нац. участие",
           "confidence": "medium"
+        },
+        {
+          "name": "Perenco / Assala",
+          "role": "upstream",
+          "confidence": "high",
+          "asOf": "2024–2025"
         }
       ],
       "keyProjects": [
@@ -6170,6 +6920,18 @@
           "name": "Поддержание добычи на зрелых полях",
           "status": "ongoing",
           "note": "снижение естественное без бурения"
+        },
+        {
+          "name": "Поддержание зрелых полей",
+          "status": "ongoing",
+          "asOf": "2024–2025",
+          "note": "decline без бурения"
+        },
+        {
+          "name": "Экспортные терминалы",
+          "status": "действует",
+          "asOf": "2024–2025",
+          "note": "логистика"
         }
       ],
       "decisionMakers": [
@@ -6240,6 +7002,13 @@
           "asOf": "2024",
           "note": "текущие USD; не ВТС-глубина",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
+        },
+        {
+          "label": "Нефть ~224 kb/d",
+          "value": "4-й производитель SSA (открытые оценки)",
+          "asOf": "2024",
+          "year": "2024",
+          "sourceUrl": "https://www.opec.org/"
         }
       ],
       "confidence": "high",
@@ -6274,6 +7043,26 @@
         "value": "Нефть ~60% экспорта, но марганец — страховка на пост-нефтяной сценарий",
         "asOf": "2024",
         "sourceUrl": "https://www.worldbank.org/en/country/gabon"
+      },
+      {
+        "label": "Нефть ~224 kb/d",
+        "value": "4-й производитель SSA (открытые оценки)",
+        "asOf": "2024",
+        "year": "2024",
+        "sourceUrl": "https://www.opec.org/"
+      },
+      {
+        "label": "Доступ ~95%",
+        "value": "Редкий для ЦАфрики высокий доступ при нефтезависимости",
+        "asOf": "2024",
+        "year": "2024",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
+      },
+      {
+        "label": "Logistics",
+        "value": "Терминалы Cap Lopez — экспортный bottleneck/якорь",
+        "asOf": "2024–2025",
+        "year": "2024–2025"
       }
     ],
     "caveats": [
@@ -6411,7 +7200,8 @@
       "World Bank WDI",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -6494,7 +7284,7 @@
       "exportShare": "Нефть — значимая статья экспорта; какао/золото конкурируют. Топливо ~26% товарного импорта (2024 WDI).",
       "minerals": "Золото — крупный экспортёр; не «energy transition critical» как кобальт, но важно для валюты.",
       "electricity": "Доступ ~91,9% (2024 WDI). Генерация: газ + гидро + нефтепродукты; WAGP/импорт газа с Нигерии — контекст.",
-      "infrastructure": "FPSO на Jubilee/TEN; газопроводы к ТЭС; порты Tema/Takoradi.",
+      "infrastructure": "FPSO на Jubilee/TEN; газопроводы к ТЭС; порты Tema/Takoradi. Bottleneck: FPSO/газ для ТЭС при сохраняющемся импорте нефтепродуктов.",
       "buyers": [
         {
           "name": "Китай / Европа / др.",
@@ -6676,7 +7466,7 @@
     "isoNumeric": "324",
     "nameRu": "Гвинея",
     "nameEn": "Guinea",
-    "dataLevel": "minimal",
+    "dataLevel": "partial",
     "summary": "Горнодобывающая держава (бокситы, железо Simandou) без крупной нефти. Энергия для mining — главный спрос; гидропотенциал высок, доступ населения отстаёт.",
     "defenseBudget": [
       {
@@ -6726,6 +7516,12 @@
         "label": "Профиль",
         "value": "Горнодобывающая держава (бокситы, железо Simandou) без крупной нефти. Энергия для mining — главный спрос; гидропотенциал",
         "asOf": "2024–2026"
+      },
+      {
+        "label": "Энергопрофиль",
+        "value": "53,8%",
+        "asOf": "2024",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
       }
     ],
     "trade": [
@@ -6758,7 +7554,8 @@
       "открытые обзоры",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -6829,26 +7626,47 @@
       "exportShare": "См. minerals и WDI-факты по топливному импорту.",
       "minerals": "Бокситы — мировой класс; железо Simandou — трансформационный проект.",
       "electricity": "Гидропотенциал vs низкий доступ населения (WDI).",
-      "infrastructure": "Порты бокситов; будущая инфраструктура Simandou; слабая нацсеть.",
+      "infrastructure": "Bottleneck: гидросезонность + нехватка сети до mining belt; порты бокситов перегружены логистикой.",
       "buyers": [
         {
-          "name": "Внутренний рынок / соседи",
-          "role": "энергия и сырьё",
-          "confidence": "low"
+          "name": "Бокситовые/глинозёмные комплексы",
+          "role": "крупный спрос",
+          "confidence": "high",
+          "asOf": "2024–2025"
+        },
+        {
+          "name": "Simandou (будущий)",
+          "role": "энерго+ж/д",
+          "confidence": "medium",
+          "asOf": "2024–2025"
         }
       ],
       "suppliers": [
         {
-          "name": "Импорт топлива / локальные utility",
-          "role": "снабжение",
-          "confidence": "medium"
+          "name": "Гидро (Kaleta/Souapiti и др.)",
+          "role": "база",
+          "confidence": "high",
+          "asOf": "2024–2025"
+        },
+        {
+          "name": "Импорт топлива для mining",
+          "role": "дизель",
+          "confidence": "medium",
+          "asOf": "2024–2025"
         }
       ],
       "keyProjects": [
         {
-          "name": "Электрификация / ВИЭ / mining power",
-          "status": "приоритет развития",
-          "note": "без углеводородного мегапроекта"
+          "name": "Souapiti / Kaleta hydro",
+          "status": "действует",
+          "asOf": "2024–2025",
+          "note": "гидроякорь"
+        },
+        {
+          "name": "Simandou rail/port/power",
+          "status": "строительство",
+          "asOf": "2024–2025",
+          "note": "ключ к экспорту железа"
         }
       ],
       "decisionMakers": [
@@ -6903,6 +7721,34 @@
         "label": "Малоизвестный акцент",
         "value": "Simandou может изменить энергоспрос быстрее, чем жилищную электрификацию",
         "asOf": "2024–2025"
+      },
+      {
+        "label": "Доступ к электроэнергии",
+        "value": "53,8%",
+        "asOf": "2024",
+        "year": "2024",
+        "note": "WDI",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
+      },
+      {
+        "label": "Бокситы",
+        "value": "Мировой класс добычи; энергоспрос растёт быстрее сети",
+        "asOf": "2024–2025",
+        "year": "2024–2025",
+        "sourceUrl": "https://www.usgs.gov/centers/national-minerals-information-center"
+      },
+      {
+        "label": "Simandou",
+        "value": "Железорудный мегапроект — трансформационный энергоспрос",
+        "asOf": "2024–2026",
+        "year": "2024–2026"
+      },
+      {
+        "label": "Нефть",
+        "value": "Нет значимой добычи",
+        "asOf": "2024",
+        "year": "2024",
+        "sourceUrl": "https://www.eia.gov/"
       }
     ],
     "caveats": [
@@ -6918,7 +7764,7 @@
     "isoNumeric": "270",
     "nameRu": "Гамбия",
     "nameEn": "Gambia",
-    "dataLevel": "minimal",
+    "dataLevel": "partial",
     "summary": "Маленькая экономика без углеводородов. Дизель/импорт топлива; ВИЭ в зачатке.",
     "defenseBudget": [
       {
@@ -6968,6 +7814,12 @@
         "label": "Профиль",
         "value": "Маленькая экономика без углеводородов. Дизель/импорт топлива; ВИЭ в зачатке.",
         "asOf": "2024–2026"
+      },
+      {
+        "label": "Энергопрофиль",
+        "value": "69,0%",
+        "asOf": "2024",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
       }
     ],
     "trade": [
@@ -7006,7 +7858,8 @@
       "открытые обзоры",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -7077,26 +7930,41 @@
       "exportShare": "См. minerals и WDI-факты по топливному импорту.",
       "minerals": "Не драйвер.",
       "electricity": "Ограниченный доступ; дизель.",
-      "infrastructure": "Малые ТЭС; нет трубопроводов.",
+      "infrastructure": "Bottleneck: единственный порт/склады топлива; слабая сеть вне столицы.",
       "buyers": [
         {
-          "name": "Внутренний рынок / соседи",
-          "role": "энергия и сырьё",
-          "confidence": "low"
+          "name": "Банжул / госсектор",
+          "role": "спрос",
+          "confidence": "high",
+          "asOf": "2024–2025"
         }
       ],
       "suppliers": [
         {
-          "name": "Импорт топлива / локальные utility",
-          "role": "снабжение",
-          "confidence": "medium"
+          "name": "NAWEC",
+          "role": "utility/дизель",
+          "confidence": "high",
+          "asOf": "2024–2025"
+        },
+        {
+          "name": "Импорт топлива",
+          "role": "через порт",
+          "confidence": "high",
+          "asOf": "2024–2025"
         }
       ],
       "keyProjects": [
         {
-          "name": "Электрификация / ВИЭ / mining power",
-          "status": "приоритет развития",
-          "note": "без углеводородного мегапроекта"
+          "name": "NAWEC rehab / ВИЭ",
+          "status": "в процессе",
+          "asOf": "2024–2025",
+          "note": "доноры"
+        },
+        {
+          "name": "OMVG interconnection",
+          "status": "региональный трек",
+          "asOf": "2024–2025",
+          "note": "снижение дизеля"
         }
       ],
       "decisionMakers": [
@@ -7159,6 +8027,33 @@
         "label": "Малоизвестный акцент",
         "value": "Вся энергетика страны умещается в логистику импортного дизеля через Банжул",
         "asOf": "2024–2025"
+      },
+      {
+        "label": "Доступ к электроэнергии",
+        "value": "69,0%",
+        "asOf": "2024",
+        "year": "2024",
+        "note": "WDI",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
+      },
+      {
+        "label": "Дизель-Банжул",
+        "value": "Вся энергетика умещается в логистику импортного дизеля",
+        "asOf": "2024–2025",
+        "year": "2024–2025"
+      },
+      {
+        "label": "OMVG / региональные связи",
+        "value": "Потенциал импорта гидро из региона — качественно",
+        "asOf": "2024–2025",
+        "year": "2024–2025"
+      },
+      {
+        "label": "Нефть",
+        "value": "Нет добычи",
+        "asOf": "2024",
+        "year": "2024",
+        "sourceUrl": "https://www.eia.gov/"
       }
     ],
     "caveats": [
@@ -7170,7 +8065,7 @@
     "isoNumeric": "624",
     "nameRu": "Гвинея-Бисау",
     "nameEn": "Guinea-Bissau",
-    "dataLevel": "minimal",
+    "dataLevel": "partial",
     "summary": "Малая экономика без углеводородов. Кешью — экспорт; энергия — дизель и импорт.",
     "defenseBudget": [
       {
@@ -7220,6 +8115,12 @@
         "label": "Профиль",
         "value": "Малая экономика без углеводородов. Кешью — экспорт; энергия — дизель и импорт.",
         "asOf": "2024–2026"
+      },
+      {
+        "label": "Энергопрофиль",
+        "value": "43,7%",
+        "asOf": "2024",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
       }
     ],
     "trade": [
@@ -7251,7 +8152,8 @@
       "открытые обзоры",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -7322,26 +8224,41 @@
       "exportShare": "См. minerals и WDI-факты по топливному импорту.",
       "minerals": "Не драйвер.",
       "electricity": "Низкий доступ; дизель.",
-      "infrastructure": "Слабая сеть.",
+      "infrastructure": "Слабая сеть; импорт топлива через порт Бисау — bottleneck при политической нестабильности.",
       "buyers": [
         {
-          "name": "Внутренний рынок / соседи",
-          "role": "энергия и сырьё",
-          "confidence": "low"
+          "name": "Экспортёры кешью / городской спрос",
+          "role": "валюта vs электро",
+          "confidence": "medium",
+          "asOf": "2024–2025"
         }
       ],
       "suppliers": [
         {
-          "name": "Импорт топлива / локальные utility",
-          "role": "снабжение",
-          "confidence": "medium"
+          "name": "Импорт дизеля",
+          "role": "городская генерация",
+          "confidence": "high",
+          "asOf": "2024–2025"
+        },
+        {
+          "name": "EAGB / utility",
+          "role": "сеть",
+          "confidence": "medium",
+          "asOf": "2024–2025"
         }
       ],
       "keyProjects": [
         {
-          "name": "Электрификация / ВИЭ / mining power",
-          "status": "приоритет развития",
-          "note": "без углеводородного мегапроекта"
+          "name": "Электрификация Бисау и вторичных городов",
+          "status": "медленно",
+          "asOf": "2024–2025",
+          "note": "донорская поддержка с перебоями"
+        },
+        {
+          "name": "Стабилизация сектора безопасности",
+          "status": "волатильно",
+          "asOf": "2024–2025",
+          "note": "частые перевороты"
         }
       ],
       "decisionMakers": [
@@ -7381,6 +8298,22 @@
           "asOf": "2024",
           "note": "текущие USD; не ВТС-глубина",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
+        },
+        {
+          "label": "ВИЭ в потреблении",
+          "value": "87,4% (биомасса)",
+          "asOf": "2022",
+          "year": "2022",
+          "note": "WDI",
+          "sourceUrl": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS"
+        },
+        {
+          "label": "Milex",
+          "value": "≈$23 млн",
+          "asOf": "2024",
+          "year": "2024",
+          "note": "SIPRI via WDI",
+          "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
       "confidence": "low",
@@ -7396,13 +8329,44 @@
         "label": "Малоизвестный акцент",
         "value": "Кешью приносит валюту; киловатт-час — почти роскошь вне столицы",
         "asOf": "2024–2025"
+      },
+      {
+        "label": "Доступ к электроэнергии",
+        "value": "43,7%",
+        "asOf": "2024",
+        "year": "2024",
+        "note": "WDI",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
+      },
+      {
+        "label": "ВИЭ в потреблении",
+        "value": "87,4% (биомасса)",
+        "asOf": "2022",
+        "year": "2022",
+        "note": "WDI",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS"
+      },
+      {
+        "label": "Milex",
+        "value": "≈$23 млн",
+        "asOf": "2024",
+        "year": "2024",
+        "note": "SIPRI via WDI",
+        "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
+      },
+      {
+        "label": "Кешью vs киловатт",
+        "value": "Экспорт кешью даёт валюту; сеть вне Бисау слабая",
+        "asOf": "2024–2025",
+        "year": "2024–2025"
       }
     ],
     "caveats": [
       "Этап 1: акцент на энергии; ВТС-глубина не собиралась"
     ],
     "redFlags": [
-      "Частые перевороты"
+      "Частые перевороты",
+      "Частые перевороты бьют по энергопроектам и закупкам"
     ]
   },
   {
@@ -7460,6 +8424,12 @@
         "label": "Профиль",
         "value": "Нефтегазовый экспортёр Гвинейского залива: нефть + СПГ (Punta Europa / EG LNG). Малое население, высокая подушевая нефте",
         "asOf": "2024–2026"
+      },
+      {
+        "label": "Энергопрофиль",
+        "value": "Монетизация газа при малом внутреннем рынке",
+        "asOf": "2024",
+        "sourceUrl": null
       }
     ],
     "trade": [
@@ -7505,7 +8475,8 @@
       "World Bank WDI",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -7588,7 +8559,7 @@
       "exportShare": "Нефть+СПГ — почти весь товарный экспорт. Нефтяная рента высока в годы высоких цен (WDI).",
       "minerals": "Не драйвер.",
       "electricity": "Доступ высокий относительно ЦАфрики (см. WDI-факт); сеть остров/континент разделена.",
-      "infrastructure": "EG LNG Punta Europa; нефтяные терминалы; Bioko vs Río Muni логистика.",
+      "infrastructure": "Bottleneck: Bioko vs Río Muni логистика; СПГ/нефть — enclave без глубокой внутренней сети.",
       "buyers": [
         {
           "name": "США / Европа / Азия",
@@ -7607,6 +8578,12 @@
           "name": "IOC (ExxonMobil, Marathon legacy, и др.)",
           "role": "upstream / LNG",
           "confidence": "medium"
+        },
+        {
+          "name": "GEPetrol + IOCs",
+          "role": "upstream/LNG",
+          "confidence": "high",
+          "asOf": "2024–2025"
         }
       ],
       "keyProjects": [
@@ -7620,6 +8597,12 @@
           "name": "Brownfield / новые блоки",
           "status": "нужны для удержания добычи",
           "note": "спад без инвестиций"
+        },
+        {
+          "name": "EG LNG Punta Europa",
+          "status": "действует",
+          "asOf": "2024–2025",
+          "note": "газ"
         }
       ],
       "decisionMakers": [
@@ -7694,6 +8677,24 @@
         "label": "СПГ на Биоко",
         "value": "EG LNG Punta Europa монетизирует газ маленькой страны без большого внутреннего рынка",
         "asOf": "2024"
+      },
+      {
+        "label": "СПГ Punta Europa",
+        "value": "Монетизация газа при малом внутреннем рынке",
+        "asOf": "2024",
+        "year": "2024"
+      },
+      {
+        "label": "Спад без ГРР",
+        "value": "Зрелая добыча требует brownfield",
+        "asOf": "2024–2025",
+        "year": "2024–2025"
+      },
+      {
+        "label": "Enclave",
+        "value": "Высокий баррель на человека при малом населении",
+        "asOf": "2024",
+        "year": "2024"
       }
     ],
     "redFlags": [
@@ -7850,7 +8851,9 @@
       "docs/vts-dr-congo.md",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "World Bank WDI",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -7928,12 +8931,13 @@
       "exportShare": "чай/цветы/нефть-пока-нет; реэкспорт/услуги хаба",
       "minerals": "не драйвер vs агро/услуги",
       "electricity": "высокая доля ВИЭ в генерации vs соседей; геотермал — база",
-      "infrastructure": "порт Момбаса; ЛЭП; нет СПГ-экспорта",
+      "infrastructure": "порт Момбаса; ЛЭП; нет СПГ-экспорта Bottleneck: геотермал Olkaria силён, но нефть Lokichar ещё не в экспорте; топливный импорт через Момбасу.",
       "buyers": [
         {
-          "name": "Внутренний рынок",
+          "name": "Kenya Power / промышленность",
           "role": "электро",
-          "confidence": "high"
+          "confidence": "high",
+          "asOf": "2024–2025"
         }
       ],
       "suppliers": [
@@ -8023,6 +9027,14 @@
           "asOf": "2021",
           "note": "World Bank (доля часто включает биомассу)",
           "sourceUrl": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS"
+        },
+        {
+          "label": "Военные расходы (SIPRI/WDI)",
+          "value": "≈$1,3 млрд",
+          "asOf": "2024",
+          "year": "2024",
+          "note": "World Bank WDI",
+          "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
       "confidence": "medium",
@@ -8087,7 +9099,7 @@
     "isoNumeric": "430",
     "nameRu": "Либерия",
     "nameEn": "Liberia",
-    "dataLevel": "minimal",
+    "dataLevel": "partial",
     "summary": "Постконфликтная экономика без нефти в добыче. Дизель и импорт топлива; mining (железо/золото) создаёт точечный энергоспрос.",
     "defenseBudget": [
       {
@@ -8137,6 +9149,12 @@
         "label": "Профиль",
         "value": "Постконфликтная экономика без нефти в добыче. Дизель и импорт топлива; mining (железо/золото) создаёт точечный энергоспр",
         "asOf": "2024–2026"
+      },
+      {
+        "label": "Энергопрофиль",
+        "value": "34,9%",
+        "asOf": "2024",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
       }
     ],
     "trade": [
@@ -8174,7 +9192,8 @@
       "открытые обзоры",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -8245,26 +9264,47 @@
       "exportShare": "См. minerals и WDI-факты по топливному импорту.",
       "minerals": "Железо, золото, каучук — валюта; не oil.",
       "electricity": "Низкий доступ (WDI); дизель в Монровии.",
-      "infrastructure": "Порты; слабая сеть.",
+      "infrastructure": "Bottleneck: разрушенная/слабая сеть; Монровия на дизеле; mining отдельно.",
       "buyers": [
         {
-          "name": "Внутренний рынок / соседи",
-          "role": "энергия и сырьё",
-          "confidence": "low"
+          "name": "Mining",
+          "role": "автономная генерация",
+          "confidence": "medium",
+          "asOf": "2024–2025"
+        },
+        {
+          "name": "Монровия",
+          "role": "LEC спрос",
+          "confidence": "high",
+          "asOf": "2024–2025"
         }
       ],
       "suppliers": [
         {
-          "name": "Импорт топлива / локальные utility",
-          "role": "снабжение",
-          "confidence": "medium"
+          "name": "LEC / дизель IPPs",
+          "role": "городская генерация",
+          "confidence": "high",
+          "asOf": "2024–2025"
+        },
+        {
+          "name": "Импорт топлива",
+          "role": "порт",
+          "confidence": "high",
+          "asOf": "2024–2025"
         }
       ],
       "keyProjects": [
         {
-          "name": "Электрификация / ВИЭ / mining power",
-          "status": "приоритет развития",
-          "note": "без углеводородного мегапроекта"
+          "name": "Восстановление LEC / Mount Coffee hydro",
+          "status": "частично",
+          "asOf": "2024–2025",
+          "note": "постконфликтное наследие"
+        },
+        {
+          "name": "Mining captive power",
+          "status": "действует точечно",
+          "asOf": "2024–2025",
+          "note": "off-grid"
         }
       ],
       "decisionMakers": [
@@ -8312,6 +9352,14 @@
           "asOf": "2024",
           "note": "текущие USD; не ВТС-глубина",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
+        },
+        {
+          "label": "Топливо в импорте",
+          "value": "31,8%",
+          "asOf": "2023–2024",
+          "year": "2023–2024",
+          "note": "WDI",
+          "sourceUrl": "https://data.worldbank.org/indicator/TM.VAL.FUEL.ZS.UN"
         }
       ],
       "confidence": "low",
@@ -8327,6 +9375,35 @@
         "label": "Малоизвестный акцент",
         "value": "Столица на дизеле при том, что некогда бурили шельф — ГРР не стала индустрией",
         "asOf": "2024–2025"
+      },
+      {
+        "label": "Доступ к электроэнергии",
+        "value": "34,9%",
+        "asOf": "2024",
+        "year": "2024",
+        "note": "WDI",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
+      },
+      {
+        "label": "Топливо в импорте",
+        "value": "31,8%",
+        "asOf": "2023–2024",
+        "year": "2023–2024",
+        "note": "WDI",
+        "sourceUrl": "https://data.worldbank.org/indicator/TM.VAL.FUEL.ZS.UN"
+      },
+      {
+        "label": "Шельф без индустрии",
+        "value": "Исторические попытки ГРР не дали текущего потока",
+        "asOf": "2024",
+        "year": "2024",
+        "sourceUrl": "https://www.eia.gov/"
+      },
+      {
+        "label": "Mining power",
+        "value": "Железо/золото — точечный спрос при слабой нацсети",
+        "asOf": "2024–2025",
+        "year": "2024–2025"
       }
     ],
     "caveats": [
@@ -8464,7 +9541,8 @@
       "World Bank WDI",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -8547,7 +9625,7 @@
       "exportShare": "Нефть доминирует в экспорте и фиске. Топливо в товарном импорте относительно умеренно для нефтестраны (см. факты).",
       "minerals": "Не драйвер vs нефть.",
       "electricity": "Доступ к электроэнергии ~77% населения (2024, WDI) — ниже ожиданий для крупного экспортёра; сеть и генерация страдают от конфликта/недоинвестирования.",
-      "infrastructure": "Экспортные терминалы Средиземноморья (рас и др.); НПЗ и внутренний рынок топлива — узкое место; NOC — центральный оператор потоков.",
+      "infrastructure": "Экспортные терминалы Средиземноморья (рас и др.); НПЗ и внутренний рынок топлива — узкое место; NOC — центральный оператор потоков. Bottleneck: блокады терминалов = мгновенный обрыв экспорта; эмбарго СБ ООН на оружие.",
       "buyers": [
         {
           "name": "Италия / Южная Европа",
@@ -8724,7 +9802,9 @@
     "redFlags": [
       "Действующее эмбарго СБ ООН",
       "Риск diversion и реэкспорта",
-      "Нет единого контрагента"
+      "Нет единого контрагента",
+      "Эмбарго СБ ООН",
+      "Блокады терминалов"
     ],
     "caveats": [
       "Любые «поставки Ливии» требуют указания стороны конфликта",
@@ -8736,7 +9816,7 @@
     "isoNumeric": "426",
     "nameRu": "Лесото",
     "nameEn": "Lesotho",
-    "dataLevel": "minimal",
+    "dataLevel": "partial",
     "summary": "Анклав в ЮАР без углеводородов. Вода/гидро (LHDA) — стратегический экспорт в ЮАР; электроэнергия сильно связана с Eskom/SAPP.",
     "defenseBudget": [
       {
@@ -8785,6 +9865,12 @@
         "label": "Профиль",
         "value": "Анклав в ЮАР без углеводородов. Вода/гидро (LHDA) — стратегический экспорт в ЮАР; электроэнергия сильно связана с Eskom/",
         "asOf": "2024–2026"
+      },
+      {
+        "label": "Энергопрофиль",
+        "value": "60,6%",
+        "asOf": "2024",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
       }
     ],
     "trade": [
@@ -8822,7 +9908,8 @@
       "открытые обзоры",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -8893,26 +9980,47 @@
       "exportShare": "См. minerals и WDI-факты по топливному импорту.",
       "minerals": "Алмазы — ограниченно; вода важнее нефти.",
       "electricity": "Импорт + гидро; доступ умеренный.",
-      "infrastructure": "Lesotho Highlands Water Project — вода/энергия в ЮАР.",
+      "infrastructure": "Bottleneck: зависимость от ЮАР по сети/логистике топлива; LHDA — единственный крупный энергоактив.",
       "buyers": [
         {
-          "name": "Внутренний рынок / соседи",
-          "role": "энергия и сырьё",
-          "confidence": "low"
+          "name": "ЮАР (вода/энергия LHDA)",
+          "role": "стратегический покупатель",
+          "confidence": "high",
+          "asOf": "2024–2025"
+        },
+        {
+          "name": "Внутренний рынок",
+          "role": "электро",
+          "confidence": "medium",
+          "asOf": "2024–2025"
         }
       ],
       "suppliers": [
         {
-          "name": "Импорт топлива / локальные utility",
-          "role": "снабжение",
-          "confidence": "medium"
+          "name": "SAPP / Eskom-контекст",
+          "role": "импорт электроэнергии",
+          "confidence": "high",
+          "asOf": "2024–2025"
+        },
+        {
+          "name": "LHDA гидро",
+          "role": "собственная генерация",
+          "confidence": "high",
+          "asOf": "2024–2025"
         }
       ],
       "keyProjects": [
         {
-          "name": "Электрификация / ВИЭ / mining power",
-          "status": "приоритет развития",
-          "note": "без углеводородного мегапроекта"
+          "name": "Lesotho Highlands Water Project (фазы)",
+          "status": "действует / расширения",
+          "asOf": "2024–2025",
+          "note": "вода+энергия"
+        },
+        {
+          "name": "Снижение зависимости от импорта SAPP",
+          "status": "в повестке",
+          "asOf": "2024–2025",
+          "note": "ВИЭ/гидро"
         }
       ],
       "decisionMakers": [
@@ -8960,6 +10068,14 @@
           "asOf": "2024",
           "note": "текущие USD; не ВТС-глубина",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
+        },
+        {
+          "label": "Топливо в импорте",
+          "value": "15,3%",
+          "asOf": "2024",
+          "year": "2024",
+          "note": "WDI",
+          "sourceUrl": "https://data.worldbank.org/indicator/TM.VAL.FUEL.ZS.UN"
         }
       ],
       "confidence": "medium",
@@ -8975,6 +10091,34 @@
         "label": "Малоизвестный акцент",
         "value": "Экспортирует воду и гидроэффект в ЮАР сильнее, чем любые углеводороды",
         "asOf": "2024–2025"
+      },
+      {
+        "label": "Доступ к электроэнергии",
+        "value": "60,6%",
+        "asOf": "2024",
+        "year": "2024",
+        "note": "WDI",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
+      },
+      {
+        "label": "Топливо в импорте",
+        "value": "15,3%",
+        "asOf": "2024",
+        "year": "2024",
+        "note": "WDI",
+        "sourceUrl": "https://data.worldbank.org/indicator/TM.VAL.FUEL.ZS.UN"
+      },
+      {
+        "label": "LHDA / вода в ЮАР",
+        "value": "Lesotho Highlands — экспорт воды и гидроэффекта важнее нефти",
+        "asOf": "2024–2025",
+        "year": "2024–2025"
+      },
+      {
+        "label": "Зависимость от Eskom/SAPP",
+        "value": "Киловатт-час часто южноафриканский",
+        "asOf": "2024",
+        "year": "2024"
       }
     ],
     "caveats": [
@@ -9127,7 +10271,9 @@
       "SIPRI Fact Sheets 2022–2025",
       "SIPRI Arms Transfers / Milex",
       "SIPRI via WDI",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "World Bank WDI",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -9205,7 +10351,7 @@
       "exportShare": "фосфаты/удобрения; автомобили; не нефть",
       "minerals": "фосфаты — критический актив энергоперехода (удобрения/цепочки)",
       "electricity": "уголь/газ/ВИЭ микс; цель роста доли ВИЭ",
-      "infrastructure": "СПГ-импорт; порты; закрытый MEG; ЛЭП",
+      "infrastructure": "СПГ-импорт; порты; закрытый MEG; ЛЭП Bottleneck: нет своего газа/нефти мирового класса — импорт энергии + фосфатная логистика.",
       "buyers": [
         {
           "name": "Мировые рынки",
@@ -9245,6 +10391,12 @@
           "name": "Фосфатные цепочки OCP",
           "status": "экспорт",
           "note": "не нефть, но энергоёмко"
+        },
+        {
+          "name": "MEG / газовые интерконнекты",
+          "status": "в повестке",
+          "asOf": "2024–2025",
+          "note": "снижение энергоимпорта"
         }
       ],
       "decisionMakers": [
@@ -9300,6 +10452,14 @@
           "asOf": "2021",
           "note": "World Bank (доля часто включает биомассу)",
           "sourceUrl": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS"
+        },
+        {
+          "label": "Военные расходы (SIPRI/WDI)",
+          "value": "≈$5,5 млрд",
+          "asOf": "2024",
+          "year": "2024",
+          "note": "World Bank WDI",
+          "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
       "confidence": "high",
@@ -9367,7 +10527,7 @@
     "isoNumeric": "450",
     "nameRu": "Мадагаскар",
     "nameEn": "Madagascar",
-    "dataLevel": "minimal",
+    "dataLevel": "partial",
     "summary": "Остров с ничтожной нефтью и огромным биомассным потреблением. Никель/кобальт/ванил — экспорт; электрификация низкая.",
     "defenseBudget": [
       {
@@ -9417,6 +10577,12 @@
         "label": "Профиль",
         "value": "Остров с ничтожной нефтью и огромным биомассным потреблением. Никель/кобальт/ванил — экспорт; электрификация низкая.",
         "asOf": "2024–2026"
+      },
+      {
+        "label": "Энергопрофиль",
+        "value": "42,5%",
+        "asOf": "2024",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
       }
     ],
     "trade": [
@@ -9454,7 +10620,8 @@
       "открытые обзоры",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -9525,26 +10692,47 @@
       "exportShare": "См. minerals и WDI-факты по топливному импорту.",
       "minerals": "Никель/кобальт (Ambatovy и др.) — energy-transition minerals.",
       "electricity": "Низкий доступ; биомасса в быту; ТЭС на импортном топливе в городах.",
-      "infrastructure": "Горнорудные энергоузлы vs слабая нацсеть.",
+      "infrastructure": "Bottleneck: слабая нацсеть JIRAMA vs mining load; импорт топлива в порты.",
       "buyers": [
         {
-          "name": "Внутренний рынок / соседи",
-          "role": "энергия и сырьё",
-          "confidence": "low"
+          "name": "Ambatovy / mining",
+          "role": "крупный промышленный спрос",
+          "confidence": "high",
+          "asOf": "2024–2025"
+        },
+        {
+          "name": "Антананариву",
+          "role": "городская сеть",
+          "confidence": "medium",
+          "asOf": "2024–2025"
         }
       ],
       "suppliers": [
         {
-          "name": "Импорт топлива / локальные utility",
-          "role": "снабжение",
-          "confidence": "medium"
+          "name": "JIRAMA",
+          "role": "utility (кризисный)",
+          "confidence": "medium",
+          "asOf": "2024–2025"
+        },
+        {
+          "name": "Импорт топлива",
+          "role": "ТЭС",
+          "confidence": "high",
+          "asOf": "2024–2025"
         }
       ],
       "keyProjects": [
         {
-          "name": "Электрификация / ВИЭ / mining power",
-          "status": "приоритет развития",
-          "note": "без углеводородного мегапроекта"
+          "name": "Mining captive power",
+          "status": "действует",
+          "asOf": "2024–2025",
+          "note": "анклавы"
+        },
+        {
+          "name": "Реформа JIRAMA / ВИЭ",
+          "status": "медленно",
+          "asOf": "2024–2025",
+          "note": "доноры"
         }
       ],
       "decisionMakers": [
@@ -9615,6 +10803,35 @@
         "label": "Малоизвестный акцент",
         "value": "Кобальт/никель для энергоперехода мира при том, что сами домохозяйства сидят на дровах",
         "asOf": "2024–2025"
+      },
+      {
+        "label": "Доступ к электроэнергии",
+        "value": "42,5%",
+        "asOf": "2024",
+        "year": "2024",
+        "note": "WDI",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
+      },
+      {
+        "label": "Биомасса в быту",
+        "value": "Высокая доля традиционной биомассы при mining-экспорте",
+        "asOf": "2021–2022",
+        "year": "2021–2022",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS"
+      },
+      {
+        "label": "Никель/кобальт",
+        "value": "Ambatovy и др. — energy-transition minerals",
+        "asOf": "2024",
+        "year": "2024",
+        "sourceUrl": "https://www.usgs.gov/centers/national-minerals-information-center"
+      },
+      {
+        "label": "Нефть",
+        "value": "Нет значимой промышленной добычи",
+        "asOf": "2024",
+        "year": "2024",
+        "sourceUrl": "https://www.eia.gov/"
       }
     ],
     "caveats": [
@@ -9626,7 +10843,7 @@
     "isoNumeric": "466",
     "nameRu": "Мали",
     "nameEn": "Mali",
-    "dataLevel": "minimal",
+    "dataLevel": "partial",
     "summary": "Сахель без нефти. Золото — якорь экспорта; энергия — дизель/импорт и очаги ВИЭ. Security влияет на логистику топлива.",
     "defenseBudget": [
       {
@@ -9684,6 +10901,12 @@
         "label": "Профиль",
         "value": "Сахель без нефти. Золото — якорь экспорта; энергия — дизель/импорт и очаги ВИЭ. Security влияет на логистику топлива.",
         "asOf": "2024–2026"
+      },
+      {
+        "label": "Энергопрофиль",
+        "value": "49,5%",
+        "asOf": "2024",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
       }
     ],
     "trade": [
@@ -9716,7 +10939,8 @@
       "открытые обзоры",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -9790,26 +11014,41 @@
       "exportShare": "См. minerals и WDI-факты по топливному импорту.",
       "minerals": "Золото — ключевой экспорт.",
       "electricity": "Низкий доступ; дизель.",
-      "infrastructure": "Слабая сеть; импорт топлива по коридорам.",
+      "infrastructure": "Bottleneck: landlocked импорт топлива; сеть слабая вне Бамако.",
       "buyers": [
         {
-          "name": "Внутренний рынок / соседи",
-          "role": "энергия и сырьё",
-          "confidence": "low"
+          "name": "Золотые рудники",
+          "role": "энергоспрос",
+          "confidence": "high",
+          "asOf": "2024–2025"
         }
       ],
       "suppliers": [
         {
-          "name": "Импорт топлива / локальные utility",
-          "role": "снабжение",
-          "confidence": "medium"
+          "name": "EDM",
+          "role": "utility",
+          "confidence": "medium",
+          "asOf": "2024–2025"
+        },
+        {
+          "name": "Импорт топлива",
+          "role": "коридоры",
+          "confidence": "high",
+          "asOf": "2024–2025"
         }
       ],
       "keyProjects": [
         {
-          "name": "Электрификация / ВИЭ / mining power",
-          "status": "приоритет развития",
-          "note": "без углеводородного мегапроекта"
+          "name": "Гидро/солнечные проекты",
+          "status": "частично",
+          "asOf": "2024–2025",
+          "note": "доноры/Китай"
+        },
+        {
+          "name": "Топливные коридоры",
+          "status": "волатильны",
+          "asOf": "2024–2025",
+          "note": "security"
         }
       ],
       "decisionMakers": [
@@ -9872,6 +11111,34 @@
         "label": "Малоизвестный акцент",
         "value": "Золотой экспортёр, который любой бензовоз считает стратегическим активом",
         "asOf": "2024–2025"
+      },
+      {
+        "label": "Доступ к электроэнергии",
+        "value": "49,5%",
+        "asOf": "2024",
+        "year": "2024",
+        "note": "WDI",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
+      },
+      {
+        "label": "Золото",
+        "value": "Якорь экспорта",
+        "asOf": "2024",
+        "year": "2024",
+        "sourceUrl": "https://www.usgs.gov/centers/national-minerals-information-center"
+      },
+      {
+        "label": "Импорт топлива",
+        "value": "Логистика через соседей = стратегический риск",
+        "asOf": "2024–2025",
+        "year": "2024–2025"
+      },
+      {
+        "label": "ВТС-разворот",
+        "value": "РФ/БПЛА после ухода Франции — с оговоркой",
+        "asOf": "2021–2025",
+        "year": "2021–2025",
+        "sourceUrl": "https://www.sipri.org/databases/armstransfers"
       }
     ],
     "caveats": [
@@ -9880,7 +11147,9 @@
     ],
     "redFlags": [
       "Санкционные/репутационные риски",
-      "Активный конфликт"
+      "Активный конфликт",
+      "Активный конфликт / переход",
+      "Санкционные риски поставщиков"
     ]
   },
   {
@@ -10016,7 +11285,8 @@
       "World Bank WDI",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -10099,7 +11369,7 @@
       "exportShare": "Исторически уголь + алюминий/с.-х.; СПГ становится новой якорь-статьёй. Топливо ~21% товарного импорта (2024 WDI).",
       "minerals": "Уголь (экспорт через порты); графит/др. critical minerals — растущий интерес, цифры доли — с оговоркой.",
       "electricity": "Доступ ~36,9% (2024 WDI). Крупная гидрогенерация (Cahora Bassa) + экспорт в SAPP; внутренний доступ отстаёт.",
-      "infrastructure": "Coral Sul FLNG; будущий onshore СПГ Area 1; угольные терминалы; линии на ЮАР/Zimbabwe.",
+      "infrastructure": "Coral Sul FLNG; будущий onshore СПГ Area 1; угольные терминалы; линии на ЮАР/Zimbabwe. Bottleneck: Cabo Delgado security = условие СПГ Area 1; Coral Sul уже в море.",
       "buyers": [
         {
           "name": "Покупатели СПГ Coral Sul (Азия/Европа)",
@@ -10296,7 +11566,8 @@
     ],
     "redFlags": [
       "Безопасность СПГ = условие FID",
-      "Риск diversion в провинциях"
+      "Риск diversion в провинциях",
+      "Security Cabo Delgado ↔ FID СПГ"
     ],
     "caveats": [
       "«Поставщик Руанда» — прежде всего силы, не SIPRI TIV платформ"
@@ -10365,6 +11636,12 @@
         "value": "Газовый старт с Сенегалом (GTA LNG, BP, first LNG 2025) + железорудный экспорт. Исторически нет крупной нефти; электроэн",
         "asOf": "2024–2026",
         "sourceUrl": "https://www.bp.com/"
+      },
+      {
+        "label": "Энергопрофиль",
+        "value": "~2,4 Mt/y Phase 1; first LNG 2025 (проект)",
+        "asOf": "2025",
+        "sourceUrl": "https://www.bp.com/"
       }
     ],
     "trade": [
@@ -10410,7 +11687,8 @@
       "World Bank WDI",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -10493,7 +11771,7 @@
       "exportShare": "Железная руда доминирует; СПГ станет новой статьёй. Топливный импорт высок (WDI, где есть).",
       "minerals": "Железная руда (SNIM) — якорь экспорта; золото/медь — растут.",
       "electricity": "Доступ ограничен вне столицы (см. WDI). Дизель/импорт топлива для mining.",
-      "infrastructure": "FLNG GTA; рудные порты; слабая внутренняя сеть.",
+      "infrastructure": "Bottleneck: слабая внутренняя сеть vs mining; GTA — морской enclave; топливный импорт для рудников.",
       "buyers": [
         {
           "name": "Покупатели СПГ GTA",
@@ -10580,6 +11858,14 @@
           "asOf": "2024",
           "note": "текущие USD; не ВТС-глубина",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
+        },
+        {
+          "label": "GTA LNG",
+          "value": "~2,4 Mt/y Phase 1; first LNG 2025 (проект)",
+          "asOf": "2025",
+          "year": "2025",
+          "note": "BP",
+          "sourceUrl": "https://www.bp.com/"
         }
       ],
       "confidence": "high",
@@ -10611,6 +11897,20 @@
         "label": "Nouakchott vs mining",
         "value": "Столица и рудные анклавы живут в разных энергореальностях",
         "asOf": "2024"
+      },
+      {
+        "label": "GTA LNG",
+        "value": "~2,4 Mt/y Phase 1; first LNG 2025 (проект)",
+        "asOf": "2025",
+        "year": "2025",
+        "note": "BP",
+        "sourceUrl": "https://www.bp.com/"
+      },
+      {
+        "label": "Logistics",
+        "value": "Рудные порты + FLNG на границе с Сенегалом",
+        "asOf": "2025",
+        "year": "2025"
       }
     ]
   },
@@ -10619,7 +11919,7 @@
     "isoNumeric": "480",
     "nameRu": "Маврикий",
     "nameEn": "Mauritius",
-    "dataLevel": "minimal",
+    "dataLevel": "partial",
     "summary": "Высокодоходный остров без углеводородов. Импорт топлива + сахарная биомасса/уголь в генерации; сильный сдвиг к ВИЭ.",
     "defenseBudget": [
       {
@@ -10669,6 +11969,12 @@
         "label": "Профиль",
         "value": "Высокодоходный остров без углеводородов. Импорт топлива + сахарная биомасса/уголь в генерации; сильный сдвиг к ВИЭ.",
         "asOf": "2024–2026"
+      },
+      {
+        "label": "Энергопрофиль",
+        "value": "100,0%",
+        "asOf": "2024",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
       }
     ],
     "trade": [
@@ -10706,7 +12012,8 @@
       "открытые обзоры",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -10777,26 +12084,41 @@
       "exportShare": "См. minerals и WDI-факты по топливному импорту.",
       "minerals": "Не драйвер.",
       "electricity": "Почти полный доступ; смесь угля/багажы/ВИЭ/мазута.",
-      "infrastructure": "Порт Louis; островная энергосистема.",
+      "infrastructure": "Единый островной грид; bottleneck — 100% импорт топлива/угля через порт Louis.",
       "buyers": [
         {
-          "name": "Внутренний рынок / соседи",
-          "role": "энергия и сырьё",
-          "confidence": "low"
+          "name": "Промышленность/туризм",
+          "role": "стабильный спрос",
+          "confidence": "high",
+          "asOf": "2024–2025"
         }
       ],
       "suppliers": [
         {
-          "name": "Импорт топлива / локальные utility",
-          "role": "снабжение",
-          "confidence": "medium"
+          "name": "CEB / IPPs",
+          "role": "генерация",
+          "confidence": "high",
+          "asOf": "2024–2025"
+        },
+        {
+          "name": "Импорт угля и нефтепродуктов",
+          "role": "база",
+          "confidence": "high",
+          "asOf": "2024–2025"
         }
       ],
       "keyProjects": [
         {
-          "name": "Электрификация / ВИЭ / mining power",
-          "status": "приоритет развития",
-          "note": "без углеводородного мегапроекта"
+          "name": "Renewable energy roadmap / solar+wind",
+          "status": "реализация",
+          "asOf": "2024–2025",
+          "note": "снижение импорта топлива"
+        },
+        {
+          "name": "Угольные ТЭС — постепенный phase-down",
+          "status": "в политике",
+          "asOf": "2024–2025",
+          "note": "с оговоркой сроков"
         }
       ],
       "decisionMakers": [
@@ -10859,6 +12181,33 @@
         "label": "Малоизвестный акцент",
         "value": "Один из самых электрифицированных рынков Африки при нулевой добыче нефти",
         "asOf": "2024–2025"
+      },
+      {
+        "label": "Доступ к электроэнергии",
+        "value": "100,0%",
+        "asOf": "2024",
+        "year": "2024",
+        "note": "WDI",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
+      },
+      {
+        "label": "Импорт топлива",
+        "value": "Нулевая добыча при почти полной электрификации",
+        "asOf": "2024–2025",
+        "year": "2024–2025"
+      },
+      {
+        "label": "Уголь/багасса/ВИЭ",
+        "value": "Смешанный парк; курс на снижение угля",
+        "asOf": "2024–2025",
+        "year": "2024–2025"
+      },
+      {
+        "label": "Milex",
+        "value": "≈$19 млн",
+        "asOf": "2024",
+        "year": "2024",
+        "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
     ],
     "caveats": [
@@ -10926,6 +12275,12 @@
         "value": "Аграрная экономика",
         "note": "МВФ/ВБ",
         "asOf": "2024–2025"
+      },
+      {
+        "label": "Энергопрофиль",
+        "value": "Гидро на Шире делает энергетику заложником уровня воды",
+        "asOf": "2023–2025",
+        "sourceUrl": null
       }
     ],
     "trade": [
@@ -10975,7 +12330,9 @@
       "docs/vts-dr-congo.md",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "World Bank WDI",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -11053,12 +12410,13 @@
       "exportShare": "табак/чай/сахар; не энергия",
       "minerals": "ограниченно",
       "electricity": "Гидродоминанта + засушливые шоки; доступ — см. WDI-факт.",
-      "infrastructure": "нет НПЗ; ЛЭП SAPP; топливный импорт",
+      "infrastructure": "Bottleneck: гидросезонность Шире; landlocked топливная логистика.",
       "buyers": [
         {
-          "name": "—",
-          "role": "экспорт энергии",
-          "confidence": "none"
+          "name": "Городской спрос / агропереработка",
+          "role": "нагрузка",
+          "confidence": "medium",
+          "asOf": "2024–2025"
         }
       ],
       "suppliers": [
@@ -11071,6 +12429,12 @@
           "name": "Импортёры топлива",
           "role": "ГСМ",
           "confidence": "high"
+        },
+        {
+          "name": "Импорт топлива",
+          "role": "дизель backup",
+          "confidence": "high",
+          "asOf": "2024–2025"
         }
       ],
       "keyProjects": [
@@ -11078,6 +12442,18 @@
           "name": "Гидро на Шире / Mpatamanga (планы)",
           "status": "разные стадии",
           "note": "сроки с оговоркой"
+        },
+        {
+          "name": "Kapichira / Shire cascade",
+          "status": "действует",
+          "asOf": "2024–2025",
+          "note": "гидрозависимость"
+        },
+        {
+          "name": "Solar + regional imports",
+          "status": "в повестке",
+          "asOf": "2024–2025",
+          "note": "снижение засушливого риска"
         }
       ],
       "decisionMakers": [
@@ -11128,6 +12504,14 @@
           "asOf": "2022",
           "note": "World Bank (доля часто включает биомассу)",
           "sourceUrl": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS"
+        },
+        {
+          "label": "Военные расходы (SIPRI/WDI)",
+          "value": "≈$118 млн",
+          "asOf": "2024",
+          "year": "2024",
+          "note": "World Bank WDI",
+          "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
       "confidence": "medium",
@@ -11144,6 +12528,27 @@
         "label": "Засуха = блэкаут",
         "value": "Гидро на Шире делает энергетику Малави заложником уровня воды, а не цены нефти",
         "asOf": "2023–2025"
+      },
+      {
+        "label": "Доступ к электроэнергии",
+        "value": "15,6%",
+        "asOf": "2024",
+        "year": "2024",
+        "note": "WDI",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
+      },
+      {
+        "label": "Импорт топлива",
+        "value": "Полная зависимость при нулевой нефти",
+        "asOf": "2024",
+        "year": "2024",
+        "sourceUrl": "https://www.eia.gov/"
+      },
+      {
+        "label": "SAPP",
+        "value": "Возможности импорта ограничены инфраструктурой",
+        "asOf": "2024–2025",
+        "year": "2024–2025"
       }
     ]
   },
@@ -11209,6 +12614,12 @@
         "label": "Профиль",
         "value": "Горячая ГРР-история: Venus (TotalEnergies) и Graff (Shell) на глубоководье. Пока не производитель нефти; уран — ~12% мир",
         "asOf": "2024–2026"
+      },
+      {
+        "label": "Энергопрофиль",
+        "value": "Реальный экспорт сегодня",
+        "asOf": "2024",
+        "sourceUrl": "https://www.usgs.gov/centers/national-minerals-information-center"
       }
     ],
     "trade": [
@@ -11255,7 +12666,8 @@
       "SIPRI via WDI",
       "отраслевые ГРР-обзоры",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -11338,7 +12750,7 @@
       "exportShare": "Mining (уран, алмазы, металлы) доминирует. Топливо ~16% товарного импорта (2024 WDI).",
       "minerals": "Уран ~12% мировой добычи (2024, USGS/отраслевые). Также алмазы, цинк и др.",
       "electricity": "Доступ ~59,3% (2024 WDI). Импорт из SAPP + собственная генерация (уголь/ВИЭ).",
-      "infrastructure": "Порты Walvis Bay/Lüderitz; урановые рудники; будущая нефтегазовая обвязка — впереди FID.",
+      "infrastructure": "Bottleneck: импорт топлива/электро (SAPP) при mining-нагрузке; будущая нефтеобвязка ещё не построена.",
       "buyers": [
         {
           "name": "Глобальные покупатели урана / алмазов",
@@ -11465,6 +12877,19 @@
         "label": "Walvis Bay",
         "value": "Порт — логистический якорь mining и будущей нефтяной обвязки",
         "asOf": "2024"
+      },
+      {
+        "label": "Уран ~12% мира",
+        "value": "Реальный экспорт сегодня",
+        "asOf": "2024",
+        "year": "2024",
+        "sourceUrl": "https://www.usgs.gov/centers/national-minerals-information-center"
+      },
+      {
+        "label": "Venus/Graff",
+        "value": "Нефтяной опцион, не баррели",
+        "asOf": "2024–2025",
+        "year": "2024–2025"
       }
     ]
   },
@@ -11473,7 +12898,7 @@
     "isoNumeric": "562",
     "nameRu": "Нигер",
     "nameEn": "Niger",
-    "dataLevel": "minimal",
+    "dataLevel": "partial",
     "summary": "Уран (исторически ключевой для Франции/Orano) важнее нефти. Небольшая нефть в Агадеме; экспорт через Бенинский трубопровод — с перебоями. Сахельский security-контекст.",
     "defenseBudget": [
       {
@@ -11530,6 +12955,12 @@
         "label": "Профиль",
         "value": "Уран (исторически ключевой для Франции/Orano) важнее нефти. Небольшая нефть в Агадеме; экспорт через Бенинский трубопров",
         "asOf": "2024–2026"
+      },
+      {
+        "label": "Энергопрофиль",
+        "value": "21,3%",
+        "asOf": "2024",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
       }
     ],
     "trade": [
@@ -11562,7 +12993,8 @@
       "открытые обзоры",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -11636,26 +13068,47 @@
       "exportShare": "См. minerals и WDI-факты по топливному импорту.",
       "minerals": "Уран — стратегический mineral; золото растёт.",
       "electricity": "Очень низкий доступ (WDI); дизель/импорт.",
-      "infrastructure": "Урановые рудники; нефтепровод на Бенин (статус с оговоркой).",
+      "infrastructure": "Bottleneck: landlocked; урановые анклавы vs почти отсутствующая электрификация населения; трубопроводный риск.",
       "buyers": [
         {
-          "name": "Внутренний рынок / соседи",
-          "role": "энергия и сырьё",
-          "confidence": "low"
+          "name": "Урановые рудники",
+          "role": "энергоспрос",
+          "confidence": "high",
+          "asOf": "2024–2025"
+        },
+        {
+          "name": "Китай/глобальные покупатели урана",
+          "role": "экспорт",
+          "confidence": "high",
+          "asOf": "2024–2025"
         }
       ],
       "suppliers": [
         {
-          "name": "Импорт топлива / локальные utility",
-          "role": "снабжение",
-          "confidence": "medium"
+          "name": "NIGELEC",
+          "role": "utility",
+          "confidence": "medium",
+          "asOf": "2024–2025"
+        },
+        {
+          "name": "Импорт топлива/электро",
+          "role": "критический",
+          "confidence": "high",
+          "asOf": "2024–2025"
         }
       ],
       "keyProjects": [
         {
-          "name": "Электрификация / ВИЭ / mining power",
-          "status": "приоритет развития",
-          "note": "без углеводородного мегапроекта"
+          "name": "Урановые операции (Arlit/и др.)",
+          "status": "действуют с перестройкой",
+          "asOf": "2024–2025",
+          "note": "после 2023"
+        },
+        {
+          "name": "Нефтепровод на Бенин",
+          "status": "статус с оговоркой",
+          "asOf": "2024–2025",
+          "note": "перебои"
         }
       ],
       "decisionMakers": [
@@ -11726,6 +13179,33 @@
         "label": "Малоизвестный акцент",
         "value": "Уран кормит чужие АЭС сильнее, чем собственную электрификацию",
         "asOf": "2024–2025"
+      },
+      {
+        "label": "Доступ к электроэнергии",
+        "value": "21,3%",
+        "asOf": "2024",
+        "year": "2024",
+        "note": "WDI",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
+      },
+      {
+        "label": "Уран",
+        "value": "Стратегический экспорт (Orano/открытые)",
+        "asOf": "2024",
+        "year": "2024",
+        "sourceUrl": "https://www.usgs.gov/centers/national-minerals-information-center"
+      },
+      {
+        "label": "Нефть Агадем",
+        "value": "Малая добыча; экспорт через Бенин — волатилен",
+        "asOf": "2023–2025",
+        "year": "2023–2025"
+      },
+      {
+        "label": "Переворот 2023",
+        "value": "Перестройка партнёров ВТС и энергокоридоров",
+        "asOf": "2023–2025",
+        "year": "2023–2025"
       }
     ],
     "caveats": [
@@ -11734,7 +13214,8 @@
     ],
     "redFlags": [
       "Переворот 2023 — лицензии/санкции",
-      "Урановый фактор"
+      "Урановый фактор",
+      "Уран как геоэкономический рычаг"
     ]
   },
   {
@@ -11886,7 +13367,9 @@
       "SIPRI Fact Sheets",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "World Bank WDI",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -11964,7 +13447,7 @@
       "exportShare": "Нефть доминирует в экспорте. 2024: ~1,3 млн барр./сут. экспорта нефти+конденсата; Европа ~622 тыс. (Испания, Франция), АТР ~276 тыс. (Индия, Индонезия) — EIA. СПГ ~650 Bcf газа в 2024 (EI): Испания, Индия, Китай, Франция.",
       "minerals": "Не драйвер vs нефть/газ. Литое сырьё — нет данных как доля экспорта.",
       "electricity": "Газовая генерация + хронический дефицит сети/тарифов; качественно. Точные МВт в наборе — нет данных.",
-      "infrastructure": "Терминалы дельты, NLNG Bonny (6 линий, 7-я — цель ~2026), WAGP (Бенин/Того/Гана), трубопроводы подвержены диверсиям.",
+      "infrastructure": "Терминалы дельты, NLNG Bonny (6 линий, 7-я — цель ~2026), WAGP (Бенин/Того/Гана), трубопроводы подвержены диверсиям. Bottleneck: диверсии/theft на трубопроводах дельты и задержки NLNG Train 7.",
       "buyers": [
         {
           "name": "Испания / Франция",
@@ -12022,6 +13505,12 @@
           "name": "WAGP",
           "status": "действует",
           "note": "региональный газопровод; объёмы ограничены"
+        },
+        {
+          "name": "Безопасность потока в дельте",
+          "status": "хронический риск",
+          "asOf": "2024–2025",
+          "note": "ключ к milex и добыче"
         }
       ],
       "decisionMakers": [
@@ -12118,6 +13607,14 @@
           "asOf": "2021",
           "note": "World Bank",
           "sourceUrl": "https://data.worldbank.org/indicator/NY.GDP.PETR.RT.ZS"
+        },
+        {
+          "label": "Военные расходы (SIPRI/WDI)",
+          "value": "≈$1,1 млрд",
+          "asOf": "2024",
+          "year": "2024",
+          "note": "World Bank WDI",
+          "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
       "confidence": "high",
@@ -12199,7 +13696,8 @@
     "redFlags": [
       "Риск diversion на внутренние театры / коррупция в закупках (открытые расследования исторически)",
       "Волатильность валюты ломает USD-оценки milex и оплату контрактов",
-      "Не путать milex WDI 2024 (~$1,1 млрд текущих) с Fact Sheet 2025 (~$2,1 млрд) — разные методики"
+      "Не путать milex WDI 2024 (~$1,1 млрд текущих) с Fact Sheet 2025 (~$2,1 млрд) — разные методики",
+      "Кражы/диверсии нефти в дельте Нигера"
     ]
   },
   {
@@ -12353,7 +13851,9 @@
       "docs/vts-dr-congo.md",
       "SIPRI Arms Transfers / Milex",
       "SIPRI via WDI",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "World Bank WDI",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "caveats": [
       "Оценка ООН по M23 vs отрицание Кигали — фиксировать обе позиции.",
@@ -12437,7 +13937,7 @@
       "exportShare": "Топливо — статья импорта. Экспорт: coffee/tea/minerals, не нефть.",
       "minerals": "Касситерит, колумбит-танталит, вольфрам; связка с цепочками ВК ДРК — риск due diligence.",
       "electricity": "Гидро + KivuWatt; импорт/обмен в EAPP. Точные МВт — нет данных.",
-      "infrastructure": "Нет НПЗ/СПГ; топливные склады; ЛЭП региона.",
+      "infrastructure": "Нет НПЗ/СПГ; топливные склады; ЛЭП региона. Bottleneck: импорт топлива/электро; метан Киву — уникальный, но не классический газ.",
       "buyers": [
         {
           "name": "Внутренний рынок электроэнергии",
@@ -12548,6 +14048,14 @@
           "asOf": "2022",
           "note": "World Bank (доля часто включает биомассу)",
           "sourceUrl": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS"
+        },
+        {
+          "label": "Военные расходы (SIPRI/WDI)",
+          "value": "≈$175 млн",
+          "asOf": "2024",
+          "year": "2024",
+          "note": "World Bank WDI",
+          "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
       "confidence": "medium",
@@ -12604,7 +14112,8 @@
     ],
     "redFlags": [
       "Обвинения по ДРК/M23 — репутационный и санкционный риск для поставщиков",
-      "Малый рынок, высокая политизация"
+      "Малый рынок, высокая политизация",
+      "Репутационный риск вокруг ДРК/M23 для поставщиков"
     ]
   },
   {
@@ -12728,7 +14237,9 @@
       "ООН/СМИ о конфликте",
       "SIPRI Arms Transfers / Milex",
       "SIPRI via WDI",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "World Bank WDI",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "caveats": [
       "Все количественные ряды — «нет данных».",
@@ -12810,7 +14321,7 @@
       "exportShare": "до войны нефть важна; сейчас — нет данных",
       "minerals": "золото (в т.ч. артisanal) — с оговоркой по контролю",
       "electricity": "разрушения сети; нет данных по стабильной генерации",
-      "infrastructure": "трубопроводы Port Sudan; НПЗ — повреждения; статус участков — нет данных",
+      "infrastructure": "трубопроводы Port Sudan; НПЗ — повреждения; статус участков — нет данных Bottleneck: война разрушила учёт потоков нефти/НПЗ; статистика milex оборвана.",
       "buyers": [
         {
           "name": "Азия (исторически)",
@@ -12889,6 +14400,14 @@
           "asOf": "2021",
           "note": "World Bank",
           "sourceUrl": "https://data.worldbank.org/indicator/NY.GDP.PETR.RT.ZS"
+        },
+        {
+          "label": "Военные расходы (SIPRI/WDI)",
+          "value": "≈$369 млн",
+          "asOf": "2021",
+          "year": "2021",
+          "note": "World Bank WDI",
+          "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
       "confidence": "low",
@@ -12934,7 +14453,9 @@
     "redFlags": [
       "Активный конфликт",
       "Риск попадания под санкции",
-      "Milex после 2021 в WDI практически оборван"
+      "Milex после 2021 в WDI практически оборван",
+      "Активная война SAF/RSF",
+      "Нет надёжного milex 2022–25"
     ]
   },
   {
@@ -13071,7 +14592,8 @@
       "World Bank WDI",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -13154,7 +14676,7 @@
       "exportShare": "Исторически рыба/фосфаты/услуги; нефть/СПГ становятся новыми якорями. Топливо всё ещё ~31,5% импорта (2024 WDI).",
       "minerals": "Фосфаты — legacy экспорт; не critical minerals класса ДРК.",
       "electricity": "Доступ ~82,9% (2024 WDI). Генерация: ТЭС на импортном топливе + растущие ВИЭ; газ GTA может снизить нефтезависимость генерации.",
-      "infrastructure": "FPSO Sangomar; FLNG GTA на морской границе SEN/MRT; порты Дакара.",
+      "infrastructure": "FPSO Sangomar; FLNG GTA на морской границе SEN/MRT; порты Дакара. Bottleneck: ramp-up Sangomar + GTA при сохраняющемся топливном импорте (~32%).",
       "buyers": [
         {
           "name": "Глобальный рынок нефти/СПГ",
@@ -13326,7 +14848,7 @@
     "isoNumeric": "694",
     "nameRu": "Сьерра-Леоне",
     "nameEn": "Sierra Leone",
-    "dataLevel": "minimal",
+    "dataLevel": "partial",
     "summary": "Mining (железо, алмазы, рутил) без нефти. Низкая электрификация; дизель и очаги гидро.",
     "defenseBudget": [
       {
@@ -13376,6 +14898,12 @@
         "label": "Профиль",
         "value": "Mining (железо, алмазы, рутил) без нефти. Низкая электрификация; дизель и очаги гидро.",
         "asOf": "2024–2026"
+      },
+      {
+        "label": "Энергопрофиль",
+        "value": "39,2%",
+        "asOf": "2024",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
       }
     ],
     "trade": [
@@ -13413,7 +14941,8 @@
       "открытые обзоры",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -13484,26 +15013,47 @@
       "exportShare": "См. minerals и WDI-факты по топливному импорту.",
       "minerals": "Железо, алмазы, rutile — валюта.",
       "electricity": "Низкий доступ (WDI).",
-      "infrastructure": "Порты mining; слабая сеть.",
+      "infrastructure": "Bottleneck: слабая нацсеть vs mining load; порт Фритаун — топливный вход.",
       "buyers": [
         {
-          "name": "Внутренний рынок / соседи",
-          "role": "энергия и сырьё",
-          "confidence": "low"
+          "name": "Mining (железо/рутил/алмазы)",
+          "role": "энергоспрос анклавов",
+          "confidence": "high",
+          "asOf": "2024–2025"
+        },
+        {
+          "name": "Фритаун",
+          "role": "городская нагрузка",
+          "confidence": "medium",
+          "asOf": "2024–2025"
         }
       ],
       "suppliers": [
         {
-          "name": "Импорт топлива / локальные utility",
-          "role": "снабжение",
-          "confidence": "medium"
+          "name": "Импорт топлива",
+          "role": "дизель",
+          "confidence": "high",
+          "asOf": "2024–2025"
+        },
+        {
+          "name": "Гидро/ТЭС EDSA",
+          "role": "генерация",
+          "confidence": "medium",
+          "asOf": "2024–2025"
         }
       ],
       "keyProjects": [
         {
-          "name": "Электрификация / ВИЭ / mining power",
-          "status": "приоритет развития",
-          "note": "без углеводородного мегапроекта"
+          "name": "Bumbuna hydro (legacy) + расширения",
+          "status": "действует с ограничениями",
+          "asOf": "2024–2025",
+          "note": "сезонный риск"
+        },
+        {
+          "name": "Mining power PPAs",
+          "status": "точечно",
+          "asOf": "2024–2025",
+          "note": "off-grid/isolated"
         }
       ],
       "decisionMakers": [
@@ -13543,6 +15093,22 @@
           "asOf": "2024",
           "note": "текущие USD; не ВТС-глубина",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
+        },
+        {
+          "label": "ВИЭ в потреблении",
+          "value": "71,6%",
+          "asOf": "2022",
+          "year": "2022",
+          "note": "WDI",
+          "sourceUrl": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS"
+        },
+        {
+          "label": "Milex",
+          "value": "≈$51 млн",
+          "asOf": "2024",
+          "year": "2024",
+          "note": "SIPRI via WDI",
+          "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
       "confidence": "low",
@@ -13558,6 +15124,36 @@
         "label": "Малоизвестный акцент",
         "value": "Рудники требуют мегаватты, которых нет у домохозяйств — dual energy reality",
         "asOf": "2024–2025"
+      },
+      {
+        "label": "Доступ к электроэнергии",
+        "value": "39,2%",
+        "asOf": "2024",
+        "year": "2024",
+        "note": "WDI",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
+      },
+      {
+        "label": "ВИЭ в потреблении",
+        "value": "71,6%",
+        "asOf": "2022",
+        "year": "2022",
+        "note": "WDI",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS"
+      },
+      {
+        "label": "Milex",
+        "value": "≈$51 млн",
+        "asOf": "2024",
+        "year": "2024",
+        "note": "SIPRI via WDI",
+        "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
+      },
+      {
+        "label": "Mining dual energy",
+        "value": "Рудники требуют мегаватты, которых нет у домохозяйств",
+        "asOf": "2024–2025",
+        "year": "2024–2025"
       }
     ],
     "caveats": [
@@ -13569,7 +15165,7 @@
     "isoNumeric": "706",
     "nameRu": "Сомали",
     "nameEn": "Somalia",
-    "dataLevel": "minimal",
+    "dataLevel": "partial",
     "summary": "Открытые данные по энергии крайне скудны. Добычи нефти нет в промышленном смысле; интерес к шельфу/наземным блокам — ГРР/политика. Электрификация минимальна вне городов на дизеле.",
     "defenseBudget": [
       {
@@ -13621,6 +15217,12 @@
         "label": "Профиль",
         "value": "Открытые данные по энергии крайне скудны. Добычи нефти нет в промышленном смысле; интерес к шельфу/наземным блокам — ГРР",
         "asOf": "2024–2026"
+      },
+      {
+        "label": "Энергопрофиль",
+        "value": "54,4%",
+        "asOf": "2024",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
       }
     ],
     "trade": [
@@ -13654,7 +15256,8 @@
       "открытые обзоры",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -13725,26 +15328,41 @@
       "exportShare": "См. minerals и WDI-факты по топливному импорту.",
       "minerals": "Не систематизировано в открытых источниках.",
       "electricity": "Крайне низкий доступ; частные дизель/гибридные мини-сети в городах.",
-      "infrastructure": "Порты; нет нац. энергосистемы в классическом смысле.",
+      "infrastructure": "Bottleneck: нет единой сети; логистика топлива = security risk; порты — точки входа.",
       "buyers": [
         {
-          "name": "Внутренний рынок / соседи",
-          "role": "энергия и сырьё",
-          "confidence": "low"
+          "name": "Городские частные операторы",
+          "role": "мини-сети",
+          "confidence": "medium",
+          "asOf": "2024–2025"
         }
       ],
       "suppliers": [
         {
-          "name": "Импорт топлива / локальные utility",
-          "role": "снабжение",
-          "confidence": "medium"
+          "name": "Импорт дизеля",
+          "role": "через порты",
+          "confidence": "high",
+          "asOf": "2024–2025"
+        },
+        {
+          "name": "Частные IPPs",
+          "role": "генерация",
+          "confidence": "medium",
+          "asOf": "2024–2025"
         }
       ],
       "keyProjects": [
         {
-          "name": "Электрификация / ВИЭ / mining power",
-          "status": "приоритет развития",
-          "note": "без углеводородного мегапроекта"
+          "name": "Private mini-grids (Mogadishu и др.)",
+          "status": "расширение",
+          "asOf": "2024–2025",
+          "note": "рынок без классического utility"
+        },
+        {
+          "name": "Федеральная электрификация",
+          "status": "фрагментирована",
+          "asOf": "2024–2025",
+          "note": "штаты отдельно"
         }
       ],
       "decisionMakers": [
@@ -13784,6 +15402,13 @@
           "asOf": "2024",
           "note": "текущие USD; не ВТС-глубина",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
+        },
+        {
+          "label": "Milex",
+          "value": "≈$202 млн",
+          "asOf": "2024",
+          "year": "2024",
+          "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
       "confidence": "low",
@@ -13799,6 +15424,34 @@
         "label": "Малоизвестный акцент",
         "value": "Энергетика почти полностью «частная дизельная» — государства как единого utility почти нет",
         "asOf": "2024–2025"
+      },
+      {
+        "label": "Доступ к электроэнергии",
+        "value": "54,4%",
+        "asOf": "2024",
+        "year": "2024",
+        "note": "WDI",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
+      },
+      {
+        "label": "Частные мини-сети",
+        "value": "Города на дизеле/гибридах без единого utility",
+        "asOf": "2024–2025",
+        "year": "2024–2025"
+      },
+      {
+        "label": "Эмбарго СБ ООН",
+        "value": "Поставки ВВТ с исключениями — проверять режим",
+        "asOf": "2024–2025",
+        "year": "2024–2025",
+        "sourceUrl": "https://www.un.org/securitycouncil/sanctions/"
+      },
+      {
+        "label": "Milex",
+        "value": "≈$202 млн",
+        "asOf": "2024",
+        "year": "2024",
+        "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
     ],
     "caveats": [
@@ -13808,7 +15461,9 @@
     "redFlags": [
       "Эмбарго",
       "Al-Shabaab",
-      "Фрагментация сил"
+      "Фрагментация сил",
+      "Эмбарго СБ ООН на оружие (с исключениями)",
+      "Al-Shabaab / security → энергия"
     ]
   },
   {
@@ -13950,7 +15605,9 @@
       "docs/vts-dr-congo.md",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "World Bank WDI",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "caveats": [
       "Резкий рост USD-оценок 2023–2024 может отражать отчётность/курс, не только «реальный» скачок.",
@@ -14032,7 +15689,7 @@
       "exportShare": "нефть ≫ 90% экспорта (типовой профиль) — при работающем транзите",
       "minerals": "не драйвер vs нефть",
       "electricity": "крайне слабая сеть; дизель-генерация",
-      "infrastructure": "трубы через Судан — critical path; нет альтернативного экспортного коридора в работе",
+      "infrastructure": "трубы через Судан — critical path; нет альтернативного экспортного коридора в работе Bottleneck: экспорт нефти только через Судан; эмбарго/меры СБ ООН на ВТС.",
       "buyers": [
         {
           "name": "Азия (через Судан/порт)",
@@ -14110,6 +15767,14 @@
           "asOf": "2021",
           "note": "World Bank (доля часто включает биомассу)",
           "sourceUrl": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS"
+        },
+        {
+          "label": "Военные расходы (SIPRI/WDI)",
+          "value": "≈$169 млн",
+          "asOf": "2024",
+          "year": "2024",
+          "note": "World Bank WDI",
+          "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
       "confidence": "medium",
@@ -14155,7 +15820,9 @@
     "redFlags": [
       "Эмбарго СБ ООН",
       "Нефтяная зависимость бюджета",
-      "Внутренние расколы сил"
+      "Внутренние расколы сил",
+      "Зависимость от суданских труб",
+      "Эмбарго/ограничения СБ ООН"
     ]
   },
   {
@@ -14163,7 +15830,7 @@
     "isoNumeric": "678",
     "nameRu": "Сан-Томе и Принсипи",
     "nameEn": "São Tomé and Príncipe",
-    "dataLevel": "minimal",
+    "dataLevel": "partial",
     "summary": "Малые острова; ГРР на шельфе с Экваториальной Гвинеей обсуждалась, промышленной добычи нет. Дизель-генерация.",
     "defenseBudget": [
       {
@@ -14212,6 +15879,12 @@
         "label": "Профиль",
         "value": "Малые острова; ГРР на шельфе с Экваториальной Гвинеей обсуждалась, промышленной добычи нет. Дизель-генерация.",
         "asOf": "2024–2026"
+      },
+      {
+        "label": "Энергопрофиль",
+        "value": "77,7%",
+        "asOf": "2024",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
       }
     ],
     "trade": [
@@ -14243,7 +15916,8 @@
       "открытые обзоры",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -14314,26 +15988,41 @@
       "exportShare": "См. minerals и WDI-факты по топливному импорту.",
       "minerals": "Не драйвер (какао).",
       "electricity": "Островной дизель; растущий интерес к ВИЭ.",
-      "infrastructure": "Малые ТЭС.",
+      "infrastructure": "Малые ТЭС + склады топлива в порту — single logistics chain; нет трубопроводов.",
       "buyers": [
         {
-          "name": "Внутренний рынок / соседи",
-          "role": "энергия и сырьё",
-          "confidence": "low"
+          "name": "Столица и туризм",
+          "role": "электроспрос",
+          "confidence": "medium",
+          "asOf": "2024–2025"
         }
       ],
       "suppliers": [
         {
-          "name": "Импорт топлива / локальные utility",
-          "role": "снабжение",
-          "confidence": "medium"
+          "name": "Импорт нефтепродуктов",
+          "role": "ТЭС",
+          "confidence": "high",
+          "asOf": "2024–2025"
+        },
+        {
+          "name": "EMAE / utility",
+          "role": "сеть",
+          "confidence": "medium",
+          "asOf": "2024–2025"
         }
       ],
       "keyProjects": [
         {
-          "name": "Электрификация / ВИЭ / mining power",
-          "status": "приоритет развития",
-          "note": "без углеводородного мегапроекта"
+          "name": "ВИЭ (солнце) для снижения дизеля",
+          "status": "в развитии",
+          "asOf": "2024–2025",
+          "note": "донорские/нац. планы"
+        },
+        {
+          "name": "Шельфовая ГРР",
+          "status": "без текущей добычи",
+          "asOf": "2024–2025",
+          "note": "не путать лицензии с баррелями"
         }
       ],
       "decisionMakers": [
@@ -14373,6 +16062,14 @@
           "asOf": "2022",
           "note": "World Bank (доля часто включает биомассу)",
           "sourceUrl": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS"
+        },
+        {
+          "label": "Топливо в импорте",
+          "value": "29,3%",
+          "asOf": "2023",
+          "year": "2023",
+          "note": "WDI",
+          "sourceUrl": "https://data.worldbank.org/indicator/TM.VAL.FUEL.ZS.UN"
         }
       ],
       "confidence": "low",
@@ -14388,6 +16085,35 @@
         "label": "Малоизвестный акцент",
         "value": "Нефтяная мечта шельфа так и не стала бюджетом — дизель остался реальностью",
         "asOf": "2024–2025"
+      },
+      {
+        "label": "Доступ к электроэнергии",
+        "value": "77,7%",
+        "asOf": "2024",
+        "year": "2024",
+        "note": "WDI",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
+      },
+      {
+        "label": "Топливо в импорте",
+        "value": "29,3%",
+        "asOf": "2023",
+        "year": "2023",
+        "note": "WDI",
+        "sourceUrl": "https://data.worldbank.org/indicator/TM.VAL.FUEL.ZS.UN"
+      },
+      {
+        "label": "Шельф без потока",
+        "value": "ГРР с GNQ обсуждалась; промышленной добычи нет",
+        "asOf": "2024",
+        "year": "2024",
+        "sourceUrl": "https://www.eia.gov/"
+      },
+      {
+        "label": "Дизель-реальность",
+        "value": "Островная генерация на импорте при «нефтяной мечте» шельфа",
+        "asOf": "2024–2025",
+        "year": "2024–2025"
       }
     ],
     "caveats": [
@@ -14400,7 +16126,7 @@
     "isoNumeric": "748",
     "nameRu": "Эсватини",
     "nameEn": "Eswatini",
-    "dataLevel": "minimal",
+    "dataLevel": "partial",
     "summary": "Малая экономика в орбите ЮАР. Нет углеводородов; электроэнергия — импорт Eskom/SAPP + гидро/уголь локально.",
     "defenseBudget": [
       {
@@ -14449,6 +16175,12 @@
         "label": "Профиль",
         "value": "Малая экономика в орбите ЮАР. Нет углеводородов; электроэнергия — импорт Eskom/SAPP + гидро/уголь локально.",
         "asOf": "2024–2026"
+      },
+      {
+        "label": "Энергопрофиль",
+        "value": "89,3%",
+        "asOf": "2024",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
       }
     ],
     "trade": [
@@ -14486,7 +16218,8 @@
       "открытые обзоры",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -14557,26 +16290,35 @@
       "exportShare": "См. minerals и WDI-факты по топливному импорту.",
       "minerals": "Сахар/soft commodities важнее mining oil.",
       "electricity": "Высокая зависимость от ЮАР.",
-      "infrastructure": "Связи SAPP.",
+      "infrastructure": "Bottleneck: трансграничная зависимость от южноафриканской сети и топлива.",
       "buyers": [
         {
-          "name": "Внутренний рынок / соседи",
-          "role": "энергия и сырьё",
-          "confidence": "low"
+          "name": "Промышленность/сахар",
+          "role": "нагрузка",
+          "confidence": "medium",
+          "asOf": "2024–2025"
         }
       ],
       "suppliers": [
         {
-          "name": "Импорт топлива / локальные utility",
-          "role": "снабжение",
-          "confidence": "medium"
+          "name": "SAPP / ЮАР",
+          "role": "импорт электроэнергии",
+          "confidence": "high",
+          "asOf": "2024–2025"
+        },
+        {
+          "name": "Локальная гидро/уголь (ограниченно)",
+          "role": "генерация",
+          "confidence": "medium",
+          "asOf": "2024–2025"
         }
       ],
       "keyProjects": [
         {
-          "name": "Электрификация / ВИЭ / mining power",
-          "status": "приоритет развития",
-          "note": "без углеводородного мегапроекта"
+          "name": "Импорт из SAPP",
+          "status": "критическая зависимость",
+          "asOf": "2024–2025",
+          "note": "перебои Eskom = риск"
         }
       ],
       "decisionMakers": [
@@ -14624,6 +16366,13 @@
           "asOf": "2024",
           "note": "текущие USD; не ВТС-глубина",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
+        },
+        {
+          "label": "Нет углеводородов",
+          "value": "0 промышленной добычи нефти/газа",
+          "asOf": "2024",
+          "year": "2024",
+          "sourceUrl": "https://www.eia.gov/"
         }
       ],
       "confidence": "low",
@@ -14639,6 +16388,34 @@
         "label": "Малоизвестный акцент",
         "value": "Киловатт-час здесь — почти южноафриканский импортный товар",
         "asOf": "2024–2025"
+      },
+      {
+        "label": "Доступ к электроэнергии",
+        "value": "89,3%",
+        "asOf": "2024",
+        "year": "2024",
+        "note": "WDI",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
+      },
+      {
+        "label": "Орбита Eskom",
+        "value": "Энергосистема плотно связана с ЮАР/SAPP",
+        "asOf": "2024–2025",
+        "year": "2024–2025"
+      },
+      {
+        "label": "Нет углеводородов",
+        "value": "0 промышленной добычи нефти/газа",
+        "asOf": "2024",
+        "year": "2024",
+        "sourceUrl": "https://www.eia.gov/"
+      },
+      {
+        "label": "Milex",
+        "value": "≈$83 млн",
+        "asOf": "2024",
+        "year": "2024",
+        "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
     ],
     "caveats": [
@@ -14650,7 +16427,7 @@
     "isoNumeric": "690",
     "nameRu": "Сейшелы",
     "nameEn": "Seychelles",
-    "dataLevel": "minimal",
+    "dataLevel": "partial",
     "summary": "Высокий доход, нулевая добыча углеводородов. Импорт топлива; ВИЭ (солнце/ветер) как стратегия снижения зависимости.",
     "defenseBudget": [
       {
@@ -14701,6 +16478,12 @@
         "label": "Профиль",
         "value": "Высокий доход, нулевая добыча углеводородов. Импорт топлива; ВИЭ (солнце/ветер) как стратегия снижения зависимости.",
         "asOf": "2024–2026"
+      },
+      {
+        "label": "Энергопрофиль",
+        "value": "100,0%",
+        "asOf": "2024",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
       }
     ],
     "trade": [
@@ -14738,7 +16521,8 @@
       "открытые обзоры",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -14809,26 +16593,41 @@
       "exportShare": "См. minerals и WDI-факты по топливному импорту.",
       "minerals": "Не драйвер; туризм/услуги.",
       "electricity": "Высокий доступ; ТЭС на импорте + ВИЭ.",
-      "infrastructure": "Островная система.",
+      "infrastructure": "Островной грид; bottleneck — 100% импорт топлива.",
       "buyers": [
         {
-          "name": "Внутренний рынок / соседи",
-          "role": "энергия и сырьё",
-          "confidence": "low"
+          "name": "Туризм / услуги",
+          "role": "спрос",
+          "confidence": "high",
+          "asOf": "2024–2025"
         }
       ],
       "suppliers": [
         {
-          "name": "Импорт топлива / локальные utility",
-          "role": "снабжение",
-          "confidence": "medium"
+          "name": "PUC / IPPs",
+          "role": "генерация",
+          "confidence": "high",
+          "asOf": "2024–2025"
+        },
+        {
+          "name": "Импорт нефтепродуктов",
+          "role": "база",
+          "confidence": "high",
+          "asOf": "2024–2025"
         }
       ],
       "keyProjects": [
         {
-          "name": "Электрификация / ВИЭ / mining power",
-          "status": "приоритет развития",
-          "note": "без углеводородного мегапроекта"
+          "name": "Solar/wind + storage",
+          "status": "реализация",
+          "asOf": "2024–2025",
+          "note": "снижение дизеля"
+        },
+        {
+          "name": "Береговая охрана / maritime domain awareness",
+          "status": "приоритет безопасности",
+          "asOf": "2024–2025",
+          "note": "не классический ВТС-импорт"
         }
       ],
       "decisionMakers": [
@@ -14891,6 +16690,32 @@
         "label": "Малоизвестный акцент",
         "value": "Один из самых богатых рынков Африки считает каждый литр импортного топлива",
         "asOf": "2024–2025"
+      },
+      {
+        "label": "Доступ к электроэнергии",
+        "value": "100,0%",
+        "asOf": "2024",
+        "year": "2024",
+        "note": "WDI",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
+      },
+      {
+        "label": "Импорт топлива",
+        "value": "Высокий доход при нулевой добыче",
+        "asOf": "2024–2025",
+        "year": "2024–2025"
+      },
+      {
+        "label": "ВИЭ стратегия",
+        "value": "Солнце/ветер для снижения импорта",
+        "asOf": "2024–2025",
+        "year": "2024–2025"
+      },
+      {
+        "label": "Морская безопасность",
+        "value": "Патруль ИЭЗ важнее сухопутного ВТС",
+        "asOf": "2024–2025",
+        "year": "2024–2025"
       }
     ],
     "caveats": [
@@ -15037,7 +16862,8 @@
       "World Bank WDI",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -15120,7 +16946,7 @@
       "exportShare": "Нефть доминирует в экспорте. Нефтяная рента ~16,8% ВВП (2021 WDI). Партнёры по экспорту — UAE/Малайзия/Германия/NL/Китай (нац. статистика/зеркала, с оговоркой).",
       "minerals": "Не драйвер vs нефть.",
       "electricity": "Доступ лишь ~13,4% (2024 WDI) — критический дефицит. Генерация — малые ТЭС/дизель.",
-      "infrastructure": "Chad–Cameroon Pipeline (COTCO) → терминал Kribi — единственный крупный экспортный коридор.",
+      "infrastructure": "Chad–Cameroon Pipeline (COTCO) → терминал Kribi — единственный крупный экспортный коридор. Bottleneck: единственный экспортный путь — Chad–Cameroon Pipeline (COTCO).",
       "buyers": [
         {
           "name": "ОАЭ / Малайзия / Европа / Китай",
@@ -15272,7 +17098,8 @@
     ],
     "redFlags": [
       "Политический переход после 2021",
-      "Сахельский риск diversion"
+      "Сахельский риск diversion",
+      "Single pipeline failure risk"
     ]
   },
   {
@@ -15280,7 +17107,7 @@
     "isoNumeric": "768",
     "nameRu": "Того",
     "nameEn": "Togo",
-    "dataLevel": "minimal",
+    "dataLevel": "partial",
     "summary": "Транзитный хаб (Ломе) и фосфатный экспортёр без крупной нефти. Электроэнергия — WAPP/импорт/газ региона.",
     "defenseBudget": [
       {
@@ -15330,6 +17157,12 @@
         "label": "Профиль",
         "value": "Транзитный хаб (Ломе) и фосфатный экспортёр без крупной нефти. Электроэнергия — WAPP/импорт/газ региона.",
         "asOf": "2024–2026"
+      },
+      {
+        "label": "Энергопрофиль",
+        "value": "61,1%",
+        "asOf": "2024",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
       }
     ],
     "trade": [
@@ -15367,7 +17200,8 @@
       "открытые обзоры",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -15438,26 +17272,47 @@
       "exportShare": "См. minerals и WDI-факты по топливному импорту.",
       "minerals": "Фосфаты — якорь.",
       "electricity": "Умеренный доступ; зависимость от импорта.",
-      "infrastructure": "Порт Ломе; фосфатная логистика.",
+      "infrastructure": "Bottleneck: зависимость от импорта топлива/электро при роли транзитного хаба.",
       "buyers": [
         {
-          "name": "Внутренний рынок / соседи",
-          "role": "энергия и сырьё",
-          "confidence": "low"
+          "name": "Фосфатный сектор",
+          "role": "энергоспрос",
+          "confidence": "medium",
+          "asOf": "2024–2025"
+        },
+        {
+          "name": "Порт Ломе / реэкспорт",
+          "role": "топливная логистика",
+          "confidence": "high",
+          "asOf": "2024–2025"
         }
       ],
       "suppliers": [
         {
-          "name": "Импорт топлива / локальные utility",
-          "role": "снабжение",
-          "confidence": "medium"
+          "name": "CEET / WAPP",
+          "role": "электро",
+          "confidence": "high",
+          "asOf": "2024–2025"
+        },
+        {
+          "name": "Импорт топлива",
+          "role": "порт",
+          "confidence": "high",
+          "asOf": "2024–2025"
         }
       ],
       "keyProjects": [
         {
-          "name": "Электрификация / ВИЭ / mining power",
-          "status": "приоритет развития",
-          "note": "без углеводородного мегапроекта"
+          "name": "Порт Ломе — региональный хаб",
+          "status": "действует",
+          "asOf": "2024–2025",
+          "note": "транзит"
+        },
+        {
+          "name": "WAPP links",
+          "status": "развитие",
+          "asOf": "2024–2025",
+          "note": "баланс мощности"
         }
       ],
       "decisionMakers": [
@@ -15520,6 +17375,33 @@
         "label": "Малоизвестный акцент",
         "value": "Ломе зарабатывает на чужих контейнерах и топливе сильнее, чем на своих баррелях (которых нет)",
         "asOf": "2024–2025"
+      },
+      {
+        "label": "Доступ к электроэнергии",
+        "value": "61,1%",
+        "asOf": "2024",
+        "year": "2024",
+        "note": "WDI",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
+      },
+      {
+        "label": "Ломе-хаб",
+        "value": "Контейнеры и топливо транзита важнее своих баррелей (их нет)",
+        "asOf": "2024–2025",
+        "year": "2024–2025"
+      },
+      {
+        "label": "Фосфаты",
+        "value": "Якорь экспорта",
+        "asOf": "2024",
+        "year": "2024",
+        "sourceUrl": "https://www.usgs.gov/centers/national-minerals-information-center"
+      },
+      {
+        "label": "WAPP",
+        "value": "Импорт/обмен электроэнергии в регионе",
+        "asOf": "2024",
+        "year": "2024"
       }
     ],
     "caveats": [
@@ -15658,7 +17540,8 @@
       "World Bank WDI",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -15741,7 +17624,7 @@
       "exportShare": "Нефть не доминирует в экспорте (текстиль, с.-х., механика). Топливный импорт существенен (WDI).",
       "minerals": "Фосфаты — важный неэнергетический ресурс.",
       "electricity": "Высокий доступ (см. WDI). Газ — база генерации; ВИЭ растут.",
-      "infrastructure": "Сеть STEG; связи с соседями; порты.",
+      "infrastructure": "Сеть STEG; связи с соседями; порты. Bottleneck: импорт газа/топлива при скромной добыче; STEG — единая точка отказа инвестиций.",
       "buyers": [
         {
           "name": "Внутренний рынок",
@@ -16033,7 +17916,9 @@
       "docs/vts-dr-congo.md",
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "World Bank WDI",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -16111,7 +17996,7 @@
       "exportShare": "Золото/с/х/туризм; газ пока больше внутренний. Будущий тариф EACOP — транзит.",
       "minerals": "Золото, редкоземельные — качественно",
       "electricity": "Газ + гидро + импорт; доступ растёт, но неравномерен",
-      "infrastructure": "Порт Дар-эс-Салам; Танга (EACOP); газопроводы к Дар; планы СПГ",
+      "infrastructure": "Порт Дар-эс-Салам; Танга (EACOP); газопроводы к Дар; планы СПГ Bottleneck: будущий нефтяной транзит EACOP + газ; порты/патруль побережья.",
       "buyers": [
         {
           "name": "Внутренний рынок электро/промышленность",
@@ -16212,6 +18097,14 @@
           "asOf": "2021",
           "note": "World Bank (доля часто включает биомассу)",
           "sourceUrl": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS"
+        },
+        {
+          "label": "Военные расходы (SIPRI/WDI)",
+          "value": "≈$929 млн",
+          "asOf": "2024",
+          "year": "2024",
+          "note": "World Bank WDI",
+          "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
       "confidence": "medium",
@@ -16416,7 +18309,9 @@
       "SIPRI via WDI",
       "Africa Intelligence (Streit, средняя уверенность)",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "World Bank WDI",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -16494,7 +18389,7 @@
       "exportShare": "Пока доминируют coffee/gold и др.; нефть станет ключевой статьёй после EACOP — прогноз, не факт текущего года.",
       "minerals": "Золото и др.; не нефтемасштаб.",
       "electricity": "Гидро доминирует; Karuma и др. вводы. Импорт/экспорт в регионе — качественно.",
-      "infrastructure": "EACOP (Уганда→Танзания, порт Танга); нефтепровод критичен — без него нефть «заперта».",
+      "infrastructure": "EACOP (Уганда→Танзания, порт Танга); нефтепровод критичен — без него нефть «заперта». Bottleneck: EACOP ещё строится — нефть pre-export; гидробаза электро.",
       "buyers": [
         {
           "name": "Мировые рынки через Танга",
@@ -16615,6 +18510,14 @@
           "asOf": "2022",
           "note": "World Bank (доля часто включает биомассу)",
           "sourceUrl": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS"
+        },
+        {
+          "label": "Военные расходы (SIPRI/WDI)",
+          "value": "≈$1,1 млрд",
+          "asOf": "2024",
+          "year": "2024",
+          "note": "World Bank WDI",
+          "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
       "confidence": "high",
@@ -16831,7 +18734,9 @@
       "docs/vts-dr-congo.md",
       "SIPRI Arms Transfers / Milex",
       "SIPRI via WDI",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "World Bank WDI",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "caveats": [
       "Rooivalk как огневая поддержка SAMIDRC — устаревшее/преувеличенное.",
@@ -16913,7 +18818,7 @@
       "exportShare": "уголь/минералы/автопром; нефть не экспортный драйвер",
       "minerals": "PGM, золото, хром, марганец, уголь — критично для валюты",
       "electricity": "Eskom; уголь доминирует; ВИЭ растут (REIPPPP); battery/gas peakers",
-      "infrastructure": "НПЗ (часть закрывалась — риск импорта топлива); порты Richards Bay (уголь); газ/LNG планы",
+      "infrastructure": "НПЗ (часть закрывалась — риск импорта топлива); порты Richards Bay (уголь); газ/LNG планы Bottleneck: Eskom/уголь — надёжность сети; порты угля vs внутренний дефицит.",
       "buyers": [
         {
           "name": "Мировые рынки угля/PGM",
@@ -16958,6 +18863,12 @@
           "name": "Orange Basin exploration",
           "status": "ГРР",
           "note": "потенциал; не добыча"
+        },
+        {
+          "name": "Eskom recovery / unbundling",
+          "status": "ongoing",
+          "asOf": "2024–2025",
+          "note": "системный риск"
         }
       ],
       "decisionMakers": [
@@ -17032,6 +18943,14 @@
           "asOf": "2021",
           "note": "World Bank",
           "sourceUrl": "https://data.worldbank.org/indicator/NY.GDP.PETR.RT.ZS"
+        },
+        {
+          "label": "Военные расходы (SIPRI/WDI)",
+          "value": "≈$3,0 млрд",
+          "asOf": "2024",
+          "year": "2024",
+          "note": "World Bank WDI",
+          "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
       "confidence": "high",
@@ -17149,6 +19068,12 @@
         "value": "Медь — основа экспорта",
         "note": "Связка с ДРК через Copperbelt",
         "asOf": "2024–2025"
+      },
+      {
+        "label": "Энергопрофиль",
+        "value": "Главный экспорт; энергоспрос рудников критичен",
+        "asOf": "2024–2025",
+        "sourceUrl": "https://www.usgs.gov/centers/national-minerals-information-center"
       }
     ],
     "trade": [
@@ -17190,7 +19115,9 @@
       "docs/drc-vts-economy-2022-2026.md",
       "SIPRI Arms Transfers / Milex",
       "SIPRI via WDI",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "World Bank WDI",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "cooperationTop5": [
       {
@@ -17267,13 +19194,25 @@
       "exportShare": "медь доминирует; топливо — импорт",
       "minerals": "медь, кобальт, изумруды — критично; логистика через Дар/Дурбан/Беира",
       "electricity": "ZESCO; Кариба (с Зимбабве); дефициты при низком уровне воды",
-      "infrastructure": "ЛЭП SAPP; нет НПЗ; коридоры экспорта меди",
+      "infrastructure": "Bottleneck: гидросезонность Карибы + конкуренция mining за мощность; landlocked топливо.",
       "buyers": [
         {
           "name": "Китай / Швейцария / др.",
           "role": "медь",
           "confidence": "high",
           "note": "трейдеры"
+        },
+        {
+          "name": "Медные рудники Copperbelt",
+          "role": "крупнейший спрос",
+          "confidence": "high",
+          "asOf": "2024–2025"
+        },
+        {
+          "name": "SAPP экспорт/импорт",
+          "role": "баланс",
+          "confidence": "medium",
+          "asOf": "2024–2025"
         }
       ],
       "suppliers": [
@@ -17291,6 +19230,18 @@
           "name": "Горнодобывающие компании (First Quantum и др.)",
           "role": "спрос на МВт",
           "confidence": "high"
+        },
+        {
+          "name": "ZESCO / гидро Кариба и др.",
+          "role": "генерация",
+          "confidence": "high",
+          "asOf": "2024–2025"
+        },
+        {
+          "name": "Импорт топлива",
+          "role": "транспорт/backup",
+          "confidence": "medium",
+          "asOf": "2024–2025"
         }
       ],
       "keyProjects": [
@@ -17308,6 +19259,18 @@
           "name": "Медные рудники / smelters",
           "status": "действуют",
           "note": "энергозависимость"
+        },
+        {
+          "name": "Kariba / Kafue hydro",
+          "status": "действует",
+          "asOf": "2024–2025",
+          "note": "засушливый риск"
+        },
+        {
+          "name": "Solar + mining PPAs",
+          "status": "рост",
+          "asOf": "2024–2025",
+          "note": "стабилизация для рудников"
         }
       ],
       "decisionMakers": [
@@ -17369,6 +19332,14 @@
           "asOf": "2021",
           "note": "World Bank (доля часто включает биомассу)",
           "sourceUrl": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS"
+        },
+        {
+          "label": "Военные расходы (SIPRI/WDI)",
+          "value": "≈$349 млн",
+          "asOf": "2024",
+          "year": "2024",
+          "note": "World Bank WDI",
+          "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
       "confidence": "high",
@@ -17392,6 +19363,34 @@
         "label": "Соседний ток",
         "value": "Импорт/экспорт электро в SAPP часто важнее собственной маржи НПЗ (которого нет)",
         "asOf": "2024–2025"
+      },
+      {
+        "label": "Медь",
+        "value": "Главный экспорт; энергоспрос рудников критичен",
+        "asOf": "2024–2025",
+        "year": "2024–2025",
+        "sourceUrl": "https://www.usgs.gov/centers/national-minerals-information-center"
+      },
+      {
+        "label": "Кариба",
+        "value": "Общий гидроресурс с Зимбабве — засухи бьют по обоим",
+        "asOf": "2023–2025",
+        "year": "2023–2025"
+      },
+      {
+        "label": "Доступ к электроэнергии",
+        "value": "53,6%",
+        "asOf": "2024",
+        "year": "2024",
+        "note": "WDI",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
+      },
+      {
+        "label": "Нефть",
+        "value": "Нет добычи; импорт топлива",
+        "asOf": "2024",
+        "year": "2024",
+        "sourceUrl": "https://www.eia.gov/"
       }
     ]
   },
@@ -17452,6 +19451,12 @@
         "value": "Добыча, сельское хозяйство; хроническая макронестабильность",
         "note": "USD-оценки milex интерпретировать осторожно",
         "asOf": "2024–2025"
+      },
+      {
+        "label": "Энергопрофиль",
+        "value": "Общий гидроякорь и общий риск засухи",
+        "asOf": "2023–2025",
+        "sourceUrl": null
       }
     ],
     "trade": [
@@ -17499,7 +19504,9 @@
     "sources": [
       "SIPRI via WDI",
       "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)"
+      "UN Security Council sanctions (где применимо)",
+      "World Bank WDI",
+      "открытые отраслевые обзоры (этап 4)"
     ],
     "caveats": [
       "Ряды 2023–2024 в текущих USD сильно скачут — валютный эффект.",
@@ -17580,12 +19587,18 @@
       "exportShare": "золото/минералы/табак; не нефть",
       "minerals": "золото, литий, PGM — критичны",
       "electricity": "ZESA; Кариба + уголь Hwange; частые дефициты",
-      "infrastructure": "нет НПЗ/СПГ; угольные станции; ЛЭП SAPP",
+      "infrastructure": "Bottleneck: валюта на импорт топлива + гидро/угольный баланс; санкционный фон закупок.",
       "buyers": [
         {
           "name": "Китай / др.",
           "role": "минералы",
           "confidence": "medium"
+        },
+        {
+          "name": "Mining / промышленность",
+          "role": "спрос",
+          "confidence": "high",
+          "asOf": "2024–2025"
         }
       ],
       "suppliers": [
@@ -17603,6 +19616,18 @@
           "name": "Угольные шахты Hwange",
           "role": "топливо ТЭС",
           "confidence": "medium"
+        },
+        {
+          "name": "ZESA / Кариба / уголь Hwange",
+          "role": "генерация",
+          "confidence": "high",
+          "asOf": "2024–2025"
+        },
+        {
+          "name": "Импорт топлива",
+          "role": "хронический дефицит валюты",
+          "confidence": "high",
+          "asOf": "2024–2025"
         }
       ],
       "keyProjects": [
@@ -17620,6 +19645,18 @@
           "name": "Литиевые проекты",
           "status": "развитие",
           "note": "сроки/экспорт с оговоркой"
+        },
+        {
+          "name": "Hwange expansions",
+          "status": "частично",
+          "asOf": "2024–2025",
+          "note": "уголь"
+        },
+        {
+          "name": "Kariba",
+          "status": "действует",
+          "asOf": "2024–2025",
+          "note": "общий с ZMB"
         }
       ],
       "decisionMakers": [
@@ -17675,6 +19712,14 @@
           "asOf": "2021",
           "note": "World Bank (доля часто включает биомассу)",
           "sourceUrl": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS"
+        },
+        {
+          "label": "Военные расходы (SIPRI/WDI)",
+          "value": "≈$98 млн",
+          "asOf": "2024",
+          "year": "2024",
+          "note": "World Bank WDI",
+          "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
       "confidence": "medium",
@@ -17692,11 +19737,40 @@
         "label": "Озеро как общий рубильник",
         "value": "Уровень Карибы одновременно режет свет в Хараре и Лусаке",
         "asOf": "2024–2025"
+      },
+      {
+        "label": "Кариба с Замбией",
+        "value": "Общий гидроякорь и общий риск засухи",
+        "asOf": "2023–2025",
+        "year": "2023–2025"
+      },
+      {
+        "label": "Доступ к электроэнергии",
+        "value": "62,0%",
+        "asOf": "2024",
+        "year": "2024",
+        "note": "WDI",
+        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
+      },
+      {
+        "label": "Санкции Запада",
+        "value": "Ограничивают западных поставщиков ВВТ",
+        "asOf": "2000s–2025",
+        "year": "2000s–2025"
+      },
+      {
+        "label": "Нефть",
+        "value": "Нет добычи",
+        "asOf": "2024",
+        "year": "2024",
+        "sourceUrl": "https://www.eia.gov/"
       }
     ],
     "redFlags": [
       "Санкции",
-      "Непрозрачность"
+      "Непрозрачность",
+      "Санкции ЕС/США ограничивают западный ВТС",
+      "Валютный кризис → энергодефицит"
     ]
   }
 ]

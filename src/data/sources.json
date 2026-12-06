@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-06",
   "disclaimer": "Только открытые источники. Где цифр нет — «нет данных» / «с оговоркой». Не разведывательное заключение.",
-  "methodology": "Этап 1 — energy 55/55. Этап 2 — ВТС (milex/suppliers/agreements). Этап 3 — UI: сравнение 2–4 стран (milex, energy-метрики, dataRichness, redFlags) и one-pager PDF через print CSS браузера. Alerts/API/EN — следующие этапы. Данные карточек этапов 1–2 не переписывались в этапе 3.",
+  "methodology": "Этапы 1–3: energy 55, ВТС, compare/PDF UI. Этап 4 — углубление minimal/тонких: WDI цифры, 2–4 interestingFacts, buyers/sellers/projects, logistics bottlenecks, sanctions/redFlags; честный потолок где нет рядов (ESH). COD не урезан. Alerts/API/EN — следующие этапы.",
   "primary": [
     {
       "id": "project-docs",
