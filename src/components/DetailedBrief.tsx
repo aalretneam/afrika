@@ -11,6 +11,7 @@ import {
   tradeHighlight,
 } from '../lib/metrics'
 import type { CountryProfile, EconomyFact } from '../types'
+import { BarChart, LineChart } from './Charts'
 
 interface Props {
   country: CountryProfile | null
@@ -35,15 +36,19 @@ export function DetailedBrief({
   const energy = country.energy
   const agro = country.agriculture
   const logistics = country.logistics
+  const socio = country.socioeconomics
   const display = countryDisplayName(country, locale)
   const asOf = latestAsOf(country) || sources.updated || '2024–2026'
   const srcList = [
+    ...(socio?.sources ?? []),
     ...(energy?.sources ?? []),
     ...(agro?.sources ?? []),
     ...(logistics?.sources ?? []),
     ...(country.sources ?? []),
   ].filter(Boolean)
   const uniqSrc = [...new Set(srcList)]
+  const seriesById = (id: string) =>
+    (socio?.series ?? []).find((s) => s.id === id)
 
   return (
     <div
@@ -89,6 +94,67 @@ export function DetailedBrief({
         <section className="detailed-brief__block">
           <h2>{t('briefly')}</h2>
           <p>{country.summary}</p>
+        </section>
+
+        <section className="detailed-brief__block">
+          <h2>{t('socio')}</h2>
+          <p>{socio?.summary ?? t('noData')}</p>
+          {socio?.note ? (
+            <p className="muted small">
+              {t('caveat')}: {socio.note}
+            </p>
+          ) : null}
+          {(socio?.facts?.length ?? 0) > 0 ? (
+            <dl>
+              {socio!.facts.map((e, i) => (
+                <div key={`sf-${i}`}>
+                  <dt>
+                    {e.label}
+                    {factAsOf(e) ? ` (${factAsOf(e)})` : ''}
+                  </dt>
+                  <dd>
+                    {e.value}
+                    {e.note ? ` — ${e.note}` : ''}
+                    {e.sourceUrl ? ` · ${e.sourceUrl}` : ''}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          ) : null}
+          <div className="detailed-brief__charts">
+            {seriesById('gdpUsd') ? (
+              <LineChart series={seriesById('gdpUsd')!} />
+            ) : null}
+            {seriesById('population') ? (
+              <LineChart series={seriesById('population')!} />
+            ) : null}
+            {(socio?.exportPartnerBars?.length ?? 0) > 0 ? (
+              <BarChart
+                title={t('socioPartnersChart')}
+                bars={socio!.exportPartnerBars!}
+                asOf="2022"
+                note="BACI HS6 via OEC/CEPII"
+                sourceUrl="https://oec.world/"
+              />
+            ) : null}
+            {(socio?.commodityBars?.length ?? 0) > 0 ? (
+              <BarChart
+                title={t('socioCommodityChart')}
+                bars={socio!.commodityBars!}
+                note="World Bank / UN Comtrade mirror (latest in series)"
+                sourceUrl="https://data.worldbank.org/"
+              />
+            ) : null}
+            {seriesById('milex') ? (
+              <LineChart series={seriesById('milex')!} />
+            ) : null}
+            {seriesById('electricity') ? (
+              <LineChart series={seriesById('electricity')!} />
+            ) : null}
+            {seriesById('hdi') ? (
+              <LineChart series={seriesById('hdi')!} />
+            ) : null}
+          </div>
         </section>
 
         <section className="detailed-brief__block">
@@ -357,6 +423,10 @@ function latestAsOf(c: CountryProfile): string | null {
   const agroAsOf = (c.agriculture?.facts ?? [])
     .map((f) => f.asOf || f.year)
     .filter(Boolean) as string[]
-  const all = [...years, ...energyAsOf, ...agroAsOf]
+  const socioAsOf = [
+    c.socioeconomics?.asOf,
+    ...(c.socioeconomics?.facts ?? []).map((f) => f.asOf || f.year),
+  ].filter(Boolean) as string[]
+  const all = [...socioAsOf, ...years, ...energyAsOf, ...agroAsOf]
   return all[0] ?? null
 }

@@ -45,6 +45,11 @@ export default function App() {
   const tabs = useMemo(
     () =>
       [
+        {
+          id: 'socio' as const,
+          label: t('tabSocio'),
+          hint: t('tabSocioHint'),
+        },
         { id: 'trade' as const, label: t('tabTrade'), hint: t('tabTradeHint') },
         { id: 'vts' as const, label: t('tabVts'), hint: t('tabVtsHint') },
         {

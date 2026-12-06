@@ -1,9 +1,9 @@
 {
-  "version": "0.9.0",
-  "stage": 9,
+  "version": "0.10.0",
+  "stage": 10,
   "lastUpdated": "2026-12-06",
   "countryCount": 55,
-  "changelogEventCount": 19,
+  "changelogEventCount": 20,
   "baseUrl": "https://arm.gorelikov.ae",
   "endpoints": [
     {
