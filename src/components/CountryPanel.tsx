@@ -9,6 +9,7 @@ interface Props {
   tab: MapTab
   onClose: () => void
   onPrint?: (country: CountryProfile) => void
+  onPrintBrief?: (country: CountryProfile) => void
   onAddCompare?: (country: CountryProfile) => void
   compareMode?: boolean
   watched?: boolean
@@ -46,6 +47,7 @@ export function CountryPanel({
   tab,
   onClose,
   onPrint,
+  onPrintBrief,
   onAddCompare,
   compareMode = false,
   watched = false,
@@ -58,6 +60,8 @@ export function CountryPanel({
     trade: 'panelTrade',
     vts: 'panelVts',
     energy: 'panelEnergy',
+    agro: 'panelAgro',
+    logistics: 'panelLogistics',
   }
 
   const coopTrade = (country.cooperationTop5 ?? []).filter(
@@ -67,6 +71,8 @@ export function CountryPanel({
     (p) => p.kind === 'defense' || p.kind === 'both',
   )
   const energy = country.energy
+  const agro = country.agriculture
+  const logistics = country.logistics
   const conf = (c: string) => confidenceLabel(c, locale)
   const nd = t('noData')
 
@@ -103,6 +109,15 @@ export function CountryPanel({
                 onClick={() => onPrint(country)}
               >
                 {t('onePagerPdf')}
+              </button>
+            ) : null}
+            {onPrintBrief ? (
+              <button
+                type="button"
+                className="btn btn--small btn--ghost"
+                onClick={() => onPrintBrief(country)}
+              >
+                {t('detailedBriefPdf')}
               </button>
             ) : null}
             {onAddCompare ? (
@@ -166,12 +181,28 @@ export function CountryPanel({
                 {country.trade.map((row, i) => (
                   <li key={i}>
                     <strong>{row.role === 'export' ? t('export') : t('import')}</strong>
-                    {row.year ? ` · ${row.year}` : ''}: {row.partners}
+                    {row.year || row.asOf ? ` · ${row.asOf || row.year}` : ''}:{' '}
+                    {row.partners}
                     {row.goods ? (
                       <>
                         <br />
                         <span className="muted">
                           {t('goods')}: {row.goods}
+                        </span>
+                      </>
+                    ) : null}
+                    {(row.partnerShares?.length ?? 0) > 0 ? (
+                      <>
+                        <br />
+                        <span className="muted">
+                          {t('partnerShares')}:{' '}
+                          {row
+                            .partnerShares!.map((s) =>
+                              s.pct != null
+                                ? `${s.name} ${s.pct.toFixed(1)}%`
+                                : s.name,
+                            )
+                            .join('; ')}
                         </span>
                       </>
                     ) : null}
@@ -181,6 +212,19 @@ export function CountryPanel({
                         <span className="muted">
                           {t('caveat')}: {row.note}
                         </span>
+                      </>
+                    ) : null}
+                    {row.sourceUrl ? (
+                      <>
+                        {' '}
+                        <a
+                          className="fact-source"
+                          href={row.sourceUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          {t('source')}
+                        </a>
                       </>
                     ) : null}
                   </li>
@@ -600,6 +644,194 @@ export function CountryPanel({
               <h3>{t('sources')}</h3>
               <p className="muted small">
                 {(energy.sources ?? country.sources).join(' · ')}
+              </p>
+            </section>
+          </>
+        )}
+
+        {tab === 'agro' && (
+          <>
+            <section>
+              <h3>{t('overview')}</h3>
+              <p className="panel__summary">{agro?.summary ?? nd}</p>
+              {agro ? (
+                <p className="muted small">
+                  {t('energyConfidence')}: {conf(agro.confidence)}
+                  {agro.note ? ` · ${agro.note}` : ''}
+                  {agro.asOf ? ` · ${agro.asOf}` : ''}
+                </p>
+              ) : null}
+            </section>
+            <section>
+              <h3>{t('keyFigures')}</h3>
+              <dl className="facts">
+                <div>
+                  <dt>{t('agroCrops')}</dt>
+                  <dd>{agro?.crops ?? nd}</dd>
+                </div>
+                <div>
+                  <dt>{t('agroFoodExport')}</dt>
+                  <dd>{agro?.foodExport ?? nd}</dd>
+                </div>
+                <div>
+                  <dt>{t('agroFoodImport')}</dt>
+                  <dd>{agro?.foodImport ?? nd}</dd>
+                </div>
+                <div>
+                  <dt>{t('agroFertilizers')}</dt>
+                  <dd>{agro?.fertilizers ?? nd}</dd>
+                </div>
+                <div>
+                  <dt>{t('agroRisks')}</dt>
+                  <dd>{agro?.risks ?? nd}</dd>
+                </div>
+              </dl>
+            </section>
+            {(agro?.facts?.length ?? 0) > 0 ? (
+              <section>
+                <h3>{t('facts')}</h3>
+                <dl className="facts">
+                  {agro!.facts.map((e, i) => (
+                    <div key={i}>
+                      <dt>
+                        {e.label}
+                        {factAsOf(e) ? ` (${factAsOf(e)})` : ''}
+                      </dt>
+                      <dd>
+                        <FactCite e={e} sourceLabel={t('source')} />
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            ) : null}
+            <section>
+              <h3>{t('sources')}</h3>
+              <p className="muted small">
+                {(agro?.sources ?? country.sources).join(' · ')}
+              </p>
+            </section>
+          </>
+        )}
+
+        {tab === 'logistics' && (
+          <>
+            <section>
+              <h3>{t('overview')}</h3>
+              <p className="panel__summary">{logistics?.summary ?? nd}</p>
+              {logistics ? (
+                <p className="muted small">
+                  {t('energyConfidence')}: {conf(logistics.confidence)}
+                  {logistics.note ? ` · ${logistics.note}` : ''}
+                  {logistics.asOf ? ` · ${logistics.asOf}` : ''}
+                </p>
+              ) : null}
+            </section>
+            <section>
+              <h3>{t('logisticsPorts')}</h3>
+              <ul className="stack-list">
+                {(logistics?.ports?.length
+                  ? logistics.ports
+                  : [{ name: nd, kind: 'port' as const }]
+                ).map((n, i) => (
+                  <li key={i}>
+                    <strong>{n.name}</strong>
+                    {n.note ? <span className="muted"> — {n.note}</span> : null}
+                    {n.sourceUrl ? (
+                      <>
+                        {' '}
+                        <a
+                          className="fact-source"
+                          href={n.sourceUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          {t('source')}
+                        </a>
+                      </>
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+            </section>
+            <section>
+              <h3>{t('logisticsCorridors')}</h3>
+              <ul className="stack-list">
+                {(logistics?.corridors?.length
+                  ? logistics.corridors
+                  : [{ name: nd, kind: 'corridor' as const }]
+                ).map((n, i) => (
+                  <li key={i}>
+                    <strong>{n.name}</strong>
+                    {n.note ? <span className="muted"> — {n.note}</span> : null}
+                    {n.sourceUrl ? (
+                      <>
+                        {' '}
+                        <a
+                          className="fact-source"
+                          href={n.sourceUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          {t('source')}
+                        </a>
+                      </>
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+            </section>
+            <section>
+              <h3>{t('logisticsRail')}</h3>
+              <ul className="stack-list">
+                {(logistics?.rail?.length
+                  ? logistics.rail
+                  : [{ name: nd, kind: 'rail' as const }]
+                ).map((n, i) => (
+                  <li key={i}>
+                    <strong>{n.name}</strong>
+                    {n.note ? <span className="muted"> — {n.note}</span> : null}
+                  </li>
+                ))}
+              </ul>
+            </section>
+            <section>
+              <h3>{t('logisticsBottlenecks')}</h3>
+              <ul className="stack-list">
+                {(logistics?.bottlenecks?.length
+                  ? logistics.bottlenecks
+                  : [nd]
+                ).map((b, i) => (
+                  <li key={i}>{b}</li>
+                ))}
+              </ul>
+            </section>
+            <section>
+              <h3>{t('logisticsMiningOil')}</h3>
+              <p>{logistics?.miningOilLink ?? nd}</p>
+            </section>
+            {(logistics?.facts?.length ?? 0) > 0 ? (
+              <section>
+                <h3>{t('keyFigures')}</h3>
+                <dl className="facts">
+                  {logistics!.facts.map((e, i) => (
+                    <div key={i}>
+                      <dt>
+                        {e.label}
+                        {factAsOf(e) ? ` (${factAsOf(e)})` : ''}
+                      </dt>
+                      <dd>
+                        <FactCite e={e} sourceLabel={t('source')} />
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            ) : null}
+            <section>
+              <h3>{t('sources')}</h3>
+              <p className="muted small">
+                {(logistics?.sources ?? country.sources).join(' · ')}
               </p>
             </section>
           </>
