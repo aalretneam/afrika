@@ -31,6 +31,11 @@ interface BarChartProps {
   height?: number
   className?: string
   enlargeable?: boolean
+  /**
+   * share — доли, ось от 0 до ≥100, подпись «%».
+   * magnitude — сравнение уровней (деньги и пр.), шкала по максимуму, подпись valueLabel.
+   */
+  scale?: 'share' | 'magnitude'
 }
 
 interface SparklineProps {
@@ -408,6 +413,7 @@ export function BarChart({
   height,
   className = '',
   enlargeable = true,
+  scale = 'share',
 }: BarChartProps) {
   const { t } = useLocale()
   const rows = (bars ?? [])
@@ -422,22 +428,43 @@ export function BarChart({
   if (!rows.length) return null
 
   const rowH = 18
-  const padL = 96
-  const padR = 52
+  const longest = rows.reduce((m, b) => Math.max(m, b.name.length), 0)
+  const nameChars = Math.min(22, Math.max(longest, 1))
+  const padR = scale === 'magnitude' ? 92 : 52
+  let padL = Math.max(96, Math.min(150, Math.round(10 + nameChars * 4.8)))
+  if (padL + padR > width - 80) padL = Math.max(64, width - padR - 80)
   const padT = 4
   const padB = 4
   const h = height ?? padT + padB + rows.length * rowH
-  const iw = width - padL - padR
-  const maxPct = Math.max(100, ...rows.map((b) => b.pct))
+  const iw = Math.max(24, width - padL - padR)
+  const maxAbs = Math.max(
+    1e-9,
+    ...rows.map((b) => Math.abs(b.pct)),
+  )
+  const maxPct = scale === 'share' ? Math.max(100, maxAbs) : maxAbs
+
+  const valueText = (b: ShareBar) =>
+    scale === 'magnitude'
+      ? (b.valueLabel ?? formatTick(b.pct, ''))
+      : `${b.pct.toFixed(1)}%`
 
   const tip: Tip | null =
     active != null && rows[active]
       ? {
-          x: padL + Math.max(2, (rows[active].pct / maxPct) * iw) + 8,
+          x:
+            padL +
+            Math.max(2, (Math.abs(rows[active].pct) / maxPct) * iw) +
+            8,
           y: padT + active * rowH + 8,
-          text: `${rows[active].name}: ${rows[active].pct.toFixed(1)}%${
-            rows[active].valueLabel ? ` · ${rows[active].valueLabel}` : ''
-          }`,
+          text: (() => {
+            const shown = valueText(rows[active])
+            if (scale === 'magnitude' && rows[active].name === shown) return shown
+            const extra =
+              scale === 'share' && rows[active].valueLabel
+                ? ` · ${rows[active].valueLabel}`
+                : ''
+            return `${rows[active].name}: ${shown}${extra}`
+          })(),
         }
       : null
 
@@ -496,9 +523,11 @@ export function BarChart({
         >
           {rows.map((b, i) => {
             const y = padT + i * rowH
-            const w = Math.max(2, (b.pct / maxPct) * iw)
             const label =
-              b.name.length > 14 ? `${b.name.slice(0, 13)}…` : b.name
+              b.name.length > nameChars
+                ? `${b.name.slice(0, Math.max(1, nameChars - 1))}…`
+                : b.name
+            const w = Math.max(2, (Math.abs(b.pct) / maxPct) * iw)
             return (
               <g key={i}>
                 <text
@@ -539,8 +568,8 @@ export function BarChart({
                   y={y + 12}
                   className="chart__value chart__value--print"
                 >
-                  {b.pct.toFixed(1)}%
-                  {b.valueLabel ? ` · ${b.valueLabel}` : ''}
+                  {valueText(b)}
+                  {scale === 'share' && b.valueLabel ? ` · ${b.valueLabel}` : ''}
                 </text>
               </g>
             )
@@ -575,6 +604,7 @@ export function BarChart({
                 sourceUrl={sourceUrl}
                 note={note}
                 width={680}
+                scale={scale}
                 enlargeable={false}
                 className="chart--lightbox"
               />
