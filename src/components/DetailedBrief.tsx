@@ -21,6 +21,7 @@ import type {
   FxFactorKind,
   MetricSeries,
 } from '../types'
+import { isEstablishedFact, lacksCheckDate } from '../lib/claims'
 import { defenseAmount, defenseYearLabel } from '../lib/milex'
 import {
   readCommodityChart,
@@ -446,6 +447,7 @@ export function DetailedBrief({
                     <strong>{p.name}</strong> — {p.status}
                     {p.note ? ` · ${p.note}` : ''}
                     {p.sourceUrl ? ` · ${p.sourceUrl}` : ''}
+                    {lacksCheckDate(p) ? ` · ${t('notEstablished')}` : ''}
                   </li>
                 ))}
               </ul>
@@ -632,11 +634,11 @@ export function DetailedBrief({
           <DecisionMakersList makers={country.decisionMakers} />
         </section>
 
-        {(country.interestingFacts?.length ?? 0) > 0 ? (
+        {(country.interestingFacts ?? []).some(isEstablishedFact) ? (
           <section className="detailed-brief__block" id="brief-facts">
             <h2>{t('facts')}</h2>
             <ul className="detailed-brief__narrative">
-              {country.interestingFacts!.map((f, i) => (
+              {(country.interestingFacts ?? []).filter(isEstablishedFact).map((f, i) => (
                 <li key={`if-${i}`}>
                   <strong>{f.label}:</strong> {f.value}
                   {factAsOf(f) ? ` (${factAsOf(f)})` : ''}

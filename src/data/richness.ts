@@ -1,3 +1,4 @@
+import { isEstablishedFact } from '../lib/claims'
 import type { CountryProfile } from '../types'
 
 function isEmpty(v: string | null | undefined): boolean {
@@ -119,7 +120,9 @@ export function dataRichness(c: CountryProfile | null | undefined): number {
     ).length
   }
 
-  n += (c.interestingFacts ?? []).filter((f) => !isEmpty(f.value)).length * 2
+  n += (c.interestingFacts ?? []).filter(
+    (f) => isEstablishedFact(f) && !isEmpty(f.value),
+  ).length * 2
   n += Math.min(
     (c.sources ?? []).filter((s) => !s.toLowerCase().includes('заглушка')).length,
     6,

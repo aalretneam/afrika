@@ -10,6 +10,7 @@ import {
   topSuppliersShort,
   tradeHighlight,
 } from '../lib/metrics'
+import { isEstablishedFact } from '../lib/claims'
 import type { CountryProfile } from '../types'
 import { SourceVersions } from './SourceVersions'
 
@@ -152,16 +153,19 @@ export function OnePager({
           </section>
         </div>
 
-        {(country.interestingFacts?.length ?? 0) > 0 ? (
+        {(country.interestingFacts ?? []).filter(isEstablishedFact).length > 0 ? (
           <section>
             <h2>{t('factsShort')}</h2>
             <ul>
-              {country.interestingFacts!.slice(0, 4).map((f, i) => (
-                <li key={i}>
-                  <strong>{f.label}:</strong> {f.value}
-                  {f.asOf || f.year ? ` (${f.asOf || f.year})` : ''}
-                </li>
-              ))}
+              {(country.interestingFacts ?? [])
+                .filter(isEstablishedFact)
+                .slice(0, 4)
+                .map((f, i) => (
+                  <li key={i}>
+                    <strong>{f.label}:</strong> {f.value}
+                    {f.asOf || f.year ? ` (${f.asOf || f.year})` : ''}
+                  </li>
+                ))}
             </ul>
           </section>
         ) : null}

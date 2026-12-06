@@ -1,5 +1,6 @@
 import { confidenceLabel } from '../data'
 import { useLocale } from '../i18n/LocaleContext'
+import { lacksCheckDate } from '../lib/claims'
 import type { DecisionMaker } from '../types'
 
 interface Props {
@@ -47,6 +48,9 @@ export function DecisionMakersList({
           </span>
           {d.asOf ? <span className="muted"> · {d.asOf}</span> : null}
           {d.note ? <span className="muted"> · {d.note}</span> : null}
+          {lacksCheckDate(d) ? (
+            <span className="muted"> · {t('notEstablished')}</span>
+          ) : null}
           {d.sourceUrl ? (
             <>
               {' '}

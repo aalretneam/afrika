@@ -91,6 +91,9 @@ export const messages = {
     addCompare: 'Сравнить',
     inCompare: 'В сравнение',
     facts: 'Интересные факты',
+    editorialFlag:
+      'Редакторский статус: своего URL нет. Дата пометки {date}. Не установленный факт.',
+    notEstablished: 'не установленный факт',
     economy: 'Экономика (контекст торговли)',
     exportImport: 'Экспорт / импорт',
     export: 'Экспорт',
@@ -313,6 +316,9 @@ export const messages = {
     addCompare: 'Compare',
     inCompare: 'Add to compare',
     facts: 'Notable facts',
+    editorialFlag:
+      'Editorial status: no source URL of its own. Flagged {date}. Not an established fact.',
+    notEstablished: 'not an established fact',
     economy: 'Economy (trade context)',
     exportImport: 'Exports / imports',
     export: 'Export',
