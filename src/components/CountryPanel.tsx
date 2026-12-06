@@ -4,9 +4,11 @@ import type {
   FxFactorKind,
   MapTab,
 } from '../types'
-import { confidenceLabel, formatUsdMillion } from '../data'
+import { confidenceLabel } from '../data'
 import { useLocale } from '../i18n/LocaleContext'
 import { countryDisplayName } from '../lib/metrics'
+import { defenseAmount, defenseYearLabel } from '../lib/milex'
+import { rankPartners } from '../lib/tradeRank'
 import type { MessageKey } from '../i18n/messages'
 import { LineChart, Sparkline } from './Charts'
 import { DecisionMakersList } from './DecisionMakersList'
@@ -81,9 +83,6 @@ export function CountryPanel({
     regime: 'fxKindRegime',
   }
 
-  const coopTrade = (country.cooperationTop5 ?? []).filter(
-    (p) => p.kind === 'trade' || p.kind === 'both',
-  )
   const coopVts = (country.cooperationTop5 ?? []).filter(
     (p) => p.kind === 'defense' || p.kind === 'both',
   )
@@ -280,11 +279,10 @@ export function CountryPanel({
                         <span className="muted">
                           {t('partnerShares')}:{' '}
                           {row
-                            .partnerShares!.map((s) =>
-                              s.pct != null
-                                ? `${s.name} ${s.pct.toFixed(1)}%`
-                                : s.name,
-                            )
+                            .partnerShares!.map((s) => {
+                              const who = s.iso3 ? `${s.name} (${s.iso3})` : s.name
+                              return s.pct != null ? `${who} ${s.pct.toFixed(1)}%` : who
+                            })
                             .join('; ')}
                         </span>
                       </>
@@ -317,37 +315,37 @@ export function CountryPanel({
 
             <section>
               <h3>{t('top5Trade')}</h3>
-              <p className="muted small">
-                {t('top5TradeHint')}
-              </p>
-              <ul className="stack-list coop-list">
-                {(coopTrade.length ? coopTrade : country.cooperationTop5 ?? []).map((p) => (
-                  <li key={`t-${p.rank}-${p.country}`}>
-                    <strong>
-                      {p.rank}. {p.country}
-                    </strong>
-                    <span className="chip">{t('confShort')} {conf(p.confidence)}</span>
-                    {p.year ? <span className="muted"> · {p.year}</span> : null}
-                    <br />
-                    <span className="muted">
-                      {t('export')}: {p.exportValue ?? nd}
-                      {' · '}
-                      {t('import')}: {p.importValue ?? nd}
-                    </span>
-                    <br />
-                    <span className="muted">
-                      {t('turnover')}: {p.turnover ?? nd}
-                      {p.tradeGoods ? ` · {t('goods')}: ${p.tradeGoods}` : ''}
-                    </span>
-                    {p.note ? (
-                      <>
-                        <br />
-                        <span className="muted">{t('caveat')}: {p.note}</span>
-                      </>
-                    ) : null}
-                  </li>
-                ))}
-              </ul>
+              <p className="muted small">{t('top5TradeHint')}</p>
+              {country.trade.map((row) => {
+                const ranked = rankPartners(row.partnerShares).slice(0, 5)
+                if (!ranked.length) return null
+                const year = row.asOf || row.year
+                return (
+                  <div key={`rank-${row.role}`}>
+                    <p className="muted small">
+                      <strong>
+                        {row.role === 'export' ? t('export') : t('import')}
+                      </strong>
+                      {year ? ` · ${year}` : ''}
+                    </p>
+                    <ol className="stack-list">
+                      {ranked.map((s, i) => (
+                        <li key={`${row.role}-${s.iso3 || s.name}`}>
+                          <strong>
+                            {i + 1}. {s.name}
+                          </strong>
+                          {s.iso3 ? <span className="muted"> · {s.iso3}</span> : null}
+                          {s.pct != null ? ` — ${s.pct.toFixed(1)}%` : ''}
+                          {s.valueUsd ? <span className="muted"> · {s.valueUsd}</span> : null}
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                )
+              })}
+              {country.trade.every((row) => !row.partnerShares?.length) ? (
+                <p className="muted small">{nd}</p>
+              ) : null}
             </section>
 
             <section>
@@ -374,8 +372,8 @@ export function CountryPanel({
                   )
                   const pct = b.usdMillion != null ? (b.usdMillion / max) * 100 : 0
                   return (
-                    <div key={b.year} className="budget-row">
-                      <span className="budget-year">{b.year}</span>
+                    <div key={`${b.year}-${b.observationYear ?? ''}`} className="budget-row">
+                      <span className="budget-year">{defenseYearLabel(b)}</span>
                       <div className="budget-track">
                         <div
                           className={`budget-fill${b.usdMillion == null ? ' is-empty' : ''}`}
@@ -383,7 +381,7 @@ export function CountryPanel({
                         />
                       </div>
                       <span className="budget-val">
-                        {formatUsdMillion(b.usdMillion, locale)}
+                        {defenseAmount(b, locale)}
                         {b.pctGdp != null ? ` · ${b.pctGdp}% ВВП` : ''}
                       </span>
                     </div>

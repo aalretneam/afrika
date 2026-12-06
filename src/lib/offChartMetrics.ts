@@ -1,4 +1,5 @@
 import type { EconomyFact, MetricSeries, ShareBar } from '../types'
+import { indicatorCode, unitForIndicator } from './indicatorUnits'
 
 /** Визуализация остатка «Показатели вне графиков»: ряды и срезы, без выдуманных чисел. */
 
@@ -106,10 +107,19 @@ export function parseNumericToken(raw: string): number | null {
 }
 
 function unitOf(sample: string): string {
+  if (/кг\/га/.test(sample)) return 'кг/га'
+  if (/балл/.test(sample)) return 'баллы (1–5)'
   if (/%/.test(sample)) return '%'
   if (/лет/i.test(sample)) return 'лет'
   if (/\$|трлн|млрд|млн|тыс/i.test(sample)) return 'USD'
   return ''
+}
+
+function unitForFact(fact: EconomyFact, sample: string): string {
+  if (fact.unit) return fact.unit
+  const bound = unitForIndicator(indicatorCode(fact.sourceUrl))
+  if (bound) return bound
+  return unitOf(sample)
 }
 
 function yearWindow(asOf?: string): { start: number; end: number } | null {
@@ -185,8 +195,10 @@ function appendInflationPoint(
 /** Короткая подпись бара: полное имя не влезает в ось, точное значение — в тултипе. */
 function shortLabel(label: string): string {
   if (/Бедность \(нац/.test(label)) return 'Бедность нац.'
-  if (/\$2\.15/.test(label)) return 'Бедность $2.15'
-  if (/\$3\.65/.test(label)) return 'Бедность $3.65'
+  if (/\$3[,.]00/.test(label)) return 'Бедность $3,00'
+  if (/\$4[,.]20/.test(label)) return 'Бедность $4,20'
+  if (/\$2[,.]15/.test(label)) return 'Бедность $2,15'
+  if (/\$3[,.]65/.test(label)) return 'Бедность $3,65'
   if (/^Госдолг/.test(label)) return 'Госдолг'
   if (/Внешний долг/.test(label)) return 'Внеш. долг'
   if (/Инфляция CPI/.test(label)) return 'Инфляция'
@@ -277,7 +289,7 @@ export function visualizeLeftoverFacts(args: {
       return
     }
     const values = nums as number[]
-    const unit = unitOf(parts[0])
+    const unit = unitForFact(f, parts[0])
     const years = assignYears(yearWindow(f.asOf || f.year), values.length)
     if (years) {
       lines.push({
@@ -321,7 +333,7 @@ export function visualizeLeftoverFacts(args: {
 
   const groups = new Map<string, typeof magnitudes>()
   for (const item of magnitudes) {
-    const key = `${unitOf(item.fact.value)}:${magnitudeBand(item.value)}`
+    const key = `${unitForFact(item.fact, item.fact.value)}:${magnitudeBand(item.value)}`
     const arr = groups.get(key) ?? []
     arr.push(item)
     groups.set(key, arr)

@@ -1,7 +1,7 @@
 import { dataRichness } from '../data/richness'
-import { formatUsdMillion } from '../data'
 import type { Locale } from '../i18n/messages'
 import type { CountryProfile, DefenseYear } from '../types'
+import { defenseAmount } from './milex'
 
 function nd(locale: Locale = 'ru'): string {
   return locale === 'en' ? 'no data' : 'нет данных'
@@ -9,15 +9,19 @@ function nd(locale: Locale = 'ru'): string {
 
 export function latestMilex(c: CountryProfile): DefenseYear | null {
   const withVal = [...(c.defenseBudget ?? [])]
-    .filter((b) => b.usdMillion != null)
-    .sort((a, b) => b.year - a.year)
+    .filter((b) => b.usdMillion != null || b.exactUsd != null)
+    .sort(
+      (a, b) =>
+        (b.observationYear ?? b.year) - (a.observationYear ?? a.year),
+    )
   return withVal[0] ?? null
 }
 
 export function milexLabel(c: CountryProfile, locale: Locale = 'ru'): string {
   const m = latestMilex(c)
-  if (!m || m.usdMillion == null) return nd(locale)
-  return `${formatUsdMillion(m.usdMillion, locale)} (${m.asOf ?? m.year})`
+  if (!m || (m.usdMillion == null && m.exactUsd == null)) return nd(locale)
+  const year = m.observationYear ?? m.year
+  return `${defenseAmount(m, locale)} (${year})`
 }
 
 function factValue(c: CountryProfile, labelPart: string): string | null {

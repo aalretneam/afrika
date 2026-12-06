@@ -98,7 +98,8 @@ export const messages = {
     goods: 'Товары',
     caveat: 'с оговоркой',
     top5Trade: 'Топ‑5 партнёров (торговля)',
-    top5TradeHint: 'Оборот, экспорт, импорт и товары — где есть открытые данные.',
+    top5TradeHint:
+      'Один год и одно направление: страна один раз, ранг по доле.',
     turnover: 'Оборот',
     sources: 'Источники',
     defenseBudget: 'Бюджет обороны',
@@ -315,7 +316,8 @@ export const messages = {
     goods: 'Goods',
     caveat: 'caveat',
     top5Trade: 'Top 5 partners (trade)',
-    top5TradeHint: 'Turnover, exports, imports and goods — where open data exist.',
+    top5TradeHint:
+      'One year and one direction: each country once, ranked by share.',
     turnover: 'Turnover',
     sources: 'Sources',
     defenseBudget: 'Defense budget',

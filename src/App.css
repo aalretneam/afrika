@@ -1679,6 +1679,22 @@
   stroke-width: 2;
 }
 
+.chart__break {
+  margin: 0.35rem 0 0.5rem;
+  padding-top: 0.35rem;
+  border-top: 1px dashed var(--stroke);
+}
+
+.chart__solo {
+  margin: 0.2rem 0 0.4rem;
+  font-size: 0.9rem;
+}
+
+.chart__transition {
+  font-size: 8px;
+  fill: var(--muted, #6b645c);
+}
+
 .chart__area {
   fill: color-mix(in srgb, var(--copper, #b86b3c) 18%, transparent);
 }

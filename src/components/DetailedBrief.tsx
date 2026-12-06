@@ -21,6 +21,8 @@ import type {
   FxFactorKind,
   MetricSeries,
 } from '../types'
+import { defenseAmount, defenseYearLabel } from '../lib/milex'
+import { rankPartners } from '../lib/tradeRank'
 import { BarChart, LineChart } from './Charts'
 import { DecisionMakersList } from './DecisionMakersList'
 
@@ -365,12 +367,12 @@ export function DetailedBrief({
                 {row.goods ? ` · ${t('goods')}: ${row.goods}` : ''}
                 {/* Доли партнёров — на бар-чарте; здесь только оговорки/источник */}
                 {!hasPartnerBars && (row.partnerShares?.length ?? 0) > 0
-                  ? ` · ${t('partnerShares')}: ${row
-                      .partnerShares!.map((s) =>
-                        s.pct != null
-                          ? `${s.name} ${s.pct.toFixed(1)}%`
-                          : s.name,
-                      )
+                  ? ` · ${t('partnerShares')}: ${rankPartners(row.partnerShares)
+                      .slice(0, 5)
+                      .map((s) => {
+                        const who = s.iso3 ? `${s.name} (${s.iso3})` : s.name
+                        return s.pct != null ? `${who} ${s.pct.toFixed(1)}%` : who
+                      })
                       .join('; ')}`
                   : ''}
                 {row.sourceUrl ? ` · ${row.sourceUrl}` : ''}
@@ -583,7 +585,19 @@ export function DetailedBrief({
           <dl className="detailed-brief__facts">
             <div>
               <dt>Milex</dt>
-              <dd>{milexLabel(country, locale)}</dd>
+              <dd>
+                {milexLabel(country, locale)}
+                {(country.defenseBudget ?? []).length ? (
+                  <ul className="detailed-brief__narrative">
+                    {country.defenseBudget.map((b) => (
+                      <li key={`${b.year}-${b.observationYear ?? ''}`}>
+                        {defenseYearLabel(b)}: {defenseAmount(b, locale)}
+                        {b.note ? ` — ${b.note}` : ''}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </dd>
             </div>
             <div>
               <dt>{t('suppliers')}</dt>

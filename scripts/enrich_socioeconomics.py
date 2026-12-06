@@ -88,17 +88,17 @@ WDI: dict[str, tuple[str, str, str, str, str]] = {
         "pct",
     ),
     "SI.POV.DDAY": (
-        "Бедность ($2.15/день, 2017 PPP)",
+        "Бедность ($3,00/день, ППС 2021)",
         "%",
         "https://data.worldbank.org/indicator/SI.POV.DDAY",
-        "poverty215",
+        "poverty300",
         "pct",
     ),
     "SI.POV.LMIC": (
-        "Бедность ($3.65/день, 2017 PPP)",
+        "Бедность ($4,20/день, ППС 2021)",
         "%",
         "https://data.worldbank.org/indicator/SI.POV.LMIC",
-        "poverty365",
+        "poverty420",
         "pct",
     ),
     "FP.CPI.TOTL.ZG": (
@@ -527,7 +527,18 @@ def enrich_country(c: dict, wb: dict, hdi: dict) -> None:
             continue
         arrow, years = series_arrow(by_year, kind, max_points=5)
         if arrow:
-            facts.append(fact(label, arrow, years, "World Bank WDI", url))
+            note = "World Bank WDI"
+            if code == "SI.POV.DDAY":
+                note = (
+                    "Текущий ряд WDI SI.POV.DDAY (выпуск 11.11.2026): $3,00 в день, ППС 2021. "
+                    "Старая линия $2,15 (ППС 2017) к этому ряду не относится."
+                )
+            elif code == "SI.POV.LMIC":
+                note = (
+                    "Текущий ряд WDI SI.POV.LMIC (выпуск 11.11.2026): $4,20 в день, ППС 2021. "
+                    "Старая линия $3,65 (ППС 2017) к этому ряду не относится."
+                )
+            facts.append(fact(label, arrow, years, note, url))
         s = build_series(by_year, meta)
         if s and len(s["points"]) >= 2:
             # Prefer chart series for core macros + electricity + milex
@@ -658,7 +669,7 @@ def enrich_country(c: dict, wb: dict, hdi: dict) -> None:
         "Население",
         "Безработица (ILO model)",
         "Бедность (нац. линия)",
-        "Бедность ($2.15/день, 2017 PPP)",
+        "Бедность ($3,00/день, ППС 2021)",
         "Инфляция CPI",
     ):
         hit = next((f for f in facts if f["label"] == label_key), None)
