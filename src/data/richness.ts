@@ -66,6 +66,26 @@ export function dataRichness(c: CountryProfile | null | undefined): number {
   n += (c.marketNeeds ?? []).length
   n += (c.marketChannels ?? []).length
   n += (c.redFlags ?? []).length
+  const ag = c.agriculture
+  if (ag) {
+    if (!isEmpty(ag.summary)) n += 2
+    n += [ag.crops, ag.foodExport, ag.foodImport, ag.fertilizers, ag.risks].filter(
+      (x) => !isEmpty(x),
+    ).length
+    n += (ag.facts ?? []).filter((f) => !isEmpty(f.value)).length
+  }
+
+  const lg = c.logistics
+  if (lg) {
+    if (!isEmpty(lg.summary)) n += 2
+    n += (lg.ports ?? []).filter((p) => !isEmpty(p.name)).length
+    n += (lg.corridors ?? []).filter((p) => !isEmpty(p.name)).length
+    n += (lg.rail ?? []).filter((p) => !isEmpty(p.name)).length
+    n += (lg.bottlenecks ?? []).length
+    if (!isEmpty(lg.miningOilLink)) n += 1
+    n += (lg.facts ?? []).filter((f) => !isEmpty(f.value)).length
+  }
+
   n += (c.interestingFacts ?? []).filter((f) => !isEmpty(f.value)).length * 2
   n += Math.min(
     (c.sources ?? []).filter((s) => !s.toLowerCase().includes('заглушка')).length,

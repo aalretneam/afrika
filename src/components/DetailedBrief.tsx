@@ -1,0 +1,362 @@
+import { sources } from '../data'
+import { useLocale } from '../i18n/LocaleContext'
+import {
+  countryDisplayName,
+  electricityMetric,
+  exportRoleMetric,
+  milexLabel,
+  oilMetric,
+  richnessScore,
+  topSuppliersShort,
+  tradeHighlight,
+} from '../lib/metrics'
+import type { CountryProfile, EconomyFact } from '../types'
+
+interface Props {
+  country: CountryProfile | null
+  preview?: boolean
+  onClosePreview?: () => void
+  onPrint?: () => void
+}
+
+function factAsOf(e: EconomyFact): string | undefined {
+  return e.asOf || e.year
+}
+
+export function DetailedBrief({
+  country,
+  preview = false,
+  onClosePreview,
+  onPrint,
+}: Props) {
+  const { locale, t } = useLocale()
+  if (!country) return null
+
+  const energy = country.energy
+  const agro = country.agriculture
+  const logistics = country.logistics
+  const display = countryDisplayName(country, locale)
+  const asOf = latestAsOf(country) || sources.updated || '2024–2026'
+  const srcList = [
+    ...(energy?.sources ?? []),
+    ...(agro?.sources ?? []),
+    ...(logistics?.sources ?? []),
+    ...(country.sources ?? []),
+  ].filter(Boolean)
+  const uniqSrc = [...new Set(srcList)]
+
+  return (
+    <div
+      className={`one-pager detailed-brief${preview ? ' one-pager--preview' : ''}`}
+      data-print-root
+    >
+      {preview ? (
+        <div className="one-pager__toolbar no-print">
+          <p className="muted small">
+            {t('detailedBriefToolbar').replace('{name}', display)}
+          </p>
+          <div className="one-pager__toolbar-actions">
+            <button type="button" className="btn" onClick={onPrint}>
+              {t('printPdf')}
+            </button>
+            <button
+              type="button"
+              className="btn btn--ghost"
+              onClick={onClosePreview}
+            >
+              {t('close')}
+            </button>
+          </div>
+        </div>
+      ) : null}
+
+      <article className="one-pager__sheet detailed-brief__sheet">
+        <header className="one-pager__header">
+          <p className="eyebrow">{t('detailedBriefEyebrow')}</p>
+          <h1>{display}</h1>
+          <p className="one-pager__en">
+            {country.nameEn} · {country.iso3} · {t('richness')}{' '}
+            {richnessScore(country)} ({country.dataLevel})
+          </p>
+          <p className="one-pager__asof">
+            {t('asOf')}: {asOf}
+          </p>
+          {locale === 'en' ? (
+            <p className="muted small">{t('dataRuNote')}</p>
+          ) : null}
+        </header>
+
+        <section className="detailed-brief__block">
+          <h2>{t('briefly')}</h2>
+          <p>{country.summary}</p>
+        </section>
+
+        <section className="detailed-brief__block">
+          <h2>{t('trade')}</h2>
+          <dl>
+            <div>
+              <dt>{t('exportPartners')}</dt>
+              <dd>{tradeHighlight(country, locale)}</dd>
+            </div>
+            {(country.economy ?? []).map((e, i) => (
+              <div key={`econ-${i}`}>
+                <dt>
+                  {e.label}
+                  {factAsOf(e) ? ` (${factAsOf(e)})` : ''}
+                </dt>
+                <dd>
+                  {e.value}
+                  {e.note ? ` — ${e.note}` : ''}
+                  {e.sourceUrl ? ` · ${e.sourceUrl}` : ''}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <ul>
+            {(country.trade ?? []).map((row, i) => (
+              <li key={`tr-${i}`}>
+                <strong>
+                  {row.role === 'export' ? t('export') : t('import')}
+                </strong>
+                {row.asOf || row.year ? ` · ${row.asOf || row.year}` : ''}:{' '}
+                {row.partners}
+                {row.goods ? ` · ${t('goods')}: ${row.goods}` : ''}
+                {(row.partnerShares?.length ?? 0) > 0
+                  ? ` · ${t('partnerShares')}: ${row
+                      .partnerShares!.map((s) =>
+                        s.pct != null
+                          ? `${s.name} ${s.pct.toFixed(1)}%`
+                          : s.name,
+                      )
+                      .join('; ')}`
+                  : ''}
+                {row.sourceUrl ? ` · ${row.sourceUrl}` : ''}
+                {row.note ? ` · ${t('caveat')}: ${row.note}` : ''}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="detailed-brief__block">
+          <h2>{t('energy')}</h2>
+          <p>{energy?.summary ?? t('noData')}</p>
+          <dl>
+            <div>
+              <dt>{t('oil')}</dt>
+              <dd>{oilMetric(country, locale)}</dd>
+            </div>
+            <div>
+              <dt>{t('gasProduction')}</dt>
+              <dd>{energy?.gasProduction ?? t('noData')}</dd>
+            </div>
+            <div>
+              <dt>{t('power')}</dt>
+              <dd>{electricityMetric(country, locale)}</dd>
+            </div>
+            <div>
+              <dt>{t('exportFuel')}</dt>
+              <dd>{exportRoleMetric(country, locale)}</dd>
+            </div>
+            <div>
+              <dt>{t('minerals')}</dt>
+              <dd>{energy?.minerals ?? t('noData')}</dd>
+            </div>
+            <div>
+              <dt>{t('infrastructure')}</dt>
+              <dd>{energy?.infrastructure ?? t('noData')}</dd>
+            </div>
+          </dl>
+          {(energy?.facts?.length ?? 0) > 0 ? (
+            <ul>
+              {energy!.facts.map((f, i) => (
+                <li key={`ef-${i}`}>
+                  <strong>{f.label}:</strong> {f.value}
+                  {factAsOf(f) ? ` (${factAsOf(f)})` : ''}
+                  {f.sourceUrl ? ` · ${f.sourceUrl}` : ''}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {(energy?.keyProjects?.length ?? 0) > 0 ? (
+            <>
+              <h3>{t('keyProjects')}</h3>
+              <ul>
+                {energy!.keyProjects.map((p, i) => (
+                  <li key={`ep-${i}`}>
+                    <strong>{p.name}</strong> — {p.status}
+                    {p.note ? ` · ${p.note}` : ''}
+                    {p.sourceUrl ? ` · ${p.sourceUrl}` : ''}
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null}
+        </section>
+
+        <section className="detailed-brief__block">
+          <h2>{t('tabAgro')}</h2>
+          <p>{agro?.summary ?? t('noData')}</p>
+          <dl>
+            <div>
+              <dt>{t('agroCrops')}</dt>
+              <dd>{agro?.crops ?? t('noData')}</dd>
+            </div>
+            <div>
+              <dt>{t('agroFoodExport')}</dt>
+              <dd>{agro?.foodExport ?? t('noData')}</dd>
+            </div>
+            <div>
+              <dt>{t('agroFoodImport')}</dt>
+              <dd>{agro?.foodImport ?? t('noData')}</dd>
+            </div>
+            <div>
+              <dt>{t('agroFertilizers')}</dt>
+              <dd>{agro?.fertilizers ?? t('noData')}</dd>
+            </div>
+            <div>
+              <dt>{t('agroRisks')}</dt>
+              <dd>{agro?.risks ?? t('noData')}</dd>
+            </div>
+          </dl>
+          {(agro?.facts?.length ?? 0) > 0 ? (
+            <ul>
+              {agro!.facts.map((f, i) => (
+                <li key={`af-${i}`}>
+                  <strong>{f.label}:</strong> {f.value}
+                  {factAsOf(f) ? ` (${factAsOf(f)})` : ''}
+                  {f.sourceUrl ? ` · ${f.sourceUrl}` : ''}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </section>
+
+        <section className="detailed-brief__block">
+          <h2>{t('tabLogistics')}</h2>
+          <p>{logistics?.summary ?? t('noData')}</p>
+          <h3>{t('logisticsPorts')}</h3>
+          <ul>
+            {(logistics?.ports ?? []).map((n, i) => (
+              <li key={`lp-${i}`}>
+                <strong>{n.name}</strong>
+                {n.note ? ` — ${n.note}` : ''}
+                {n.sourceUrl ? ` · ${n.sourceUrl}` : ''}
+              </li>
+            ))}
+          </ul>
+          <h3>{t('logisticsCorridors')}</h3>
+          <ul>
+            {(logistics?.corridors ?? []).map((n, i) => (
+              <li key={`lc-${i}`}>
+                <strong>{n.name}</strong>
+                {n.note ? ` — ${n.note}` : ''}
+              </li>
+            ))}
+          </ul>
+          <h3>{t('logisticsRail')}</h3>
+          <ul>
+            {(logistics?.rail ?? []).map((n, i) => (
+              <li key={`lr-${i}`}>
+                <strong>{n.name}</strong>
+                {n.note ? ` — ${n.note}` : ''}
+              </li>
+            ))}
+          </ul>
+          <h3>{t('logisticsBottlenecks')}</h3>
+          <ul>
+            {(logistics?.bottlenecks ?? []).map((b, i) => (
+              <li key={`lb-${i}`}>{b}</li>
+            ))}
+          </ul>
+          <p>
+            <strong>{t('logisticsMiningOil')}:</strong>{' '}
+            {logistics?.miningOilLink ?? t('noData')}
+          </p>
+          {(logistics?.facts?.length ?? 0) > 0 ? (
+            <ul>
+              {logistics!.facts.map((f, i) => (
+                <li key={`lf-${i}`}>
+                  <strong>{f.label}:</strong> {f.value}
+                  {factAsOf(f) ? ` (${factAsOf(f)})` : ''}
+                  {f.sourceUrl ? ` · ${f.sourceUrl}` : ''}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </section>
+
+        <section className="detailed-brief__block">
+          <h2>{t('vts')}</h2>
+          <dl>
+            <div>
+              <dt>Milex</dt>
+              <dd>{milexLabel(country, locale)}</dd>
+            </div>
+            <div>
+              <dt>{t('suppliers')}</dt>
+              <dd>{topSuppliersShort(country, 5, locale)}</dd>
+            </div>
+          </dl>
+          {(country.redFlags?.length ?? 0) > 0 ? (
+            <>
+              <h3>{t('redFlags')}</h3>
+              <ul>
+                {country.redFlags!.map((f, i) => (
+                  <li key={`rf-${i}`}>{f}</li>
+                ))}
+              </ul>
+            </>
+          ) : null}
+        </section>
+
+        {(country.interestingFacts?.length ?? 0) > 0 ? (
+          <section className="detailed-brief__block">
+            <h2>{t('facts')}</h2>
+            <ul>
+              {country.interestingFacts!.map((f, i) => (
+                <li key={`if-${i}`}>
+                  <strong>{f.label}:</strong> {f.value}
+                  {factAsOf(f) ? ` (${factAsOf(f)})` : ''}
+                  {f.sourceUrl ? ` · ${f.sourceUrl}` : ''}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
+        {(country.caveats?.length ?? 0) > 0 ? (
+          <section className="detailed-brief__block">
+            <h2>{t('caveats')}</h2>
+            <ul>
+              {country.caveats!.map((c, i) => (
+                <li key={`cv-${i}`}>{c}</li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
+        <section className="detailed-brief__block">
+          <h2>{t('sources')}</h2>
+          <p className="one-pager__sources">
+            {uniqSrc.length ? uniqSrc.join(' · ') : t('sourcesFallback')}
+          </p>
+          <p className="one-pager__disclaimer">{sources.disclaimer}</p>
+        </section>
+      </article>
+    </div>
+  )
+}
+
+function latestAsOf(c: CountryProfile): string | null {
+  const years = (c.defenseBudget ?? [])
+    .filter((b) => b.usdMillion != null)
+    .map((b) => String(b.asOf ?? b.year))
+  const energyAsOf = (c.energy?.facts ?? [])
+    .map((f) => f.asOf || f.year)
+    .filter(Boolean) as string[]
+  const agroAsOf = (c.agriculture?.facts ?? [])
+    .map((f) => f.asOf || f.year)
+    .filter(Boolean) as string[]
+  const all = [...years, ...energyAsOf, ...agroAsOf]
+  return all[0] ?? null
+}

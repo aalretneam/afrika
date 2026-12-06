@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-06",
   "disclaimer": "Только открытые источники. Где цифр нет — «нет данных» / «с оговоркой». Не разведывательное заключение.",
-  "methodology": "Этапы 1–7: energy, ВТС, compare/PDF, data depth, EN/RU, watchlist+alerts, static /data/*.json. Этап 8 — npm run refresh:dry|apply (WDI milex / electricity / oil rents); qualitative не затирается. Контент countries.json на русском с пометкой в EN.",
+  "methodology": "Этапы 1–8 + T-25: trade/energy углублены (WDI ряды + BACI/OEC доли партнёров); вкладки АПК и Транспорт/коридоры на всех 55; подробная справка (print/PDF) сверх one-pager. ESH — non-WDI/BACI. EN-контент карточек не переводился. Qualitative COD/energy не затирается.",
   "primary": [
     {
       "id": "project-docs",
@@ -73,6 +73,26 @@
       "label": "Энергетика: EIA, OPEC, NUPRC, ANPG, Sonatrach, PIAC, Woodside, BP GTA, USGS, IRENA, WITS, WDI + docs ДРК",
       "years": "2022–2026",
       "note": "Этап 1: все 55 стран с energy-блоком и цитируемыми фактами; нефтегазёры — глубина ~NGA/AGO где open data позволяет; без углеводородов — electricity access / fuel import / hydro-solar / milex."
+    },
+    {
+      "id": "baci-oec",
+      "label": "BACI HS6 (CEPII) через OEC API — доли топ-партнёров экспорта/импорта",
+      "years": "2022",
+      "url": "https://oec.world/",
+      "note": "Доли от суммы партнёров в срезе; ESH вне BACI"
+    },
+    {
+      "id": "wdi-trade-agro",
+      "label": "World Bank WDI: trade volumes, fuel/food/metals shares, agri GDP/land/fertilizer, undernourishment, TEU, LPI, electricity series",
+      "years": "2018–2024",
+      "url": "https://data.worldbank.org/",
+      "note": "T-25 numeric deepen; scripts/wb_trade_agro_cache.json"
+    },
+    {
+      "id": "agro-logistics",
+      "label": "АПК и транспорт/коридоры: WDI + AfDB corridor notes + портовые администрации + EIA logistics",
+      "years": "2018–2024",
+      "note": "Культуры/коридоры — качественный открытый профиль; кг/га, % еды, TEU/LPI — только при наличии WDI"
     }
   ]
 }

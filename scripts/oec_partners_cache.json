@@ -1,0 +1,3683 @@
+{
+  "fetchedAt": "2026-12-06",
+  "year": 2022,
+  "countries": {
+    "COD": {
+      "export": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 53.3,
+          "valueUsd": "$16.21 млрд"
+        },
+        {
+          "name": "Сингапур",
+          "nameEn": "Singapore",
+          "pct": 4.5,
+          "valueUsd": "$1.36 млрд"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 4.3,
+          "valueUsd": "$1.32 млрд"
+        },
+        {
+          "name": "Гонконг",
+          "nameEn": "Hong Kong",
+          "pct": 4.1,
+          "valueUsd": "$1.24 млрд"
+        },
+        {
+          "name": "Танзания",
+          "nameEn": "Tanzania",
+          "pct": 3.9,
+          "valueUsd": "$1.17 млрд"
+        }
+      ],
+      "import": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 27.7,
+          "valueUsd": "$4.26 млрд"
+        },
+        {
+          "name": "ЮАР",
+          "nameEn": "South Africa",
+          "pct": 9.2,
+          "valueUsd": "$1.41 млрд"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 8.6,
+          "valueUsd": "$1.32 млрд"
+        },
+        {
+          "name": "Замбия",
+          "nameEn": "Zambia",
+          "pct": 6.5,
+          "valueUsd": "$1.00 млрд"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 4.9,
+          "valueUsd": "$748.0 млн"
+        }
+      ],
+      "exportTotalPartners": 130,
+      "importTotalPartners": 177
+    },
+    "AGO": {
+      "export": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 38.9,
+          "valueUsd": "$20.99 млрд"
+        },
+        {
+          "name": "Нидерланды",
+          "nameEn": "Netherlands",
+          "pct": 8.7,
+          "valueUsd": "$4.69 млрд"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 7.5,
+          "valueUsd": "$4.03 млрд"
+        },
+        {
+          "name": "Франция",
+          "nameEn": "France",
+          "pct": 7.3,
+          "valueUsd": "$3.92 млрд"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 6.8,
+          "valueUsd": "$3.65 млрд"
+        }
+      ],
+      "import": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 18.1,
+          "valueUsd": "$3.37 млрд"
+        },
+        {
+          "name": "Португалия",
+          "nameEn": "Portugal",
+          "pct": 10.0,
+          "valueUsd": "$1.86 млрд"
+        },
+        {
+          "name": "Республика Корея",
+          "nameEn": "South Korea",
+          "pct": 8.2,
+          "valueUsd": "$1.52 млрд"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 6.1,
+          "valueUsd": "$1.14 млрд"
+        },
+        {
+          "name": "Нидерланды",
+          "nameEn": "Netherlands",
+          "pct": 6.1,
+          "valueUsd": "$1.13 млрд"
+        }
+      ],
+      "exportTotalPartners": 151,
+      "importTotalPartners": 190
+    },
+    "BDI": {
+      "export": [
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 32.2,
+          "valueUsd": "$60.0 млн"
+        },
+        {
+          "name": "ДР Конго",
+          "nameEn": "Democratic Republic of the Congo",
+          "pct": 9.8,
+          "valueUsd": "$18.3 млн"
+        },
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 5.4,
+          "valueUsd": "$10.1 млн"
+        },
+        {
+          "name": "Судан",
+          "nameEn": "Sudan",
+          "pct": 4.9,
+          "valueUsd": "$9.2 млн"
+        },
+        {
+          "name": "Германия",
+          "nameEn": "Germany",
+          "pct": 4.5,
+          "valueUsd": "$8.4 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 14.8,
+          "valueUsd": "$193.1 млн"
+        },
+        {
+          "name": "Саудовская Аравия",
+          "nameEn": "Saudi Arabia",
+          "pct": 14.1,
+          "valueUsd": "$185.1 млн"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 13.7,
+          "valueUsd": "$178.9 млн"
+        },
+        {
+          "name": "Танзания",
+          "nameEn": "Tanzania",
+          "pct": 8.7,
+          "valueUsd": "$114.1 млн"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 8.4,
+          "valueUsd": "$110.0 млн"
+        }
+      ],
+      "exportTotalPartners": 121,
+      "importTotalPartners": 129
+    },
+    "BEN": {
+      "export": [
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 25.9,
+          "valueUsd": "$495.0 млн"
+        },
+        {
+          "name": "Бангладеш",
+          "nameEn": "Bangladesh",
+          "pct": 21.3,
+          "valueUsd": "$406.2 млн"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 19.9,
+          "valueUsd": "$380.7 млн"
+        },
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 8.7,
+          "valueUsd": "$166.4 млн"
+        },
+        {
+          "name": "Мали",
+          "nameEn": "Mali",
+          "pct": 3.7,
+          "valueUsd": "$70.7 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 21.0,
+          "valueUsd": "$1.08 млрд"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 13.8,
+          "valueUsd": "$708.0 млн"
+        },
+        {
+          "name": "Франция",
+          "nameEn": "France",
+          "pct": 6.1,
+          "valueUsd": "$311.5 млн"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 5.2,
+          "valueUsd": "$266.0 млн"
+        },
+        {
+          "name": "Нигерия",
+          "nameEn": "Nigeria",
+          "pct": 4.5,
+          "valueUsd": "$232.5 млн"
+        }
+      ],
+      "exportTotalPartners": 129,
+      "importTotalPartners": 143
+    },
+    "BFA": {
+      "export": [
+        {
+          "name": "Швейцария",
+          "nameEn": "Switzerland",
+          "pct": 73.3,
+          "valueUsd": "$6.16 млрд"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 7.2,
+          "valueUsd": "$605.6 млн"
+        },
+        {
+          "name": "Мали",
+          "nameEn": "Mali",
+          "pct": 3.4,
+          "valueUsd": "$285.2 млн"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 2.0,
+          "valueUsd": "$172.3 млн"
+        },
+        {
+          "name": "Сингапур",
+          "nameEn": "Singapore",
+          "pct": 2.0,
+          "valueUsd": "$172.0 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 12.0,
+          "valueUsd": "$743.9 млн"
+        },
+        {
+          "name": "Кот-д’Ивуар",
+          "nameEn": "Cote d'Ivoire",
+          "pct": 11.5,
+          "valueUsd": "$709.6 млн"
+        },
+        {
+          "name": "Франция",
+          "nameEn": "France",
+          "pct": 7.9,
+          "valueUsd": "$488.0 млн"
+        },
+        {
+          "name": "Гана",
+          "nameEn": "Ghana",
+          "pct": 7.2,
+          "valueUsd": "$444.3 млн"
+        },
+        {
+          "name": "Россия",
+          "nameEn": "Russia",
+          "pct": 7.1,
+          "valueUsd": "$438.5 млн"
+        }
+      ],
+      "exportTotalPartners": 133,
+      "importTotalPartners": 167
+    },
+    "BWA": {
+      "export": [
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 30.7,
+          "valueUsd": "$2.45 млрд"
+        },
+        {
+          "name": "Бельгия",
+          "nameEn": "Belgium",
+          "pct": 18.4,
+          "valueUsd": "$1.47 млрд"
+        },
+        {
+          "name": "ЮАР",
+          "nameEn": "South Africa",
+          "pct": 10.4,
+          "valueUsd": "$830.9 млн"
+        },
+        {
+          "name": "Гонконг",
+          "nameEn": "Hong Kong",
+          "pct": 6.8,
+          "valueUsd": "$544.7 млн"
+        },
+        {
+          "name": "Израиль",
+          "nameEn": "Israel",
+          "pct": 6.2,
+          "valueUsd": "$498.0 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "ЮАР",
+          "nameEn": "South Africa",
+          "pct": 63.0,
+          "valueUsd": "$5.04 млрд"
+        },
+        {
+          "name": "Намибия",
+          "nameEn": "Namibia",
+          "pct": 7.4,
+          "valueUsd": "$591.8 млн"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 4.5,
+          "valueUsd": "$362.2 млн"
+        },
+        {
+          "name": "Канада",
+          "nameEn": "Canada",
+          "pct": 3.7,
+          "valueUsd": "$294.8 млн"
+        },
+        {
+          "name": "Бельгия",
+          "nameEn": "Belgium",
+          "pct": 3.7,
+          "valueUsd": "$292.5 млн"
+        }
+      ],
+      "exportTotalPartners": 129,
+      "importTotalPartners": 147
+    },
+    "CAF": {
+      "export": [
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 38.5,
+          "valueUsd": "$91.9 млн"
+        },
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 10.8,
+          "valueUsd": "$25.7 млн"
+        },
+        {
+          "name": "Италия",
+          "nameEn": "Italy",
+          "pct": 10.7,
+          "valueUsd": "$25.6 млн"
+        },
+        {
+          "name": "Пакистан",
+          "nameEn": "Pakistan",
+          "pct": 9.7,
+          "valueUsd": "$23.1 млн"
+        },
+        {
+          "name": "Франция",
+          "nameEn": "France",
+          "pct": 6.2,
+          "valueUsd": "$14.7 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "Камерун",
+          "nameEn": "Cameroon",
+          "pct": 28.3,
+          "valueUsd": "$248.3 млн"
+        },
+        {
+          "name": "США",
+          "nameEn": "United States",
+          "pct": 8.6,
+          "valueUsd": "$75.0 млн"
+        },
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 7.0,
+          "valueUsd": "$61.3 млн"
+        },
+        {
+          "name": "Франция",
+          "nameEn": "France",
+          "pct": 6.7,
+          "valueUsd": "$59.1 млн"
+        },
+        {
+          "name": "Республика Корея",
+          "nameEn": "South Korea",
+          "pct": 5.4,
+          "valueUsd": "$47.0 млн"
+        }
+      ],
+      "exportTotalPartners": 110,
+      "importTotalPartners": 113
+    },
+    "CIV": {
+      "export": [
+        {
+          "name": "Швейцария",
+          "nameEn": "Switzerland",
+          "pct": 9.5,
+          "valueUsd": "$1.77 млрд"
+        },
+        {
+          "name": "Мали",
+          "nameEn": "Mali",
+          "pct": 7.1,
+          "valueUsd": "$1.33 млрд"
+        },
+        {
+          "name": "Нидерланды",
+          "nameEn": "Netherlands",
+          "pct": 7.0,
+          "valueUsd": "$1.30 млрд"
+        },
+        {
+          "name": "США",
+          "nameEn": "United States",
+          "pct": 6.3,
+          "valueUsd": "$1.17 млрд"
+        },
+        {
+          "name": "Франция",
+          "nameEn": "France",
+          "pct": 5.6,
+          "valueUsd": "$1.04 млрд"
+        }
+      ],
+      "import": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 15.5,
+          "valueUsd": "$2.93 млрд"
+        },
+        {
+          "name": "Нигерия",
+          "nameEn": "Nigeria",
+          "pct": 10.6,
+          "valueUsd": "$1.99 млрд"
+        },
+        {
+          "name": "Франция",
+          "nameEn": "France",
+          "pct": 6.6,
+          "valueUsd": "$1.25 млрд"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 5.0,
+          "valueUsd": "$942.3 млн"
+        },
+        {
+          "name": "США",
+          "nameEn": "United States",
+          "pct": 4.5,
+          "valueUsd": "$839.1 млн"
+        }
+      ],
+      "exportTotalPartners": 165,
+      "importTotalPartners": 191
+    },
+    "CMR": {
+      "export": [
+        {
+          "name": "Нидерланды",
+          "nameEn": "Netherlands",
+          "pct": 18.3,
+          "valueUsd": "$1.40 млрд"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 12.4,
+          "valueUsd": "$947.8 млн"
+        },
+        {
+          "name": "Испания",
+          "nameEn": "Spain",
+          "pct": 9.9,
+          "valueUsd": "$756.3 млн"
+        },
+        {
+          "name": "Франция",
+          "nameEn": "France",
+          "pct": 9.3,
+          "valueUsd": "$709.8 млн"
+        },
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 7.0,
+          "valueUsd": "$535.8 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 19.7,
+          "valueUsd": "$1.73 млрд"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 9.9,
+          "valueUsd": "$872.1 млн"
+        },
+        {
+          "name": "Франция",
+          "nameEn": "France",
+          "pct": 7.6,
+          "valueUsd": "$666.1 млн"
+        },
+        {
+          "name": "Нидерланды",
+          "nameEn": "Netherlands",
+          "pct": 3.4,
+          "valueUsd": "$302.4 млн"
+        },
+        {
+          "name": "Республика Корея",
+          "nameEn": "South Korea",
+          "pct": 3.1,
+          "valueUsd": "$270.7 млн"
+        }
+      ],
+      "exportTotalPartners": 158,
+      "importTotalPartners": 180
+    },
+    "COG": {
+      "export": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 36.9,
+          "valueUsd": "$5.52 млрд"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 14.0,
+          "valueUsd": "$2.09 млрд"
+        },
+        {
+          "name": "Того",
+          "nameEn": "Togo",
+          "pct": 7.3,
+          "valueUsd": "$1.09 млрд"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 6.4,
+          "valueUsd": "$954.2 млн"
+        },
+        {
+          "name": "Португалия",
+          "nameEn": "Portugal",
+          "pct": 5.8,
+          "valueUsd": "$865.5 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 15.9,
+          "valueUsd": "$691.3 млн"
+        },
+        {
+          "name": "Ангола",
+          "nameEn": "Angola",
+          "pct": 11.6,
+          "valueUsd": "$503.7 млн"
+        },
+        {
+          "name": "Франция",
+          "nameEn": "France",
+          "pct": 8.7,
+          "valueUsd": "$378.0 млн"
+        },
+        {
+          "name": "Бельгия",
+          "nameEn": "Belgium",
+          "pct": 5.9,
+          "valueUsd": "$254.1 млн"
+        },
+        {
+          "name": "Габон",
+          "nameEn": "Gabon",
+          "pct": 5.6,
+          "valueUsd": "$242.3 млн"
+        }
+      ],
+      "exportTotalPartners": 142,
+      "importTotalPartners": 140
+    },
+    "COM": {
+      "export": [
+        {
+          "name": "Турция",
+          "nameEn": "Turkey",
+          "pct": 21.5,
+          "valueUsd": "$18.0 млн"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 15.3,
+          "valueUsd": "$12.8 млн"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 9.1,
+          "valueUsd": "$7.6 млн"
+        },
+        {
+          "name": "Танзания",
+          "nameEn": "Tanzania",
+          "pct": 7.4,
+          "valueUsd": "$6.2 млн"
+        },
+        {
+          "name": "США",
+          "nameEn": "United States",
+          "pct": 6.7,
+          "valueUsd": "$5.6 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 21.1,
+          "valueUsd": "$74.1 млн"
+        },
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 12.7,
+          "valueUsd": "$44.5 млн"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 10.9,
+          "valueUsd": "$38.1 млн"
+        },
+        {
+          "name": "Франция",
+          "nameEn": "France",
+          "pct": 9.4,
+          "valueUsd": "$32.8 млн"
+        },
+        {
+          "name": "Турция",
+          "nameEn": "Turkey",
+          "pct": 6.7,
+          "valueUsd": "$23.5 млн"
+        }
+      ],
+      "exportTotalPartners": 107,
+      "importTotalPartners": 88
+    },
+    "CPV": {
+      "export": [
+        {
+          "name": "Испания",
+          "nameEn": "Spain",
+          "pct": 34.7,
+          "valueUsd": "$67.6 млн"
+        },
+        {
+          "name": "Португалия",
+          "nameEn": "Portugal",
+          "pct": 18.9,
+          "valueUsd": "$36.7 млн"
+        },
+        {
+          "name": "Того",
+          "nameEn": "Togo",
+          "pct": 9.6,
+          "valueUsd": "$18.8 млн"
+        },
+        {
+          "name": "Италия",
+          "nameEn": "Italy",
+          "pct": 6.1,
+          "valueUsd": "$11.8 млн"
+        },
+        {
+          "name": "Нидерланды",
+          "nameEn": "Netherlands",
+          "pct": 3.9,
+          "valueUsd": "$7.5 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "Португалия",
+          "nameEn": "Portugal",
+          "pct": 27.9,
+          "valueUsd": "$506.7 млн"
+        },
+        {
+          "name": "Нидерланды",
+          "nameEn": "Netherlands",
+          "pct": 12.4,
+          "valueUsd": "$226.1 млн"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 10.5,
+          "valueUsd": "$190.3 млн"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 8.6,
+          "valueUsd": "$155.9 млн"
+        },
+        {
+          "name": "Бельгия",
+          "nameEn": "Belgium",
+          "pct": 6.5,
+          "valueUsd": "$118.0 млн"
+        }
+      ],
+      "exportTotalPartners": 112,
+      "importTotalPartners": 124
+    },
+    "DJI": {
+      "export": [
+        {
+          "name": "Эфиопия",
+          "nameEn": "Ethiopia",
+          "pct": 79.5,
+          "valueUsd": "$2.90 млрд"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 4.0,
+          "valueUsd": "$147.2 млн"
+        },
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 3.1,
+          "valueUsd": "$113.0 млн"
+        },
+        {
+          "name": "Франция",
+          "nameEn": "France",
+          "pct": 2.5,
+          "valueUsd": "$92.1 млн"
+        },
+        {
+          "name": "США",
+          "nameEn": "United States",
+          "pct": 1.5,
+          "valueUsd": "$56.0 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 31.9,
+          "valueUsd": "$3.00 млрд"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 11.5,
+          "valueUsd": "$1.08 млрд"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 10.0,
+          "valueUsd": "$940.7 млн"
+        },
+        {
+          "name": "Саудовская Аравия",
+          "nameEn": "Saudi Arabia",
+          "pct": 6.8,
+          "valueUsd": "$637.9 млн"
+        },
+        {
+          "name": "Турция",
+          "nameEn": "Turkey",
+          "pct": 6.1,
+          "valueUsd": "$573.1 млн"
+        }
+      ],
+      "exportTotalPartners": 130,
+      "importTotalPartners": 135
+    },
+    "DZA": {
+      "export": [
+        {
+          "name": "Италия",
+          "nameEn": "Italy",
+          "pct": 29.6,
+          "valueUsd": "$19.19 млрд"
+        },
+        {
+          "name": "Испания",
+          "nameEn": "Spain",
+          "pct": 12.3,
+          "valueUsd": "$7.99 млрд"
+        },
+        {
+          "name": "Франция",
+          "nameEn": "France",
+          "pct": 10.8,
+          "valueUsd": "$6.99 млрд"
+        },
+        {
+          "name": "Республика Корея",
+          "nameEn": "South Korea",
+          "pct": 5.2,
+          "valueUsd": "$3.37 млрд"
+        },
+        {
+          "name": "США",
+          "nameEn": "United States",
+          "pct": 4.9,
+          "valueUsd": "$3.15 млрд"
+        }
+      ],
+      "import": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 17.9,
+          "valueUsd": "$6.27 млрд"
+        },
+        {
+          "name": "Франция",
+          "nameEn": "France",
+          "pct": 13.4,
+          "valueUsd": "$4.69 млрд"
+        },
+        {
+          "name": "Италия",
+          "nameEn": "Italy",
+          "pct": 6.5,
+          "valueUsd": "$2.30 млрд"
+        },
+        {
+          "name": "Турция",
+          "nameEn": "Turkey",
+          "pct": 5.9,
+          "valueUsd": "$2.06 млрд"
+        },
+        {
+          "name": "Бразилия",
+          "nameEn": "Brazil",
+          "pct": 5.5,
+          "valueUsd": "$1.92 млрд"
+        }
+      ],
+      "exportTotalPartners": 138,
+      "importTotalPartners": 123
+    },
+    "EGY": {
+      "export": [
+        {
+          "name": "Саудовская Аравия",
+          "nameEn": "Saudi Arabia",
+          "pct": 11.1,
+          "valueUsd": "$6.68 млрд"
+        },
+        {
+          "name": "Турция",
+          "nameEn": "Turkey",
+          "pct": 7.2,
+          "valueUsd": "$4.33 млрд"
+        },
+        {
+          "name": "Италия",
+          "nameEn": "Italy",
+          "pct": 5.6,
+          "valueUsd": "$3.39 млрд"
+        },
+        {
+          "name": "США",
+          "nameEn": "United States",
+          "pct": 5.4,
+          "valueUsd": "$3.26 млрд"
+        },
+        {
+          "name": "Испания",
+          "nameEn": "Spain",
+          "pct": 4.9,
+          "valueUsd": "$2.95 млрд"
+        }
+      ],
+      "import": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 15.2,
+          "valueUsd": "$15.22 млрд"
+        },
+        {
+          "name": "Саудовская Аравия",
+          "nameEn": "Saudi Arabia",
+          "pct": 8.0,
+          "valueUsd": "$8.03 млрд"
+        },
+        {
+          "name": "США",
+          "nameEn": "United States",
+          "pct": 7.0,
+          "valueUsd": "$6.99 млрд"
+        },
+        {
+          "name": "Турция",
+          "nameEn": "Turkey",
+          "pct": 4.7,
+          "valueUsd": "$4.67 млрд"
+        },
+        {
+          "name": "Россия",
+          "nameEn": "Russia",
+          "pct": 4.3,
+          "valueUsd": "$4.27 млрд"
+        }
+      ],
+      "exportTotalPartners": 187,
+      "importTotalPartners": 181
+    },
+    "ERI": {
+      "export": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 54.1,
+          "valueUsd": "$461.8 млн"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 30.8,
+          "valueUsd": "$262.7 млн"
+        },
+        {
+          "name": "Республика Корея",
+          "nameEn": "South Korea",
+          "pct": 9.9,
+          "valueUsd": "$84.8 млн"
+        },
+        {
+          "name": "Япония",
+          "nameEn": "Japan",
+          "pct": 2.1,
+          "valueUsd": "$17.7 млн"
+        },
+        {
+          "name": "Мадагаскар",
+          "nameEn": "Madagascar",
+          "pct": 2.0,
+          "valueUsd": "$17.4 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 33.2,
+          "valueUsd": "$148.3 млн"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 25.5,
+          "valueUsd": "$114.2 млн"
+        },
+        {
+          "name": "Турция",
+          "nameEn": "Turkey",
+          "pct": 12.0,
+          "valueUsd": "$53.7 млн"
+        },
+        {
+          "name": "США",
+          "nameEn": "United States",
+          "pct": 7.1,
+          "valueUsd": "$31.5 млн"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 3.9,
+          "valueUsd": "$17.5 млн"
+        }
+      ],
+      "exportTotalPartners": 82,
+      "importTotalPartners": 58
+    },
+    "ESH": {
+      "export": [],
+      "import": [],
+      "note": "нет сопоставимого BACI профиля"
+    },
+    "ETH": {
+      "export": [
+        {
+          "name": "США",
+          "nameEn": "United States",
+          "pct": 14.7,
+          "valueUsd": "$665.9 млн"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 14.4,
+          "valueUsd": "$652.6 млн"
+        },
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 7.7,
+          "valueUsd": "$347.6 млн"
+        },
+        {
+          "name": "Саудовская Аравия",
+          "nameEn": "Saudi Arabia",
+          "pct": 6.4,
+          "valueUsd": "$288.3 млн"
+        },
+        {
+          "name": "Германия",
+          "nameEn": "Germany",
+          "pct": 6.2,
+          "valueUsd": "$279.6 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 24.5,
+          "valueUsd": "$4.79 млрд"
+        },
+        {
+          "name": "Джибути",
+          "nameEn": "Djibouti",
+          "pct": 14.8,
+          "valueUsd": "$2.90 млрд"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 11.8,
+          "valueUsd": "$2.30 млрд"
+        },
+        {
+          "name": "США",
+          "nameEn": "United States",
+          "pct": 6.6,
+          "valueUsd": "$1.30 млрд"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 3.6,
+          "valueUsd": "$712.6 млн"
+        }
+      ],
+      "exportTotalPartners": 162,
+      "importTotalPartners": 170
+    },
+    "GAB": {
+      "export": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 32.2,
+          "valueUsd": "$3.55 млрд"
+        },
+        {
+          "name": "Италия",
+          "nameEn": "Italy",
+          "pct": 5.5,
+          "valueUsd": "$607.5 млн"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 4.8,
+          "valueUsd": "$531.9 млн"
+        },
+        {
+          "name": "Gibraltar",
+          "nameEn": "Gibraltar",
+          "pct": 3.8,
+          "valueUsd": "$420.6 млн"
+        },
+        {
+          "name": "Индонезия",
+          "nameEn": "Indonesia",
+          "pct": 3.6,
+          "valueUsd": "$401.6 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "Франция",
+          "nameEn": "France",
+          "pct": 13.2,
+          "valueUsd": "$551.9 млн"
+        },
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 12.7,
+          "valueUsd": "$532.9 млн"
+        },
+        {
+          "name": "США",
+          "nameEn": "United States",
+          "pct": 8.7,
+          "valueUsd": "$367.0 млн"
+        },
+        {
+          "name": "Сингапур",
+          "nameEn": "Singapore",
+          "pct": 7.8,
+          "valueUsd": "$328.3 млн"
+        },
+        {
+          "name": "Норвегия",
+          "nameEn": "Norway",
+          "pct": 5.2,
+          "valueUsd": "$217.9 млн"
+        }
+      ],
+      "exportTotalPartners": 153,
+      "importTotalPartners": 177
+    },
+    "GHA": {
+      "export": [
+        {
+          "name": "Швейцария",
+          "nameEn": "Switzerland",
+          "pct": 22.2,
+          "valueUsd": "$6.52 млрд"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 15.8,
+          "valueUsd": "$4.65 млрд"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 11.5,
+          "valueUsd": "$3.38 млрд"
+        },
+        {
+          "name": "США",
+          "nameEn": "United States",
+          "pct": 9.6,
+          "valueUsd": "$2.81 млрд"
+        },
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 7.6,
+          "valueUsd": "$2.24 млрд"
+        }
+      ],
+      "import": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 21.2,
+          "valueUsd": "$4.31 млрд"
+        },
+        {
+          "name": "Великобритания",
+          "nameEn": "United Kingdom",
+          "pct": 10.1,
+          "valueUsd": "$2.06 млрд"
+        },
+        {
+          "name": "Нидерланды",
+          "nameEn": "Netherlands",
+          "pct": 6.8,
+          "valueUsd": "$1.39 млрд"
+        },
+        {
+          "name": "США",
+          "nameEn": "United States",
+          "pct": 5.4,
+          "valueUsd": "$1.10 млрд"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 5.0,
+          "valueUsd": "$1.02 млрд"
+        }
+      ],
+      "exportTotalPartners": 176,
+      "importTotalPartners": 197
+    },
+    "GIN": {
+      "export": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 39.6,
+          "valueUsd": "$4.53 млрд"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 24.2,
+          "valueUsd": "$2.77 млрд"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 22.8,
+          "valueUsd": "$2.61 млрд"
+        },
+        {
+          "name": "Швейцария",
+          "nameEn": "Switzerland",
+          "pct": 3.0,
+          "valueUsd": "$346.7 млн"
+        },
+        {
+          "name": "Испания",
+          "nameEn": "Spain",
+          "pct": 2.1,
+          "valueUsd": "$245.2 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 36.7,
+          "valueUsd": "$2.28 млрд"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 9.5,
+          "valueUsd": "$594.2 млн"
+        },
+        {
+          "name": "Нидерланды",
+          "nameEn": "Netherlands",
+          "pct": 7.6,
+          "valueUsd": "$471.8 млн"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 4.1,
+          "valueUsd": "$253.9 млн"
+        },
+        {
+          "name": "Бельгия",
+          "nameEn": "Belgium",
+          "pct": 3.7,
+          "valueUsd": "$233.2 млн"
+        }
+      ],
+      "exportTotalPartners": 117,
+      "importTotalPartners": 113
+    },
+    "GMB": {
+      "export": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 22.1,
+          "valueUsd": "$54.6 млн"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 21.7,
+          "valueUsd": "$53.6 млн"
+        },
+        {
+          "name": "Мали",
+          "nameEn": "Mali",
+          "pct": 10.2,
+          "valueUsd": "$25.2 млн"
+        },
+        {
+          "name": "Испания",
+          "nameEn": "Spain",
+          "pct": 6.2,
+          "valueUsd": "$15.4 млн"
+        },
+        {
+          "name": "Италия",
+          "nameEn": "Italy",
+          "pct": 5.2,
+          "valueUsd": "$12.9 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 22.2,
+          "valueUsd": "$416.6 млн"
+        },
+        {
+          "name": "Кот-д’Ивуар",
+          "nameEn": "Cote d'Ivoire",
+          "pct": 13.8,
+          "valueUsd": "$259.2 млн"
+        },
+        {
+          "name": "Сенегал",
+          "nameEn": "Senegal",
+          "pct": 9.6,
+          "valueUsd": "$178.9 млн"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 6.6,
+          "valueUsd": "$123.7 млн"
+        },
+        {
+          "name": "Бразилия",
+          "nameEn": "Brazil",
+          "pct": 6.1,
+          "valueUsd": "$114.0 млн"
+        }
+      ],
+      "exportTotalPartners": 112,
+      "importTotalPartners": 138
+    },
+    "GNB": {
+      "export": [
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 89.6,
+          "valueUsd": "$202.7 млн"
+        },
+        {
+          "name": "Кот-д’Ивуар",
+          "nameEn": "Cote d'Ivoire",
+          "pct": 2.5,
+          "valueUsd": "$5.7 млн"
+        },
+        {
+          "name": "Того",
+          "nameEn": "Togo",
+          "pct": 2.4,
+          "valueUsd": "$5.4 млн"
+        },
+        {
+          "name": "Гана",
+          "nameEn": "Ghana",
+          "pct": 1.5,
+          "valueUsd": "$3.3 млн"
+        },
+        {
+          "name": "Нидерланды",
+          "nameEn": "Netherlands",
+          "pct": 1.3,
+          "valueUsd": "$3.0 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "Португалия",
+          "nameEn": "Portugal",
+          "pct": 32.4,
+          "valueUsd": "$137.5 млн"
+        },
+        {
+          "name": "Сенегал",
+          "nameEn": "Senegal",
+          "pct": 20.8,
+          "valueUsd": "$88.4 млн"
+        },
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 13.3,
+          "valueUsd": "$56.5 млн"
+        },
+        {
+          "name": "Нидерланды",
+          "nameEn": "Netherlands",
+          "pct": 5.4,
+          "valueUsd": "$23.0 млн"
+        },
+        {
+          "name": "Саудовская Аравия",
+          "nameEn": "Saudi Arabia",
+          "pct": 3.8,
+          "valueUsd": "$16.1 млн"
+        }
+      ],
+      "exportTotalPartners": 57,
+      "importTotalPartners": 70
+    },
+    "GNQ": {
+      "export": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 19.7,
+          "valueUsd": "$1.52 млрд"
+        },
+        {
+          "name": "Испания",
+          "nameEn": "Spain",
+          "pct": 19.7,
+          "valueUsd": "$1.51 млрд"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 11.1,
+          "valueUsd": "$855.3 млн"
+        },
+        {
+          "name": "Италия",
+          "nameEn": "Italy",
+          "pct": 7.6,
+          "valueUsd": "$580.9 млн"
+        },
+        {
+          "name": "Чили",
+          "nameEn": "Chile",
+          "pct": 6.2,
+          "valueUsd": "$477.0 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 20.9,
+          "valueUsd": "$230.7 млн"
+        },
+        {
+          "name": "Испания",
+          "nameEn": "Spain",
+          "pct": 15.1,
+          "valueUsd": "$167.1 млн"
+        },
+        {
+          "name": "Нигерия",
+          "nameEn": "Nigeria",
+          "pct": 10.6,
+          "valueUsd": "$117.5 млн"
+        },
+        {
+          "name": "США",
+          "nameEn": "United States",
+          "pct": 6.2,
+          "valueUsd": "$68.2 млн"
+        },
+        {
+          "name": "Турция",
+          "nameEn": "Turkey",
+          "pct": 4.4,
+          "valueUsd": "$49.1 млн"
+        }
+      ],
+      "exportTotalPartners": 72,
+      "importTotalPartners": 87
+    },
+    "KEN": {
+      "export": [
+        {
+          "name": "США",
+          "nameEn": "United States",
+          "pct": 9.9,
+          "valueUsd": "$863.5 млн"
+        },
+        {
+          "name": "Уганда",
+          "nameEn": "Uganda",
+          "pct": 8.9,
+          "valueUsd": "$775.8 млн"
+        },
+        {
+          "name": "Нидерланды",
+          "nameEn": "Netherlands",
+          "pct": 8.0,
+          "valueUsd": "$697.0 млн"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 7.3,
+          "valueUsd": "$637.1 млн"
+        },
+        {
+          "name": "Пакистан",
+          "nameEn": "Pakistan",
+          "pct": 6.0,
+          "valueUsd": "$525.1 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 20.0,
+          "valueUsd": "$4.54 млрд"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 15.4,
+          "valueUsd": "$3.50 млрд"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 9.9,
+          "valueUsd": "$2.25 млрд"
+        },
+        {
+          "name": "Саудовская Аравия",
+          "nameEn": "Saudi Arabia",
+          "pct": 4.5,
+          "valueUsd": "$1.03 млрд"
+        },
+        {
+          "name": "Малайзия",
+          "nameEn": "Malaysia",
+          "pct": 4.5,
+          "valueUsd": "$1.01 млрд"
+        }
+      ],
+      "exportTotalPartners": 184,
+      "importTotalPartners": 187
+    },
+    "LBR": {
+      "export": [
+        {
+          "name": "Швейцария",
+          "nameEn": "Switzerland",
+          "pct": 24.2,
+          "valueUsd": "$543.6 млн"
+        },
+        {
+          "name": "Германия",
+          "nameEn": "Germany",
+          "pct": 8.1,
+          "valueUsd": "$181.1 млн"
+        },
+        {
+          "name": "Великобритания",
+          "nameEn": "United Kingdom",
+          "pct": 7.1,
+          "valueUsd": "$159.7 млн"
+        },
+        {
+          "name": "Франция",
+          "nameEn": "France",
+          "pct": 7.0,
+          "valueUsd": "$158.1 млн"
+        },
+        {
+          "name": "Польша",
+          "nameEn": "Poland",
+          "pct": 6.2,
+          "valueUsd": "$140.2 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "Республика Корея",
+          "nameEn": "South Korea",
+          "pct": 29.2,
+          "valueUsd": "$4.18 млрд"
+        },
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 25.8,
+          "valueUsd": "$3.68 млрд"
+        },
+        {
+          "name": "Япония",
+          "nameEn": "Japan",
+          "pct": 18.5,
+          "valueUsd": "$2.64 млрд"
+        },
+        {
+          "name": "Германия",
+          "nameEn": "Germany",
+          "pct": 6.0,
+          "valueUsd": "$858.6 млн"
+        },
+        {
+          "name": "Бразилия",
+          "nameEn": "Brazil",
+          "pct": 3.5,
+          "valueUsd": "$498.9 млн"
+        }
+      ],
+      "exportTotalPartners": 110,
+      "importTotalPartners": 138
+    },
+    "LBY": {
+      "export": [
+        {
+          "name": "Италия",
+          "nameEn": "Italy",
+          "pct": 26.2,
+          "valueUsd": "$10.50 млрд"
+        },
+        {
+          "name": "Испания",
+          "nameEn": "Spain",
+          "pct": 9.9,
+          "valueUsd": "$3.95 млрд"
+        },
+        {
+          "name": "Германия",
+          "nameEn": "Germany",
+          "pct": 9.5,
+          "valueUsd": "$3.81 млрд"
+        },
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 7.3,
+          "valueUsd": "$2.93 млрд"
+        },
+        {
+          "name": "Греция",
+          "nameEn": "Greece",
+          "pct": 6.4,
+          "valueUsd": "$2.55 млрд"
+        }
+      ],
+      "import": [
+        {
+          "name": "Турция",
+          "nameEn": "Turkey",
+          "pct": 14.4,
+          "valueUsd": "$2.84 млрд"
+        },
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 12.0,
+          "valueUsd": "$2.37 млрд"
+        },
+        {
+          "name": "Италия",
+          "nameEn": "Italy",
+          "pct": 11.6,
+          "valueUsd": "$2.28 млрд"
+        },
+        {
+          "name": "Греция",
+          "nameEn": "Greece",
+          "pct": 9.9,
+          "valueUsd": "$1.95 млрд"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 6.7,
+          "valueUsd": "$1.31 млрд"
+        }
+      ],
+      "exportTotalPartners": 85,
+      "importTotalPartners": 110
+    },
+    "LSO": {
+      "export": [
+        {
+          "name": "ЮАР",
+          "nameEn": "South Africa",
+          "pct": 31.3,
+          "valueUsd": "$366.4 млн"
+        },
+        {
+          "name": "США",
+          "nameEn": "United States",
+          "pct": 29.8,
+          "valueUsd": "$349.1 млн"
+        },
+        {
+          "name": "Бельгия",
+          "nameEn": "Belgium",
+          "pct": 23.3,
+          "valueUsd": "$273.3 млн"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 6.3,
+          "valueUsd": "$73.6 млн"
+        },
+        {
+          "name": "Великобритания",
+          "nameEn": "United Kingdom",
+          "pct": 2.8,
+          "valueUsd": "$32.7 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "ЮАР",
+          "nameEn": "South Africa",
+          "pct": 76.0,
+          "valueUsd": "$1.43 млрд"
+        },
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 6.5,
+          "valueUsd": "$121.9 млн"
+        },
+        {
+          "name": "Тайвань",
+          "nameEn": "Chinese Taipei",
+          "pct": 4.9,
+          "valueUsd": "$91.5 млн"
+        },
+        {
+          "name": "Зимбабве",
+          "nameEn": "Zimbabwe",
+          "pct": 3.8,
+          "valueUsd": "$71.5 млн"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 1.8,
+          "valueUsd": "$33.0 млн"
+        }
+      ],
+      "exportTotalPartners": 111,
+      "importTotalPartners": 101
+    },
+    "MAR": {
+      "export": [
+        {
+          "name": "Испания",
+          "nameEn": "Spain",
+          "pct": 18.5,
+          "valueUsd": "$9.08 млрд"
+        },
+        {
+          "name": "Франция",
+          "nameEn": "France",
+          "pct": 14.7,
+          "valueUsd": "$7.21 млрд"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 6.0,
+          "valueUsd": "$2.93 млрд"
+        },
+        {
+          "name": "Германия",
+          "nameEn": "Germany",
+          "pct": 4.7,
+          "valueUsd": "$2.31 млрд"
+        },
+        {
+          "name": "Бразилия",
+          "nameEn": "Brazil",
+          "pct": 4.3,
+          "valueUsd": "$2.13 млрд"
+        }
+      ],
+      "import": [
+        {
+          "name": "Испания",
+          "nameEn": "Spain",
+          "pct": 14.2,
+          "valueUsd": "$10.38 млрд"
+        },
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 10.1,
+          "valueUsd": "$7.38 млрд"
+        },
+        {
+          "name": "Франция",
+          "nameEn": "France",
+          "pct": 10.0,
+          "valueUsd": "$7.36 млрд"
+        },
+        {
+          "name": "США",
+          "nameEn": "United States",
+          "pct": 7.5,
+          "valueUsd": "$5.48 млрд"
+        },
+        {
+          "name": "Саудовская Аравия",
+          "nameEn": "Saudi Arabia",
+          "pct": 6.6,
+          "valueUsd": "$4.85 млрд"
+        }
+      ],
+      "exportTotalPartners": 188,
+      "importTotalPartners": 189
+    },
+    "MDG": {
+      "export": [
+        {
+          "name": "США",
+          "nameEn": "United States",
+          "pct": 19.2,
+          "valueUsd": "$890.6 млн"
+        },
+        {
+          "name": "Франция",
+          "nameEn": "France",
+          "pct": 15.4,
+          "valueUsd": "$715.3 млн"
+        },
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 12.4,
+          "valueUsd": "$575.2 млн"
+        },
+        {
+          "name": "Япония",
+          "nameEn": "Japan",
+          "pct": 9.6,
+          "valueUsd": "$445.9 млн"
+        },
+        {
+          "name": "Индонезия",
+          "nameEn": "Indonesia",
+          "pct": 4.3,
+          "valueUsd": "$198.0 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 20.5,
+          "valueUsd": "$1.19 млрд"
+        },
+        {
+          "name": "Оман",
+          "nameEn": "Oman",
+          "pct": 12.4,
+          "valueUsd": "$719.1 млн"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 9.1,
+          "valueUsd": "$531.7 млн"
+        },
+        {
+          "name": "Франция",
+          "nameEn": "France",
+          "pct": 8.3,
+          "valueUsd": "$485.8 млн"
+        },
+        {
+          "name": "ЮАР",
+          "nameEn": "South Africa",
+          "pct": 5.3,
+          "valueUsd": "$309.6 млн"
+        }
+      ],
+      "exportTotalPartners": 164,
+      "importTotalPartners": 145
+    },
+    "MLI": {
+      "export": [
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 54.8,
+          "valueUsd": "$5.20 млрд"
+        },
+        {
+          "name": "ЮАР",
+          "nameEn": "South Africa",
+          "pct": 16.1,
+          "valueUsd": "$1.52 млрд"
+        },
+        {
+          "name": "Швейцария",
+          "nameEn": "Switzerland",
+          "pct": 13.3,
+          "valueUsd": "$1.26 млрд"
+        },
+        {
+          "name": "Австралия",
+          "nameEn": "Australia",
+          "pct": 4.3,
+          "valueUsd": "$409.2 млн"
+        },
+        {
+          "name": "Бангладеш",
+          "nameEn": "Bangladesh",
+          "pct": 3.1,
+          "valueUsd": "$290.5 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "Сенегал",
+          "nameEn": "Senegal",
+          "pct": 20.2,
+          "valueUsd": "$1.52 млрд"
+        },
+        {
+          "name": "Кот-д’Ивуар",
+          "nameEn": "Cote d'Ivoire",
+          "pct": 17.7,
+          "valueUsd": "$1.33 млрд"
+        },
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 11.4,
+          "valueUsd": "$862.1 млн"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 5.2,
+          "valueUsd": "$393.1 млн"
+        },
+        {
+          "name": "Франция",
+          "nameEn": "France",
+          "pct": 4.8,
+          "valueUsd": "$362.6 млн"
+        }
+      ],
+      "exportTotalPartners": 151,
+      "importTotalPartners": 166
+    },
+    "MOZ": {
+      "export": [
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 22.8,
+          "valueUsd": "$2.99 млрд"
+        },
+        {
+          "name": "ЮАР",
+          "nameEn": "South Africa",
+          "pct": 9.8,
+          "valueUsd": "$1.29 млрд"
+        },
+        {
+          "name": "Республика Корея",
+          "nameEn": "South Korea",
+          "pct": 8.1,
+          "valueUsd": "$1.07 млрд"
+        },
+        {
+          "name": "Италия",
+          "nameEn": "Italy",
+          "pct": 6.6,
+          "valueUsd": "$871.3 млн"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 6.4,
+          "valueUsd": "$835.3 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "Республика Корея",
+          "nameEn": "South Korea",
+          "pct": 23.2,
+          "valueUsd": "$4.75 млрд"
+        },
+        {
+          "name": "ЮАР",
+          "nameEn": "South Africa",
+          "pct": 19.0,
+          "valueUsd": "$3.89 млрд"
+        },
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 7.9,
+          "valueUsd": "$1.61 млрд"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 7.7,
+          "valueUsd": "$1.59 млрд"
+        },
+        {
+          "name": "ДР Конго",
+          "nameEn": "Democratic Republic of the Congo",
+          "pct": 5.2,
+          "valueUsd": "$1.06 млрд"
+        }
+      ],
+      "exportTotalPartners": 149,
+      "importTotalPartners": 197
+    },
+    "MRT": {
+      "export": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 23.9,
+          "valueUsd": "$1.21 млрд"
+        },
+        {
+          "name": "Канада",
+          "nameEn": "Canada",
+          "pct": 11.6,
+          "valueUsd": "$589.3 млн"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 11.4,
+          "valueUsd": "$578.4 млн"
+        },
+        {
+          "name": "Испания",
+          "nameEn": "Spain",
+          "pct": 8.5,
+          "valueUsd": "$431.4 млн"
+        },
+        {
+          "name": "Турция",
+          "nameEn": "Turkey",
+          "pct": 5.9,
+          "valueUsd": "$301.4 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 14.2,
+          "valueUsd": "$873.0 млн"
+        },
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 13.4,
+          "valueUsd": "$821.2 млн"
+        },
+        {
+          "name": "Испания",
+          "nameEn": "Spain",
+          "pct": 7.3,
+          "valueUsd": "$447.7 млн"
+        },
+        {
+          "name": "Япония",
+          "nameEn": "Japan",
+          "pct": 5.7,
+          "valueUsd": "$350.4 млн"
+        },
+        {
+          "name": "Марокко",
+          "nameEn": "Morocco",
+          "pct": 5.0,
+          "valueUsd": "$308.8 млн"
+        }
+      ],
+      "exportTotalPartners": 142,
+      "importTotalPartners": 153
+    },
+    "MUS": {
+      "export": [
+        {
+          "name": "Зимбабве",
+          "nameEn": "Zimbabwe",
+          "pct": 10.7,
+          "valueUsd": "$315.2 млн"
+        },
+        {
+          "name": "Франция",
+          "nameEn": "France",
+          "pct": 9.2,
+          "valueUsd": "$271.7 млн"
+        },
+        {
+          "name": "ЮАР",
+          "nameEn": "South Africa",
+          "pct": 9.2,
+          "valueUsd": "$270.1 млн"
+        },
+        {
+          "name": "США",
+          "nameEn": "United States",
+          "pct": 9.0,
+          "valueUsd": "$266.5 млн"
+        },
+        {
+          "name": "Мадагаскар",
+          "nameEn": "Madagascar",
+          "pct": 7.6,
+          "valueUsd": "$225.0 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 15.2,
+          "valueUsd": "$1.10 млрд"
+        },
+        {
+          "name": "ЮАР",
+          "nameEn": "South Africa",
+          "pct": 12.0,
+          "valueUsd": "$872.4 млн"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 9.1,
+          "valueUsd": "$660.2 млн"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 8.5,
+          "valueUsd": "$612.7 млн"
+        },
+        {
+          "name": "Оман",
+          "nameEn": "Oman",
+          "pct": 7.9,
+          "valueUsd": "$573.5 млн"
+        }
+      ],
+      "exportTotalPartners": 167,
+      "importTotalPartners": 182
+    },
+    "MWI": {
+      "export": [
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 23.2,
+          "valueUsd": "$258.5 млн"
+        },
+        {
+          "name": "Германия",
+          "nameEn": "Germany",
+          "pct": 8.9,
+          "valueUsd": "$98.9 млн"
+        },
+        {
+          "name": "США",
+          "nameEn": "United States",
+          "pct": 5.3,
+          "valueUsd": "$58.7 млн"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 4.9,
+          "valueUsd": "$54.5 млн"
+        },
+        {
+          "name": "ЮАР",
+          "nameEn": "South Africa",
+          "pct": 4.9,
+          "valueUsd": "$54.0 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 16.2,
+          "valueUsd": "$332.8 млн"
+        },
+        {
+          "name": "ЮАР",
+          "nameEn": "South Africa",
+          "pct": 12.9,
+          "valueUsd": "$264.5 млн"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 12.3,
+          "valueUsd": "$253.1 млн"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 6.4,
+          "valueUsd": "$131.3 млн"
+        },
+        {
+          "name": "Кувейт",
+          "nameEn": "Kuwait",
+          "pct": 5.7,
+          "valueUsd": "$117.6 млн"
+        }
+      ],
+      "exportTotalPartners": 141,
+      "importTotalPartners": 147
+    },
+    "NAM": {
+      "export": [
+        {
+          "name": "ЮАР",
+          "nameEn": "South Africa",
+          "pct": 28.6,
+          "valueUsd": "$1.76 млрд"
+        },
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 10.5,
+          "valueUsd": "$643.8 млн"
+        },
+        {
+          "name": "Ботсвана",
+          "nameEn": "Botswana",
+          "pct": 9.6,
+          "valueUsd": "$591.8 млн"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 4.9,
+          "valueUsd": "$298.2 млн"
+        },
+        {
+          "name": "Замбия",
+          "nameEn": "Zambia",
+          "pct": 4.7,
+          "valueUsd": "$287.4 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "ЮАР",
+          "nameEn": "South Africa",
+          "pct": 37.5,
+          "valueUsd": "$2.94 млрд"
+        },
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 7.0,
+          "valueUsd": "$548.9 млн"
+        },
+        {
+          "name": "Нигерия",
+          "nameEn": "Nigeria",
+          "pct": 5.5,
+          "valueUsd": "$432.9 млн"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 4.6,
+          "valueUsd": "$358.7 млн"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 3.9,
+          "valueUsd": "$304.8 млн"
+        }
+      ],
+      "exportTotalPartners": 177,
+      "importTotalPartners": 193
+    },
+    "NER": {
+      "export": [
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 68.8,
+          "valueUsd": "$2.24 млрд"
+        },
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 9.8,
+          "valueUsd": "$318.2 млн"
+        },
+        {
+          "name": "Франция",
+          "nameEn": "France",
+          "pct": 8.9,
+          "valueUsd": "$291.4 млн"
+        },
+        {
+          "name": "Мали",
+          "nameEn": "Mali",
+          "pct": 3.0,
+          "valueUsd": "$98.4 млн"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 2.3,
+          "valueUsd": "$73.7 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 22.1,
+          "valueUsd": "$908.2 млн"
+        },
+        {
+          "name": "Франция",
+          "nameEn": "France",
+          "pct": 16.7,
+          "valueUsd": "$686.4 млн"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 9.6,
+          "valueUsd": "$393.2 млн"
+        },
+        {
+          "name": "Нигерия",
+          "nameEn": "Nigeria",
+          "pct": 7.2,
+          "valueUsd": "$294.0 млн"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 4.6,
+          "valueUsd": "$189.3 млн"
+        }
+      ],
+      "exportTotalPartners": 135,
+      "importTotalPartners": 159
+    },
+    "NGA": {
+      "export": [
+        {
+          "name": "Испания",
+          "nameEn": "Spain",
+          "pct": 13.2,
+          "valueUsd": "$9.46 млрд"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 11.5,
+          "valueUsd": "$8.21 млрд"
+        },
+        {
+          "name": "Франция",
+          "nameEn": "France",
+          "pct": 7.0,
+          "valueUsd": "$4.98 млрд"
+        },
+        {
+          "name": "США",
+          "nameEn": "United States",
+          "pct": 6.8,
+          "valueUsd": "$4.85 млрд"
+        },
+        {
+          "name": "Нидерланды",
+          "nameEn": "Netherlands",
+          "pct": 5.8,
+          "valueUsd": "$4.18 млрд"
+        }
+      ],
+      "import": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 27.9,
+          "valueUsd": "$18.02 млрд"
+        },
+        {
+          "name": "Бельгия",
+          "nameEn": "Belgium",
+          "pct": 10.5,
+          "valueUsd": "$6.81 млрд"
+        },
+        {
+          "name": "Нидерланды",
+          "nameEn": "Netherlands",
+          "pct": 9.4,
+          "valueUsd": "$6.10 млрд"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 8.1,
+          "valueUsd": "$5.25 млрд"
+        },
+        {
+          "name": "США",
+          "nameEn": "United States",
+          "pct": 5.6,
+          "valueUsd": "$3.62 млрд"
+        }
+      ],
+      "exportTotalPartners": 169,
+      "importTotalPartners": 195
+    },
+    "RWA": {
+      "export": [
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 36.2,
+          "valueUsd": "$567.1 млн"
+        },
+        {
+          "name": "ДР Конго",
+          "nameEn": "Democratic Republic of the Congo",
+          "pct": 16.2,
+          "valueUsd": "$252.9 млн"
+        },
+        {
+          "name": "Таиланд",
+          "nameEn": "Thailand",
+          "pct": 5.6,
+          "valueUsd": "$87.1 млн"
+        },
+        {
+          "name": "США",
+          "nameEn": "United States",
+          "pct": 4.0,
+          "valueUsd": "$62.2 млн"
+        },
+        {
+          "name": "Эфиопия",
+          "nameEn": "Ethiopia",
+          "pct": 3.6,
+          "valueUsd": "$56.2 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 21.0,
+          "valueUsd": "$1.11 млрд"
+        },
+        {
+          "name": "Танзания",
+          "nameEn": "Tanzania",
+          "pct": 11.0,
+          "valueUsd": "$586.0 млн"
+        },
+        {
+          "name": "Кения",
+          "nameEn": "Kenya",
+          "pct": 9.5,
+          "valueUsd": "$503.9 млн"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 9.0,
+          "valueUsd": "$478.1 млн"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 8.3,
+          "valueUsd": "$439.5 млн"
+        }
+      ],
+      "exportTotalPartners": 144,
+      "importTotalPartners": 181
+    },
+    "SDN": {
+      "export": [
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 39.6,
+          "valueUsd": "$2.38 млрд"
+        },
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 14.6,
+          "valueUsd": "$877.3 млн"
+        },
+        {
+          "name": "Египет",
+          "nameEn": "Egypt",
+          "pct": 8.4,
+          "valueUsd": "$505.4 млн"
+        },
+        {
+          "name": "Италия",
+          "nameEn": "Italy",
+          "pct": 7.6,
+          "valueUsd": "$456.9 млн"
+        },
+        {
+          "name": "Саудовская Аравия",
+          "nameEn": "Saudi Arabia",
+          "pct": 7.4,
+          "valueUsd": "$446.2 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 20.2,
+          "valueUsd": "$2.03 млрд"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 18.0,
+          "valueUsd": "$1.81 млрд"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 16.7,
+          "valueUsd": "$1.68 млрд"
+        },
+        {
+          "name": "Египет",
+          "nameEn": "Egypt",
+          "pct": 9.5,
+          "valueUsd": "$951.0 млн"
+        },
+        {
+          "name": "Саудовская Аравия",
+          "nameEn": "Saudi Arabia",
+          "pct": 4.7,
+          "valueUsd": "$472.5 млн"
+        }
+      ],
+      "exportTotalPartners": 122,
+      "importTotalPartners": 100
+    },
+    "SEN": {
+      "export": [
+        {
+          "name": "Мали",
+          "nameEn": "Mali",
+          "pct": 21.7,
+          "valueUsd": "$1.52 млрд"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 19.3,
+          "valueUsd": "$1.35 млрд"
+        },
+        {
+          "name": "Швейцария",
+          "nameEn": "Switzerland",
+          "pct": 9.4,
+          "valueUsd": "$661.0 млн"
+        },
+        {
+          "name": "США",
+          "nameEn": "United States",
+          "pct": 7.6,
+          "valueUsd": "$529.5 млн"
+        },
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 3.9,
+          "valueUsd": "$269.8 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 14.0,
+          "valueUsd": "$1.95 млрд"
+        },
+        {
+          "name": "Франция",
+          "nameEn": "France",
+          "pct": 8.0,
+          "valueUsd": "$1.12 млрд"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 7.2,
+          "valueUsd": "$1.00 млрд"
+        },
+        {
+          "name": "Испания",
+          "nameEn": "Spain",
+          "pct": 5.7,
+          "valueUsd": "$798.1 млн"
+        },
+        {
+          "name": "Бельгия",
+          "nameEn": "Belgium",
+          "pct": 5.4,
+          "valueUsd": "$748.6 млн"
+        }
+      ],
+      "exportTotalPartners": 162,
+      "importTotalPartners": 173
+    },
+    "SLE": {
+      "export": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 56.8,
+          "valueUsd": "$762.4 млн"
+        },
+        {
+          "name": "Бельгия",
+          "nameEn": "Belgium",
+          "pct": 11.1,
+          "valueUsd": "$148.6 млн"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 4.8,
+          "valueUsd": "$64.6 млн"
+        },
+        {
+          "name": "Германия",
+          "nameEn": "Germany",
+          "pct": 4.0,
+          "valueUsd": "$53.6 млн"
+        },
+        {
+          "name": "Нидерланды",
+          "nameEn": "Netherlands",
+          "pct": 3.5,
+          "valueUsd": "$46.6 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 32.6,
+          "valueUsd": "$572.9 млн"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 11.5,
+          "valueUsd": "$201.4 млн"
+        },
+        {
+          "name": "Турция",
+          "nameEn": "Turkey",
+          "pct": 8.9,
+          "valueUsd": "$156.5 млн"
+        },
+        {
+          "name": "США",
+          "nameEn": "United States",
+          "pct": 5.7,
+          "valueUsd": "$99.6 млн"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 4.9,
+          "valueUsd": "$86.8 млн"
+        }
+      ],
+      "exportTotalPartners": 133,
+      "importTotalPartners": 105
+    },
+    "SOM": {
+      "export": [
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 38.7,
+          "valueUsd": "$283.6 млн"
+        },
+        {
+          "name": "Оман",
+          "nameEn": "Oman",
+          "pct": 24.8,
+          "valueUsd": "$181.3 млн"
+        },
+        {
+          "name": "Саудовская Аравия",
+          "nameEn": "Saudi Arabia",
+          "pct": 17.9,
+          "valueUsd": "$131.2 млн"
+        },
+        {
+          "name": "Джибути",
+          "nameEn": "Djibouti",
+          "pct": 3.5,
+          "valueUsd": "$25.7 млн"
+        },
+        {
+          "name": "Bulgaria",
+          "nameEn": "Bulgaria",
+          "pct": 2.6,
+          "valueUsd": "$19.4 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 32.5,
+          "valueUsd": "$1.88 млрд"
+        },
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 18.1,
+          "valueUsd": "$1.05 млрд"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 15.7,
+          "valueUsd": "$912.1 млн"
+        },
+        {
+          "name": "Турция",
+          "nameEn": "Turkey",
+          "pct": 6.7,
+          "valueUsd": "$386.3 млн"
+        },
+        {
+          "name": "Эфиопия",
+          "nameEn": "Ethiopia",
+          "pct": 4.6,
+          "valueUsd": "$264.9 млн"
+        }
+      ],
+      "exportTotalPartners": 101,
+      "importTotalPartners": 88
+    },
+    "SSD": {
+      "export": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 42.2,
+          "valueUsd": "$237.0 млн"
+        },
+        {
+          "name": "Италия",
+          "nameEn": "Italy",
+          "pct": 25.1,
+          "valueUsd": "$141.2 млн"
+        },
+        {
+          "name": "Сингапур",
+          "nameEn": "Singapore",
+          "pct": 12.0,
+          "valueUsd": "$67.2 млн"
+        },
+        {
+          "name": "Япония",
+          "nameEn": "Japan",
+          "pct": 8.8,
+          "valueUsd": "$49.6 млн"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 8.1,
+          "valueUsd": "$45.5 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "Уганда",
+          "nameEn": "Uganda",
+          "pct": 38.4,
+          "valueUsd": "$605.0 млн"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 23.1,
+          "valueUsd": "$363.6 млн"
+        },
+        {
+          "name": "Кения",
+          "nameEn": "Kenya",
+          "pct": 12.5,
+          "valueUsd": "$196.9 млн"
+        },
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 9.9,
+          "valueUsd": "$156.2 млн"
+        },
+        {
+          "name": "США",
+          "nameEn": "United States",
+          "pct": 2.4,
+          "valueUsd": "$38.5 млн"
+        }
+      ],
+      "exportTotalPartners": 59,
+      "importTotalPartners": 61
+    },
+    "STP": {
+      "export": [
+        {
+          "name": "Франция",
+          "nameEn": "France",
+          "pct": 16.7,
+          "valueUsd": "$4.1 млн"
+        },
+        {
+          "name": "Нидерланды",
+          "nameEn": "Netherlands",
+          "pct": 15.5,
+          "valueUsd": "$3.8 млн"
+        },
+        {
+          "name": "Португалия",
+          "nameEn": "Portugal",
+          "pct": 9.3,
+          "valueUsd": "$2.3 млн"
+        },
+        {
+          "name": "Польша",
+          "nameEn": "Poland",
+          "pct": 7.4,
+          "valueUsd": "$1.8 млн"
+        },
+        {
+          "name": "Швейцария",
+          "nameEn": "Switzerland",
+          "pct": 7.2,
+          "valueUsd": "$1.8 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "Португалия",
+          "nameEn": "Portugal",
+          "pct": 31.6,
+          "valueUsd": "$75.2 млн"
+        },
+        {
+          "name": "Ангола",
+          "nameEn": "Angola",
+          "pct": 16.9,
+          "valueUsd": "$40.2 млн"
+        },
+        {
+          "name": "Того",
+          "nameEn": "Togo",
+          "pct": 12.7,
+          "valueUsd": "$30.3 млн"
+        },
+        {
+          "name": "Габон",
+          "nameEn": "Gabon",
+          "pct": 6.2,
+          "valueUsd": "$14.8 млн"
+        },
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 4.8,
+          "valueUsd": "$11.4 млн"
+        }
+      ],
+      "exportTotalPartners": 88,
+      "importTotalPartners": 81
+    },
+    "SWZ": {
+      "export": [
+        {
+          "name": "ЮАР",
+          "nameEn": "South Africa",
+          "pct": 60.6,
+          "valueUsd": "$1.38 млрд"
+        },
+        {
+          "name": "Кения",
+          "nameEn": "Kenya",
+          "pct": 4.7,
+          "valueUsd": "$107.4 млн"
+        },
+        {
+          "name": "Мозамбик",
+          "nameEn": "Mozambique",
+          "pct": 3.7,
+          "valueUsd": "$84.8 млн"
+        },
+        {
+          "name": "Нигерия",
+          "nameEn": "Nigeria",
+          "pct": 3.1,
+          "valueUsd": "$70.5 млн"
+        },
+        {
+          "name": "ДР Конго",
+          "nameEn": "Democratic Republic of the Congo",
+          "pct": 2.7,
+          "valueUsd": "$60.2 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "ЮАР",
+          "nameEn": "South Africa",
+          "pct": 64.6,
+          "valueUsd": "$1.50 млрд"
+        },
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 8.1,
+          "valueUsd": "$186.7 млн"
+        },
+        {
+          "name": "США",
+          "nameEn": "United States",
+          "pct": 3.5,
+          "valueUsd": "$80.5 млн"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 3.5,
+          "valueUsd": "$80.0 млн"
+        },
+        {
+          "name": "Мозамбик",
+          "nameEn": "Mozambique",
+          "pct": 2.5,
+          "valueUsd": "$56.7 млн"
+        }
+      ],
+      "exportTotalPartners": 158,
+      "importTotalPartners": 161
+    },
+    "SYC": {
+      "export": [
+        {
+          "name": "Франция",
+          "nameEn": "France",
+          "pct": 18.7,
+          "valueUsd": "$145.9 млн"
+        },
+        {
+          "name": "Япония",
+          "nameEn": "Japan",
+          "pct": 9.7,
+          "valueUsd": "$75.4 млн"
+        },
+        {
+          "name": "Великобритания",
+          "nameEn": "United Kingdom",
+          "pct": 9.6,
+          "valueUsd": "$74.6 млн"
+        },
+        {
+          "name": "Маврикий",
+          "nameEn": "Mauritius",
+          "pct": 9.6,
+          "valueUsd": "$74.6 млн"
+        },
+        {
+          "name": "Испания",
+          "nameEn": "Spain",
+          "pct": 8.3,
+          "valueUsd": "$65.0 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "Италия",
+          "nameEn": "Italy",
+          "pct": 20.9,
+          "valueUsd": "$465.5 млн"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 17.4,
+          "valueUsd": "$386.7 млн"
+        },
+        {
+          "name": "Нидерланды",
+          "nameEn": "Netherlands",
+          "pct": 11.0,
+          "valueUsd": "$245.0 млн"
+        },
+        {
+          "name": "Испания",
+          "nameEn": "Spain",
+          "pct": 5.7,
+          "valueUsd": "$126.6 млн"
+        },
+        {
+          "name": "Cayman Islands",
+          "nameEn": "Cayman Islands",
+          "pct": 5.5,
+          "valueUsd": "$121.2 млн"
+        }
+      ],
+      "exportTotalPartners": 133,
+      "importTotalPartners": 169
+    },
+    "TCD": {
+      "export": [
+        {
+          "name": "Германия",
+          "nameEn": "Germany",
+          "pct": 26.6,
+          "valueUsd": "$1.28 млрд"
+        },
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 22.7,
+          "valueUsd": "$1.09 млрд"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 18.4,
+          "valueUsd": "$883.1 млн"
+        },
+        {
+          "name": "Тайвань",
+          "nameEn": "Chinese Taipei",
+          "pct": 10.7,
+          "valueUsd": "$512.2 млн"
+        },
+        {
+          "name": "Нидерланды",
+          "nameEn": "Netherlands",
+          "pct": 9.4,
+          "valueUsd": "$451.7 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 21.7,
+          "valueUsd": "$281.0 млн"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 17.5,
+          "valueUsd": "$226.3 млн"
+        },
+        {
+          "name": "Камерун",
+          "nameEn": "Cameroon",
+          "pct": 14.0,
+          "valueUsd": "$181.5 млн"
+        },
+        {
+          "name": "Франция",
+          "nameEn": "France",
+          "pct": 6.3,
+          "valueUsd": "$82.3 млн"
+        },
+        {
+          "name": "США",
+          "nameEn": "United States",
+          "pct": 6.1,
+          "valueUsd": "$78.9 млн"
+        }
+      ],
+      "exportTotalPartners": 98,
+      "importTotalPartners": 93
+    },
+    "TGO": {
+      "export": [
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 24.5,
+          "valueUsd": "$1.19 млрд"
+        },
+        {
+          "name": "Кот-д’Ивуар",
+          "nameEn": "Cote d'Ivoire",
+          "pct": 11.3,
+          "valueUsd": "$546.9 млн"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 11.3,
+          "valueUsd": "$545.7 млн"
+        },
+        {
+          "name": "ЮАР",
+          "nameEn": "South Africa",
+          "pct": 5.9,
+          "valueUsd": "$287.5 млн"
+        },
+        {
+          "name": "Буркина-Фасо",
+          "nameEn": "Burkina Faso",
+          "pct": 4.9,
+          "valueUsd": "$239.6 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 19.3,
+          "valueUsd": "$2.41 млрд"
+        },
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 14.6,
+          "valueUsd": "$1.82 млрд"
+        },
+        {
+          "name": "Республика Корея",
+          "nameEn": "South Korea",
+          "pct": 10.3,
+          "valueUsd": "$1.29 млрд"
+        },
+        {
+          "name": "Респ. Конго",
+          "nameEn": "Republic of the Congo",
+          "pct": 8.7,
+          "valueUsd": "$1.09 млрд"
+        },
+        {
+          "name": "Нигерия",
+          "nameEn": "Nigeria",
+          "pct": 5.9,
+          "valueUsd": "$740.5 млн"
+        }
+      ],
+      "exportTotalPartners": 138,
+      "importTotalPartners": 146
+    },
+    "TUN": {
+      "export": [
+        {
+          "name": "Франция",
+          "nameEn": "France",
+          "pct": 23.7,
+          "valueUsd": "$5.30 млрд"
+        },
+        {
+          "name": "Италия",
+          "nameEn": "Italy",
+          "pct": 15.2,
+          "valueUsd": "$3.40 млрд"
+        },
+        {
+          "name": "Германия",
+          "nameEn": "Germany",
+          "pct": 12.6,
+          "valueUsd": "$2.81 млрд"
+        },
+        {
+          "name": "Испания",
+          "nameEn": "Spain",
+          "pct": 3.8,
+          "valueUsd": "$844.4 млн"
+        },
+        {
+          "name": "США",
+          "nameEn": "United States",
+          "pct": 3.7,
+          "valueUsd": "$837.8 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "Италия",
+          "nameEn": "Italy",
+          "pct": 14.5,
+          "valueUsd": "$3.93 млрд"
+        },
+        {
+          "name": "Франция",
+          "nameEn": "France",
+          "pct": 12.0,
+          "valueUsd": "$3.25 млрд"
+        },
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 10.4,
+          "valueUsd": "$2.80 млрд"
+        },
+        {
+          "name": "Турция",
+          "nameEn": "Turkey",
+          "pct": 6.6,
+          "valueUsd": "$1.79 млрд"
+        },
+        {
+          "name": "Алжир",
+          "nameEn": "Algeria",
+          "pct": 5.9,
+          "valueUsd": "$1.59 млрд"
+        }
+      ],
+      "exportTotalPartners": 176,
+      "importTotalPartners": 176
+    },
+    "TZA": {
+      "export": [
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 25.5,
+          "valueUsd": "$2.84 млрд"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 11.9,
+          "valueUsd": "$1.32 млрд"
+        },
+        {
+          "name": "ЮАР",
+          "nameEn": "South Africa",
+          "pct": 8.5,
+          "valueUsd": "$944.4 млн"
+        },
+        {
+          "name": "Руанда",
+          "nameEn": "Rwanda",
+          "pct": 5.3,
+          "valueUsd": "$586.0 млн"
+        },
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 5.0,
+          "valueUsd": "$559.0 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 25.9,
+          "valueUsd": "$4.80 млрд"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 14.0,
+          "valueUsd": "$2.60 млрд"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 11.6,
+          "valueUsd": "$2.14 млрд"
+        },
+        {
+          "name": "ДР Конго",
+          "nameEn": "Democratic Republic of the Congo",
+          "pct": 6.3,
+          "valueUsd": "$1.17 млрд"
+        },
+        {
+          "name": "Саудовская Аравия",
+          "nameEn": "Saudi Arabia",
+          "pct": 3.3,
+          "valueUsd": "$614.4 млн"
+        }
+      ],
+      "exportTotalPartners": 166,
+      "importTotalPartners": 186
+    },
+    "UGA": {
+      "export": [
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 22.5,
+          "valueUsd": "$1.24 млрд"
+        },
+        {
+          "name": "Южный Судан",
+          "nameEn": "South Sudan",
+          "pct": 11.0,
+          "valueUsd": "$605.0 млн"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 9.0,
+          "valueUsd": "$498.4 млн"
+        },
+        {
+          "name": "Кения",
+          "nameEn": "Kenya",
+          "pct": 8.3,
+          "valueUsd": "$459.1 млн"
+        },
+        {
+          "name": "Гонконг",
+          "nameEn": "Hong Kong",
+          "pct": 6.3,
+          "valueUsd": "$348.1 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 19.4,
+          "valueUsd": "$1.90 млрд"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 15.0,
+          "valueUsd": "$1.47 млрд"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 11.6,
+          "valueUsd": "$1.13 млрд"
+        },
+        {
+          "name": "Кения",
+          "nameEn": "Kenya",
+          "pct": 7.9,
+          "valueUsd": "$775.8 млн"
+        },
+        {
+          "name": "Саудовская Аравия",
+          "nameEn": "Saudi Arabia",
+          "pct": 3.9,
+          "valueUsd": "$384.8 млн"
+        }
+      ],
+      "exportTotalPartners": 165,
+      "importTotalPartners": 170
+    },
+    "ZAF": {
+      "export": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 17.7,
+          "valueUsd": "$29.29 млрд"
+        },
+        {
+          "name": "США",
+          "nameEn": "United States",
+          "pct": 8.1,
+          "valueUsd": "$13.42 млрд"
+        },
+        {
+          "name": "Германия",
+          "nameEn": "Germany",
+          "pct": 7.5,
+          "valueUsd": "$12.42 млрд"
+        },
+        {
+          "name": "Япония",
+          "nameEn": "Japan",
+          "pct": 6.4,
+          "valueUsd": "$10.52 млрд"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 6.3,
+          "valueUsd": "$10.52 млрд"
+        }
+      ],
+      "import": [
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 20.5,
+          "valueUsd": "$22.86 млрд"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 7.5,
+          "valueUsd": "$8.34 млрд"
+        },
+        {
+          "name": "США",
+          "nameEn": "United States",
+          "pct": 5.4,
+          "valueUsd": "$6.00 млрд"
+        },
+        {
+          "name": "Германия",
+          "nameEn": "Germany",
+          "pct": 5.3,
+          "valueUsd": "$5.92 млрд"
+        },
+        {
+          "name": "Саудовская Аравия",
+          "nameEn": "Saudi Arabia",
+          "pct": 4.1,
+          "valueUsd": "$4.53 млрд"
+        }
+      ],
+      "exportTotalPartners": 214,
+      "importTotalPartners": 223
+    },
+    "ZMB": {
+      "export": [
+        {
+          "name": "Швейцария",
+          "nameEn": "Switzerland",
+          "pct": 29.3,
+          "valueUsd": "$4.49 млрд"
+        },
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 19.2,
+          "valueUsd": "$2.95 млрд"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 11.1,
+          "valueUsd": "$1.70 млрд"
+        },
+        {
+          "name": "Сингапур",
+          "nameEn": "Singapore",
+          "pct": 8.2,
+          "valueUsd": "$1.26 млрд"
+        },
+        {
+          "name": "ДР Конго",
+          "nameEn": "Democratic Republic of the Congo",
+          "pct": 6.5,
+          "valueUsd": "$1.00 млрд"
+        }
+      ],
+      "import": [
+        {
+          "name": "ЮАР",
+          "nameEn": "South Africa",
+          "pct": 28.9,
+          "valueUsd": "$2.71 млрд"
+        },
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 14.7,
+          "valueUsd": "$1.38 млрд"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 8.5,
+          "valueUsd": "$797.1 млн"
+        },
+        {
+          "name": "ДР Конго",
+          "nameEn": "Democratic Republic of the Congo",
+          "pct": 7.0,
+          "valueUsd": "$660.6 млн"
+        },
+        {
+          "name": "Индия",
+          "nameEn": "India",
+          "pct": 6.3,
+          "valueUsd": "$589.0 млн"
+        }
+      ],
+      "exportTotalPartners": 144,
+      "importTotalPartners": 189
+    },
+    "ZWE": {
+      "export": [
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 54.8,
+          "valueUsd": "$4.78 млрд"
+        },
+        {
+          "name": "ЮАР",
+          "nameEn": "South Africa",
+          "pct": 15.1,
+          "valueUsd": "$1.32 млрд"
+        },
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 10.1,
+          "valueUsd": "$879.4 млн"
+        },
+        {
+          "name": "Уганда",
+          "nameEn": "Uganda",
+          "pct": 2.2,
+          "valueUsd": "$195.0 млн"
+        },
+        {
+          "name": "Мозамбик",
+          "nameEn": "Mozambique",
+          "pct": 2.1,
+          "valueUsd": "$185.2 млн"
+        }
+      ],
+      "import": [
+        {
+          "name": "ЮАР",
+          "nameEn": "South Africa",
+          "pct": 39.1,
+          "valueUsd": "$3.49 млрд"
+        },
+        {
+          "name": "Китай",
+          "nameEn": "China",
+          "pct": 13.6,
+          "valueUsd": "$1.22 млрд"
+        },
+        {
+          "name": "Сингапур",
+          "nameEn": "Singapore",
+          "pct": 13.1,
+          "valueUsd": "$1.17 млрд"
+        },
+        {
+          "name": "ОАЭ",
+          "nameEn": "United Arab Emirates",
+          "pct": 5.4,
+          "valueUsd": "$482.0 млн"
+        },
+        {
+          "name": "Мозамбик",
+          "nameEn": "Mozambique",
+          "pct": 4.0,
+          "valueUsd": "$353.2 млн"
+        }
+      ],
+      "exportTotalPartners": 146,
+      "importTotalPartners": 144
+    }
+  }
+}

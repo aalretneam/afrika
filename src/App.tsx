@@ -5,6 +5,7 @@ import { ApiDataSection } from './components/ApiDataSection'
 import { ComparePanel } from './components/ComparePanel'
 import { CountryPanel } from './components/CountryPanel'
 import { LanguageToggle } from './components/LanguageToggle'
+import { DetailedBrief } from './components/DetailedBrief'
 import { OnePager } from './components/OnePager'
 import { ThemeToggle } from './components/ThemeToggle'
 import { VisitBeacon } from './components/VisitBeacon'
@@ -15,6 +16,7 @@ import type { CountryProfile, MapTab } from './types'
 import './App.css'
 
 type Theme = 'light' | 'dark'
+type PrintMode = 'onepager' | 'brief'
 
 function readTheme(): Theme {
   try {
@@ -35,6 +37,7 @@ export default function App() {
   const [compareOpen, setCompareOpen] = useState(false)
   const [compareList, setCompareList] = useState<CountryProfile[]>([])
   const [printCountry, setPrintCountry] = useState<CountryProfile | null>(null)
+  const [printMode, setPrintMode] = useState<PrintMode>('onepager')
   const [alertsOpen, setAlertsOpen] = useState(false)
   const { watchlist, isWatched, toggle: toggleWatch, clear: clearWatch } =
     useWatchlist()
@@ -48,6 +51,12 @@ export default function App() {
           id: 'energy' as const,
           label: t('tabEnergy'),
           hint: t('tabEnergyHint'),
+        },
+        { id: 'agro' as const, label: t('tabAgro'), hint: t('tabAgroHint') },
+        {
+          id: 'logistics' as const,
+          label: t('tabLogistics'),
+          hint: t('tabLogisticsHint'),
         },
       ] as const,
     [t],
@@ -95,7 +104,8 @@ export default function App() {
     window.setTimeout(() => window.print(), 50)
   }, [])
 
-  const openPrint = useCallback((c: CountryProfile) => {
+  const openPrint = useCallback((c: CountryProfile, mode: PrintMode = 'onepager') => {
+    setPrintMode(mode)
     setPrintCountry(c)
   }, [])
 
@@ -192,13 +202,22 @@ export default function App() {
               {compareOpen ? t('compareOn') : t('compareOff')}
             </button>
             {selected ? (
-              <button
-                type="button"
-                className="btn btn--ghost"
-                onClick={() => openPrint(selected)}
-              >
-                {t('onePagerPdf')}
-              </button>
+              <>
+                <button
+                  type="button"
+                  className="btn btn--ghost"
+                  onClick={() => openPrint(selected, 'onepager')}
+                >
+                  {t('onePagerPdf')}
+                </button>
+                <button
+                  type="button"
+                  className="btn btn--ghost"
+                  onClick={() => openPrint(selected, 'brief')}
+                >
+                  {t('detailedBriefPdf')}
+                </button>
+              </>
             ) : null}
           </div>
         </div>
@@ -228,7 +247,8 @@ export default function App() {
             country={selected}
             tab={tab}
             onClose={() => setSelected(null)}
-            onPrint={openPrint}
+            onPrint={(c) => openPrint(c, 'onepager')}
+            onPrintBrief={(c) => openPrint(c, 'brief')}
             onAddCompare={toggleCompareCountry}
             compareMode={compareOpen}
             watched={selected ? isWatched(selected.iso3) : false}
@@ -260,8 +280,16 @@ export default function App() {
         onToggleWatch={toggleWatch}
       />
 
-      {printCountry ? (
+      {printCountry && printMode === 'onepager' ? (
         <OnePager
+          country={printCountry}
+          preview
+          onClosePreview={() => setPrintCountry(null)}
+          onPrint={runPrint}
+        />
+      ) : null}
+      {printCountry && printMode === 'brief' ? (
+        <DetailedBrief
           country={printCountry}
           preview
           onClosePreview={() => setPrintCountry(null)}

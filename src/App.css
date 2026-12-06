@@ -103,10 +103,10 @@
 
 .tabs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.55rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.45rem;
   margin-top: 0.35rem;
-  max-width: 42rem;
+  max-width: 56rem;
 }
 
 .tabs__btn {
@@ -1283,4 +1283,36 @@
   .one-pager__grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+
+  .detailed-brief__sheet {
+    max-width: none;
+  }
+
+  .detailed-brief__block {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-top: 0.85rem;
+  }
+
+  .detailed-brief__block h2 {
+    page-break-after: avoid;
+  }
+}
+
+.detailed-brief__sheet h3 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  margin: 0.85rem 0 0.35rem;
+  color: var(--copper);
+}
+
+.detailed-brief__block {
+  margin-top: 1rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--stroke);
+}
+
+.detailed-brief__block:first-of-type {
+  border-top: none;
+  padding-top: 0;
 }
