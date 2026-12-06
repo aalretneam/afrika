@@ -144,6 +144,18 @@ export const messages = {
     watchlistAdded: 'В watchlist',
     watchlistStar: 'Добавить в watchlist',
     watchlistUnstar: 'Убрать из watchlist',
+    apiEyebrow: 'Данные · статический dump',
+    apiTitle: 'API / Data',
+    apiLead:
+      'Публичные JSON-файлы из сборки Vite. Скачиваемые dump’ы без auth и вебхуков.',
+    apiVersion: 'Версия',
+    apiLastUpdated: 'Обновлено',
+    apiCountryCount: 'Стран в dump',
+    apiEndpoints: 'Endpoints',
+    apiSchema: 'Схема / поля',
+    apiDisclaimer: 'Disclaimer',
+    apiMethodology: 'Методология / якорь страницы',
+    apiOpen: 'API / Data',
   },
   en: {
     eyebrow: 'Africa · open sources',
@@ -288,6 +300,18 @@ export const messages = {
     watchlistAdded: 'Watching',
     watchlistStar: 'Add to watchlist',
     watchlistUnstar: 'Remove from watchlist',
+    apiEyebrow: 'Data · static dump',
+    apiTitle: 'API / Data',
+    apiLead:
+      'Public JSON files from the Vite build. Downloadable dumps — no auth or webhooks.',
+    apiVersion: 'Version',
+    apiLastUpdated: 'Last updated',
+    apiCountryCount: 'Countries in dump',
+    apiEndpoints: 'Endpoints',
+    apiSchema: 'Schema / fields',
+    apiDisclaimer: 'Disclaimer',
+    apiMethodology: 'Methodology / page anchor',
+    apiOpen: 'API / Data',
   },
 } as const
 

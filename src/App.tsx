@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { AfricaMap } from './components/AfricaMap'
 import { AlertsPanel } from './components/AlertsPanel'
+import { ApiDataSection } from './components/ApiDataSection'
 import { ComparePanel } from './components/ComparePanel'
 import { CountryPanel } from './components/CountryPanel'
 import { LanguageToggle } from './components/LanguageToggle'
@@ -274,6 +275,10 @@ export default function App() {
           <span className="swatch swatch--rich-mid" /> {t('legendMid')}
           <span className="swatch swatch--rich-high" /> {t('legendHigh')}
         </div>
+        <p className="footer__links">
+          <a href="#api-data">{t('apiOpen')}</a>
+        </p>
+        <ApiDataSection />
         <p className="footer__note">
           {sources.disclaimer} {sources.updated}.{' '}
           {sources.primary.map((s) => s.label).join('; ')}.

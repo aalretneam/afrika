@@ -1,0 +1,40 @@
+{
+  "version": "0.7.0",
+  "stage": 7,
+  "lastUpdated": "2026-12-06",
+  "countryCount": 55,
+  "changelogEventCount": 18,
+  "baseUrl": "https://arm.gorelikov.ae",
+  "endpoints": [
+    {
+      "path": "/data/countries.json",
+      "description": {
+        "ru": "Полный dump 55 профилей стран (CountryProfile).",
+        "en": "Full dump of 55 country profiles (CountryProfile)."
+      }
+    },
+    {
+      "path": "/data/changelog.json",
+      "description": {
+        "ru": "Курируемая лента обновлений (energy / vts / risk).",
+        "en": "Curated updates feed (energy / vts / risk)."
+      }
+    },
+    {
+      "path": "/data/meta.json",
+      "description": {
+        "ru": "Версия набора, lastUpdated, schema note, ссылки.",
+        "en": "Dataset version, lastUpdated, schema note, links."
+      }
+    }
+  ],
+  "methodologyUrl": "https://arm.gorelikov.ae/#api-data",
+  "schemaNote": {
+    "ru": "Статический JSON dump из сборки Vite (public/data). Не REST API: нет auth, вебхуков и auto-refresh. Поля профилей — см. CountryProfile в исходниках; changelog — id, date (ISO), iso3[], kind, text{ru,en}, sourceUrl?.",
+    "en": "Static JSON dump from the Vite build (public/data). Not a REST API: no auth, webhooks, or auto-refresh. Profile fields match CountryProfile in source; changelog events: id, date (ISO), iso3[], kind, text{ru,en}, sourceUrl?."
+  },
+  "disclaimer": {
+    "ru": "Только открытые источники. Где цифр нет — «нет данных» / «с оговоркой». Не разведывательное заключение.",
+    "en": "Open sources only. Where figures are missing — “no data” / caveats. Not an intelligence product."
+  }
+}

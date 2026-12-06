@@ -1,0 +1,207 @@
+{
+  "updated": "2026-12-06",
+  "disclaimer": {
+    "ru": "Курируемая лента открытых событий (не real-time API). Не разведывательное заключение.",
+    "en": "Curated open-source event feed (not a real-time API). Not an intelligence product."
+  },
+  "events": [
+    {
+      "id": "moz-area1-fm-2025",
+      "date": "2025-03-15",
+      "iso3": ["MOZ"],
+      "kind": "energy",
+      "text": {
+        "ru": "Mozambique LNG (Area 1): force majeure снят — перезапуск графика onshore СПГ при сохранении security-риска Cabo Delgado.",
+        "en": "Mozambique LNG (Area 1): force majeure lifted — onshore LNG schedule restart while Cabo Delgado security risk remains."
+      },
+      "sourceUrl": "https://www.eia.gov/international/analysis/country/MOZ"
+    },
+    {
+      "id": "sen-sangomar-2024",
+      "date": "2024-06-10",
+      "iso3": ["SEN"],
+      "kind": "energy",
+      "text": {
+        "ru": "Sangomar Phase 1 (Woodside): first oil — Сенегал входит в клуб нефтепроизводителей (~100 kb/d design).",
+        "en": "Sangomar Phase 1 (Woodside): first oil — Senegal joins oil producers (~100 kb/d design)."
+      },
+      "sourceUrl": "https://www.woodside.com/"
+    },
+    {
+      "id": "gta-lng-2025",
+      "date": "2025-01-20",
+      "iso3": ["SEN", "MRT"],
+      "kind": "energy",
+      "text": {
+        "ru": "GTA LNG (BP): ожидаемый first LNG Phase 1 (~2,4 Mt/y) на морской границе Сенегал–Мавритания.",
+        "en": "GTA LNG (BP): expected Phase 1 first LNG (~2.4 Mt/y) on the Senegal–Mauritania maritime border."
+      },
+      "sourceUrl": "https://www.bp.com/"
+    },
+    {
+      "id": "nga-nuprc-2025",
+      "date": "2025-06-01",
+      "iso3": ["NGA"],
+      "kind": "energy",
+      "text": {
+        "ru": "Nigeria: NUPRC сообщает о росте средней добычи нефти+конденсата (~1,63 млн барр./сут. в срезах 2025) при сохранении рисков дельты.",
+        "en": "Nigeria: NUPRC reports higher average oil+condensate output (~1.63 mb/d in 2025 cuts) while Delta risks persist."
+      },
+      "sourceUrl": "https://www.nuprc.gov.ng/"
+    },
+    {
+      "id": "lby-blockades-2024",
+      "date": "2024-08-20",
+      "iso3": ["LBY"],
+      "kind": "risk",
+      "text": {
+        "ru": "Ливия: волатильность добычи из‑за блокад терминалов/полей — ключевой рыночный риск при ~1+ млн барр./сут. потенциале.",
+        "en": "Libya: production volatility from terminal/field blockades remains the key market risk despite ~1+ mb/d potential."
+      },
+      "sourceUrl": "https://www.eia.gov/international/analysis/country/LBY"
+    },
+    {
+      "id": "egy-zohr-lng-2024",
+      "date": "2024-11-01",
+      "iso3": ["EGY"],
+      "kind": "energy",
+      "text": {
+        "ru": "Египет: спад Zohr и рост импорта СПГ/FSRU — давление на валюту и энергобаланс.",
+        "en": "Egypt: Zohr decline and rising LNG/FSRU imports pressure FX and the energy balance."
+      },
+      "sourceUrl": "https://www.eia.gov/international/analysis/country/EGY"
+    },
+    {
+      "id": "dza-gas-eu-2024",
+      "date": "2024-09-01",
+      "iso3": ["DZA"],
+      "kind": "energy",
+      "text": {
+        "ru": "Алжир: экспорт газа в ЕС через Transmed/Medgaz остаётся стратегическим якорем при высоком milex.",
+        "en": "Algeria: gas exports to the EU via Transmed/Medgaz remain a strategic anchor alongside elevated milex."
+      },
+      "sourceUrl": "https://www.eia.gov/"
+    },
+    {
+      "id": "zaf-eskom-2024",
+      "date": "2024-10-15",
+      "iso3": ["ZAF"],
+      "kind": "energy",
+      "text": {
+        "ru": "ЮАР: нагрузка на Eskom/угольную базу и реформа сектора — системный риск надёжности сети SAPP.",
+        "en": "South Africa: Eskom/coal-base stress and sector reform remain a systemic SAPP reliability risk."
+      },
+      "sourceUrl": "https://www.eia.gov/international/analysis/country/ZAF"
+    },
+    {
+      "id": "ago-lng-china-2024",
+      "date": "2024-12-01",
+      "iso3": ["AGO"],
+      "kind": "energy",
+      "text": {
+        "ru": "Ангола: нефтяной экспорт и СПГ Soyo; Китай сохраняет крупную долю в закупках сырой нефти.",
+        "en": "Angola: crude exports and Soyo LNG; China remains a major crude buyer share."
+      },
+      "sourceUrl": "https://anpg.co.ao/"
+    },
+    {
+      "id": "mar-f16-isr-2024",
+      "date": "2024-07-01",
+      "iso3": ["MAR"],
+      "kind": "vts",
+      "text": {
+        "ru": "Марокко: продолжение FMS/модернизации F-16 и закупок БПЛА/РЭБ после нормализации с Израилем.",
+        "en": "Morocco: continued F-16 FMS/modernization and UAV/EW procurement after normalization with Israel."
+      },
+      "sourceUrl": "https://www.dsca.mil/"
+    },
+    {
+      "id": "cod-inga-mining-2025",
+      "date": "2025-02-01",
+      "iso3": ["COD"],
+      "kind": "energy",
+      "text": {
+        "ru": "ДРК: рост выпуска меди/кобальта при хроническом дефиците надёжного электроснабжения рудников (Inga/SNEL).",
+        "en": "DRC: copper/cobalt output growth amid chronic reliable power shortages for mines (Inga/SNEL)."
+      },
+      "sourceUrl": "https://data.worldbank.org/"
+    },
+    {
+      "id": "cod-embargo-context-2025",
+      "date": "2025-01-15",
+      "iso3": ["COD", "RWA"],
+      "kind": "vts",
+      "text": {
+        "ru": "ВКВ: сохраняется режим СБ ООН 1533 (эмбарго на НВГ); после S/RES/2667 уведомление о поставках правительству ДРК снято — diversion остаётся red flag.",
+        "en": "Great Lakes: UNSC 1533 (non-state embargo) remains; after S/RES/2667 government notification was lifted — diversion stays a red flag."
+      },
+      "sourceUrl": "https://www.un.org/securitycouncil/sanctions/"
+    },
+    {
+      "id": "sdn-war-stats-2024",
+      "date": "2024-04-15",
+      "iso3": ["SDN", "SSD"],
+      "kind": "risk",
+      "text": {
+        "ru": "Судан: война SAF/RSF ломает нефтестатистику и milex-ряды; Южный Судан сохраняет зависимость экспорта нефти от суданских труб.",
+        "en": "Sudan: SAF/RSF war breaks oil statistics and milex series; South Sudan remains dependent on Sudanese pipelines for oil exports."
+      },
+      "sourceUrl": "https://www.eia.gov/"
+    },
+    {
+      "id": "eth-gerd-2024",
+      "date": "2024-09-20",
+      "iso3": ["ETH", "DJI"],
+      "kind": "energy",
+      "text": {
+        "ru": "Эфиопия: GERD/гидро как якорь мощности; Джибути зависит от электроимпорта Eth–Dji.",
+        "en": "Ethiopia: GERD/hydro as a power anchor; Djibouti depends on Eth–Dji power imports."
+      },
+      "sourceUrl": "https://www.eia.gov/"
+    },
+    {
+      "id": "gha-piac-2024",
+      "date": "2024-12-20",
+      "iso3": ["GHA"],
+      "kind": "energy",
+      "text": {
+        "ru": "Гана: PIAC/отраслевые сводки фиксируют добычу нефти ~48 млн барр./год и газ для внутренней генерации.",
+        "en": "Ghana: PIAC/industry summaries record ~48 mb/year oil and gas for domestic power."
+      },
+      "sourceUrl": "https://www.piacghana.org/"
+    },
+    {
+      "id": "tcd-pipeline-2024",
+      "date": "2024-05-01",
+      "iso3": ["TCD", "CMR"],
+      "kind": "risk",
+      "text": {
+        "ru": "Чад–Камерун: COTCO pipeline остаётся single point of failure для экспорта чадской нефти через Kribi.",
+        "en": "Chad–Cameroon: the COTCO pipeline remains a single point of failure for Chad crude exports via Kribi."
+      },
+      "sourceUrl": "https://www.eia.gov/"
+    },
+    {
+      "id": "uga-eacop-2025",
+      "date": "2025-04-01",
+      "iso3": ["UGA", "TZA"],
+      "kind": "energy",
+      "text": {
+        "ru": "EACOP: строительство коридора Уганда→Танзания→Танга продолжается — нефть Уганды ещё pre-export.",
+        "en": "EACOP: Uganda→Tanzania→Tanga corridor construction continues — Ugandan oil still pre-export."
+      },
+      "sourceUrl": "https://www.eia.gov/"
+    },
+    {
+      "id": "nam-uranium-venus-2024",
+      "date": "2024-11-20",
+      "iso3": ["NAM"],
+      "kind": "energy",
+      "text": {
+        "ru": "Намибия: уран ~12% мировой добычи при нулевых баррелях; Venus/Graff — ГРР-опцион, не добыча.",
+        "en": "Namibia: uranium ~12% of world output with zero oil barrels; Venus/Graff remain exploration options, not production."
+      },
+      "sourceUrl": "https://www.usgs.gov/centers/national-minerals-information-center"
+    }
+  ]
+}

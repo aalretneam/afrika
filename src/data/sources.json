@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-06",
   "disclaimer": "Только открытые источники. Где цифр нет — «нет данных» / «с оговоркой». Не разведывательное заключение.",
-  "methodology": "Этапы 1–4: energy, ВТС, compare/PDF, data depth. Этап 5 — EN/RU chrome UI (localStorage arm-locale); контент countries.json остаётся на русском с пометкой в EN. Alerts/API — следующие этапы.",
+  "methodology": "Этапы 1–6: energy, ВТС, compare/PDF, data depth, EN/RU chrome, watchlist+alerts. Этап 7 — статический JSON dump в /data/*.json (без auth/вебхуков). Контент countries.json остаётся на русском с пометкой в EN.",
   "primary": [
     {
       "id": "project-docs",
