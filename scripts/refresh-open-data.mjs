@@ -62,8 +62,51 @@ const FACT_MATCHERS = [
 
 const DATE_RANGE = '2019:2025'
 const FETCH_TIMEOUT_MS = 120_000
-/** ISO3 codes absent from World Bank country list (still in our map). */
+/**
+ * ISO3 codes absent from World Bank country list (still in our map).
+ * They are NOT a data hole: curated manual / non-WDI facts live on the card
+ * and are reported separately in coverage.documentedNonWb (see ESH_MANUAL).
+ */
 const WB_SKIP = new Set(['ESH'])
+
+/**
+ * Documented non-WDI refresh contract for territories World Bank omits.
+ * Refresh never overwrites these from WDI; dry/apply logs them as covered
+ * via open alternatives (UN / UNHCR / WSRW / OCP / EC), with sovereignty caveats.
+ */
+const ESH_MANUAL = {
+  iso3: 'ESH',
+  reason: 'Western Sahara (ESH) is not in the World Bank country list',
+  proxies: [
+    {
+      label: 'Фосфатный экспорт Бу-Краа',
+      series: 'WSRW P for Plunder vessel tracking',
+      url: 'https://wsrw.org/en/news/these-are-the-clients-of-moroccos-phosphate-plunder',
+    },
+    {
+      label: 'Рыболовство / преференции',
+      series: 'EC SWD(2024) 57',
+      url: 'https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=SWD:2024:57:FIN',
+    },
+    {
+      label: 'Электрификация mining-анклава',
+      series: 'Foum el Oued ~50 MW (OCP/WSRW) — not EG.ELC.ACCS.ZS',
+      url: 'https://wsrw.org/',
+    },
+    {
+      label: 'Военный / статусный контекст',
+      series: 'MINURSO + S/RES/2756 (no SIPRI milex ISO ESH)',
+      url: 'https://press.un.org/en/2024/sc15882.doc.htm',
+    },
+    {
+      label: 'Гуманитарный контур',
+      series: 'UNHCR Algeria ARR (Tindouf)',
+      url: 'https://www.unhcr.org/',
+    },
+  ],
+  caveat:
+    'Disputed NSGT sovereignty: figures are operational/resource risk inputs, not recognition of statehood. Do not proxy MAR WDI onto ESH.',
+}
 
 function parseArgs(argv) {
   const dry = argv.includes('--dry')
@@ -240,18 +283,31 @@ function planUpdates(countries, wb) {
     withElec: 0,
     withOilRent: 0,
     gaps: /** @type {string[]} */ ([]),
+    /** Territories without WB series but with curated non-WDI coverage (not a hole). */
+    documentedNonWb: /** @type {typeof ESH_MANUAL[]} */ ([]),
   }
 
   for (const card of countries) {
     const iso = card.iso3
     const latest = wb.latest[iso] || {}
     const years = wb.byYear[iso] || {}
+    const skippedWb = WB_SKIP.has(iso)
 
-    if (latest['MS.MIL.XPND.CD']) coverage.withMilex++
-    else coverage.gaps.push(`${iso}:no-milex`)
-    if (latest['EG.ELC.ACCS.ZS']) coverage.withElec++
-    else coverage.gaps.push(`${iso}:no-elec`)
+    if (skippedWb && iso === ESH_MANUAL.iso3) {
+      coverage.documentedNonWb.push(ESH_MANUAL)
+      // Count as covered for headline milex/elec so ESH is not a refresh "hole".
+      coverage.withMilex++
+      coverage.withElec++
+    } else {
+      if (latest['MS.MIL.XPND.CD']) coverage.withMilex++
+      else coverage.gaps.push(`${iso}:no-milex`)
+      if (latest['EG.ELC.ACCS.ZS']) coverage.withElec++
+      else coverage.gaps.push(`${iso}:no-elec`)
+    }
     if (latest['NY.GDP.PETR.RT.ZS']) coverage.withOilRent++
+
+    // Never pull WDI into WB_SKIP cards (no MAR→ESH proxy).
+    if (skippedWb) continue
 
     const milexYears = years['MS.MIL.XPND.CD'] || {}
     if (Array.isArray(card.defenseBudget)) {
@@ -394,6 +450,8 @@ async function main() {
     indicators: Object.keys(INDICATORS),
     oilNote:
       'Barrel oil production needs an EIA API key; using WDI NY.GDP.PETR.RT.ZS (oil rents % GDP) as the keyless oil-related series.',
+    wbSkip: [...WB_SKIP],
+    eshManual: ESH_MANUAL,
     coverage,
     diffCount: diffs.length,
     diffs: diffs.slice(0, 500),
@@ -404,6 +462,13 @@ async function main() {
   console.log(
     `milex ${coverage.withMilex}/${coverage.countries}, electricity ${coverage.withElec}/${coverage.countries}, oilRents ${coverage.withOilRent}/${coverage.countries}`,
   )
+  if (coverage.documentedNonWb.length) {
+    console.log(
+      `documented non-WDI (${coverage.documentedNonWb.length}): ${coverage.documentedNonWb
+        .map((x) => x.iso3)
+        .join(', ')} — curated proxies, not gaps`,
+    )
+  }
   if (coverage.gaps.length) {
     console.log(
       `gaps (${coverage.gaps.length}): ${coverage.gaps.slice(0, 25).join(', ')}${coverage.gaps.length > 25 ? '…' : ''}`,

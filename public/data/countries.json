@@ -6071,252 +6071,541 @@
     "isoNumeric": "732",
     "nameRu": "Зап. Сахара",
     "nameEn": "Western Sahara",
-    "dataLevel": "minimal",
-    "summary": "Спорная территория; открытых сопоставимых WDI/EIA рядов почти нет. Фосфаты (Бу-Краа) — известный ресурсный сюжет; углеводородный профиль не подтверждён промышленной статистикой в наборе.",
+    "dataLevel": "partial",
+    "summary": "НЕСГТ ООН (Non-Self-Governing Territory): суверенитет оспаривается Марокко (de facto контроль большей части) и Фронтом Полисарио/SADR. Экономика — фосфаты Бу-Краа (Phosboucraa/OCP) + рыболовство Атлантики; углеводородов нет. WDI/SIPRI milex для ISO ESH отсутствуют — цифры из UN/UNHCR/WSRW/OCP/EC SWD с оговоркой статуса.",
     "defenseBudget": [
       {
         "year": 2022,
         "usdMillion": null,
-        "note": "Нет открытых данных SIPRI/WDI по milex (попытка: WDI MS.MIL.XPND.CD)",
+        "note": "Отдельного milex SIPRI/WDI для ISO ESH нет; расходы FAR Марокко и Полисарио не аллоцируются на территорию в открытых рядах",
         "asOf": "2024",
-        "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
+        "sourceUrl": "https://www.sipri.org/databases/milex"
       },
       {
         "year": 2023,
         "usdMillion": null,
-        "note": "Нет открытых данных SIPRI/WDI по milex (попытка: WDI MS.MIL.XPND.CD)",
+        "note": "Отдельного milex SIPRI/WDI для ISO ESH нет; см. MINURSO / статус НЕСГТ",
         "asOf": "2024",
-        "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
+        "sourceUrl": "https://minurso.unmissions.org/"
       },
       {
         "year": 2024,
         "usdMillion": null,
-        "note": "Нет открытых данных SIPRI/WDI по milex (попытка: WDI MS.MIL.XPND.CD)",
+        "note": "Отдельного milex нет; СБ ООН продлил MINURSO до 31.10.2025 (S/RES/2756)",
         "asOf": "2024",
-        "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
+        "sourceUrl": "https://press.un.org/en/2024/sc15882.doc.htm"
       },
       {
         "year": 2025,
         "usdMillion": null,
-        "note": "Нет открытых данных SIPRI/WDI по milex (попытка: WDI MS.MIL.XPND.CD)",
-        "asOf": "2024",
-        "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
+        "note": "Отдельного milex нет; низкоинтенсивные столкновения после срыва перемирия 2020 (Guerguerat)",
+        "asOf": "2025",
+        "sourceUrl": "https://minurso.unmissions.org/"
       }
     ],
     "suppliers": [
       {
-        "country": "Нет сопоставимых открытых данных",
-        "items": "Нет сопоставимого открытого ряда поставок (спорная территория)",
+        "country": "Марокко (FAR) — de facto контроль зоны",
+        "items": "Сухопутные силы, авиация, укрепления «стены»; закупки учитываются в milex MAR, не ESH",
+        "confidence": "medium",
+        "asOf": "2020–2025",
+        "sourceUrl": "https://minurso.unmissions.org/",
+        "note": "Не отдельный рынок ВТС; репутационный/санкционный риск для контрагентов"
+      },
+      {
+        "country": "Алжир (контекст Полисарио / Тиндуф)",
+        "items": "Политическая/гуманитарная опора лагерей; прямых открытых рядов поставок ВВТ на ESH нет",
         "confidence": "low",
-        "asOf": "2022–2024",
-        "sourceUrl": "https://www.sipri.org/databases/armstransfers",
-        "note": "Попытка: SIPRI ATDB / WDI — пусто"
+        "asOf": "2020–2025",
+        "sourceUrl": "https://www.unhcr.org/",
+        "note": "SIPRI ATDB не ведёт ESH как импортёра"
+      },
+      {
+        "country": "MINURSO (ООН)",
+        "items": "Миротворческий мониторинг линии прекращения огня / буфер; не поставщик ВВТ",
+        "confidence": "high",
+        "asOf": "2024–2025",
+        "sourceUrl": "https://press.un.org/en/2024/sc15882.doc.htm",
+        "note": "Мандат продлён S/RES/2756 до 31.10.2025"
       }
     ],
     "products": [
-      "Нет данных"
+      "Фосфатная руда Бу-Краа (экспорт)",
+      "Рыбопродукция (Dakhla / Laâyoune–Boujdour)",
+      "Нет отдельной номенклатуры ВВТ ISO ESH"
     ],
     "economy": [
       {
         "label": "Профиль",
-        "value": "Спорная территория; открытых сопоставимых WDI/EIA рядов почти нет. Фосфаты (Бу-Краа) — известный ресурсный сюжет; углево",
-        "asOf": "2024–2026",
-        "sourceUrl": "https://www.eia.gov/"
+        "value": "Спорная НЕСГТ: фосфаты Бу-Краа + атлантическое рыболовство; нет промышленной нефти/газа. Статистика часто вложена в марокканские ряды — цифры ниже с caveat суверенитета.",
+        "asOf": "2024–2025",
+        "sourceUrl": "https://www.un.org/dppa/decolonization/en/nsgt/western-sahara"
       },
       {
-        "label": "Энергопрофиль",
-        "value": "Ключевой известный ресурсный актив территории",
+        "label": "Фосфатный экспорт (оценка WSRW)",
+        "value": "≈1,45 млн т руды / ~$319 млн выручки (2024); 1,6 млн т в 2023",
         "asOf": "2024",
-        "sourceUrl": "https://www.usgs.gov/centers/national-minerals-information-center"
+        "year": "2024",
+        "note": "WSRW P for Plunder — не офиц. госстат; объёмы по судам",
+        "sourceUrl": "https://wsrw.org/en/news/these-are-the-clients-of-moroccos-phosphate-plunder"
+      },
+      {
+        "label": "Рыболовство (выгрузки)",
+        "value": "1,098 млн т / ≈€633 млн (2022); экспорт в ЕС 129,2 тыс. т / ≈€504 млн",
+        "asOf": "2022",
+        "year": "2022",
+        "note": "EC SWD(2024) 57 — данные Марокко по территориям Laâyoune–Sakia El Hamra и Dakhla–Oued Ed-Dahab",
+        "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=SWD:2024:57:FIN"
+      },
+      {
+        "label": "Беженцы (Тиндуф, Алжир)",
+        "value": "UNHCR поддержал WASH ~173 600 сахарави; произведено ≈1,55 млн м³ воды (2024)",
+        "asOf": "2024",
+        "year": "2024",
+        "note": "Лагеря вне территории ESH, но ключевой гуманитарный контур конфликта",
+        "sourceUrl": "https://www.unhcr.org/us/sites/en-us/files/2025-06/algeria_arr_2024_10.pdf"
       }
     ],
     "trade": [
       {
         "role": "export",
-        "partners": "Состав партнёров — с оговоркой; см. energy.exportShare",
-        "note": "Детальный WITS top‑5 — этап 2/торговля"
+        "partners": "Индия, Новая Зеландия, Мексика (фосфаты, по годам); ЕС (рыба/морепродукты)",
+        "goods": "Фосфатная руда; пелагика/осьминог/переработка",
+        "year": "2022–2024",
+        "note": "Партнёры фосфатов — WSRW vessel tracking; рыба — EC SWD. Правовой статус экспорта оспаривается."
+      },
+      {
+        "role": "import",
+        "partners": "Марокко (интеграция снабжения), топливо/оборудование через порты Laâyoune/Dakhla",
+        "goods": "Дизель, каптовары mining/рыбопереработки, ВИЭ-компоненты",
+        "note": "Отдельного WITS ISO ESH нет"
       }
     ],
     "decisionMakers": [
       {
-        "name": "Нет признанного единого закупщика в открытых данных",
-        "role": "Нет признанного единого закупщика в наборе",
-        "confidence": "low",
-        "asOf": "2024–2025"
+        "name": "Администрация Марокко / королевские структуры (зоны под контролем Rabat)",
+        "role": "De facto гражданское и силовое управление большей части территории",
+        "confidence": "medium",
+        "asOf": "2024–2025",
+        "note": "Не признано ООН как суверенитет; карточка фиксирует факт контроля",
+        "sourceUrl": "https://www.un.org/dppa/decolonization/en/nsgt/western-sahara"
+      },
+      {
+        "name": "Фронт Полисарио / SADR",
+        "role": "Претендент на самоопределение; контроль восточных анклавов / диаспора Тиндуф",
+        "confidence": "medium",
+        "asOf": "2020–2025",
+        "sourceUrl": "https://minurso.unmissions.org/"
+      },
+      {
+        "name": "Phosboucraa (OCP SA)",
+        "role": "Оператор шахты Бу-Краа и порта Laâyoune",
+        "confidence": "high",
+        "asOf": "2024–2025",
+        "sourceUrl": "https://www.ocpgroup.ma/en/what-we-do/industrial-operations"
+      },
+      {
+        "name": "ONEE / Nareva",
+        "role": "Электросеть и ветропарки (Foum el Oued и др.)",
+        "confidence": "medium",
+        "asOf": "2013–2025",
+        "sourceUrl": "https://wsrw.org/"
       }
     ],
     "agreements": [
       {
-        "title": "Статус территории оспаривается",
-        "status": "нет нормального рынка ВТС в наборе",
-        "confidence": "low",
-        "sourceUrl": "https://www.un.org/",
-        "asOf": "2024"
+        "title": "MINURSO — мандат СБ ООН (S/RES/2756, 2024)",
+        "status": "продлён до 31.10.2025",
+        "confidence": "high",
+        "sourceUrl": "https://press.un.org/en/2024/sc15882.doc.htm",
+        "year": "2024–2025",
+        "parties": "ООН–стороны конфликта",
+        "asOf": "2024",
+        "note": "Призывает к переговорам без предусловий; уважение военных соглашений с MINURSO"
+      },
+      {
+        "title": "Перемирие 1991 / срыв после Guerguerat (нояб. 2020)",
+        "status": "Полисарио объявил конец перемирия; низкоинтенсивные боестолкновения",
+        "confidence": "high",
+        "sourceUrl": "https://minurso.unmissions.org/",
+        "year": "1991 / 2020–",
+        "asOf": "2020–2025"
+      },
+      {
+        "title": "EU–Morocco SFPA (рыболовство) — протокол истёк июль 2023",
+        "status": "не возобновлён после решений CJEU по согласию народа Зап. Сахары",
+        "confidence": "medium",
+        "sourceUrl": "https://wsrw.org/en/news/eu-evaluation-confirms-eu-morocco-fisheries-depends-on-illegal-occupation",
+        "year": "2019–2023",
+        "asOf": "2024",
+        "note": "Оценка: ~99% уловов EU-флота по протоколу — в водах ESH (кат. 6)"
       }
     ],
     "sources": [
-      "World Bank WDI",
-      "открытые обзоры",
-      "SIPRI via WDI",
-      "SIPRI Arms Transfers / Milex",
-      "UN Security Council sanctions (где применимо)",
-      "открытые отраслевые обзоры (этап 4)"
+      "UN Decolonization / NSGT Western Sahara",
+      "UN MINURSO / S/RES/2756 (2024)",
+      "UNHCR Algeria ARR 2024 (Tindouf)",
+      "WSRW P for Plunder (фосфаты Бу-Краа)",
+      "OCP Group (Phosboucraa / conveyor)",
+      "EC SWD(2024) 57 (рыба/преференции)",
+      "SIPRI (нет отдельного milex ESH — зафиксировано)"
     ],
     "cooperationTop5": [
       {
         "rank": 1,
-        "country": "—",
+        "country": "Индия",
         "kind": "trade",
-        "exportValue": "нет данных",
-        "importValue": "нет данных",
-        "turnover": "нет данных",
-        "tradeGoods": "нет данных",
-        "militaryProducts": "нет данных",
-        "confidence": "none"
+        "year": "2023–2024",
+        "exportValue": "крупный покупатель фосфатной руды (по годам WSRW)",
+        "importValue": "н/п",
+        "turnover": "см. фосфатный экспорт",
+        "tradeGoods": "фосфатная руда Бу-Краа",
+        "militaryProducts": "нет данных / н/п",
+        "confidence": "medium",
+        "source": "WSRW vessel tracking",
+        "note": "Состав покупателей меняется год к году; суверенитет экспорта оспаривается"
       },
       {
         "rank": 2,
-        "country": "—",
+        "country": "ЕС",
         "kind": "trade",
-        "exportValue": "нет данных",
-        "importValue": "нет данных",
-        "turnover": "нет данных",
-        "tradeGoods": "нет данных",
-        "militaryProducts": "нет данных",
-        "confidence": "none"
+        "year": "2022",
+        "exportValue": "≈€504 млн рыбопродукции",
+        "importValue": "с оговоркой",
+        "turnover": "рыба + преференции (оспариваются)",
+        "tradeGoods": "морепродукты (Dakhla / Laâyoune)",
+        "militaryProducts": "нет",
+        "confidence": "medium",
+        "source": "EC SWD(2024) 57",
+        "note": "SFPA истёк; правовой риск после CJEU"
       },
       {
         "rank": 3,
-        "country": "—",
-        "kind": "trade",
-        "exportValue": "нет данных",
-        "importValue": "нет данных",
-        "turnover": "нет данных",
-        "tradeGoods": "нет данных",
-        "militaryProducts": "нет данных",
-        "confidence": "none"
+        "country": "Марокко",
+        "kind": "both",
+        "year": "ongoing",
+        "exportValue": "интеграция цепочек OCP/порты",
+        "importValue": "снабжение, энергия, админ.",
+        "turnover": "de facto экономическая интеграция",
+        "tradeGoods": "фосфаты, рыба, инфраструктура",
+        "militaryProducts": "FAR — контроль зоны (milex в MAR)",
+        "confidence": "high",
+        "source": "UN NSGT + OCP",
+        "note": "Не «партнёр» в обычном смысле — контролирующая сторона"
       },
       {
         "rank": 4,
-        "country": "—",
-        "kind": "trade",
-        "exportValue": "нет данных",
-        "importValue": "нет данных",
-        "turnover": "нет данных",
-        "tradeGoods": "нет данных",
-        "militaryProducts": "нет данных",
-        "confidence": "none"
+        "country": "Алжир",
+        "kind": "both",
+        "year": "ongoing",
+        "exportValue": "н/п",
+        "importValue": "гуманитарный контур Тиндуф",
+        "turnover": "лагеря сахарави / политика",
+        "tradeGoods": "гуманитарная помощь (не товарный топ ESH)",
+        "militaryProducts": "открытых рядов на ESH нет",
+        "confidence": "medium",
+        "source": "UNHCR / MINURSO контекст"
       },
       {
         "rank": 5,
-        "country": "—",
+        "country": "Новая Зеландия / Мексика",
         "kind": "trade",
-        "exportValue": "нет данных",
-        "importValue": "нет данных",
-        "turnover": "нет данных",
-        "tradeGoods": "нет данных",
-        "militaryProducts": "нет данных",
-        "confidence": "none"
+        "year": "2022–2024",
+        "exportValue": "периодические партии фосфатов",
+        "importValue": "н/п",
+        "turnover": "вторичный фосфатный спрос",
+        "tradeGoods": "фосфатная руда",
+        "militaryProducts": "нет",
+        "confidence": "low",
+        "source": "WSRW",
+        "note": "Доли плавают; проверять актуальный P for Plunder"
       }
     ],
     "energy": {
-      "summary": "Спорная территория; открытых сопоставимых WDI/EIA рядов почти нет. Фосфаты (Бу-Краа) — известный ресурсный сюжет; углеводородный профиль не подтверждён промышленной статистикой в наборе.",
-      "oilProduction": "Нет подтверждённой промышленной добычи в открытых сопоставимых рядах.",
-      "gasProduction": "Нет данных.",
-      "reserves": "Нет промышленных запасов нефти/газа мирового класса в открытых данных.",
-      "exploration": "См. summary; крупных FID уровня NGA/MOZ нет.",
-      "exportShare": "См. minerals и WDI-факты по топливному импорту.",
-      "minerals": "Фосфаты — ключевой известный ресурс.",
-      "electricity": "Нет сопоставимого WDI-ряда в наборе; качественно — ограничено.",
-      "infrastructure": "Фосфатный конвейер/порт — главный logistics bottleneck; углеводородной экспортной инфры нет. Статус территории ограничивает сопоставимую статистику.",
+      "summary": "Нет промышленной нефти/газа. Якорь — фосфаты Бу-Краа (конвейер 102 км → Laâyoune) на энергии ветропарка Foum el Oued (~50 МВт). Параллельно — дизель для населённых пунктов и рыбопереработки; планы опреснения/green ammonia с оговоркой статуса.",
+      "oilProduction": "Нет подтверждённой промышленной добычи нефти в открытых сопоставимых рядах.",
+      "gasProduction": "Нет промышленной добычи газа.",
+      "reserves": "Фосфаты Бу-Краа: OCP оценивает ~500 млн т запасов; мощность добычи до ~2,6 млн т/год. Углеводородов мирового класса нет.",
+      "exploration": "Исторический интерес к оффшору/ downstream green ammonia (Tarfaya–Bu Craa–Laayoune axis, заявки Engie/Fortescue в обзорах) — FID и согласие народа оспариваются; не замена отсутствующей нефти.",
+      "exportShare": "Экспорт = фосфатная руда (~1,45 млн т / оценка выручки ~$319 млн в 2024, WSRW) + рыба (1,098 млн т выгрузок / ≈€633 млн в 2022). Топливо — импорт.",
+      "minerals": "Фосфаты Бу-Краа (Phosboucraa/OCP): ~8% добычи OCP и ~20% экспорта фосфатной руды группы; высокое качество руды. Конвейер 102 км — «самый длинный в мире» (OCP).",
+      "electricity": "Foum el Oued ~50 МВт (22 турбины Siemens, с 2013) закрывает ~95–100% нужд Phosboucraa (OCP/WSRW). Избыток уходит в сеть Марокко. Население/порты — смесь сети ONEE и дизеля; WDI EG.ELC.ACCS.ZS для ISO ESH отсутствует.",
+      "infrastructure": "Bottleneck: конвейер Бу-Краа→Laâyoune + порт/причал фосфатов; рыбопорты Dakhla/Laâyoune; опреснение (планы с/х и industrial desal). Статус НЕСГТ ограничивает банковское/ESG-финансирование.",
       "buyers": [
         {
-          "name": "Покупатели фосфатов (глобальный рынок)",
+          "name": "Покупатели фосфатной руды (Индия и др.)",
           "role": "mining export",
-          "confidence": "low",
-          "asOf": "2024–2025",
-          "note": "объёмы/маршруты оспариваются политически"
+          "confidence": "medium",
+          "asOf": "2023–2024",
+          "note": "Список судов/клиентов — WSRW; политически оспаривается",
+          "sourceUrl": "https://wsrw.org/en/news/these-are-the-clients-of-moroccos-phosphate-plunder"
+        },
+        {
+          "name": "Импортёры рыбопродукции ЕС",
+          "role": "fisheries",
+          "confidence": "medium",
+          "asOf": "2022",
+          "note": "≈€504 млн экспорта в ЕС (2022)",
+          "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=SWD:2024:57:FIN"
         }
       ],
       "suppliers": [
         {
-          "name": "Импорт топлива / локальная генерация",
-          "role": "энергоснабжение анклавов",
-          "confidence": "low",
+          "name": "ONEE / Nareva / Siemens (Foum el Oued)",
+          "role": "ветроэнергия для Phosboucraa",
+          "confidence": "high",
+          "asOf": "2013–2025",
+          "sourceUrl": "https://wsrw.org/"
+        },
+        {
+          "name": "Импорт дизеля / топливо портов",
+          "role": "генерация и флот вне mining-анклава",
+          "confidence": "medium",
           "asOf": "2024–2025"
+        },
+        {
+          "name": "OCP / Phosboucraa",
+          "role": "mining + заявленный industrial platform Laâyoune",
+          "confidence": "high",
+          "asOf": "2024–2025",
+          "sourceUrl": "https://www.ocpgroup.ma/en/what-we-do/industrial-operations"
         }
       ],
       "keyProjects": [
         {
-          "name": "Фосфатная логистика Бу-Краа → побережье",
-          "status": "действует с оговоркой статуса",
+          "name": "Бу-Краа → конвейер 102 км → порт Laâyoune",
+          "status": "действует",
           "asOf": "2024–2025",
-          "note": "конвейер/порт — известный bottleneck"
+          "note": "главный logistics bottleneck фосфатов",
+          "sourceUrl": "https://www.ocpgroup.ma/en/what-we-do/industrial-operations"
+        },
+        {
+          "name": "Foum el Oued wind (~50 МВт)",
+          "status": "действует с 2013; обслуживание продлевалось",
+          "asOf": "2013–2025",
+          "note": "питает Phosboucraa",
+          "sourceUrl": "https://wsrw.org/"
+        },
+        {
+          "name": "Опреснение / green ammonia axis (Tarfaya–Bu Craa–Laayoune)",
+          "status": "заявлено / в проработке",
+          "asOf": "2024–2025",
+          "note": "обзоры: desal ~60 млн м³/год + ВИЭ GW-класса; согласие народа / ESG-риски",
+          "sourceUrl": "https://www.hlrn.org/img/documents/SONREP_Report__EN___2_.pdf"
+        },
+        {
+          "name": "С/х опреснение Boujdour / Dakhla (планы Марокко)",
+          "status": "стройка / расширение орошения",
+          "asOf": "2023–2025",
+          "note": "EC SWD: +8 тыс. га Boujdour, +5 тыс. га у Dakhla — с оговоркой статуса",
+          "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=SWD:2024:57:FIN"
         }
       ],
       "decisionMakers": [
         {
-          "name": "Минэнерго / utility",
-          "role": "электросектор",
-          "confidence": "medium"
+          "name": "Phosboucraa / OCP",
+          "role": "mining & energy demand якорь",
+          "confidence": "high",
+          "asOf": "2024–2025",
+          "sourceUrl": "https://www.ocpgroup.ma/en/what-we-do/industrial-operations"
+        },
+        {
+          "name": "ONEE",
+          "role": "электросеть / ВИЭ интеграция",
+          "confidence": "medium",
+          "asOf": "2024–2025"
+        },
+        {
+          "name": "Портовые власти Laâyoune / Dakhla",
+          "role": "экспорт фосфатов и рыбы",
+          "confidence": "medium",
+          "asOf": "2024–2025"
         }
       ],
       "facts": [
         {
-          "label": "Статус данных",
-          "value": "нет полных WDI/EIA рядов; карточка qualitative",
+          "label": "Экспорт фосфатов Бу-Краа",
+          "value": "≈1,45 млн т (2024); ≈1,6 млн т (2023)",
+          "year": "2024",
           "asOf": "2024",
-          "sourceUrl": "https://www.eia.gov/"
+          "note": "WSRW P for Plunder — vessel tracking; не WDI",
+          "sourceUrl": "https://wsrw.org/en/news/these-are-the-clients-of-moroccos-phosphate-plunder"
+        },
+        {
+          "label": "Оценка выручки фосфатов",
+          "value": "≈$319 млн (2024, оценка WSRW)",
+          "year": "2024",
+          "asOf": "2024",
+          "note": "Грубая оценка; цены волатильны после 2022",
+          "sourceUrl": "https://wsrw.org/"
+        },
+        {
+          "label": "Запасы / мощность Бу-Краа",
+          "value": "~500 млн т запасов; мощность ~2,6 млн т/год (OCP)",
+          "year": "2024",
+          "asOf": "2024",
+          "note": "OCP / WSRW цитирование OCP",
+          "sourceUrl": "https://www.ocpgroup.ma/en/what-we-do/industrial-operations"
+        },
+        {
+          "label": "Конвейер Бу-Краа",
+          "value": "102 км (OCP: world’s longest)",
+          "year": "2024",
+          "asOf": "2024",
+          "note": "OCP Sustainability / industrial ops",
+          "sourceUrl": "https://www.ocpgroup.ma/en/what-we-do/industrial-operations"
+        },
+        {
+          "label": "Ветропарк Foum el Oued",
+          "value": "~50 МВт; ~95–100% энергии Phosboucraa",
+          "year": "2013–2025",
+          "asOf": "2024",
+          "note": "22 турбины Siemens; ONEE/Nareva",
+          "sourceUrl": "https://wsrw.org/"
+        },
+        {
+          "label": "Рыболовство — выгрузки",
+          "value": "1,098 млн т / ≈€633 млн (2022)",
+          "year": "2022",
+          "asOf": "2022",
+          "note": "EC SWD(2024) 57",
+          "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=SWD:2024:57:FIN"
+        },
+        {
+          "label": "Доступ к электроэнергии (WDI)",
+          "value": "нет ряда ISO ESH в World Bank; качественно — сеть ONEE + дизель вне mining",
+          "year": "2024",
+          "asOf": "2024",
+          "note": "Documented non-WDI: territory absent from WB country list",
+          "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
+        },
+        {
+          "label": "Военные расходы (SIPRI/WDI)",
+          "value": "нет ряда ISO ESH; см. milex MAR + контекст MINURSO",
+          "year": "2024",
+          "asOf": "2024",
+          "note": "Documented non-WDI / non-SIPRI entity",
+          "sourceUrl": "https://www.sipri.org/databases/milex"
         }
       ],
-      "confidence": "low",
+      "confidence": "medium",
       "sources": [
-        "World Bank WDI",
-        "EIA (где применимо)",
-        "открытые обзоры",
-        "SIPRI via WDI"
+        "WSRW P for Plunder",
+        "OCP Phosboucraa",
+        "EC SWD(2024) 57",
+        "UNHCR Algeria ARR 2024",
+        "UN MINURSO / S/RES/2756",
+        "UN NSGT Western Sahara"
       ],
-      "note": "Спорная территория: нет полных WDI/EIA/SIPRI рядов в открытых сопоставимых срезах."
+      "note": "Суверенитет оспаривается: цифры полезны для риска/ресурсов, но не как «национальная» статистика государства. WDI для ESH отсутствует — ручной контур вне WB."
     },
     "interestingFacts": [
       {
-        "label": "Малоизвестный акцент",
-        "value": "Фосфаты Бу-Краа известнее любой нефтяной статистики по территории",
-        "asOf": "2024–2025"
-      },
-      {
-        "label": "Фосфаты Бу-Краа",
-        "value": "Ключевой известный ресурсный актив территории",
+        "label": "Фосфаты важнее нефти",
+        "value": "У территории нет промышленной нефти; Бу-Краа (~1,45 млн т экспорта в 2024) — главный ресурсный сюжет",
         "asOf": "2024",
         "year": "2024",
-        "note": "открытые обзоры USGS/UN",
-        "sourceUrl": "https://www.usgs.gov/centers/national-minerals-information-center"
+        "sourceUrl": "https://wsrw.org/en/news/these-are-the-clients-of-moroccos-phosphate-plunder"
       },
       {
-        "label": "Потолок данных",
-        "value": "Нет EG.ELC.ACCS / milex WDI для ISO ESH — честный qualitative ceiling",
+        "label": "Конвейер 102 км",
+        "value": "OCP называет ленту Бу-Краа→Laâyoune longest conveyor в мире — единый logistics bottleneck",
+        "asOf": "2024",
+        "year": "2024",
+        "sourceUrl": "https://www.ocpgroup.ma/en/what-we-do/industrial-operations"
+      },
+      {
+        "label": "Ветер для фосфатов",
+        "value": "Foum el Oued ~50 МВт закрывает почти всю электроэнергию Phosboucraa",
+        "asOf": "2024",
+        "year": "2013–2025",
+        "sourceUrl": "https://wsrw.org/"
+      },
+      {
+        "label": "Рыба ≈€0,6 млрд",
+        "value": "Выгрузки 2022: 1,098 млн т / ≈€633 млн; в ЕС ушло ≈€504 млн",
+        "asOf": "2022",
+        "year": "2022",
+        "note": "EC SWD(2024) 57",
+        "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=SWD:2024:57:FIN"
+      },
+      {
+        "label": "Тиндуф WASH",
+        "value": "UNHCR 2024: RO до 138 м³/ч; ≈1,55 млн м³ воды для ~173 600 сахарави",
+        "asOf": "2024",
+        "year": "2024",
+        "sourceUrl": "https://www.unhcr.org/us/sites/en-us/files/2025-06/algeria_arr_2024_10.pdf"
+      },
+      {
+        "label": "MINURSO до 2025",
+        "value": "S/RES/2756 (окт. 2024) продлил миссию до 31.10.2025 amid low-intensity conflict после 2020",
+        "asOf": "2024",
+        "year": "2024",
+        "sourceUrl": "https://press.un.org/en/2024/sc15882.doc.htm"
+      },
+      {
+        "label": "Потолок WDI",
+        "value": "ISO ESH нет в country list World Bank — milex/электризация только qualitative + ручные источники",
         "asOf": "2024–2026",
         "year": "2024–2026",
-        "note": "WDI lookup empty",
-        "sourceUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS"
+        "note": "refresh: documented non-WDI",
+        "sourceUrl": "https://data.worldbank.org/"
+      }
+    ],
+    "marketNeeds": [
+      {
+        "rank": 1,
+        "need": "Compliance / ESG due diligence по ресурсам НЕСГТ",
+        "why": "Фосфаты и рыба из ESH — репутационный и судебный риск (CJEU, WSRW)",
+        "confidence": "high",
+        "basis": "CJEU / EC SWD / WSRW",
+        "asOf": "2024–2025",
+        "sourceUrl": "https://wsrw.org/"
       },
       {
-        "label": "Энергетика",
-        "value": "Нет подтверждённой промышленной добычи нефти/газа в сопоставимых рядах",
-        "asOf": "2024",
-        "year": "2024",
-        "note": "EIA gap",
-        "sourceUrl": "https://www.eia.gov/"
+        "rank": 2,
+        "need": "Мониторинг линии MINURSO / Guerguerat logistics",
+        "why": "Срыв перемирия 2020 → риск перебоев сухопутного коридора MRT–MAR",
+        "confidence": "medium",
+        "basis": "MINURSO / open press",
+        "asOf": "2020–2025",
+        "sourceUrl": "https://minurso.unmissions.org/"
+      },
+      {
+        "rank": 3,
+        "need": "Энергия и вода для mining/с/х анклавов",
+        "why": "ВИЭ + опреснение — заявленный рост; банкability слабая из‑за статуса",
+        "confidence": "medium",
+        "basis": "OCP / EC SWD desal plans",
+        "asOf": "2024–2025"
+      }
+    ],
+    "marketChannels": [
+      {
+        "channel": "Не прямой «рынок ВТС ESH» — только через MAR FAR или гуманитарный/ООН контур",
+        "when": "всегда",
+        "asOf": "2024–2025",
+        "note": "Отдельного закупщика ISO ESH в открытых данных нет",
+        "sourceUrl": "https://www.sipri.org/databases/armstransfers"
+      },
+      {
+        "channel": "Товарные цепочки OCP / порты Laâyoune–Dakhla (с legal caveat)",
+        "when": "фосфаты / рыба",
+        "asOf": "2024–2025",
+        "sourceUrl": "https://www.ocpgroup.ma/en/what-we-do/industrial-operations"
       }
     ],
     "caveats": [
-      "Этап 1: акцент на энергии; ВТС-глубина не собиралась",
-      "Карточка qualitative; milex WDI отсутствует",
-      "Этап 4: open data объективно кончились для сопоставимых цифр"
+      "Суверенитет оспаривается: Марокко контролирует большую часть территории; Полисарио/SADR и ООН фиксируют право на самоопределение (НЕСГТ).",
+      "World Bank / SIPRI не публикуют сопоставимые ряды milex/EG.ELC.ACCS для ISO ESH — карточка на UN/UNHCR/WSRW/OCP/EC.",
+      "Многие цифры (рыба, ВИЭ, админ.) публикуются Марокко как «Southern Provinces» — не признание суверенитета.",
+      "WSRW — advocacy source; объёмы фосфатов cross-check судами, выручка — оценка."
     ],
     "redFlags": [
-      "Спорный суверенитет → санкционные/репутационные риски для контрагентов",
-      "Нет нормального milex/energy WDI ряда"
+      "Спорный суверенитет → санкционные, судебные (CJEU) и ESG-риски для покупателей ресурсов",
+      "Нет отдельного milex/WDI — нельзя считать «бюджет обороны ESH»",
+      "Низкоинтенсивный конфликт после нояб. 2020 (Guerguerat) + зависимость коридора Марокко–Мавритания",
+      "Гуманитарная уязвимость лагерей Тиндуф (финансирование UNHCR/WFP)"
     ]
   },
   {
