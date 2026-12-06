@@ -1,0 +1,179 @@
+{
+  "indicator": "NY.GDP.MKTP.KD.ZG",
+  "territory": "COD",
+  "sourceUrl": "https://api.worldbank.org/v2/country/COD/indicator/NY.GDP.MKTP.KD.ZG?format=json&date=2015:2024&per_page=20",
+  "indicatorPage": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
+  "retrievedAt": "2026-12-06",
+  "api": [
+    {
+      "page": 1,
+      "pages": 1,
+      "per_page": 20,
+      "total": 10,
+      "sourceid": "2",
+      "lastupdated": "2026-11-11"
+    },
+    [
+      {
+        "indicator": {
+          "id": "NY.GDP.MKTP.KD.ZG",
+          "value": "GDP growth (annual %)"
+        },
+        "country": {
+          "id": "CD",
+          "value": "Congo, Dem. Rep."
+        },
+        "countryiso3code": "COD",
+        "date": "2024",
+        "value": 6.1025294442863,
+        "unit": "",
+        "obs_status": "",
+        "decimal": 1
+      },
+      {
+        "indicator": {
+          "id": "NY.GDP.MKTP.KD.ZG",
+          "value": "GDP growth (annual %)"
+        },
+        "country": {
+          "id": "CD",
+          "value": "Congo, Dem. Rep."
+        },
+        "countryiso3code": "COD",
+        "date": "2023",
+        "value": 8.5334898318451,
+        "unit": "",
+        "obs_status": "",
+        "decimal": 1
+      },
+      {
+        "indicator": {
+          "id": "NY.GDP.MKTP.KD.ZG",
+          "value": "GDP growth (annual %)"
+        },
+        "country": {
+          "id": "CD",
+          "value": "Congo, Dem. Rep."
+        },
+        "countryiso3code": "COD",
+        "date": "2022",
+        "value": 9.31116944064918,
+        "unit": "",
+        "obs_status": "",
+        "decimal": 1
+      },
+      {
+        "indicator": {
+          "id": "NY.GDP.MKTP.KD.ZG",
+          "value": "GDP growth (annual %)"
+        },
+        "country": {
+          "id": "CD",
+          "value": "Congo, Dem. Rep."
+        },
+        "countryiso3code": "COD",
+        "date": "2021",
+        "value": 6.42961005647355,
+        "unit": "",
+        "obs_status": "",
+        "decimal": 1
+      },
+      {
+        "indicator": {
+          "id": "NY.GDP.MKTP.KD.ZG",
+          "value": "GDP growth (annual %)"
+        },
+        "country": {
+          "id": "CD",
+          "value": "Congo, Dem. Rep."
+        },
+        "countryiso3code": "COD",
+        "date": "2020",
+        "value": 0.775427992354622,
+        "unit": "",
+        "obs_status": "",
+        "decimal": 1
+      },
+      {
+        "indicator": {
+          "id": "NY.GDP.MKTP.KD.ZG",
+          "value": "GDP growth (annual %)"
+        },
+        "country": {
+          "id": "CD",
+          "value": "Congo, Dem. Rep."
+        },
+        "countryiso3code": "COD",
+        "date": "2019",
+        "value": 0.555384294580819,
+        "unit": "",
+        "obs_status": "",
+        "decimal": 1
+      },
+      {
+        "indicator": {
+          "id": "NY.GDP.MKTP.KD.ZG",
+          "value": "GDP growth (annual %)"
+        },
+        "country": {
+          "id": "CD",
+          "value": "Congo, Dem. Rep."
+        },
+        "countryiso3code": "COD",
+        "date": "2018",
+        "value": 6.07168870646615,
+        "unit": "",
+        "obs_status": "",
+        "decimal": 1
+      },
+      {
+        "indicator": {
+          "id": "NY.GDP.MKTP.KD.ZG",
+          "value": "GDP growth (annual %)"
+        },
+        "country": {
+          "id": "CD",
+          "value": "Congo, Dem. Rep."
+        },
+        "countryiso3code": "COD",
+        "date": "2017",
+        "value": 4.24121047272719,
+        "unit": "",
+        "obs_status": "",
+        "decimal": 1
+      },
+      {
+        "indicator": {
+          "id": "NY.GDP.MKTP.KD.ZG",
+          "value": "GDP growth (annual %)"
+        },
+        "country": {
+          "id": "CD",
+          "value": "Congo, Dem. Rep."
+        },
+        "countryiso3code": "COD",
+        "date": "2016",
+        "value": 0.393832798154563,
+        "unit": "",
+        "obs_status": "",
+        "decimal": 1
+      },
+      {
+        "indicator": {
+          "id": "NY.GDP.MKTP.KD.ZG",
+          "value": "GDP growth (annual %)"
+        },
+        "country": {
+          "id": "CD",
+          "value": "Congo, Dem. Rep."
+        },
+        "countryiso3code": "COD",
+        "date": "2015",
+        "value": 6.35973756164829,
+        "unit": "",
+        "obs_status": "",
+        "decimal": 1
+      }
+    ]
+  ]
+}

@@ -5,6 +5,7 @@ import { ComparePanel } from './components/ComparePanel'
 import { CountryPanel } from './components/CountryPanel'
 import { LanguageToggle } from './components/LanguageToggle'
 import { DetailedBrief } from './components/DetailedBrief'
+import { DrcDossier } from './components/DrcDossier'
 import { OnePager } from './components/OnePager'
 import { ThemeToggle } from './components/ThemeToggle'
 import { VisitBeacon } from './components/VisitBeacon'
@@ -15,7 +16,7 @@ import type { CountryProfile, MapTab } from './types'
 import './App.css'
 
 type Theme = 'light' | 'dark'
-type PrintMode = 'onepager' | 'brief'
+type PrintMode = 'onepager' | 'brief' | 'dossier'
 
 function readTheme(): Theme {
   try {
@@ -224,6 +225,15 @@ export default function App() {
                 >
                   {t('detailedBriefPdf')}
                 </button>
+                {selected.iso3 === 'COD' ? (
+                  <button
+                    type="button"
+                    className="btn btn--ghost"
+                    onClick={() => openPrint(selected, 'dossier')}
+                  >
+                    {t('dossierPdf')}
+                  </button>
+                ) : null}
               </>
             ) : null}
           </div>
@@ -248,6 +258,7 @@ export default function App() {
             onClose={() => setSelected(null)}
             onPrint={(c) => openPrint(c, 'onepager')}
             onPrintBrief={(c) => openPrint(c, 'brief')}
+            onOpenDossier={(c) => openPrint(c, 'dossier')}
             onAddCompare={toggleCompareCountry}
             compareMode={compareOpen}
             watched={selected ? isWatched(selected.iso3) : false}
@@ -290,6 +301,14 @@ export default function App() {
       {printCountry && printMode === 'brief' ? (
         <DetailedBrief
           country={printCountry}
+          preview
+          onClosePreview={() => setPrintCountry(null)}
+          onPrint={runPrint}
+        />
+      ) : null}
+      {printCountry && printMode === 'dossier' ? (
+        <DrcDossier
+          iso3={printCountry.iso3}
           preview
           onClosePreview={() => setPrintCountry(null)}
           onPrint={runPrint}

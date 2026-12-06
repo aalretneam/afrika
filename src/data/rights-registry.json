@@ -521,5 +521,18 @@
       "supplier": "не назван"
     }
   ],
-  "releases": []
+  "releases": [
+    {
+      "id": "drc-dossier-2026-12",
+      "title": "ДР Конго: сырьевой экспорт, бюджетные доходы и валютный риск",
+      "channel": "pdf",
+      "seriesIds": [
+        "UN-COMTRADE",
+        "BACI-V202601",
+        "WDI-NATIONAL-ACCOUNTS",
+        "LOI-FINANCES-RDC"
+      ],
+      "offeredForSale": true
+    }
+  ]
 }
