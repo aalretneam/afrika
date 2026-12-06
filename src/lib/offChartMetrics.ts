@@ -1,5 +1,6 @@
 import type { EconomyFact, MetricSeries, ShareBar } from '../types'
 import { indicatorCode, unitForIndicator } from './indicatorUnits'
+import { readFactSeries } from './observations'
 
 /** Визуализация остатка «Показатели вне графиков»: ряды и срезы, без выдуманных чисел. */
 
@@ -224,6 +225,7 @@ function magnitudeBand(v: number): string {
 }
 
 export function visualizeLeftoverFacts(args: {
+  territory?: string
   facts: EconomyFact[]
   series?: MetricSeries[]
   /** Ряды, уже нарисованные выше — не повторять и не дублировать их факты. */
@@ -275,6 +277,26 @@ export function visualizeLeftoverFacts(args: {
 
   facts.forEach((f, i) => {
     if (consumed.has(i)) return
+    const code = indicatorCode(f.sourceUrl)
+    if (args.territory && code) {
+      const stored = readFactSeries(args.territory, code)
+      if (stored && stored.points.length >= 2) {
+        lines.push({
+          ...stored,
+          label: f.label,
+          sourceUrl: f.sourceUrl || stored.sourceUrl,
+          note: f.note || stored.note,
+        })
+        return
+      }
+      if (stored && stored.points.length === 1) {
+        const only = stored.points[0]
+        const stamped = { ...f, asOf: String(only.year), year: String(only.year) }
+        if (stored.unit === '%') snapshot.push({ fact: stamped, value: only.value })
+        else magnitudes.push({ fact: stamped, value: only.value })
+        return
+      }
+    }
     const parts = f.value
       .split(/\s*→\s*/)
       .map((p) => p.trim())

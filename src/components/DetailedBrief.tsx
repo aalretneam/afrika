@@ -22,8 +22,16 @@ import type {
   MetricSeries,
 } from '../types'
 import { defenseAmount, defenseYearLabel } from '../lib/milex'
-import { rankPartners } from '../lib/tradeRank'
+import {
+  readCommodityChart,
+  readDefense,
+  readPartnerBars,
+  readPartnerRank,
+  readPartnerSlice,
+  readSeries,
+} from '../lib/observations'
 import { BarChart, LineChart } from './Charts'
+import { SourceVersions } from './SourceVersions'
 import { DecisionMakersList } from './DecisionMakersList'
 
 const FX_KIND_KEY: Record<FxFactorKind, 'fxKindCommodity' | 'fxKindInflation' | 'fxKindReserves' | 'fxKindControls' | 'fxKindRegime'> = {
@@ -187,12 +195,15 @@ export function DetailedBrief({
     return true
   })
   const uniqSrc = [...new Set(srcList)]
-  const seriesById = (id: string): MetricSeries | undefined =>
-    (socio?.series ?? []).find((s) => s.id === id)
+  const seriesById = (id: string): MetricSeries | undefined => readSeries(country, id)
+  const defense = readDefense(country)
+  const partnerBars = readPartnerBars(country, 'export')
+  const partnerSlice = readPartnerSlice(country, 'export')
+  const commodity = readCommodityChart(country)
 
   const charted = chartedSeriesIds(socio)
-  const hasPartnerBars = (socio?.exportPartnerBars?.length ?? 0) > 0
-  const hasCommodityBars = (socio?.commodityBars?.length ?? 0) > 0
+  const hasPartnerBars = partnerBars.length > 0
+  const hasCommodityBars = (commodity?.bars.length ?? 0) > 0
 
   const socioFacts = (socio?.facts ?? []).filter(
     (f) => !isChartedSocioFact(f.label, charted),
@@ -210,8 +221,9 @@ export function DetailedBrief({
   const inflationFact =
     (currency?.facts ?? []).find((f) => /Инфляция CPI/i.test(f.label)) ?? null
   const offSocio = visualizeLeftoverFacts({
+    territory: country.iso3,
     facts: socioFacts,
-    series: socio?.series,
+    series: (socio?.series ?? []).map((s) => readSeries(country, s.id) ?? s),
     excludeSeriesIds: charted,
     appendInflation: inflationFact,
     snapshotTitle: t('briefSnapshotChart'),
@@ -226,6 +238,7 @@ export function DetailedBrief({
     return !inflationLine.points.some((p) => p.year === y)
   })
   const offCurrency = visualizeLeftoverFacts({
+    territory: country.iso3,
     facts: currencyFactsForCharts,
     excludeSeriesIds: fxChartIds,
     snapshotTitle: t('briefSnapshotChart'),
@@ -306,18 +319,19 @@ export function DetailedBrief({
             {hasPartnerBars ? (
               <BarChart
                 title={t('socioPartnersChart')}
-                bars={socio!.exportPartnerBars!}
-                asOf="2022"
-                note="BACI HS6 via OEC/CEPII"
-                sourceUrl="https://oec.world/"
+                bars={partnerBars}
+                asOf={partnerSlice.year}
+                note={partnerSlice.release}
+                sourceUrl={partnerSlice.sourceUrl}
               />
             ) : null}
-            {hasCommodityBars ? (
+            {commodity && hasCommodityBars ? (
               <BarChart
                 title={t('socioCommodityChart')}
-                bars={socio!.commodityBars!}
-                note="World Bank / UN Comtrade mirror (latest in series)"
-                sourceUrl="https://data.worldbank.org/"
+                bars={commodity.bars}
+                asOf={commodity.asOf}
+                note={commodity.note}
+                sourceUrl={commodity.sourceUrl}
               />
             ) : null}
             {seriesById('milex') ? (
@@ -367,8 +381,7 @@ export function DetailedBrief({
                 {row.goods ? ` · ${t('goods')}: ${row.goods}` : ''}
                 {/* Доли партнёров — на бар-чарте; здесь только оговорки/источник */}
                 {!hasPartnerBars && (row.partnerShares?.length ?? 0) > 0
-                  ? ` · ${t('partnerShares')}: ${rankPartners(row.partnerShares)
-                      .slice(0, 5)
+                  ? ` · ${t('partnerShares')}: ${readPartnerRank(country, row.role)
                       .map((s) => {
                         const who = s.iso3 ? `${s.name} (${s.iso3})` : s.name
                         return s.pct != null ? `${who} ${s.pct.toFixed(1)}%` : who
@@ -549,7 +562,7 @@ export function DetailedBrief({
           {(currency?.series?.length ?? 0) > 0 ? (
             <div className="detailed-brief__charts">
               {currency!.series.map((s) => (
-                <LineChart key={s.id} series={s} />
+                <LineChart key={s.id} series={readSeries(country, s.id) ?? s} />
               ))}
             </div>
           ) : (
@@ -587,9 +600,9 @@ export function DetailedBrief({
               <dt>Milex</dt>
               <dd>
                 {milexLabel(country, locale)}
-                {(country.defenseBudget ?? []).length ? (
+                {defense.length ? (
                   <ul className="detailed-brief__narrative">
-                    {country.defenseBudget.map((b) => (
+                    {defense.map((b) => (
                       <li key={`${b.year}-${b.observationYear ?? ''}`}>
                         {defenseYearLabel(b)}: {defenseAmount(b, locale)}
                         {b.note ? ` — ${b.note}` : ''}
@@ -597,6 +610,7 @@ export function DetailedBrief({
                     ))}
                   </ul>
                 ) : null}
+                <SourceVersions territory={country.iso3} indicator="milex" />
               </dd>
             </div>
             <div>

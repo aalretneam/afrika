@@ -1,6 +1,6 @@
 {
-  "version": "0.10.0",
-  "stage": 10,
+  "version": "0.11.0",
+  "stage": 11,
   "lastUpdated": "2026-12-06",
   "countryCount": 55,
   "changelogEventCount": 23,
@@ -18,6 +18,20 @@
       "description": {
         "ru": "Курируемая лента обновлений (energy / vts / risk).",
         "en": "Curated updates feed (energy / vts / risk)."
+      }
+    },
+    {
+      "path": "/data/observations.json",
+      "description": {
+        "ru": "Запись каждого числа: территория, показатель, направление, период, версия, единица, источник.",
+        "en": "One record per figure: territory, indicator, direction, period, version, unit, source."
+      }
+    },
+    {
+      "path": "/data/observation-journal.json",
+      "description": {
+        "ru": "Журнал конфликта источников: прежнее значение, новое, основание.",
+        "en": "Source-conflict journal: previous value, new value, basis."
       }
     },
     {

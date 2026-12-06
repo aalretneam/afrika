@@ -100,6 +100,10 @@ export const messages = {
     top5Trade: 'Топ‑5 партнёров (торговля)',
     top5TradeHint:
       'Один год и одно направление: страна один раз, ранг по доле.',
+    twoVersions: 'Две версии источника',
+    prevValue: 'прежнее',
+    nextValue: 'новое',
+    basisLabel: 'основание',
     turnover: 'Оборот',
     sources: 'Источники',
     defenseBudget: 'Бюджет обороны',
@@ -318,6 +322,10 @@ export const messages = {
     top5Trade: 'Top 5 partners (trade)',
     top5TradeHint:
       'One year and one direction: each country once, ranked by share.',
+    twoVersions: 'Two source versions',
+    prevValue: 'previous',
+    nextValue: 'new',
+    basisLabel: 'basis',
     turnover: 'Turnover',
     sources: 'Sources',
     defenseBudget: 'Defense budget',

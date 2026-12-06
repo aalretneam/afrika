@@ -5,8 +5,10 @@
   "type": "module",
   "scripts": {
     "sync-data": "node scripts/sync-public-data.mjs",
-    "predev": "node scripts/sync-public-data.mjs",
-    "prebuild": "node scripts/sync-public-data.mjs",
+    "observations:build": "node scripts/build-observations.mjs",
+    "observations:check": "node scripts/check-observations.mjs",
+    "predev": "node scripts/check-observations.mjs && node scripts/sync-public-data.mjs",
+    "prebuild": "node scripts/check-observations.mjs && node scripts/sync-public-data.mjs",
     "refresh:dry": "node scripts/refresh-open-data.mjs --dry",
     "refresh:apply": "node scripts/refresh-open-data.mjs --apply",
     "dev": "vite",

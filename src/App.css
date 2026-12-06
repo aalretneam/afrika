@@ -1926,3 +1926,12 @@
     display: none !important;
   }
 }
+
+.source-versions {
+  margin: 0.35rem 0 0.6rem;
+}
+
+.source-versions__list {
+  margin: 0.2rem 0 0;
+  padding-left: 1.1rem;
+}

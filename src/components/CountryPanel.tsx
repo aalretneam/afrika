@@ -8,9 +8,15 @@ import { confidenceLabel } from '../data'
 import { useLocale } from '../i18n/LocaleContext'
 import { countryDisplayName } from '../lib/metrics'
 import { defenseAmount, defenseYearLabel } from '../lib/milex'
-import { rankPartners } from '../lib/tradeRank'
+import {
+  readDefense,
+  readPartnerRank,
+  readPartnerSlice,
+  readSeries,
+} from '../lib/observations'
 import type { MessageKey } from '../i18n/messages'
 import { LineChart, Sparkline } from './Charts'
+import { SourceVersions } from './SourceVersions'
 import { DecisionMakersList } from './DecisionMakersList'
 
 interface Props {
@@ -93,8 +99,8 @@ export function CountryPanel({
   const currency = country.currency
   const conf = (c: string) => confidenceLabel(c, locale)
   const nd = t('noData')
-  const seriesById = (id: string) =>
-    (socio?.series ?? []).find((s) => s.id === id)
+  const seriesById = (id: string) => readSeries(country, id)
+  const defense = readDefense(country)
 
   return (
     <aside className="panel no-print" aria-modal="true" role="dialog">
@@ -317,9 +323,9 @@ export function CountryPanel({
               <h3>{t('top5Trade')}</h3>
               <p className="muted small">{t('top5TradeHint')}</p>
               {country.trade.map((row) => {
-                const ranked = rankPartners(row.partnerShares).slice(0, 5)
+                const ranked = readPartnerRank(country, row.role)
                 if (!ranked.length) return null
-                const year = row.asOf || row.year
+                const year = readPartnerSlice(country, row.role).year || row.asOf || row.year
                 return (
                   <div key={`rank-${row.role}`}>
                     <p className="muted small">
@@ -365,9 +371,9 @@ export function CountryPanel({
             <section>
               <h3>{t('defenseBudget')}</h3>
               <div className="budget-bars">
-                {country.defenseBudget.map((b) => {
+                {defense.map((b) => {
                   const max = Math.max(
-                    ...country.defenseBudget.map((x) => x.usdMillion ?? 0),
+                    ...defense.map((x) => x.usdMillion ?? 0),
                     1,
                   )
                   const pct = b.usdMillion != null ? (b.usdMillion / max) * 100 : 0
@@ -388,22 +394,23 @@ export function CountryPanel({
                   )
                 })}
               </div>
-              {country.defenseBudget.some((b) => b.note || b.sourceUrl) && (
+              <SourceVersions territory={country.iso3} indicator="milex" />
+              {defense.some((b) => b.note || b.sourceUrl) && (
                 <p className="muted small">
-                  {country.defenseBudget
+                  {defense
                     .filter((b) => b.note || b.sourceUrl)
                     .map((b) => {
                       const bits = [`${b.year}: ${b.note ?? ''}`.trim()]
                       return bits[0]
                     })
                     .join(' · ')}
-                  {country.defenseBudget.some((b) => b.sourceUrl) ? (
+                  {defense.some((b) => b.sourceUrl) ? (
                     <>
                       {' · '}
                       <a
                         className="fact-source"
                         href={
-                          country.defenseBudget.find((b) => b.sourceUrl)?.sourceUrl
+                          defense.find((b) => b.sourceUrl)?.sourceUrl
                         }
                         target="_blank"
                         rel="noreferrer"
@@ -921,7 +928,7 @@ export function CountryPanel({
               {(currency?.series?.length ?? 0) > 0 ? (
                 <div className="detailed-brief__charts">
                   {currency!.series.map((s) => (
-                    <LineChart key={s.id} series={s} />
+                    <LineChart key={s.id} series={readSeries(country, s.id) ?? s} />
                   ))}
                 </div>
               ) : (

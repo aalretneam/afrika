@@ -11,6 +11,7 @@ import {
   tradeHighlight,
 } from '../lib/metrics'
 import type { CountryProfile } from '../types'
+import { SourceVersions } from './SourceVersions'
 
 interface Props {
   country: CountryProfile | null
@@ -132,7 +133,10 @@ export function OnePager({
             <dl>
               <div>
                 <dt>Milex</dt>
-                <dd>{milexLabel(country, locale)}</dd>
+                <dd>
+                  {milexLabel(country, locale)}
+                  <SourceVersions territory={country.iso3} indicator="milex" />
+                </dd>
               </div>
               <div>
                 <dt>{t('suppliers')}</dt>

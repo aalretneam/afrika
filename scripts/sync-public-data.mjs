@@ -17,6 +17,8 @@ mkdirSync(outDir, { recursive: true })
 
 copyFileSync(join(srcDir, 'countries.json'), join(outDir, 'countries.json'))
 copyFileSync(join(srcDir, 'changelog.json'), join(outDir, 'changelog.json'))
+copyFileSync(join(srcDir, 'observations.json'), join(outDir, 'observations.json'))
+copyFileSync(join(srcDir, 'observation-journal.json'), join(outDir, 'observation-journal.json'))
 
 const countries = JSON.parse(readFileSync(join(srcDir, 'countries.json'), 'utf8'))
 const changelog = JSON.parse(readFileSync(join(srcDir, 'changelog.json'), 'utf8'))
@@ -28,8 +30,8 @@ const lastUpdated =
   new Date().toISOString().slice(0, 10)
 
 const meta = {
-  version: '0.10.0',
-  stage: 10,
+  version: '0.11.0',
+  stage: 11,
   lastUpdated,
   countryCount: Array.isArray(countries) ? countries.length : 0,
   changelogEventCount: Array.isArray(changelog.events) ? changelog.events.length : 0,
@@ -47,6 +49,20 @@ const meta = {
       description: {
         ru: 'Курируемая лента обновлений (energy / vts / risk).',
         en: 'Curated updates feed (energy / vts / risk).',
+      },
+    },
+    {
+      path: '/data/observations.json',
+      description: {
+        ru: 'Запись каждого числа: территория, показатель, направление, период, версия, единица, источник.',
+        en: 'One record per figure: territory, indicator, direction, period, version, unit, source.',
+      },
+    },
+    {
+      path: '/data/observation-journal.json',
+      description: {
+        ru: 'Журнал конфликта источников: прежнее значение, новое, основание.',
+        en: 'Source-conflict journal: previous value, new value, basis.',
       },
     },
     {
