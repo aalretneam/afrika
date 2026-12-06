@@ -1,4 +1,5 @@
 import { defenseAmount, defenseYearLabel } from '../lib/milex'
+import { readDefense } from '../lib/observations'
 import { dataRichness } from '../data/richness'
 import { useLocale } from '../i18n/LocaleContext'
 import { countryDisplayName } from '../lib/metrics'
@@ -15,7 +16,7 @@ export function MapTooltip({ country, x, y, visible }: Props) {
   const { locale, t } = useLocale()
   if (!visible) return null
 
-  const budgetLine = country.defenseBudget
+  const budgetLine = readDefense(country)
     .filter((b) => b.year >= 2022 && b.year <= 2025)
     .map((b) => `${defenseYearLabel(b)}: ${defenseAmount(b, locale)}`)
     .join(' · ')

@@ -10,6 +10,7 @@ import {
   richnessScore,
 } from '../lib/metrics'
 import type { CountryProfile } from '../types'
+import { SourceVersions } from './SourceVersions'
 
 interface Props {
   open: boolean
@@ -178,6 +179,9 @@ export function ComparePanel({
               </tr>
             </tbody>
           </table>
+          {selected.map((c) => (
+            <SourceVersions key={c.iso3} territory={c.iso3} indicator="milex" />
+          ))}
           {locale === 'en' ? (
             <p className="muted small compare__hint">{t('dataRuNote')}</p>
           ) : null}

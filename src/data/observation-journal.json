@@ -1,0 +1,59 @@
+{
+  "updated": "2026-12-06",
+  "entries": [
+    {
+      "territory": "NGA",
+      "indicator": "milex",
+      "direction": "none",
+      "period": "2023",
+      "previous": {
+        "version": "SIPRI-FS",
+        "value": 3200000000,
+        "unit": "USD",
+        "label": "≈$3,2 млрд"
+      },
+      "next": {
+        "version": "WDI-2026-11-11",
+        "value": 3061714448.92702,
+        "unit": "USD"
+      },
+      "basis": "SIPRI via WDI; текущие USD. Прежняя подпись (SIPRI Fact Sheet ≈$3,2 млрд) — другая публикация, не этот ряд."
+    },
+    {
+      "territory": "ZAF",
+      "indicator": "milex",
+      "direction": "none",
+      "period": "2022",
+      "previous": {
+        "version": "SIPRI-FS",
+        "value": 3000000000,
+        "unit": "USD",
+        "label": "≈$3,0 млрд"
+      },
+      "next": {
+        "version": "WDI-2026-11-11",
+        "value": 3461428965.08899,
+        "unit": "USD"
+      },
+      "basis": "SIPRI via WDI; текущие USD. Прежняя подпись (SIPRI Fact Sheet ≈$3,0 млрд) — другая публикация, не этот ряд."
+    },
+    {
+      "territory": "ZAF",
+      "indicator": "milex",
+      "direction": "none",
+      "period": "2024",
+      "previous": {
+        "version": "SIPRI-FS",
+        "value": 2800000000,
+        "unit": "USD",
+        "label": "≈$2,8 млрд"
+      },
+      "next": {
+        "version": "WDI-2026-11-11",
+        "value": 3033251335.88321,
+        "unit": "USD"
+      },
+      "basis": "SIPRI via WDI; текущие USD. Прежняя подпись (SIPRI Fact Sheet ≈$2,8 млрд) — другая публикация, не этот ряд."
+    }
+  ]
+}

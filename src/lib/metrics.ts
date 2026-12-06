@@ -2,13 +2,14 @@ import { dataRichness } from '../data/richness'
 import type { Locale } from '../i18n/messages'
 import type { CountryProfile, DefenseYear } from '../types'
 import { defenseAmount } from './milex'
+import { readDefense } from './observations'
 
 function nd(locale: Locale = 'ru'): string {
   return locale === 'en' ? 'no data' : 'нет данных'
 }
 
 export function latestMilex(c: CountryProfile): DefenseYear | null {
-  const withVal = [...(c.defenseBudget ?? [])]
+  const withVal = readDefense(c)
     .filter((b) => b.usdMillion != null || b.exactUsd != null)
     .sort(
       (a, b) =>
