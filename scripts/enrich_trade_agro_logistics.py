@@ -185,6 +185,11 @@ PARTNER_RU = {
     "Ukraine": "Украина",
     "Taiwan": "Тайвань",
     "Chinese Taipei": "Тайвань",
+    "Sri Lanka": "Шри-Ланка",
+    "Slovakia": "Словакия",
+    "Cyprus": "Кипр",
+    "Bahamas": "Багамы",
+    "The Bahamas": "Багамы",
 }
 
 

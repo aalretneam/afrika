@@ -6,6 +6,17 @@
   },
   "events": [
     {
+      "id": "baci-2024-slice-2026-12-06",
+      "date": "2026-12-06",
+      "iso3": ["EGY", "COD"],
+      "kind": "risk",
+      "text": {
+        "ru": "Основной срез импорта и экспорта — BACI V202601, 2024 (54 экономики, доли от суммы партнёров). Архив партнёров 2022 сохранён отдельно. У ДР Конго нефтепродукты HS 271000 — около $9,04 млрд, первая статья импорта 2023 года по WITS. У Египта доля газа в выработке — 76,9% в 2024 году (IEA через WDI); на 2025 год значения нет.",
+        "en": "The main import/export slice is BACI V202601, 2024 (54 economies, shares of the partner sum). The 2022 partner archive is kept separately. DRC petroleum products HS 271000 are about $9.04 billion, the top 2023 import on WITS. Egypt’s gas share of generation is 76.9% in 2024 (IEA via WDI); 2025 has no value."
+      },
+      "sourceUrl": "https://api-v2.oec.world/tesseract/data.jsonrecords?cube=trade_i_baci_a_22&drilldowns=Importer%20Country,Year&measures=Trade%20Value&include=Year:2024"
+    },
+    {
       "id": "audit-labels-2026-12-06",
       "date": "2026-12-06",
       "iso3": ["EGY", "ZWE", "COD", "ZAF", "NGA", "SDN"],

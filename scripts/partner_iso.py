@@ -127,6 +127,8 @@ _ROWS: tuple[tuple[str, ...], ...] = (
     ("NZL", "New Zealand", "Новая Зеландия"),
     ("PHL", "Philippines", "Филиппины"),
     ("LKA", "Sri Lanka", "Шри-Ланка"),
+    ("CYP", "Cyprus", "Кипр"),
+    ("BHS", "Bahamas", "The Bahamas", "Багамы"),
     ("MMR", "Myanmar", "Мьянма"),
     ("KHM", "Cambodia", "Камбоджа"),
     ("LAO", "Laos", "Лаос"),

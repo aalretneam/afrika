@@ -30,7 +30,7 @@ export const CODE_UNIT = {
 }
 
 const WDI_RELEASE = 'WDI-2026-11-11'
-const PARTNER_VERSION = 'BACI-HS92-2022'
+const PARTNER_VERSION = 'BACI-V202601'
 
 const COMMODITY = {
   'TX.VAL.FUEL.ZS.UN': 'commodity.fuel',
@@ -65,7 +65,7 @@ function releaseForVersion(version, note) {
   if (version === 'OWID-HDI') return 'UNDP via Our World in Data'
   if (version === 'SIPRI') return 'SIPRI'
   if (version === 'SIPRI-FS') return 'SIPRI Fact Sheet'
-  if (version === PARTNER_VERSION) return 'BACI HS92 via OEC, 2022'
+  if (version === PARTNER_VERSION) return 'BACI V202601, 2024'
   if (note && note.trim()) return note.trim()
   return version
 }
@@ -377,7 +377,7 @@ export function buildModel(countries, sources) {
             value: share.pct,
             unit: '%',
             observation_year: period ? Number(period) : null,
-            source_release: 'BACI HS92 via OEC, 2022',
+            source_release: 'BACI V202601, 2024',
             retrieved_at: retrievedAt,
             source_url: trade.sourceUrl || '',
             status: share.pct == null ? 'gap' : 'reported',
