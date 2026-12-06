@@ -6,6 +6,17 @@
   },
   "events": [
     {
+      "id": "drc-dossier-2026-12-06",
+      "date": "2026-12-06",
+      "iso3": ["COD"],
+      "kind": "risk",
+      "text": {
+        "ru": "Досье «ДР Конго: сырьевой экспорт, бюджетные доходы и валютный риск», версия 1. В PDF только ряды, которые реестр допускает: выдержка UN Comtrade, BACI V202601, реальный рост WDI и цитата закона о финансах 2025. Кассовое исполнение и резервы в месяцах импорта не посчитаны. На карточке — двухстраничный образец расхождения роста 2024 года: 5,4% в законе и 6,1025294442863% в WDI.",
+        "en": "Dossier “DR Congo: commodity exports, budget revenue and currency risk”, version 1. The PDF uses only series the rights registry allows. Cash execution and reserves in months of imports are not calculated. The card carries a two-page sample of the 2024 growth discrepancy."
+      },
+      "sourceUrl": "https://www.budget.gouv.cd/wp-content/uploads/budget2025/budget_citoyen/budget_citoyen_lf_2025.pdf"
+    },
+    {
       "id": "editorial-facts-2026-12-06",
       "date": "2026-12-06",
       "iso3": [],

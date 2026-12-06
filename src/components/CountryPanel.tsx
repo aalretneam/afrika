@@ -17,6 +17,7 @@ import {
 } from '../lib/observations'
 import type { MessageKey } from '../i18n/messages'
 import { LineChart, Sparkline } from './Charts'
+import { DossierSample } from './DrcDossier'
 import { SourceVersions } from './SourceVersions'
 import { DecisionMakersList } from './DecisionMakersList'
 
@@ -26,6 +27,7 @@ interface Props {
   onClose: () => void
   onPrint?: (country: CountryProfile) => void
   onPrintBrief?: (country: CountryProfile) => void
+  onOpenDossier?: (country: CountryProfile) => void
   onAddCompare?: (country: CountryProfile) => void
   compareMode?: boolean
   watched?: boolean
@@ -71,6 +73,7 @@ export function CountryPanel({
   onClose,
   onPrint,
   onPrintBrief,
+  onOpenDossier,
   onAddCompare,
   compareMode = false,
   watched = false,
@@ -154,6 +157,15 @@ export function CountryPanel({
                 {t('detailedBriefPdf')}
               </button>
             ) : null}
+            {onOpenDossier && country.iso3 === 'COD' ? (
+              <button
+                type="button"
+                className="btn btn--small btn--ghost"
+                onClick={() => onOpenDossier(country)}
+              >
+                {t('dossierPdf')}
+              </button>
+            ) : null}
             {onAddCompare ? (
               <button
                 type="button"
@@ -171,6 +183,7 @@ export function CountryPanel({
       </header>
 
       <div className="panel__body">
+        {country.iso3 === 'COD' ? <DossierSample iso3={country.iso3} /> : null}
         {(country.interestingFacts?.length ?? 0) > 0 && (
           <section className="panel__facts-highlight">
             <h3>{t('facts')}</h3>

@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-06",
   "disclaimer": "Только открытые источники. Где цифр нет — «нет данных» / «с оговоркой». Не разведывательное заключение.",
-  "methodology": "Этапы 1–8 + T-25…T-29: макро+SVG; ЛПР по доменам; T-29 — вкладка «Курс валют» (WDI PA.NUS.FCRF ~5 лет, факторы, ЦБ). ESH/SOM — явный gap без фейкового ряда. EN-контент карточек не переводился.",
+  "methodology": "Этапы 1–8 + T-25…T-29: макро+SVG; ЛПР по доменам; T-29 — вкладка «Курс валют» (WDI PA.NUS.FCRF ~5 лет, факторы, ЦБ). ESH/SOM — явный gap без фейкового ряда. EN-контент карточек не переводился. Платное досье ДРК берёт только ряды, которые реестр прав допускает в PDF.",
   "primary": [
     {
       "id": "project-docs",
@@ -76,10 +76,10 @@
     },
     {
       "id": "baci-oec",
-      "label": "BACI HS6 (CEPII) через OEC API — доли топ-партнёров экспорта/импорта",
-      "years": "2022",
-      "url": "https://oec.world/",
-      "note": "Доли от суммы партнёров в срезе; ESH вне BACI"
+      "label": "BACI V202601 (CEPII, HS22) через OEC API — доли топ-партнёров экспорта/импорта за 2024",
+      "years": "2024",
+      "url": "https://api-v2.oec.world/tesseract/data.jsonrecords?cube=trade_i_baci_a_22&drilldowns=Importer%20Country,Year&measures=Trade%20Value&include=Year:2024",
+      "note": "Основной срез — один год, 2024. Доли от суммы партнёров без World. Архив 2022: src/data/trade-partners-2022.json. ESH вне BACI. Ссылка карточки — запрос конкретной страны и направления."
     },
     {
       "id": "wdi-trade-agro",
