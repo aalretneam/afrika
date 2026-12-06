@@ -651,6 +651,34 @@
   margin-top: 0.85rem;
 }
 
+.lang-toggle {
+  display: inline-flex;
+  border: 1px solid var(--stroke);
+  overflow: hidden;
+}
+
+.lang-toggle__btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.4rem 0.65rem;
+  cursor: pointer;
+}
+
+.lang-toggle__btn.is-active {
+  background: color-mix(in srgb, var(--mint) 18%, var(--surface-strong));
+  color: var(--text);
+}
+
+.lang-toggle__btn + .lang-toggle__btn {
+  border-left: 1px solid var(--stroke);
+}
+
 .btn {
   appearance: none;
   border: 1px solid var(--stroke-strong);

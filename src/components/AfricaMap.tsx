@@ -11,6 +11,8 @@ import {
   richnessNorm,
 } from '../data/richness'
 import type { CountryProfile } from '../types'
+import { useLocale } from '../i18n/LocaleContext'
+import { countryDisplayName } from '../lib/metrics'
 import { MapTooltip } from './MapTooltip'
 
 interface Props {
@@ -30,6 +32,7 @@ export function AfricaMap({
   theme = 'light',
 }: Props) {
   const compareSet = useMemo(() => new Set(compareIsos), [compareIsos])
+  const { locale, t } = useLocale()
   const svgRef = useRef<SVGSVGElement>(null)
   const [topo, setTopo] = useState<FeatureCollection<Geometry> | null>(null)
   const [hover, setHover] = useState<{
@@ -90,7 +93,7 @@ export function AfricaMap({
         viewBox={`0 0 ${size.w} ${size.h}`}
         className="map-svg"
         role="img"
-        aria-label="Интерактивная карта Африки"
+        aria-label={t('mapAria')}
       >
         <defs>
           <radialGradient id="mapGlow" cx="50%" cy="40%" r="65%">
@@ -117,7 +120,9 @@ export function AfricaMap({
             const isSelected = selectedIso === id
             const inCompare = compareSet.has(id)
             const d = pathGen(f as GeoPermissibleObjects) ?? ''
-            const label = profile?.nameRu ?? meta?.nameRu ?? id
+            const label = profile
+              ? countryDisplayName(profile, locale)
+              : (meta?.nameRu ?? id)
             return (
               <path
                 key={id}
@@ -155,7 +160,9 @@ export function AfricaMap({
             const id = String(f.id ?? '')
             const meta = AFRICA_ISO[id]
             const profile = byIsoNumeric.get(id)
-            const label = profile?.nameRu ?? meta?.nameRu
+            const label = profile
+              ? countryDisplayName(profile, locale)
+              : meta?.nameRu
             if (!label) return null
             const area = pathGen.area(f as GeoPermissibleObjects)
             if (area < 90) return null

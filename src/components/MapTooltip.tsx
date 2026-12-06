@@ -1,6 +1,8 @@
-import type { CountryProfile } from '../types'
 import { formatUsdMillion } from '../data'
 import { dataRichness } from '../data/richness'
+import { useLocale } from '../i18n/LocaleContext'
+import { countryDisplayName } from '../lib/metrics'
+import type { CountryProfile } from '../types'
 
 interface Props {
   country: CountryProfile
@@ -10,11 +12,12 @@ interface Props {
 }
 
 export function MapTooltip({ country, x, y, visible }: Props) {
+  const { locale, t } = useLocale()
   if (!visible) return null
 
   const budgetLine = country.defenseBudget
     .filter((b) => b.year >= 2022 && b.year <= 2025)
-    .map((b) => `${b.year}: ${formatUsdMillion(b.usdMillion)}`)
+    .map((b) => `${b.year}: ${formatUsdMillion(b.usdMillion, locale)}`)
     .join(' · ')
 
   const topSuppliers = country.suppliers.slice(0, 3)
@@ -34,17 +37,19 @@ export function MapTooltip({ country, x, y, visible }: Props) {
       role="tooltip"
     >
       <div className="tooltip__head">
-        <strong>{country.nameRu}</strong>
+        <strong>{countryDisplayName(country, locale)}</strong>
         {richness > 0 && (
-          <span className="badge badge--rich">данные · {richness}</span>
+          <span className="badge badge--rich">
+            {t('tooltipData')} · {richness}
+          </span>
         )}
       </div>
       <p className="tooltip__budget">
-        <span className="label">Оборона (SIPRI / WDI)</span>
-        {budgetLine || 'нет данных'}
+        <span className="label">{t('tooltipDefense')}</span>
+        {budgetLine || t('noData')}
       </p>
       <div className="tooltip__block">
-        <span className="label">Поставщики / роли</span>
+        <span className="label">{t('tooltipSuppliers')}</span>
         <ul>
           {topSuppliers.map((s, i) => (
             <li key={i}>
@@ -54,7 +59,7 @@ export function MapTooltip({ country, x, y, visible }: Props) {
         </ul>
       </div>
       <div className="tooltip__block">
-        <span className="label">Номенклатура</span>
+        <span className="label">{t('tooltipProducts')}</span>
         <ul>
           {products.map((p, i) => (
             <li key={i}>{p}</li>
@@ -63,20 +68,20 @@ export function MapTooltip({ country, x, y, visible }: Props) {
       </div>
       {coop.length > 0 && (
         <div className="tooltip__block">
-          <span className="label">Топ сотрудничество</span>
+          <span className="label">{t('tooltipCoop')}</span>
           <ul>
             {coop.map((p) => (
               <li key={p.rank}>
                 {p.rank}. {p.country}
                 {p.militaryProducts && p.militaryProducts !== 'нет данных'
-                  ? ` · ВТС: ${p.militaryProducts.slice(0, 48)}${p.militaryProducts.length > 48 ? '…' : ''}`
+                  ? ` · ${t('tooltipVts')}: ${p.militaryProducts.slice(0, 48)}${p.militaryProducts.length > 48 ? '…' : ''}`
                   : ''}
               </li>
             ))}
           </ul>
         </div>
       )}
-      <p className="tooltip__hint">Клик — панель (вкладки Торговля / ВТС / Энергетика)</p>
+      <p className="tooltip__hint">{t('tooltipHint')}</p>
     </div>
   )
 }

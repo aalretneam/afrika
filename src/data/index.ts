@@ -80,16 +80,35 @@ export function resolveCountry(isoNumeric: string): CountryProfile | null {
   }
 }
 
-export function formatUsdMillion(v: number | null | undefined): string {
-  if (v == null) return 'нет данных'
+export function formatUsdMillion(
+  v: number | null | undefined,
+  locale: 'ru' | 'en' = 'ru',
+): string {
+  if (v == null) return locale === 'en' ? 'no data' : 'нет данных'
   if (v >= 1000) {
     const b = v / 1000
-    return `$${b >= 10 ? b.toFixed(0) : b.toFixed(1)} млрд`
+    const n = b >= 10 ? b.toFixed(0) : b.toFixed(1)
+    return locale === 'en' ? `$${n} bn` : `$${n} млрд`
   }
-  return `$${Math.round(v)} млн`
+  return locale === 'en' ? `$${Math.round(v)} m` : `$${Math.round(v)} млн`
 }
 
-export function confidenceLabel(c: string): string {
+export function confidenceLabel(
+  c: string,
+  locale: 'ru' | 'en' = 'ru',
+): string {
+  if (locale === 'en') {
+    switch (c) {
+      case 'high':
+        return 'high'
+      case 'medium':
+        return 'medium'
+      case 'low':
+        return 'low'
+      default:
+        return 'no data'
+    }
+  }
   switch (c) {
     case 'high':
       return 'высокая'

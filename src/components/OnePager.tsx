@@ -1,5 +1,7 @@
 import { sources } from '../data'
+import { useLocale } from '../i18n/LocaleContext'
 import {
+  countryDisplayName,
   electricityMetric,
   exportRoleMetric,
   milexLabel,
@@ -12,7 +14,6 @@ import type { CountryProfile } from '../types'
 
 interface Props {
   country: CountryProfile | null
-  /** экранный предпросмотр перед печатью */
   preview?: boolean
   onClosePreview?: () => void
   onPrint?: () => void
@@ -24,16 +25,17 @@ export function OnePager({
   onClosePreview,
   onPrint,
 }: Props) {
+  const { locale, t } = useLocale()
   if (!country) return null
 
   const energy = country.energy
-  const asOf =
-    latestAsOf(country) || sources.updated || '2024–2026'
+  const asOf = latestAsOf(country) || sources.updated || '2024–2026'
   const srcList = [
     ...(energy?.sources ?? []),
     ...(country.sources ?? []),
   ].filter(Boolean)
   const uniqSrc = [...new Set(srcList)].slice(0, 10)
+  const display = countryDisplayName(country, locale)
 
   return (
     <div
@@ -43,19 +45,18 @@ export function OnePager({
       {preview ? (
         <div className="one-pager__toolbar no-print">
           <p className="muted small">
-            One-pager · {country.nameRu}. Сохраните как PDF через диалог печати
-            браузера.
+            {t('onePagerToolbar').replace('{name}', display)}
           </p>
           <div className="one-pager__toolbar-actions">
             <button type="button" className="btn" onClick={onPrint}>
-              Печать / PDF
+              {t('printPdf')}
             </button>
             <button
               type="button"
               className="btn btn--ghost"
               onClick={onClosePreview}
             >
-              Закрыть
+              {t('close')}
             </button>
           </div>
         </div>
@@ -63,27 +64,32 @@ export function OnePager({
 
       <article className="one-pager__sheet">
         <header className="one-pager__header">
-          <p className="eyebrow">Африка · one-pager · открытые источники</p>
-          <h1>{country.nameRu}</h1>
+          <p className="eyebrow">{t('onePagerEyebrow')}</p>
+          <h1>{display}</h1>
           <p className="one-pager__en">
-            {country.nameEn} · {country.iso3} · насыщенность {richnessScore(country)}{' '}
-            ({country.dataLevel})
+            {country.nameEn} · {country.iso3} · {t('richness')}{' '}
+            {richnessScore(country)} ({country.dataLevel})
           </p>
-          <p className="one-pager__asof">Срез / asOf: {asOf}</p>
+          <p className="one-pager__asof">
+            {t('asOf')}: {asOf}
+          </p>
+          {locale === 'en' ? (
+            <p className="muted small">{t('dataRuNote')}</p>
+          ) : null}
         </header>
 
         <section>
-          <h2>Кратко</h2>
+          <h2>{t('briefly')}</h2>
           <p>{country.summary}</p>
         </section>
 
         <div className="one-pager__grid">
           <section>
-            <h2>Торговля</h2>
+            <h2>{t('trade')}</h2>
             <dl>
               <div>
-                <dt>Экспорт / партнёры</dt>
-                <dd>{tradeHighlight(country)}</dd>
+                <dt>{t('exportPartners')}</dt>
+                <dd>{tradeHighlight(country, locale)}</dd>
               </div>
               {(country.economy ?? []).slice(0, 2).map((e, i) => (
                 <div key={i}>
@@ -98,23 +104,23 @@ export function OnePager({
           </section>
 
           <section>
-            <h2>Энергетика</h2>
+            <h2>{t('energy')}</h2>
             <dl>
               <div>
-                <dt>Нефть</dt>
-                <dd>{oilMetric(country)}</dd>
+                <dt>{t('oil')}</dt>
+                <dd>{oilMetric(country, locale)}</dd>
               </div>
               <div>
-                <dt>Электроэнергия</dt>
-                <dd>{electricityMetric(country)}</dd>
+                <dt>{t('power')}</dt>
+                <dd>{electricityMetric(country, locale)}</dd>
               </div>
               <div>
-                <dt>Экспорт / топливо</dt>
-                <dd>{exportRoleMetric(country)}</dd>
+                <dt>{t('exportFuel')}</dt>
+                <dd>{exportRoleMetric(country, locale)}</dd>
               </div>
               {energy?.summary ? (
                 <div>
-                  <dt>Обзор</dt>
+                  <dt>{t('overview')}</dt>
                   <dd>{clip(energy.summary, 280)}</dd>
                 </div>
               ) : null}
@@ -122,19 +128,19 @@ export function OnePager({
           </section>
 
           <section>
-            <h2>ВТС</h2>
+            <h2>{t('vts')}</h2>
             <dl>
               <div>
                 <dt>Milex</dt>
-                <dd>{milexLabel(country)}</dd>
+                <dd>{milexLabel(country, locale)}</dd>
               </div>
               <div>
-                <dt>Поставщики</dt>
-                <dd>{topSuppliersShort(country)}</dd>
+                <dt>{t('suppliers')}</dt>
+                <dd>{topSuppliersShort(country, 3, locale)}</dd>
               </div>
               {(country.redFlags?.length ?? 0) > 0 ? (
                 <div>
-                  <dt>Red flags</dt>
+                  <dt>{t('redFlags')}</dt>
                   <dd>{country.redFlags!.slice(0, 3).join(' · ')}</dd>
                 </div>
               ) : null}
@@ -144,7 +150,7 @@ export function OnePager({
 
         {(country.interestingFacts?.length ?? 0) > 0 ? (
           <section>
-            <h2>Факты</h2>
+            <h2>{t('factsShort')}</h2>
             <ul>
               {country.interestingFacts!.slice(0, 4).map((f, i) => (
                 <li key={i}>
@@ -157,9 +163,9 @@ export function OnePager({
         ) : null}
 
         <section>
-          <h2>Источники</h2>
+          <h2>{t('sources')}</h2>
           <p className="one-pager__sources">
-            {uniqSrc.length ? uniqSrc.join(' · ') : 'см. sources.json приложения'}
+            {uniqSrc.length ? uniqSrc.join(' · ') : t('sourcesFallback')}
           </p>
           <p className="one-pager__disclaimer">{sources.disclaimer}</p>
         </section>

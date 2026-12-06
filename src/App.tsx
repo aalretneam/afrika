@@ -1,19 +1,15 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { AfricaMap } from './components/AfricaMap'
 import { ComparePanel } from './components/ComparePanel'
 import { CountryPanel } from './components/CountryPanel'
+import { LanguageToggle } from './components/LanguageToggle'
 import { OnePager } from './components/OnePager'
 import { ThemeToggle } from './components/ThemeToggle'
 import { VisitBeacon } from './components/VisitBeacon'
 import { byIso3, countries, sources } from './data'
+import { useLocale } from './i18n/LocaleContext'
 import type { CountryProfile, MapTab } from './types'
 import './App.css'
-
-const TABS: { id: MapTab; label: string; hint: string }[] = [
-  { id: 'trade', label: 'Торговля', hint: 'Партнёры, экспорт/импорт, товары' },
-  { id: 'vts', label: 'ВТС', hint: 'Бюджет, поставщики, ЛПР' },
-  { id: 'energy', label: 'Энергетика', hint: 'Нефть, газ, ГРР, проекты' },
-]
 
 type Theme = 'light' | 'dark'
 
@@ -28,6 +24,7 @@ function readTheme(): Theme {
 }
 
 export default function App() {
+  const { t } = useLocale()
   const focus = byIso3.get('COD') ?? null
   const [selected, setSelected] = useState<CountryProfile | null>(null)
   const [tab, setTab] = useState<MapTab>('trade')
@@ -35,6 +32,20 @@ export default function App() {
   const [compareOpen, setCompareOpen] = useState(false)
   const [compareList, setCompareList] = useState<CountryProfile[]>([])
   const [printCountry, setPrintCountry] = useState<CountryProfile | null>(null)
+
+  const tabs = useMemo(
+    () =>
+      [
+        { id: 'trade' as const, label: t('tabTrade'), hint: t('tabTradeHint') },
+        { id: 'vts' as const, label: t('tabVts'), hint: t('tabVtsHint') },
+        {
+          id: 'energy' as const,
+          label: t('tabEnergy'),
+          hint: t('tabEnergyHint'),
+        },
+      ] as const,
+    [t],
+  )
 
   const toggleCompareCountry = useCallback((c: CountryProfile) => {
     setCompareList((prev) => {
@@ -78,12 +89,9 @@ export default function App() {
     window.setTimeout(() => window.print(), 50)
   }, [])
 
-  const openPrint = useCallback(
-    (c: CountryProfile) => {
-      setPrintCountry(c)
-    },
-    [],
-  )
+  const openPrint = useCallback((c: CountryProfile) => {
+    setPrintCountry(c)
+  }, [])
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
@@ -114,24 +122,21 @@ export default function App() {
 
       <header className="hero no-print">
         <div className="hero__brand">
-          <p className="eyebrow">Африка · открытые источники</p>
-          <h1>Интерактивная карта</h1>
-          <p className="hero__lead">
-            Три среза по стране: торговля, ВТС и энергетика. Сравнение 2–4 стран
-            и one-pager PDF. Вкладка без выбора открывает ДРК.
-          </p>
-          <div className="tabs" role="tablist" aria-label="Срез данных">
-            {TABS.map((t) => (
+          <p className="eyebrow">{t('eyebrow')}</p>
+          <h1>{t('title')}</h1>
+          <p className="hero__lead">{t('lead')}</p>
+          <div className="tabs" role="tablist" aria-label={t('tablistAria')}>
+            {tabs.map((tabItem) => (
               <button
-                key={t.id}
+                key={tabItem.id}
                 type="button"
                 role="tab"
-                aria-selected={tab === t.id}
-                className={`tabs__btn${tab === t.id ? ' is-active' : ''}`}
-                onClick={() => openTab(t.id)}
+                aria-selected={tab === tabItem.id}
+                className={`tabs__btn${tab === tabItem.id ? ' is-active' : ''}`}
+                onClick={() => openTab(tabItem.id)}
               >
-                <span className="tabs__label">{t.label}</span>
-                <span className="tabs__hint">{t.hint}</span>
+                <span className="tabs__label">{tabItem.label}</span>
+                <span className="tabs__hint">{tabItem.hint}</span>
               </button>
             ))}
           </div>
@@ -145,7 +150,7 @@ export default function App() {
                 if (!compareOpen) setSelected(null)
               }}
             >
-              {compareOpen ? 'Сравнение вкл.' : 'Сравнить страны'}
+              {compareOpen ? t('compareOn') : t('compareOff')}
             </button>
             {selected ? (
               <button
@@ -153,20 +158,21 @@ export default function App() {
                 className="btn btn--ghost"
                 onClick={() => openPrint(selected)}
               >
-                One-pager PDF
+                {t('onePagerPdf')}
               </button>
             ) : null}
           </div>
         </div>
         <div className="hero__meta">
+          <LanguageToggle />
           <ThemeToggle theme={theme} onChange={onTheme} />
           <div className="stat">
             <span className="stat__n">{richCount}</span>
-            <span className="stat__l">карточек с данными</span>
+            <span className="stat__l">{t('cardsWithData')}</span>
           </div>
           <div className="stat">
             <span className="stat__n">55</span>
-            <span className="stat__l">стран на карте</span>
+            <span className="stat__l">{t('countriesOnMap')}</span>
           </div>
         </div>
       </header>
@@ -212,12 +218,12 @@ export default function App() {
 
       <footer id="legend" className="footer no-print">
         <div className="legend">
-          <span className="swatch swatch--rich-low" /> Мало данных
-          <span className="swatch swatch--rich-mid" /> Средне
-          <span className="swatch swatch--rich-high" /> Много данных в карточке
+          <span className="swatch swatch--rich-low" /> {t('legendLow')}
+          <span className="swatch swatch--rich-mid" /> {t('legendMid')}
+          <span className="swatch swatch--rich-high" /> {t('legendHigh')}
         </div>
         <p className="footer__note">
-          {sources.disclaimer} Обновление набора: {sources.updated}. Источники:{' '}
+          {sources.disclaimer} {sources.updated}.{' '}
           {sources.primary.map((s) => s.label).join('; ')}.
         </p>
         <VisitBeacon countryIso={selected?.iso3 ?? null} />

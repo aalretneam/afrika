@@ -1,5 +1,8 @@
 import type { CountryProfile, EconomyFact, MapTab } from '../types'
 import { confidenceLabel, formatUsdMillion } from '../data'
+import { useLocale } from '../i18n/LocaleContext'
+import { countryDisplayName } from '../lib/metrics'
+import type { MessageKey } from '../i18n/messages'
 
 interface Props {
   country: CountryProfile | null
@@ -14,7 +17,7 @@ function factAsOf(e: EconomyFact): string | undefined {
   return e.asOf || e.year
 }
 
-function FactCite({ e }: { e: EconomyFact }) {
+function FactCite({ e, sourceLabel }: { e: EconomyFact; sourceLabel: string }) {
   return (
     <>
       {e.value}
@@ -28,18 +31,12 @@ function FactCite({ e }: { e: EconomyFact }) {
             target="_blank"
             rel="noreferrer"
           >
-            источник
+            {sourceLabel}
           </a>
         </>
       ) : null}
     </>
   )
-}
-
-const TAB_EYEBROW: Record<MapTab, string> = {
-  trade: 'Вкладка · Торговля',
-  vts: 'Вкладка · ВТС',
-  energy: 'Вкладка · Энергетика',
 }
 
 export function CountryPanel({
@@ -50,7 +47,14 @@ export function CountryPanel({
   onAddCompare,
   compareMode = false,
 }: Props) {
+  const { locale, t } = useLocale()
   if (!country) return null
+
+  const tabEyebrow: Record<MapTab, MessageKey> = {
+    trade: 'panelTrade',
+    vts: 'panelVts',
+    energy: 'panelEnergy',
+  }
 
   const coopTrade = (country.cooperationTop5 ?? []).filter(
     (p) => p.kind === 'trade' || p.kind === 'both',
@@ -59,17 +63,23 @@ export function CountryPanel({
     (p) => p.kind === 'defense' || p.kind === 'both',
   )
   const energy = country.energy
+  const conf = (c: string) => confidenceLabel(c, locale)
+  const nd = t('noData')
 
   return (
     <aside className="panel no-print" aria-modal="true" role="dialog">
       <header className="panel__header">
         <div>
           <p className="eyebrow">
-            {TAB_EYEBROW[tab]}
-            {' · Африка'}
+            {t(tabEyebrow[tab])}
+            {' · '}
+            {t('panelAfrica')}
           </p>
-          <h2>{country.nameRu}</h2>
+          <h2>{countryDisplayName(country, locale)}</h2>
           <p className="panel__en">{country.nameEn}</p>
+          {locale === 'en' ? (
+            <p className="muted small">{t('dataRuNote')}</p>
+          ) : null}
           <div className="panel__tools">
             {onPrint ? (
               <button
@@ -77,7 +87,7 @@ export function CountryPanel({
                 className="btn btn--small"
                 onClick={() => onPrint(country)}
               >
-                One-pager PDF
+                {t('onePagerPdf')}
               </button>
             ) : null}
             {onAddCompare ? (
@@ -86,12 +96,12 @@ export function CountryPanel({
                 className="btn btn--small btn--ghost"
                 onClick={() => onAddCompare(country)}
               >
-                {compareMode ? 'В сравнение' : 'Сравнить'}
+                {compareMode ? t('inCompare') : t('addCompare')}
               </button>
             ) : null}
           </div>
         </div>
-        <button type="button" className="panel__close" onClick={onClose} aria-label="Закрыть">
+        <button type="button" className="panel__close" onClick={onClose} aria-label={t('close')}>
           ×
         </button>
       </header>
@@ -99,7 +109,7 @@ export function CountryPanel({
       <div className="panel__body">
         {(country.interestingFacts?.length ?? 0) > 0 && (
           <section className="panel__facts-highlight">
-            <h3>Интересные факты</h3>
+            <h3>{t('facts')}</h3>
             <dl className="facts">
               {country.interestingFacts!.map((e, i) => (
                 <div key={i}>
@@ -108,7 +118,7 @@ export function CountryPanel({
                     {factAsOf(e) ? ` (${factAsOf(e)})` : ''}
                   </dt>
                   <dd>
-                    <FactCite e={e} />
+                    <FactCite e={e} sourceLabel={t('source')} />
                   </dd>
                 </div>
               ))}
@@ -119,7 +129,7 @@ export function CountryPanel({
         {tab === 'trade' && (
           <>
             <section>
-              <h3>Экономика (контекст торговли)</h3>
+              <h3>{t('economy')}</h3>
               <dl className="facts">
                 {country.economy.map((e, i) => (
                   <div key={i}>
@@ -128,7 +138,7 @@ export function CountryPanel({
                       {factAsOf(e) ? ` (${factAsOf(e)})` : ''}
                     </dt>
                     <dd>
-                      <FactCite e={e} />
+                      <FactCite e={e} sourceLabel={t('source')} />
                     </dd>
                   </div>
                 ))}
@@ -136,22 +146,26 @@ export function CountryPanel({
             </section>
 
             <section>
-              <h3>Экспорт / импорт</h3>
+              <h3>{t('exportImport')}</h3>
               <ul className="stack-list">
-                {country.trade.map((t, i) => (
+                {country.trade.map((row, i) => (
                   <li key={i}>
-                    <strong>{t.role === 'export' ? 'Экспорт' : 'Импорт'}</strong>
-                    {t.year ? ` · ${t.year}` : ''}: {t.partners}
-                    {t.goods ? (
+                    <strong>{row.role === 'export' ? t('export') : t('import')}</strong>
+                    {row.year ? ` · ${row.year}` : ''}: {row.partners}
+                    {row.goods ? (
                       <>
                         <br />
-                        <span className="muted">Товары: {t.goods}</span>
+                        <span className="muted">
+                          {t('goods')}: {row.goods}
+                        </span>
                       </>
                     ) : null}
-                    {t.note ? (
+                    {row.note ? (
                       <>
                         <br />
-                        <span className="muted">с оговоркой: {t.note}</span>
+                        <span className="muted">
+                          {t('caveat')}: {row.note}
+                        </span>
                       </>
                     ) : null}
                   </li>
@@ -160,9 +174,9 @@ export function CountryPanel({
             </section>
 
             <section>
-              <h3>Топ‑5 партнёров (торговля)</h3>
+              <h3>{t('top5Trade')}</h3>
               <p className="muted small">
-                Оборот, экспорт, импорт и товары — где есть открытые данные.
+                {t('top5TradeHint')}
               </p>
               <ul className="stack-list coop-list">
                 {(coopTrade.length ? coopTrade : country.cooperationTop5 ?? []).map((p) => (
@@ -170,23 +184,23 @@ export function CountryPanel({
                     <strong>
                       {p.rank}. {p.country}
                     </strong>
-                    <span className="chip">дост. {confidenceLabel(p.confidence)}</span>
+                    <span className="chip">{t('confShort')} {conf(p.confidence)}</span>
                     {p.year ? <span className="muted"> · {p.year}</span> : null}
                     <br />
                     <span className="muted">
-                      Экспорт: {p.exportValue ?? 'нет данных'}
+                      {t('export')}: {p.exportValue ?? nd}
                       {' · '}
-                      Импорт: {p.importValue ?? 'нет данных'}
+                      {t('import')}: {p.importValue ?? nd}
                     </span>
                     <br />
                     <span className="muted">
-                      Оборот: {p.turnover ?? 'нет данных'}
-                      {p.tradeGoods ? ` · Товары: ${p.tradeGoods}` : ''}
+                      {t('turnover')}: {p.turnover ?? nd}
+                      {p.tradeGoods ? ` · {t('goods')}: ${p.tradeGoods}` : ''}
                     </span>
                     {p.note ? (
                       <>
                         <br />
-                        <span className="muted">с оговоркой: {p.note}</span>
+                        <span className="muted">{t('caveat')}: {p.note}</span>
                       </>
                     ) : null}
                   </li>
@@ -195,7 +209,7 @@ export function CountryPanel({
             </section>
 
             <section>
-              <h3>Источники</h3>
+              <h3>{t('sources')}</h3>
               <p className="muted small">{country.sources.join(' · ')}</p>
             </section>
           </>
@@ -204,7 +218,7 @@ export function CountryPanel({
         {tab === 'vts' && (
           <>
             <section>
-              <h3>Бюджет обороны</h3>
+              <h3>{t('defenseBudget')}</h3>
               <div className="budget-bars">
                 {country.defenseBudget.map((b) => {
                   const max = Math.max(
@@ -222,7 +236,7 @@ export function CountryPanel({
                         />
                       </div>
                       <span className="budget-val">
-                        {formatUsdMillion(b.usdMillion)}
+                        {formatUsdMillion(b.usdMillion, locale)}
                         {b.pctGdp != null ? ` · ${b.pctGdp}% ВВП` : ''}
                       </span>
                     </div>
@@ -249,7 +263,7 @@ export function CountryPanel({
                         target="_blank"
                         rel="noreferrer"
                       >
-                        источник milex
+                        {t('sourceMilex')}
                       </a>
                     </>
                   ) : null}
@@ -258,12 +272,12 @@ export function CountryPanel({
             </section>
 
             <section>
-              <h3>Поставщики военной продукции</h3>
+              <h3>{t('armsSuppliers')}</h3>
               <ul className="stack-list">
                 {country.suppliers.map((s, i) => (
                   <li key={i}>
                     <strong>{s.country}</strong> — {s.items}
-                    <span className="chip">дост. {confidenceLabel(s.confidence)}</span>
+                    <span className="chip">{t('confShort')} {conf(s.confidence)}</span>
                     {s.note ? <span className="muted"> · {s.note}</span> : null}
                     {s.asOf ? <span className="muted"> · {s.asOf}</span> : null}
                     {s.sourceUrl ? (
@@ -275,7 +289,7 @@ export function CountryPanel({
                           target="_blank"
                           rel="noreferrer"
                         >
-                          источник
+                          {t('source')}
                         </a>
                       </>
                     ) : null}
@@ -285,7 +299,7 @@ export function CountryPanel({
             </section>
 
             <section>
-              <h3>Топ‑5 партнёров (ВТС)</h3>
+              <h3>{t('top5Vts')}</h3>
               <ul className="stack-list coop-list">
                 {(coopVts.length ? coopVts : country.cooperationTop5 ?? []).map((p) => (
                   <li key={`v-${p.rank}-${p.country}`}>
@@ -293,17 +307,17 @@ export function CountryPanel({
                       {p.rank}. {p.country}
                     </strong>
                     <span className="chip">
-                      {p.kind === 'both' ? 'торговля+ВТС' : p.kind === 'defense' ? 'ВТС' : 'торговля'}
+                      {p.kind === 'both' ? t('kindBoth') : p.kind === 'defense' ? t('kindDefense') : t('kindTrade')}
                     </span>
-                    <span className="chip">дост. {confidenceLabel(p.confidence)}</span>
+                    <span className="chip">{t('confShort')} {conf(p.confidence)}</span>
                     <br />
                     <span>
-                      Военная продукция: {p.militaryProducts ?? 'нет данных'}
+                      {t('militaryProducts')}: {p.militaryProducts ?? nd}
                     </span>
                     {p.note ? (
                       <>
                         <br />
-                        <span className="muted">с оговоркой: {p.note}</span>
+                        <span className="muted">{t('caveat')}: {p.note}</span>
                       </>
                     ) : null}
                   </li>
@@ -312,12 +326,12 @@ export function CountryPanel({
             </section>
 
             <section>
-              <h3>ЛПР / структуры ВТС</h3>
+              <h3>{t('decisionMakersVts')}</h3>
               <ul className="stack-list">
                 {country.decisionMakers.map((d, i) => (
                   <li key={i}>
                     <strong>{d.name}</strong> — {d.role}
-                    <span className="chip">дост. {confidenceLabel(d.confidence)}</span>
+                    <span className="chip">{t('confShort')} {conf(d.confidence)}</span>
                     {d.note ? <span className="muted"> · {d.note}</span> : null}
                     {d.sourceUrl ? (
                       <>
@@ -328,7 +342,7 @@ export function CountryPanel({
                           target="_blank"
                           rel="noreferrer"
                         >
-                          источник
+                          {t('source')}
                         </a>
                       </>
                     ) : null}
@@ -339,7 +353,7 @@ export function CountryPanel({
 
             {(country.agreements?.length ?? 0) > 0 && (
               <section>
-                <h3>Соглашения / режимы</h3>
+                <h3>{t('agreements')}</h3>
                 <ul className="stack-list">
                   {country.agreements.map((a, i) => (
                     <li key={i}>
@@ -348,7 +362,7 @@ export function CountryPanel({
                       {a.parties ? <span className="muted"> · {a.parties}</span> : null}
                       <br />
                       <span>{a.status}</span>
-                      <span className="chip">дост. {confidenceLabel(a.confidence)}</span>
+                      <span className="chip">{t('confShort')} {conf(a.confidence)}</span>
                       {a.note ? <span className="muted"> · {a.note}</span> : null}
                       {a.sourceUrl ? (
                         <>
@@ -359,7 +373,7 @@ export function CountryPanel({
                             target="_blank"
                             rel="noreferrer"
                           >
-                            источник
+                            {t('source')}
                           </a>
                         </>
                       ) : null}
@@ -371,20 +385,20 @@ export function CountryPanel({
 
             {(country.marketNeeds?.length ?? 0) > 0 && (
               <section>
-                <h3>Потребности рынка</h3>
+                <h3>{t('marketNeeds')}</h3>
                 <ul className="stack-list">
                   {country.marketNeeds!.map((n) => (
                     <li key={n.rank}>
                       <strong>
                         {n.rank}. {n.need}
                       </strong>
-                      <span className="chip">дост. {confidenceLabel(n.confidence)}</span>
+                      <span className="chip">{t('confShort')} {conf(n.confidence)}</span>
                       <br />
                       <span className="muted">{n.why}</span>
                       {n.basis ? (
                         <>
                           <br />
-                          <span className="muted">опора: {n.basis}</span>
+                          <span className="muted">{t('basis')}: {n.basis}</span>
                         </>
                       ) : null}
                     </li>
@@ -395,7 +409,7 @@ export function CountryPanel({
 
             {(country.marketChannels?.length ?? 0) > 0 && (
               <section>
-                <h3>Каналы входа</h3>
+                <h3>{t('marketChannels')}</h3>
                 <ul className="stack-list">
                   {country.marketChannels!.map((ch, i) => (
                     <li key={i}>
@@ -409,7 +423,7 @@ export function CountryPanel({
 
             {(country.redFlags?.length ?? 0) > 0 && (
               <section>
-                <h3>Red flags</h3>
+                <h3>{t('redFlags')}</h3>
                 <ul className="stack-list">
                   {country.redFlags!.map((f, i) => (
                     <li key={i}>{f}</li>
@@ -420,7 +434,7 @@ export function CountryPanel({
 
             {(country.caveats?.length ?? 0) > 0 && (
               <section>
-                <h3>Оговорки</h3>
+                <h3>{t('caveats')}</h3>
                 <ul className="stack-list">
                   {country.caveats!.map((f, i) => (
                     <li key={i} className="muted">
@@ -432,7 +446,7 @@ export function CountryPanel({
             )}
 
             <section>
-              <h3>Источники</h3>
+              <h3>{t('sources')}</h3>
               <p className="muted small">{country.sources.join(' · ')}</p>
             </section>
           </>
@@ -441,61 +455,61 @@ export function CountryPanel({
         {tab === 'energy' && energy && (
           <>
             <section>
-              <h3>Обзор</h3>
+              <h3>{t('overview')}</h3>
               <p className="panel__summary">{energy.summary}</p>
               <p className="muted small">
-                Достоверность блока: {confidenceLabel(energy.confidence)}
+                {t('energyConfidence')}: {conf(energy.confidence)}
                 {energy.note ? ` · ${energy.note}` : ''}
               </p>
             </section>
 
             <section>
-              <h3>Нефть, газ, запасы, ГРР</h3>
+              <h3>{t('oilGasReserves')}</h3>
               <dl className="facts">
                 <div>
-                  <dt>Добыча нефти</dt>
-                  <dd>{energy.oilProduction ?? 'нет данных'}</dd>
+                  <dt>{t('oilProduction')}</dt>
+                  <dd>{energy.oilProduction ?? nd}</dd>
                 </div>
                 <div>
-                  <dt>Добыча газа</dt>
-                  <dd>{energy.gasProduction ?? 'нет данных'}</dd>
+                  <dt>{t('gasProduction')}</dt>
+                  <dd>{energy.gasProduction ?? nd}</dd>
                 </div>
                 <div>
-                  <dt>Запасы</dt>
-                  <dd>{energy.reserves ?? 'нет данных'}</dd>
+                  <dt>{t('reserves')}</dt>
+                  <dd>{energy.reserves ?? nd}</dd>
                 </div>
                 <div>
-                  <dt>Геологоразведка</dt>
-                  <dd>{energy.exploration ?? 'нет данных'}</dd>
+                  <dt>{t('exploration')}</dt>
+                  <dd>{energy.exploration ?? nd}</dd>
                 </div>
                 <div>
-                  <dt>Доля в экспорте / импорт топлива</dt>
-                  <dd>{energy.exportShare ?? 'нет данных'}</dd>
+                  <dt>{t('exportShare')}</dt>
+                  <dd>{energy.exportShare ?? nd}</dd>
                 </div>
               </dl>
             </section>
 
             <section>
-              <h3>Минералы и электроэнергия</h3>
+              <h3>{t('mineralsPower')}</h3>
               <dl className="facts">
                 <div>
-                  <dt>Минералы (в т.ч. энергопереход)</dt>
-                  <dd>{energy.minerals ?? 'нет данных'}</dd>
+                  <dt>{t('minerals')}</dt>
+                  <dd>{energy.minerals ?? nd}</dd>
                 </div>
                 <div>
-                  <dt>Электроэнергия</dt>
-                  <dd>{energy.electricity ?? 'нет данных'}</dd>
+                  <dt>{t('electricity')}</dt>
+                  <dd>{energy.electricity ?? nd}</dd>
                 </div>
                 <div>
-                  <dt>Инфраструктура (ТП / СПГ / порты)</dt>
-                  <dd>{energy.infrastructure ?? 'нет данных'}</dd>
+                  <dt>{t('infrastructure')}</dt>
+                  <dd>{energy.infrastructure ?? nd}</dd>
                 </div>
               </dl>
             </section>
 
             {(energy.facts?.length ?? 0) > 0 && (
               <section>
-                <h3>Ключевые цифры</h3>
+                <h3>{t('keyFigures')}</h3>
                 <dl className="facts">
                   {energy.facts.map((e, i) => (
                     <div key={i}>
@@ -504,7 +518,7 @@ export function CountryPanel({
                         {factAsOf(e) ? ` (${factAsOf(e)})` : ''}
                       </dt>
                       <dd>
-                        <FactCite e={e} />
+                        <FactCite e={e} sourceLabel={t('source')} />
                       </dd>
                     </div>
                   ))}
@@ -513,13 +527,13 @@ export function CountryPanel({
             )}
 
             <section>
-              <h3>Покупатели</h3>
+              <h3>{t('buyers')}</h3>
               <ul className="stack-list">
                 {(energy.buyers ?? []).map((a, i) => (
                   <li key={i}>
                     <strong>{a.name}</strong> — {a.role}
                     {a.confidence ? (
-                      <span className="chip">дост. {confidenceLabel(a.confidence)}</span>
+                      <span className="chip">{t('confShort')} {conf(a.confidence)}</span>
                     ) : null}
                     {a.note ? <span className="muted"> · {a.note}</span> : null}
                   </li>
@@ -528,13 +542,13 @@ export function CountryPanel({
             </section>
 
             <section>
-              <h3>Поставщики / операторы</h3>
+              <h3>{t('energySuppliers')}</h3>
               <ul className="stack-list">
                 {(energy.suppliers ?? []).map((a, i) => (
                   <li key={i}>
                     <strong>{a.name}</strong> — {a.role}
                     {a.confidence ? (
-                      <span className="chip">дост. {confidenceLabel(a.confidence)}</span>
+                      <span className="chip">{t('confShort')} {conf(a.confidence)}</span>
                     ) : null}
                     {a.note ? <span className="muted"> · {a.note}</span> : null}
                   </li>
@@ -543,7 +557,7 @@ export function CountryPanel({
             </section>
 
             <section>
-              <h3>Ключевые проекты</h3>
+              <h3>{t('keyProjects')}</h3>
               <ul className="stack-list">
                 {(energy.keyProjects ?? []).map((pr, i) => (
                   <li key={i}>
@@ -555,12 +569,12 @@ export function CountryPanel({
             </section>
 
             <section>
-              <h3>ЛПР в энергетике</h3>
+              <h3>{t('energyDms')}</h3>
               <ul className="stack-list">
                 {(energy.decisionMakers ?? []).map((d, i) => (
                   <li key={i}>
                     <strong>{d.name}</strong> — {d.role}
-                    <span className="chip">дост. {confidenceLabel(d.confidence)}</span>
+                    <span className="chip">{t('confShort')} {conf(d.confidence)}</span>
                     {d.note ? <span className="muted"> · {d.note}</span> : null}
                   </li>
                 ))}
@@ -568,7 +582,7 @@ export function CountryPanel({
             </section>
 
             <section>
-              <h3>Источники</h3>
+              <h3>{t('sources')}</h3>
               <p className="muted small">
                 {(energy.sources ?? country.sources).join(' · ')}
               </p>

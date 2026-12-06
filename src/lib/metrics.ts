@@ -1,6 +1,11 @@
 import { dataRichness } from '../data/richness'
 import { formatUsdMillion } from '../data'
+import type { Locale } from '../i18n/messages'
 import type { CountryProfile, DefenseYear } from '../types'
+
+function nd(locale: Locale = 'ru'): string {
+  return locale === 'en' ? 'no data' : 'нет данных'
+}
 
 export function latestMilex(c: CountryProfile): DefenseYear | null {
   const withVal = [...(c.defenseBudget ?? [])]
@@ -9,10 +14,10 @@ export function latestMilex(c: CountryProfile): DefenseYear | null {
   return withVal[0] ?? null
 }
 
-export function milexLabel(c: CountryProfile): string {
+export function milexLabel(c: CountryProfile, locale: Locale = 'ru'): string {
   const m = latestMilex(c)
-  if (!m || m.usdMillion == null) return 'нет данных'
-  return `${formatUsdMillion(m.usdMillion)} (${m.asOf ?? m.year})`
+  if (!m || m.usdMillion == null) return nd(locale)
+  return `${formatUsdMillion(m.usdMillion, locale)} (${m.asOf ?? m.year})`
 }
 
 function factValue(c: CountryProfile, labelPart: string): string | null {
@@ -25,30 +30,30 @@ function factValue(c: CountryProfile, labelPart: string): string | null {
   return asOf ? `${hit.value} (${asOf})` : hit.value
 }
 
-export function electricityMetric(c: CountryProfile): string {
+export function electricityMetric(c: CountryProfile, locale: Locale = 'ru'): string {
   return (
     factValue(c, 'доступ к электроэнерг') ||
     factValue(c, 'электроэнерг') ||
     clip(c.energy?.electricity, 90) ||
-    'нет данных'
+    nd(locale)
   )
 }
 
-export function oilMetric(c: CountryProfile): string {
+export function oilMetric(c: CountryProfile, locale: Locale = 'ru'): string {
   return (
     factValue(c, 'добыча нефти') ||
     factValue(c, 'нефть') ||
     clip(c.energy?.oilProduction, 90) ||
-    'нет данных'
+    nd(locale)
   )
 }
 
-export function exportRoleMetric(c: CountryProfile): string {
+export function exportRoleMetric(c: CountryProfile, locale: Locale = 'ru'): string {
   return (
     factValue(c, 'нефть в экспорте') ||
     factValue(c, 'рента') ||
     clip(c.energy?.exportShare, 90) ||
-    'нет данных'
+    nd(locale)
   )
 }
 
@@ -72,28 +77,39 @@ export function redFlagsShort(c: CountryProfile, max = 2): string {
     .join(' · ')
 }
 
-export function topSuppliersShort(c: CountryProfile, max = 3): string {
+export function topSuppliersShort(
+  c: CountryProfile,
+  max = 3,
+  locale: Locale = 'ru',
+): string {
   const list = (c.suppliers ?? []).filter(
     (s) =>
       s.confidence !== 'none' &&
       s.country !== '—' &&
       !s.items.toLowerCase().startsWith('нет данных'),
   )
-  if (!list.length) return 'нет данных'
+  if (!list.length) return nd(locale)
   return list
     .slice(0, max)
     .map((s) => s.country)
     .join(', ')
 }
 
-export function tradeHighlight(c: CountryProfile): string {
+export function tradeHighlight(c: CountryProfile, locale: Locale = 'ru'): string {
   const exp = c.trade?.find((t) => t.role === 'export')
   if (!exp?.partners || exp.partners.toLowerCase().includes('нет данных')) {
     const coop = (c.cooperationTop5 ?? [])
       .filter((p) => p.confidence !== 'none' && p.country !== '—')
       .slice(0, 3)
       .map((p) => p.country)
-    return coop.length ? coop.join(', ') : 'нет данных'
+    return coop.length ? coop.join(', ') : nd(locale)
   }
-  return clip(exp.partners, 100) ?? 'нет данных'
+  return clip(exp.partners, 100) ?? nd(locale)
+}
+
+export function countryDisplayName(
+  c: CountryProfile,
+  locale: Locale = 'ru',
+): string {
+  return locale === 'en' ? c.nameEn || c.nameRu : c.nameRu
 }

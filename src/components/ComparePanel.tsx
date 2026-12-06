@@ -1,5 +1,7 @@
 import { countries } from '../data'
+import { useLocale } from '../i18n/LocaleContext'
 import {
+  countryDisplayName,
   electricityMetric,
   exportRoleMetric,
   milexLabel,
@@ -18,10 +20,6 @@ interface Props {
   onRemove: (iso3: string) => void
 }
 
-const sorted = [...countries].sort((a, b) =>
-  a.nameRu.localeCompare(b.nameRu, 'ru'),
-)
-
 export function ComparePanel({
   open,
   selected,
@@ -30,31 +28,35 @@ export function ComparePanel({
   onClose,
   onRemove,
 }: Props) {
+  const { locale, t } = useLocale()
   if (!open) return null
 
+  const sorted = [...countries].sort((a, b) =>
+    countryDisplayName(a, locale).localeCompare(
+      countryDisplayName(b, locale),
+      locale === 'en' ? 'en' : 'ru',
+    ),
+  )
   const ids = new Set(selected.map((c) => c.iso3))
   const canAdd = selected.length < 4
 
   return (
-    <section className="compare no-print" aria-label="Сравнение стран">
+    <section className="compare no-print" aria-label={t('compareAria')}>
       <header className="compare__head">
         <div>
-          <p className="eyebrow">Сравнение · 2–4 страны</p>
-          <h2>Сопоставить рынки</h2>
-          <p className="muted small">
-            Выберите страны списком или кликом по карте (режим сравнения).
-            Максимум 4.
-          </p>
+          <p className="eyebrow">{t('compareEyebrow')}</p>
+          <h2>{t('compareTitle')}</h2>
+          <p className="muted small">{t('compareLead')}</p>
         </div>
         <div className="compare__actions">
           <button type="button" className="btn btn--ghost" onClick={onClear}>
-            Очистить
+            {t('clear')}
           </button>
           <button
             type="button"
             className="btn btn--ghost"
             onClick={onClose}
-            aria-label="Закрыть сравнение"
+            aria-label={t('closeCompare')}
           >
             ×
           </button>
@@ -63,7 +65,7 @@ export function ComparePanel({
 
       <div className="compare__pick">
         <label className="compare__label" htmlFor="compare-add">
-          Добавить страну
+          {t('addCountry')}
         </label>
         <select
           id="compare-add"
@@ -77,12 +79,10 @@ export function ComparePanel({
             e.target.value = ''
           }}
         >
-          <option value="">
-            {canAdd ? 'Выбрать из 55…' : 'Лимит 4 страны'}
-          </option>
+          <option value="">{canAdd ? t('pickFrom55') : t('limit4')}</option>
           {sorted.map((c) => (
             <option key={c.iso3} value={c.iso3} disabled={ids.has(c.iso3)}>
-              {c.nameRu} ({c.iso3})
+              {countryDisplayName(c, locale)} ({c.iso3})
             </option>
           ))}
         </select>
@@ -94,7 +94,7 @@ export function ComparePanel({
                 className="chip-btn"
                 onClick={() => onRemove(c.iso3)}
               >
-                {c.nameRu} <span aria-hidden>×</span>
+                {countryDisplayName(c, locale)} <span aria-hidden>×</span>
               </button>
             </li>
           ))}
@@ -103,18 +103,17 @@ export function ComparePanel({
 
       {selected.length < 2 ? (
         <p className="muted compare__hint">
-          Выберите ещё {2 - selected.length === 2 ? 'две страны' : 'одну страну'}{' '}
-          для таблицы.
+          {selected.length === 0 ? t('compareNeedTwo') : t('compareNeedOne')}
         </p>
       ) : (
         <div className="compare__table-wrap">
           <table className="compare__table">
             <thead>
               <tr>
-                <th scope="col">Показатель</th>
+                <th scope="col">{t('metric')}</th>
                 {selected.map((c) => (
                   <th key={c.iso3} scope="col">
-                    {c.nameRu}
+                    {countryDisplayName(c, locale)}
                     <span className="muted small"> · {c.iso3}</span>
                   </th>
                 ))}
@@ -122,31 +121,31 @@ export function ComparePanel({
             </thead>
             <tbody>
               <tr>
-                <th scope="row">Milex (последний год)</th>
+                <th scope="row">{t('milexLast')}</th>
                 {selected.map((c) => (
-                  <td key={c.iso3}>{milexLabel(c)}</td>
+                  <td key={c.iso3}>{milexLabel(c, locale)}</td>
                 ))}
               </tr>
               <tr>
-                <th scope="row">Добыча нефти</th>
+                <th scope="row">{t('oilProd')}</th>
                 {selected.map((c) => (
-                  <td key={c.iso3}>{oilMetric(c)}</td>
+                  <td key={c.iso3}>{oilMetric(c, locale)}</td>
                 ))}
               </tr>
               <tr>
-                <th scope="row">Электрификация / электро</th>
+                <th scope="row">{t('electrification')}</th>
                 {selected.map((c) => (
-                  <td key={c.iso3}>{electricityMetric(c)}</td>
+                  <td key={c.iso3}>{electricityMetric(c, locale)}</td>
                 ))}
               </tr>
               <tr>
-                <th scope="row">Роль в экспорте / топливо</th>
+                <th scope="row">{t('exportRole')}</th>
                 {selected.map((c) => (
-                  <td key={c.iso3}>{exportRoleMetric(c)}</td>
+                  <td key={c.iso3}>{exportRoleMetric(c, locale)}</td>
                 ))}
               </tr>
               <tr>
-                <th scope="row">dataRichness</th>
+                <th scope="row">{t('dataRichness')}</th>
                 {selected.map((c) => (
                   <td key={c.iso3}>
                     <strong>{richnessScore(c)}</strong>
@@ -155,13 +154,16 @@ export function ComparePanel({
                 ))}
               </tr>
               <tr>
-                <th scope="row">Red flags</th>
+                <th scope="row">{t('redFlags')}</th>
                 {selected.map((c) => (
                   <td key={c.iso3}>{redFlagsShort(c)}</td>
                 ))}
               </tr>
             </tbody>
           </table>
+          {locale === 'en' ? (
+            <p className="muted small compare__hint">{t('dataRuNote')}</p>
+          ) : null}
         </div>
       )}
     </section>
