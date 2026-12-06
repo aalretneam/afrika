@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-06",
   "disclaimer": "Только открытые источники. Где цифр нет — «нет данных» / «с оговоркой». Не разведывательное заключение.",
-  "methodology": "Этап 1 — energy 55/55. Этап 2 — ВТС: defenseBudget (SIPRI Fact Sheets где были + SIPRI via WDI MS.MIL.XPND.CD) с sourceUrl+asOf; suppliers/products/agreements по SIPRI Arms Transfers, UNROCA/СБ ООН, DSCA/открытым отчётам; marketNeeds/channels/redFlags только где есть фактическая опора (COD сохранён; топ-рынки — умеренно). TIV построчно не выдумывались. PDF/compare/alerts не входят.",
+  "methodology": "Этап 1 — energy 55/55. Этап 2 — ВТС (milex/suppliers/agreements). Этап 3 — UI: сравнение 2–4 стран (milex, energy-метрики, dataRichness, redFlags) и one-pager PDF через print CSS браузера. Alerts/API/EN — следующие этапы. Данные карточек этапов 1–2 не переписывались в этапе 3.",
   "primary": [
     {
       "id": "project-docs",

@@ -15,13 +15,21 @@ import { MapTooltip } from './MapTooltip'
 
 interface Props {
   selectedIso: string | null
+  /** ISO numeric ids highlighted in compare mode */
+  compareIsos?: string[]
   onSelect: (country: CountryProfile) => void
   theme?: 'light' | 'dark'
 }
 
 type Topo = Topology<{ countries: GeometryCollection }>
 
-export function AfricaMap({ selectedIso, onSelect, theme = 'light' }: Props) {
+export function AfricaMap({
+  selectedIso,
+  compareIsos = [],
+  onSelect,
+  theme = 'light',
+}: Props) {
+  const compareSet = useMemo(() => new Set(compareIsos), [compareIsos])
   const svgRef = useRef<SVGSVGElement>(null)
   const [topo, setTopo] = useState<FeatureCollection<Geometry> | null>(null)
   const [hover, setHover] = useState<{
@@ -107,6 +115,7 @@ export function AfricaMap({ selectedIso, onSelect, theme = 'light' }: Props) {
             const score = dataRichness(profile)
             const fill = fillFromRichness(richnessNorm(score), theme)
             const isSelected = selectedIso === id
+            const inCompare = compareSet.has(id)
             const d = pathGen(f as GeoPermissibleObjects) ?? ''
             const label = profile?.nameRu ?? meta?.nameRu ?? id
             return (
@@ -116,6 +125,7 @@ export function AfricaMap({ selectedIso, onSelect, theme = 'light' }: Props) {
                 className={[
                   'country',
                   isSelected ? 'country--selected' : '',
+                  inCompare ? 'country--compare' : '',
                 ]
                   .filter(Boolean)
                   .join(' ')}

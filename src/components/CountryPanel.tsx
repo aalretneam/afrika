@@ -5,6 +5,9 @@ interface Props {
   country: CountryProfile | null
   tab: MapTab
   onClose: () => void
+  onPrint?: (country: CountryProfile) => void
+  onAddCompare?: (country: CountryProfile) => void
+  compareMode?: boolean
 }
 
 function factAsOf(e: EconomyFact): string | undefined {
@@ -39,7 +42,14 @@ const TAB_EYEBROW: Record<MapTab, string> = {
   energy: 'Вкладка · Энергетика',
 }
 
-export function CountryPanel({ country, tab, onClose }: Props) {
+export function CountryPanel({
+  country,
+  tab,
+  onClose,
+  onPrint,
+  onAddCompare,
+  compareMode = false,
+}: Props) {
   if (!country) return null
 
   const coopTrade = (country.cooperationTop5 ?? []).filter(
@@ -51,7 +61,7 @@ export function CountryPanel({ country, tab, onClose }: Props) {
   const energy = country.energy
 
   return (
-    <aside className="panel" aria-modal="true" role="dialog">
+    <aside className="panel no-print" aria-modal="true" role="dialog">
       <header className="panel__header">
         <div>
           <p className="eyebrow">
@@ -60,6 +70,26 @@ export function CountryPanel({ country, tab, onClose }: Props) {
           </p>
           <h2>{country.nameRu}</h2>
           <p className="panel__en">{country.nameEn}</p>
+          <div className="panel__tools">
+            {onPrint ? (
+              <button
+                type="button"
+                className="btn btn--small"
+                onClick={() => onPrint(country)}
+              >
+                One-pager PDF
+              </button>
+            ) : null}
+            {onAddCompare ? (
+              <button
+                type="button"
+                className="btn btn--small btn--ghost"
+                onClick={() => onAddCompare(country)}
+              >
+                {compareMode ? 'В сравнение' : 'Сравнить'}
+              </button>
+            ) : null}
+          </div>
         </div>
         <button type="button" className="panel__close" onClick={onClose} aria-label="Закрыть">
           ×

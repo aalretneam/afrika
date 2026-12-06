@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import { AfricaMap } from './components/AfricaMap'
+import { ComparePanel } from './components/ComparePanel'
 import { CountryPanel } from './components/CountryPanel'
+import { OnePager } from './components/OnePager'
 import { ThemeToggle } from './components/ThemeToggle'
 import { VisitBeacon } from './components/VisitBeacon'
 import { byIso3, countries, sources } from './data'
@@ -30,10 +32,30 @@ export default function App() {
   const [selected, setSelected] = useState<CountryProfile | null>(null)
   const [tab, setTab] = useState<MapTab>('trade')
   const [theme, setTheme] = useState<Theme>(() => readTheme())
+  const [compareOpen, setCompareOpen] = useState(false)
+  const [compareList, setCompareList] = useState<CountryProfile[]>([])
+  const [printCountry, setPrintCountry] = useState<CountryProfile | null>(null)
 
-  const onSelect = useCallback((c: CountryProfile) => {
-    setSelected(c)
+  const toggleCompareCountry = useCallback((c: CountryProfile) => {
+    setCompareList((prev) => {
+      const exists = prev.some((x) => x.iso3 === c.iso3)
+      if (exists) return prev.filter((x) => x.iso3 !== c.iso3)
+      if (prev.length >= 4) return prev
+      return [...prev, c]
+    })
+    setCompareOpen(true)
   }, [])
+
+  const onSelect = useCallback(
+    (c: CountryProfile) => {
+      if (compareOpen) {
+        toggleCompareCountry(c)
+        return
+      }
+      setSelected(c)
+    },
+    [compareOpen, toggleCompareCountry],
+  )
 
   const openTab = useCallback(
     (id: MapTab) => {
@@ -52,31 +74,51 @@ export default function App() {
     }
   }, [])
 
+  const runPrint = useCallback(() => {
+    window.setTimeout(() => window.print(), 50)
+  }, [])
+
+  const openPrint = useCallback(
+    (c: CountryProfile) => {
+      setPrintCountry(c)
+    },
+    [],
+  )
+
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
   }, [theme])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelected(null)
+      if (e.key === 'Escape') {
+        if (printCountry) {
+          setPrintCountry(null)
+          return
+        }
+        setSelected(null)
+      }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [])
+  }, [printCountry])
 
   const richCount = countries.filter((c) => c.dataLevel !== 'minimal').length
+  const compareIsos = compareList.map((c) => c.isoNumeric)
 
   return (
-    <div className={`app${selected ? ' app--panel-open' : ''}`}>
-      <div className="atmosphere" aria-hidden="true" />
+    <div
+      className={`app${selected && !compareOpen ? ' app--panel-open' : ''}${compareOpen ? ' app--compare' : ''}${printCountry ? ' app--print-preview' : ''}`}
+    >
+      <div className="atmosphere no-print" aria-hidden="true" />
 
-      <header className="hero">
+      <header className="hero no-print">
         <div className="hero__brand">
           <p className="eyebrow">Африка · открытые источники</p>
           <h1>Интерактивная карта</h1>
           <p className="hero__lead">
-            Три среза по стране: торговля, ВТС и энергетика. Вкладка без выбора
-            открывает ДРК.
+            Три среза по стране: торговля, ВТС и энергетика. Сравнение 2–4 стран
+            и one-pager PDF. Вкладка без выбора открывает ДРК.
           </p>
           <div className="tabs" role="tablist" aria-label="Срез данных">
             {TABS.map((t) => (
@@ -93,6 +135,28 @@ export default function App() {
               </button>
             ))}
           </div>
+          <div className="hero__tools">
+            <button
+              type="button"
+              className={`btn${compareOpen ? ' is-active' : ''}`}
+              aria-pressed={compareOpen}
+              onClick={() => {
+                setCompareOpen((v) => !v)
+                if (!compareOpen) setSelected(null)
+              }}
+            >
+              {compareOpen ? 'Сравнение вкл.' : 'Сравнить страны'}
+            </button>
+            {selected ? (
+              <button
+                type="button"
+                className="btn btn--ghost"
+                onClick={() => openPrint(selected)}
+              >
+                One-pager PDF
+              </button>
+            ) : null}
+          </div>
         </div>
         <div className="hero__meta">
           <ThemeToggle theme={theme} onChange={onTheme} />
@@ -101,26 +165,52 @@ export default function App() {
             <span className="stat__l">карточек с данными</span>
           </div>
           <div className="stat">
-            <span className="stat__n">2022–26</span>
-            <span className="stat__l">горизонт обзора</span>
+            <span className="stat__n">55</span>
+            <span className="stat__l">стран на карте</span>
           </div>
         </div>
       </header>
 
-      <main className="stage">
+      <main className="stage no-print">
         <AfricaMap
           selectedIso={selected?.isoNumeric ?? null}
+          compareIsos={compareOpen ? compareIsos : []}
           onSelect={onSelect}
           theme={theme}
         />
-        <CountryPanel
-          country={selected}
-          tab={tab}
-          onClose={() => setSelected(null)}
-        />
+        {!compareOpen ? (
+          <CountryPanel
+            country={selected}
+            tab={tab}
+            onClose={() => setSelected(null)}
+            onPrint={openPrint}
+            onAddCompare={toggleCompareCountry}
+            compareMode={compareOpen}
+          />
+        ) : null}
       </main>
 
-      <footer id="legend" className="footer">
+      <ComparePanel
+        open={compareOpen}
+        selected={compareList}
+        onToggle={toggleCompareCountry}
+        onClear={() => setCompareList([])}
+        onClose={() => setCompareOpen(false)}
+        onRemove={(iso3) =>
+          setCompareList((prev) => prev.filter((c) => c.iso3 !== iso3))
+        }
+      />
+
+      {printCountry ? (
+        <OnePager
+          country={printCountry}
+          preview
+          onClosePreview={() => setPrintCountry(null)}
+          onPrint={runPrint}
+        />
+      ) : null}
+
+      <footer id="legend" className="footer no-print">
         <div className="legend">
           <span className="swatch swatch--rich-low" /> Мало данных
           <span className="swatch swatch--rich-mid" /> Средне
