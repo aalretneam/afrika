@@ -2,8 +2,8 @@ export type Locale = 'ru' | 'en'
 
 export const messages = {
   ru: {
-    eyebrow: 'Африка · открытые источники',
-    title: 'Интерактивная карта',
+    eyebrow: 'Открытые источники',
+    title: 'Африка',
     lead: 'Семь срезов по стране: социоэкономика, торговля, ВТС, энергетика, АПК, транспорт/коридоры и курс валют. Сравнение 2–4 стран, one-pager и подробная справка с графиками. Вкладка без выбора открывает ДРК.',
     tabTrade: 'Торговля',
     tabTradeHint: 'Партнёры, экспорт/импорт, товары',
@@ -216,8 +216,8 @@ export const messages = {
     apiOpen: 'API / Data',
   },
   en: {
-    eyebrow: 'Africa · open sources',
-    title: 'Interactive map',
+    eyebrow: 'Open sources',
+    title: 'Africa',
     lead: 'Seven country views: socioeconomics, trade, defense (VTS), energy, agri-food, transport/corridors, and FX rates. Compare 2–4 countries; one-pager and detailed brief with charts. Opening a tab without a selection loads DR Congo.',
     tabTrade: 'Trade',
     tabTradeHint: 'Partners, exports/imports, goods',

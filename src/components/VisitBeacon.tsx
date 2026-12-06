@@ -1,15 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 
-interface PublicStats {
-  totalHits: number
-  todayHits: number
-  uniqueVisitors: number
-}
-
-/** Свой счётчик: один хит на загрузку + опционально открытие страны. */
+/**
+ * Свой счётчик: один хит на загрузку + опционально открытие страны.
+ * Публичный футер цифры не показывает — полная статистика только на /stats/?token=…
+ */
 export function VisitBeacon({ countryIso }: { countryIso?: string | null }) {
-  const [stats, setStats] = useState<PublicStats | null>(null)
-
   useEffect(() => {
     const body = JSON.stringify({
       path: window.location.pathname || '/',
@@ -21,20 +16,9 @@ export function VisitBeacon({ countryIso }: { countryIso?: string | null }) {
       body,
       credentials: 'same-origin',
       keepalive: true,
+    }).catch(() => {
+      /* счётчик ещё не поднят — карта работает без него */
     })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((j) => {
-        if (j?.ok) {
-          setStats({
-            totalHits: j.totalHits,
-            todayHits: j.todayHits,
-            uniqueVisitors: j.uniqueVisitors,
-          })
-        }
-      })
-      .catch(() => {
-        /* счётчик ещё не поднят — карта работает без него */
-      })
   }, [])
 
   useEffect(() => {
@@ -52,14 +36,5 @@ export function VisitBeacon({ countryIso }: { countryIso?: string | null }) {
     }).catch(() => {})
   }, [countryIso])
 
-  if (!stats) return null
-
-  return (
-    <p className="footer__note footer__stats" aria-live="polite">
-      Просмотры: {stats.totalHits.toLocaleString('ru-RU')} · сегодня{' '}
-      {stats.todayHits.toLocaleString('ru-RU')} · уник.{' '}
-      {stats.uniqueVisitors.toLocaleString('ru-RU')} (свой счётчик на сервере;
-      полная статистика — /stats/?token=… на VPS)
-    </p>
-  )
+  return null
 }
