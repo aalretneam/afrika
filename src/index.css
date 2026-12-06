@@ -84,6 +84,7 @@ body {
   min-width: 320px;
   background: var(--bg);
   color: var(--text);
+  overflow-x: hidden;
 }
 
 a {
@@ -92,4 +93,11 @@ a {
 
 button {
   font: inherit;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
 }
