@@ -12,7 +12,7 @@
         "year": 2022,
         "usdMillion": 371,
         "pctGdp": 0.57,
-        "note": "SIPRI",
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2022",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       },
@@ -20,7 +20,7 @@
         "year": 2023,
         "usdMillion": 794,
         "pctGdp": 1.12,
-        "note": "SIPRI; +~105% к 2022",
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2023",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       },
@@ -28,7 +28,7 @@
         "year": 2024,
         "usdMillion": 899,
         "pctGdp": 1.22,
-        "note": "SIPRI",
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2024",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       },
@@ -648,9 +648,9 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$899 млн",
-          "asOf": "2024",
-          "year": "2024",
+          "value": "≈$1,2 млрд",
+          "asOf": "2025",
+          "year": "2025",
           "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
@@ -714,15 +714,15 @@
       },
       {
         "year": 2024,
-        "usdMillion": 922,
-        "note": "SIPRI via WDI",
+        "usdMillion": 924,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2024",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 1459,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -1067,9 +1067,9 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$924 млн",
-          "asOf": "2024",
-          "year": "2024",
+          "value": "≈$1,5 млрд",
+          "asOf": "2025",
+          "year": "2025",
           "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
@@ -1176,8 +1176,8 @@
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 227,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -1444,9 +1444,9 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$172 млн",
-          "asOf": "2024",
-          "year": "2024",
+          "value": "≈$227 млн",
+          "asOf": "2025",
+          "year": "2025",
           "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         },
@@ -1536,8 +1536,8 @@
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 217,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -1728,7 +1728,7 @@
         },
         {
           "label": "Доступ к электроэнергии",
-          "value": "59%",
+          "value": "59,0%",
           "year": "2024",
           "asOf": "2024",
           "note": "World Bank WDI",
@@ -1752,10 +1752,10 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$167 млн",
-          "year": "2024",
-          "asOf": "2024",
-          "note": "текущие USD; не ВТС-глубина",
+          "value": "≈$217 млн",
+          "year": "2025",
+          "asOf": "2025",
+          "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
@@ -1836,8 +1836,8 @@
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 892,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -2040,7 +2040,7 @@
         },
         {
           "label": "Доступ к электроэнергии",
-          "value": "34%",
+          "value": "34,0%",
           "year": "2024",
           "asOf": "2024",
           "note": "World Bank WDI",
@@ -2064,10 +2064,10 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$1,0 млрд",
-          "year": "2024",
-          "asOf": "2024",
-          "note": "текущие USD; не ВТС-глубина",
+          "value": "≈$892 млн",
+          "year": "2025",
+          "asOf": "2025",
+          "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         },
         {
@@ -2163,8 +2163,8 @@
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 614,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -2386,10 +2386,10 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$519 млн",
-          "year": "2024",
-          "asOf": "2024",
-          "note": "текущие USD; не ВТС-глубина",
+          "value": "≈$614 млн",
+          "year": "2025",
+          "asOf": "2025",
+          "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         },
         {
@@ -2478,8 +2478,8 @@
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 74,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -2739,10 +2739,10 @@
         },
         {
           "label": "Военные расходы",
-          "value": "≈$71 млн",
-          "year": "2024",
-          "asOf": "2024",
-          "note": "SIPRI via WDI",
+          "value": "≈$74 млн",
+          "year": "2025",
+          "asOf": "2025",
+          "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         },
         {
@@ -2763,9 +2763,9 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$71 млн",
-          "asOf": "2024",
-          "year": "2024",
+          "value": "≈$74 млн",
+          "asOf": "2025",
+          "year": "2025",
           "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
@@ -2874,8 +2874,8 @@
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 759,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -3137,10 +3137,10 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$658 млн",
-          "year": "2024",
-          "asOf": "2024",
-          "note": "текущие USD; не ВТС-глубина",
+          "value": "≈$759 млн",
+          "year": "2025",
+          "asOf": "2025",
+          "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
@@ -3239,8 +3239,8 @@
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 627,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -3473,7 +3473,7 @@
       "facts": [
         {
           "label": "Доступ к электроэнергии",
-          "value": "72%",
+          "value": "72,0%",
           "year": "2024",
           "asOf": "2024",
           "note": "World Bank WDI",
@@ -3505,10 +3505,10 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$535 млн",
-          "year": "2024",
-          "asOf": "2024",
-          "note": "текущие USD; не ВТС-глубина",
+          "value": "≈$627 млн",
+          "year": "2025",
+          "asOf": "2025",
+          "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
@@ -3609,8 +3609,8 @@
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 205,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -3837,7 +3837,7 @@
         },
         {
           "label": "Доступ к электроэнергии",
-          "value": "53%",
+          "value": "53,0%",
           "year": "2024",
           "asOf": "2024",
           "note": "World Bank WDI",
@@ -3869,9 +3869,9 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$182 млн",
-          "asOf": "2024",
-          "year": "2024",
+          "value": "≈$205 млн",
+          "asOf": "2025",
+          "year": "2025",
           "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
@@ -4236,8 +4236,8 @@
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 20,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -4452,10 +4452,10 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$17 млн",
-          "year": "2024",
-          "asOf": "2024",
-          "note": "текущие USD; не ВТС-глубина",
+          "value": "≈$20 млн",
+          "year": "2025",
+          "asOf": "2025",
+          "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         },
         {
@@ -4468,10 +4468,10 @@
         },
         {
           "label": "Milex",
-          "value": "≈$17 млн",
-          "asOf": "2024",
-          "year": "2024",
-          "note": "WDI",
+          "value": "≈$20 млн",
+          "asOf": "2025",
+          "year": "2025",
+          "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
@@ -5187,7 +5187,7 @@
         },
         {
           "label": "Доступ к электроэнергии",
-          "value": "100%",
+          "value": "100,0%",
           "year": "2024",
           "asOf": "2024",
           "note": "World Bank WDI",
@@ -5219,9 +5219,9 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$21,8 млрд",
-          "asOf": "2024",
-          "year": "2024",
+          "value": "≈$25,4 млрд",
+          "asOf": "2025",
+          "year": "2025",
           "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
@@ -5320,15 +5320,15 @@
       },
       {
         "year": 2024,
-        "usdMillion": 2396,
-        "note": "SIPRI via WDI",
+        "usdMillion": 2398,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2024",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 2502,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -5649,7 +5649,7 @@
         },
         {
           "label": "Доступ к электроэнергии",
-          "value": "100%",
+          "value": "100,0%",
           "year": "2024",
           "asOf": "2024",
           "note": "World Bank WDI",
@@ -5673,17 +5673,17 @@
         },
         {
           "label": "Нефтяная рента / ВВП",
-          "value": "3%",
+          "value": "3,0%",
           "year": "2021",
           "asOf": "2021",
-          "note": "World Bank",
+          "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/NY.GDP.PETR.RT.ZS"
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$2,4 млрд",
-          "asOf": "2024",
-          "year": "2024",
+          "value": "≈$2,5 млрд",
+          "asOf": "2025",
+          "year": "2025",
           "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
@@ -6336,22 +6336,22 @@
       },
       {
         "year": 2023,
-        "usdMillion": 1409,
-        "note": "SIPRI via WDI",
+        "usdMillion": 1227,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2023",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       },
       {
         "year": 2024,
-        "usdMillion": 922,
-        "note": "SIPRI via WDI; снижение",
+        "usdMillion": 700,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2024",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 528,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -6621,9 +6621,9 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$700 млн",
-          "asOf": "2024",
-          "year": "2024",
+          "value": "≈$528 млн",
+          "asOf": "2025",
+          "year": "2025",
           "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
@@ -6719,8 +6719,8 @@
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 356,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -6997,10 +6997,10 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$319 млн",
-          "year": "2024",
-          "asOf": "2024",
-          "note": "текущие USD; не ВТС-глубина",
+          "value": "≈$356 млн",
+          "year": "2025",
+          "asOf": "2025",
+          "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         },
         {
@@ -7100,8 +7100,8 @@
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 507,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -7396,10 +7396,10 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$274 млн",
-          "year": "2024",
-          "asOf": "2024",
-          "note": "текущие USD; не ВТС-глубина",
+          "value": "≈$507 млн",
+          "year": "2025",
+          "asOf": "2025",
+          "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
@@ -7492,8 +7492,8 @@
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 601,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -7701,10 +7701,10 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$562 млн",
-          "year": "2024",
-          "asOf": "2024",
-          "note": "текущие USD; не ВТС-глубина",
+          "value": "≈$601 млн",
+          "year": "2025",
+          "asOf": "2025",
+          "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
@@ -7790,8 +7790,8 @@
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 15,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -7983,7 +7983,7 @@
         },
         {
           "label": "Доступ к электроэнергии",
-          "value": "69%",
+          "value": "69,0%",
           "year": "2024",
           "asOf": "2024",
           "note": "World Bank WDI",
@@ -8008,9 +8008,9 @@
         {
           "label": "Военные расходы (SIPRI/WDI)",
           "value": "≈$15 млн",
-          "year": "2024",
-          "asOf": "2024",
-          "note": "текущие USD; не ВТС-глубина",
+          "year": "2025",
+          "asOf": "2025",
+          "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
@@ -8091,8 +8091,8 @@
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 22,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -8293,10 +8293,10 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$23 млн",
-          "year": "2024",
-          "asOf": "2024",
-          "note": "текущие USD; не ВТС-глубина",
+          "value": "≈$22 млн",
+          "year": "2025",
+          "asOf": "2025",
+          "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         },
         {
@@ -8309,10 +8309,10 @@
         },
         {
           "label": "Milex",
-          "value": "≈$23 млн",
-          "asOf": "2024",
-          "year": "2024",
-          "note": "SIPRI via WDI",
+          "value": "≈$22 млн",
+          "asOf": "2025",
+          "year": "2025",
+          "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
@@ -8400,8 +8400,8 @@
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 121,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -8652,10 +8652,10 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$115 млн",
-          "year": "2024",
-          "asOf": "2024",
-          "note": "текущие USD; не ВТС-глубина",
+          "value": "≈$121 млн",
+          "year": "2025",
+          "asOf": "2025",
+          "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
@@ -8728,15 +8728,15 @@
       },
       {
         "year": 2024,
-        "usdMillion": 1231,
-        "note": "SIPRI via WDI",
+        "usdMillion": 1256,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2024",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 1470,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -9006,7 +9006,7 @@
         },
         {
           "label": "Доступ к электроэнергии",
-          "value": "77%",
+          "value": "77,0%",
           "year": "2024",
           "asOf": "2024",
           "note": "World Bank WDI",
@@ -9030,9 +9030,9 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$1,3 млрд",
-          "asOf": "2024",
-          "year": "2024",
+          "value": "≈$1,5 млрд",
+          "asOf": "2025",
+          "year": "2025",
           "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
@@ -9125,8 +9125,8 @@
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 44,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -9347,10 +9347,10 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$34 млн",
-          "year": "2024",
-          "asOf": "2024",
-          "note": "текущие USD; не ВТС-глубина",
+          "value": "≈$44 млн",
+          "year": "2025",
+          "asOf": "2025",
+          "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         },
         {
@@ -9842,8 +9842,8 @@
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 40,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -10063,10 +10063,10 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$37 млн",
-          "year": "2024",
-          "asOf": "2024",
-          "note": "текущие USD; не ВТС-глубина",
+          "value": "≈$40 млн",
+          "year": "2025",
+          "asOf": "2025",
+          "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         },
         {
@@ -10431,7 +10431,7 @@
         },
         {
           "label": "Доступ к электроэнергии",
-          "value": "100%",
+          "value": "100,0%",
           "year": "2024",
           "asOf": "2024",
           "note": "World Bank WDI",
@@ -10455,9 +10455,9 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$5,5 млрд",
-          "asOf": "2024",
-          "year": "2024",
+          "value": "≈$6,3 млрд",
+          "asOf": "2025",
+          "year": "2025",
           "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
@@ -10553,8 +10553,8 @@
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 120,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -10783,10 +10783,10 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$122 млн",
-          "year": "2024",
-          "asOf": "2024",
-          "note": "текущие USD; не ВТС-глубина",
+          "value": "≈$120 млн",
+          "year": "2025",
+          "asOf": "2025",
+          "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
@@ -10869,8 +10869,8 @@
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 953,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -11091,10 +11091,10 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$933 млн",
-          "year": "2024",
-          "asOf": "2024",
-          "note": "текущие USD; не ВТС-глубина",
+          "value": "≈$953 млн",
+          "year": "2025",
+          "asOf": "2025",
+          "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
@@ -11183,8 +11183,8 @@
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 468,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -11489,18 +11489,19 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$484 млн",
-          "year": "2024",
-          "asOf": "2024",
-          "note": "текущие USD; не ВТС-глубина",
+          "value": "≈$468 млн",
+          "year": "2025",
+          "asOf": "2025",
+          "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         },
         {
           "label": "Milex SIPRI/WDI",
-          "value": "≈$484 млн",
-          "asOf": "2024",
-          "year": "2024",
-          "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
+          "value": "≈$468 млн",
+          "asOf": "2025",
+          "year": "2025",
+          "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD",
+          "note": "World Bank WDI"
         }
       ],
       "confidence": "high",
@@ -11604,8 +11605,8 @@
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 322,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -11853,10 +11854,10 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$275 млн",
-          "year": "2024",
-          "asOf": "2024",
-          "note": "текущие USD; не ВТС-глубина",
+          "value": "≈$322 млн",
+          "year": "2025",
+          "asOf": "2025",
+          "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         },
         {
@@ -11945,8 +11946,8 @@
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 24,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -12137,7 +12138,7 @@
         },
         {
           "label": "Доступ к электроэнергии",
-          "value": "100%",
+          "value": "100,0%",
           "year": "2024",
           "asOf": "2024",
           "note": "World Bank WDI",
@@ -12161,10 +12162,10 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$19 млн",
-          "year": "2024",
-          "asOf": "2024",
-          "note": "текущие USD; не ВТС-глубина",
+          "value": "≈$24 млн",
+          "year": "2025",
+          "asOf": "2025",
+          "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
@@ -12224,15 +12225,15 @@
     "defenseBudget": [
       {
         "year": 2022,
-        "usdMillion": 118,
-        "note": "SIPRI via WDI",
+        "usdMillion": 116,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2022",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       },
       {
         "year": 2023,
-        "usdMillion": 150,
-        "note": "SIPRI via WDI",
+        "usdMillion": 146,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2023",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       },
@@ -12245,8 +12246,8 @@
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 163,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -12507,9 +12508,9 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$118 млн",
-          "asOf": "2024",
-          "year": "2024",
+          "value": "≈$163 млн",
+          "asOf": "2025",
+          "year": "2025",
           "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
@@ -12583,8 +12584,8 @@
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 411,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -12845,10 +12846,10 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$368 млн",
-          "year": "2024",
-          "asOf": "2024",
-          "note": "текущие USD; не ВТС-глубина",
+          "value": "≈$411 млн",
+          "year": "2025",
+          "asOf": "2025",
+          "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
@@ -12924,8 +12925,8 @@
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 489,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -13159,10 +13160,10 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$436 млн",
-          "year": "2024",
-          "asOf": "2024",
-          "note": "текущие USD; не ВТС-глубина",
+          "value": "≈$489 млн",
+          "year": "2025",
+          "asOf": "2025",
+          "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
@@ -13242,7 +13243,7 @@
       },
       {
         "year": 2024,
-        "usdMillion": 1133,
+        "usdMillion": 1135,
         "note": "SIPRI via WDI; текущие USD",
         "asOf": "2024",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
@@ -13610,9 +13611,9 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$1,1 млрд",
-          "asOf": "2024",
-          "year": "2024",
+          "value": "≈$2,1 млрд",
+          "asOf": "2025",
+          "year": "2025",
           "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
@@ -13711,8 +13712,8 @@
     "defenseBudget": [
       {
         "year": 2022,
-        "usdMillion": 176,
-        "note": "SIPRI via WDI",
+        "usdMillion": 178,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2022",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       },
@@ -13732,8 +13733,8 @@
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 191,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -14027,7 +14028,7 @@
         },
         {
           "label": "Доступ к электроэнергии",
-          "value": "72%",
+          "value": "72,0%",
           "year": "2024",
           "asOf": "2024",
           "note": "World Bank WDI",
@@ -14051,9 +14052,9 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$175 млн",
-          "asOf": "2024",
-          "year": "2024",
+          "value": "≈$191 млн",
+          "asOf": "2025",
+          "year": "2025",
           "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
@@ -14379,7 +14380,7 @@
         },
         {
           "label": "Доступ к электроэнергии",
-          "value": "66%",
+          "value": "66,0%",
           "year": "2024",
           "asOf": "2024",
           "note": "World Bank WDI",
@@ -14489,8 +14490,8 @@
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 567,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -14772,10 +14773,10 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$639 млн",
-          "year": "2024",
-          "asOf": "2024",
-          "note": "текущие USD; не ВТС-глубина",
+          "value": "≈$567 млн",
+          "year": "2025",
+          "asOf": "2025",
+          "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
@@ -14874,8 +14875,8 @@
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 32,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -15088,10 +15089,10 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$51 млн",
-          "year": "2024",
-          "asOf": "2024",
-          "note": "текущие USD; не ВТС-глубина",
+          "value": "≈$32 млн",
+          "year": "2025",
+          "asOf": "2025",
+          "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         },
         {
@@ -15104,10 +15105,10 @@
         },
         {
           "label": "Milex",
-          "value": "≈$51 млн",
-          "asOf": "2024",
-          "year": "2024",
-          "note": "SIPRI via WDI",
+          "value": "≈$32 млн",
+          "asOf": "2025",
+          "year": "2025",
+          "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
@@ -15191,8 +15192,8 @@
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 199,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -15397,18 +15398,19 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$202 млн",
-          "year": "2024",
-          "asOf": "2024",
-          "note": "текущие USD; не ВТС-глубина",
+          "value": "≈$199 млн",
+          "year": "2025",
+          "asOf": "2025",
+          "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         },
         {
           "label": "Milex",
-          "value": "≈$202 млн",
-          "asOf": "2024",
-          "year": "2024",
-          "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
+          "value": "≈$199 млн",
+          "asOf": "2025",
+          "year": "2025",
+          "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD",
+          "note": "World Bank WDI"
         }
       ],
       "confidence": "low",
@@ -15476,29 +15478,29 @@
     "defenseBudget": [
       {
         "year": 2022,
-        "usdMillion": 520,
-        "note": "SIPRI via WDI",
+        "usdMillion": 101,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2022",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       },
       {
         "year": 2023,
-        "usdMillion": 1076,
-        "note": "SIPRI via WDI",
+        "usdMillion": 149,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2023",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       },
       {
         "year": 2024,
-        "usdMillion": 2028,
-        "note": "SIPRI via WDI; с оговоркой (валюта/отчётность)",
+        "usdMillion": 169,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2024",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 178,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -15770,9 +15772,9 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$169 млн",
-          "asOf": "2024",
-          "year": "2024",
+          "value": "≈$178 млн",
+          "asOf": "2025",
+          "year": "2025",
           "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
@@ -16152,8 +16154,8 @@
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 93,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -16361,10 +16363,10 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$83 млн",
-          "year": "2024",
-          "asOf": "2024",
-          "note": "текущие USD; не ВТС-глубина",
+          "value": "≈$93 млн",
+          "year": "2025",
+          "asOf": "2025",
+          "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         },
         {
@@ -16453,8 +16455,8 @@
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 28,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -16646,7 +16648,7 @@
         },
         {
           "label": "Доступ к электроэнергии",
-          "value": "100%",
+          "value": "100,0%",
           "year": "2024",
           "asOf": "2024",
           "note": "World Bank WDI",
@@ -16671,9 +16673,9 @@
         {
           "label": "Военные расходы (SIPRI/WDI)",
           "value": "≈$28 млн",
-          "year": "2024",
-          "asOf": "2024",
-          "note": "текущие USD; не ВТС-глубина",
+          "year": "2025",
+          "asOf": "2025",
+          "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
@@ -16753,8 +16755,8 @@
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 649,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -17023,10 +17025,10 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$558 млн",
-          "year": "2024",
-          "asOf": "2024",
-          "note": "текущие USD; не ВТС-глубина",
+          "value": "≈$649 млн",
+          "year": "2025",
+          "asOf": "2025",
+          "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
@@ -17133,8 +17135,8 @@
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 205,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -17355,10 +17357,10 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$213 млн",
-          "year": "2024",
-          "asOf": "2024",
-          "note": "текущие USD; не ВТС-глубина",
+          "value": "≈$205 млн",
+          "year": "2025",
+          "asOf": "2025",
+          "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
@@ -17439,8 +17441,8 @@
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 1485,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -17671,7 +17673,7 @@
       "facts": [
         {
           "label": "Доступ к электроэнергии",
-          "value": "100%",
+          "value": "100,0%",
           "year": "2024",
           "asOf": "2024",
           "note": "World Bank WDI",
@@ -17703,10 +17705,10 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$1,3 млрд",
-          "year": "2024",
-          "asOf": "2024",
-          "note": "текущие USD; не ВТС-глубина",
+          "value": "≈$1,5 млрд",
+          "year": "2025",
+          "asOf": "2025",
+          "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
       ],
@@ -17785,29 +17787,29 @@
     "defenseBudget": [
       {
         "year": 2022,
-        "usdMillion": 875,
-        "note": "SIPRI via WDI",
+        "usdMillion": 884,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2022",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       },
       {
         "year": 2023,
-        "usdMillion": 946,
-        "note": "SIPRI via WDI",
+        "usdMillion": 961,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2023",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       },
       {
         "year": 2024,
-        "usdMillion": 921,
-        "note": "SIPRI via WDI",
+        "usdMillion": 929,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2024",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 1030,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -18100,9 +18102,9 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$929 млн",
-          "asOf": "2024",
-          "year": "2024",
+          "value": "≈$1,0 млрд",
+          "asOf": "2025",
+          "year": "2025",
           "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
@@ -18178,8 +18180,8 @@
       },
       {
         "year": 2023,
-        "usdMillion": 977,
-        "note": "SIPRI via WDI",
+        "usdMillion": 975,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2023",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       },
@@ -18192,8 +18194,8 @@
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 1297,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -18513,9 +18515,9 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$1,1 млрд",
-          "asOf": "2024",
-          "year": "2024",
+          "value": "≈$1,3 млрд",
+          "asOf": "2025",
+          "year": "2025",
           "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
@@ -18595,8 +18597,8 @@
       },
       {
         "year": 2023,
-        "usdMillion": 2876,
-        "note": "SIPRI via WDI",
+        "usdMillion": 3060,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2023",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       },
@@ -18946,9 +18948,9 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$3,0 млрд",
-          "asOf": "2024",
-          "year": "2024",
+          "value": "≈$3,2 млрд",
+          "asOf": "2025",
+          "year": "2025",
           "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
@@ -19043,8 +19045,8 @@
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 406,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -19335,9 +19337,9 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$349 млн",
-          "asOf": "2024",
-          "year": "2024",
+          "value": "≈$406 млн",
+          "asOf": "2025",
+          "year": "2025",
           "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }
@@ -19425,8 +19427,8 @@
       },
       {
         "year": 2025,
-        "usdMillion": null,
-        "note": "Нет открытой SIPRI/WDI цифры за год в срезе",
+        "usdMillion": 160,
+        "note": "SIPRI via WDI; текущие USD",
         "asOf": "2025",
         "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
       }
@@ -19691,7 +19693,7 @@
         },
         {
           "label": "Доступ к электроэнергии",
-          "value": "62%",
+          "value": "62,0%",
           "year": "2024",
           "asOf": "2024",
           "note": "World Bank WDI",
@@ -19715,9 +19717,9 @@
         },
         {
           "label": "Военные расходы (SIPRI/WDI)",
-          "value": "≈$98 млн",
-          "asOf": "2024",
-          "year": "2024",
+          "value": "≈$160 млн",
+          "asOf": "2025",
+          "year": "2025",
           "note": "World Bank WDI",
           "sourceUrl": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD"
         }

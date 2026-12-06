@@ -22,6 +22,20 @@ npm run dev
 
 Три вкладки панели: **Торговля** · **ВТС** · **Энергетика**. Карточка страны в `src/data/countries.json` (+ поле `energy`). ДРК — фокус; вкладка без выбора страны открывает ДРК. Где цифр нет — «нет данных».
 
+### Обновление открытых рядов (WDI)
+
+Скрипт тянет World Bank Indicators API (без ключа): `MS.MIL.XPND.CD`, `EG.ELC.ACCS.ZS`, `NY.GDP.PETR.RT.ZS`. Обновляет только числовые поля с WDI `sourceUrl` / asOf; qualitative (facts narratives, needs, channels, summary…) не трогает. Лог diff → `scripts/logs/`.
+
+```bash
+npm run refresh:dry      # покрытие ISO + diff, без записи
+npm run refresh:apply    # запись в src/data/countries.json при наличии изменений
+npm run sync-data        # обновить public/data dumps после apply
+```
+
+Нефтяная добыча в баррелях через EIA требует API key — в refresh используется keyless ряд **oil rents % GDP** (`NY.GDP.PETR.RT.ZS`).
+
+Статический dump API: `/data/countries.json`, `/data/changelog.json`, `/data/meta.json` (см. секцию API / Data на сайте).
+
 ## Счётчик (свой, не Яндекс)
 
 Фронт → `/api/visit`. Полная статистика: `https://arm.gorelikov.ae/stats/?token=…`  

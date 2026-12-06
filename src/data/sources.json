@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-06",
   "disclaimer": "Только открытые источники. Где цифр нет — «нет данных» / «с оговоркой». Не разведывательное заключение.",
-  "methodology": "Этапы 1–6: energy, ВТС, compare/PDF, data depth, EN/RU chrome, watchlist+alerts. Этап 7 — статический JSON dump в /data/*.json (без auth/вебхуков). Контент countries.json остаётся на русском с пометкой в EN.",
+  "methodology": "Этапы 1–7: energy, ВТС, compare/PDF, data depth, EN/RU, watchlist+alerts, static /data/*.json. Этап 8 — npm run refresh:dry|apply (WDI milex / electricity / oil rents); qualitative не затирается. Контент countries.json на русском с пометкой в EN.",
   "primary": [
     {
       "id": "project-docs",

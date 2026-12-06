@@ -28,8 +28,8 @@ const lastUpdated =
   new Date().toISOString().slice(0, 10)
 
 const meta = {
-  version: '0.7.0',
-  stage: 7,
+  version: '0.8.0',
+  stage: 8,
   lastUpdated,
   countryCount: Array.isArray(countries) ? countries.length : 0,
   changelogEventCount: Array.isArray(changelog.events) ? changelog.events.length : 0,

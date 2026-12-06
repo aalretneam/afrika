@@ -7,6 +7,8 @@
     "sync-data": "node scripts/sync-public-data.mjs",
     "predev": "node scripts/sync-public-data.mjs",
     "prebuild": "node scripts/sync-public-data.mjs",
+    "refresh:dry": "node scripts/refresh-open-data.mjs --dry",
+    "refresh:apply": "node scripts/refresh-open-data.mjs --apply",
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
