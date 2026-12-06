@@ -105,7 +105,7 @@ function OffChartSection({
   visual,
   block,
 }: {
-  heading: string
+  heading?: string
   visual: OffChartVisual
   block: string
 }) {
@@ -113,7 +113,7 @@ function OffChartSection({
   if (!hasCharts && visual.notes.length === 0) return null
   return (
     <>
-      <h3>{heading}</h3>
+      {heading ? <h3>{heading}</h3> : null}
       {hasCharts ? (
         <div className="detailed-brief__charts" data-offchart={block}>
           {visual.lines.map((s) => (
@@ -328,11 +328,7 @@ export function DetailedBrief({
               <LineChart series={seriesById('hdi')!} />
             ) : null}
           </div>
-          <OffChartSection
-            heading={t('briefOtherMetrics')}
-            visual={offSocio}
-            block="socio"
-          />
+          <OffChartSection visual={offSocio} block="socio" />
           <h3>{t('decisionMakersSocio')}</h3>
           <DecisionMakersList makers={socio?.decisionMakers} />
         </section>
