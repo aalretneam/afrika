@@ -20,9 +20,13 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import sys
 from copy import deepcopy
 from pathlib import Path
 from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from partner_iso import iso3_for  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 COUNTRIES_PATH = ROOT / "src/data/countries.json"
@@ -219,15 +223,37 @@ def fmt_num(v: float) -> str:
     return f"{v:.2f}"
 
 
-def series_text(by_year: dict[str, float], max_points: int = 4) -> tuple[str, str]:
+# Единица привязана к коду показателя, а не к эвристике «0–100 = %».
+UNIT_KIND = {
+    "LP.LPI.OVRL.XQ": "score",
+    "AG.CON.FERT.ZS": "kg_ha",
+    "IS.SHP.GOOD.TU": "teu",
+}
+UNIT_LABEL = {
+    "score": "баллы (1–5)",
+    "kg_ha": "кг/га",
+    "teu": "TEU",
+}
+
+
+def series_text(
+    by_year: dict[str, float], max_points: int = 4, code: str | None = None
+) -> tuple[str, str]:
     items = sorted(((int(y), v) for y, v in by_year.items()), key=lambda x: x[0])
     if not items:
         return "", ""
     tail = items[-max_points:]
-    if all(abs(v) >= 1e9 for _, v in tail) or (tail[-1][1] >= 1e9):
+    kind = UNIT_KIND.get(code or "", "auto")
+    if kind == "score":
+        # LPI — баллы 1–5, не проценты
+        vals = " → ".join(f"{v:.2f}" for _, v in tail) + " балла"
+    elif kind == "kg_ha":
+        vals = " → ".join(f"{v:.2f}" for _, v in tail) + " кг/га"
+    elif kind == "teu":
+        vals = " → ".join(fmt_num(v) + " TEU" for _, v in tail)
+    elif all(abs(v) >= 1e9 for _, v in tail) or (tail[-1][1] >= 1e9):
         vals = " → ".join(fmt_usd(v) for _, v in tail)
     elif all(0 <= v <= 100.5 for _, v in tail) and max(v for _, v in tail) <= 100.5:
-        # heuristic: percent-like
         vals = " → ".join(fmt_pct(v) for _, v in tail)
     else:
         vals = " → ".join(fmt_num(v) for _, v in tail)
@@ -239,12 +265,21 @@ def series_text(by_year: dict[str, float], max_points: int = 4) -> tuple[str, st
     return vals, years
 
 
-def fact(label: str, value: str, as_of: str, note: str | None = None, url: str | None = None) -> dict:
+def fact(
+    label: str,
+    value: str,
+    as_of: str,
+    note: str | None = None,
+    url: str | None = None,
+    unit: str | None = None,
+) -> dict:
     d: dict[str, Any] = {"label": label, "value": value, "asOf": as_of, "year": as_of}
     if note:
         d["note"] = note
     if url:
         d["sourceUrl"] = url
+    if unit:
+        d["unit"] = unit
     return d
 
 
@@ -357,10 +392,12 @@ def fetch_oec(isos: list[str]) -> dict:
             out = []
             for r in cleaned[:5]:
                 v = float(r["Trade Value"])
+                ru = partner_ru(r[name_key])
                 out.append(
                     {
-                        "name": partner_ru(r[name_key]),
+                        "name": ru,
                         "nameEn": r[name_key],
+                        "iso3": iso3_for(r[name_key]) or iso3_for(ru),
                         "pct": round(100.0 * v / total, 1),
                         "valueUsd": fmt_usd(v),
                     }
@@ -386,17 +423,54 @@ def latest(by_year: dict[str, float] | None) -> tuple[float | None, str | None]:
     return by_year[y], y
 
 
-def goods_from_wdi(wb_iso: dict[str, dict[str, float]]) -> str | None:
+def goods_from_wdi(wb_iso: dict[str, dict[str, float]], direction: str = "export") -> str | None:
+    """Доли товарных групп по направлению. Импорт не повторяет экспортный ряд."""
+    if direction == "import":
+        pairs = [
+            ("TM.VAL.FUEL.ZS.UN", "топливо", "имп."),
+            ("TM.VAL.FOOD.ZS.UN", "продовольствие", "имп."),
+        ]
+    else:
+        pairs = [
+            ("TX.VAL.FUEL.ZS.UN", "топливо", "эксп."),
+            ("TX.VAL.FOOD.ZS.UN", "продовольствие", "эксп."),
+            ("TX.VAL.MMTL.ZS.UN", "руды/металлы", "эксп."),
+        ]
     bits = []
-    for code, label in [
-        ("TX.VAL.FUEL.ZS.UN", "топливо"),
-        ("TX.VAL.FOOD.ZS.UN", "продовольствие"),
-        ("TX.VAL.MMTL.ZS.UN", "руды/металлы"),
-    ]:
+    for code, label, tag in pairs:
         v, y = latest(wb_iso.get(code))
         if v is not None:
-            bits.append(f"{label} {fmt_pct(v)} эксп. ({y})")
+            bits.append(f"{label} {fmt_pct(v)} {tag} ({y})")
     return "; ".join(bits) if bits else None
+
+
+def dedupe_cooperation(coop: list[dict], year_pref: str) -> list[dict]:
+    """В одном годе и направлении страна один раз. Одинаковый ISO3 не занимает два места."""
+    out: list[dict] = []
+    seen: dict[str, int] = {}
+    for p in coop:
+        iso = p.get("iso3") or iso3_for(p.get("country"))
+        if iso:
+            p["iso3"] = iso
+        kind = p.get("kind")
+        if kind == "defense" or not iso:
+            out.append(p)
+            continue
+        prev_i = seen.get(iso)
+        if prev_i is None:
+            seen[iso] = len(out)
+            out.append(p)
+            continue
+        prev = out[prev_i]
+        prev_year = str(prev.get("year") or "")
+        year = str(p.get("year") or "")
+        if year == year_pref and prev_year != year_pref:
+            out[prev_i] = p
+        elif year == prev_year and len(p.get("country") or "") > len(prev.get("country") or ""):
+            out[prev_i] = p
+    for i, p in enumerate(out, 1):
+        p["rank"] = i
+    return out
 
 
 def enrich_trade_energy(c: dict, wb: dict, oec: dict) -> None:
@@ -426,7 +500,7 @@ def enrich_trade_energy(c: dict, wb: dict, oec: dict) -> None:
             )
         )
     for code in ("TX.VAL.FUEL.ZS.UN", "TM.VAL.FUEL.ZS.UN", "TX.VAL.FOOD.ZS.UN", "TM.VAL.FOOD.ZS.UN", "TX.VAL.MMTL.ZS.UN"):
-        s, y = series_text(ind.get(code) or {})
+        s, y = series_text(ind.get(code) or {}, code=code)
         if s:
             incoming_econ.append(fact(WDI[code][0], s, y, "World Bank / UN Comtrade mirror", WDI[code][1]))
     c["economy"] = merge_facts(c.get("economy"), incoming_econ)
@@ -434,10 +508,24 @@ def enrich_trade_energy(c: dict, wb: dict, oec: dict) -> None:
     # Trade rows with partner shares
     exp_shares = partners.get("export") or []
     imp_shares = partners.get("import") or []
-    goods = goods_from_wdi(ind)
+    goods_by_role = {
+        "export": goods_from_wdi(ind, "export"),
+        "import": goods_from_wdi(ind, "import"),
+    }
     trade_rows = list(c.get("trade") or [])
 
+    def tagged_shares(shares: list[dict]) -> list[dict]:
+        out = []
+        for s in shares:
+            item = {"name": s["name"], "pct": s["pct"], "valueUsd": s.get("valueUsd")}
+            iso = s.get("iso3") or iso3_for(s.get("name")) or iso3_for(s.get("nameEn"))
+            if iso:
+                item["iso3"] = iso
+            out.append({k: v for k, v in item.items() if v is not None})
+        return out
+
     def upsert_trade(role: str, shares: list[dict]) -> None:
+        goods = goods_by_role.get(role)
         partner_str = (
             "; ".join(f"{s['name']} {s['pct']}%" for s in shares)
             if shares
@@ -465,11 +553,7 @@ def enrich_trade_energy(c: dict, wb: dict, oec: dict) -> None:
             or (trade_rows[idx].get("goods") if idx is not None else None),
             "note": BACI_NOTE if shares else (trade_rows[idx].get("note") if idx is not None else "BACI/WITS недоступны"),
             "sourceUrl": OEC_SRC if shares else None,
-            "partnerShares": [
-                {"name": s["name"], "pct": s["pct"], "valueUsd": s.get("valueUsd")} for s in shares
-            ]
-            if shares
-            else None,
+            "partnerShares": tagged_shares(shares) if shares else None,
         }
         # Drop Nones
         payload = {k: v for k, v in payload.items() if v is not None}
@@ -490,12 +574,27 @@ def enrich_trade_energy(c: dict, wb: dict, oec: dict) -> None:
                     cur["partnerShares"] = payload.get("partnerShares")
                     cur["sourceUrl"] = cur.get("sourceUrl") or OEC_SRC
                     cur["asOf"] = cur.get("asOf") or str(BACI_YEAR)
-                    if goods and not cur.get("goods"):
-                        cur["goods"] = goods
+                elif cur.get("partnerShares"):
+                    for s in cur["partnerShares"]:
+                        if not s.get("iso3"):
+                            iso = iso3_for(s.get("name"))
+                            if iso:
+                                s["iso3"] = iso
+                if goods and (
+                    not cur.get("goods")
+                    or (role == "import" and "эксп." in (cur.get("goods") or ""))
+                ):
+                    cur["goods"] = goods
                 trade_rows[idx] = cur
             else:
-                # merge: keep existing goods if better
-                if cur.get("goods") and not payload.get("goods"):
+                # Не оставлять экспортные доли в строке импорта.
+                if (
+                    role == "import"
+                    and "эксп." in (cur.get("goods") or "")
+                    and not payload.get("goods")
+                ):
+                    payload.pop("goods", None)
+                elif cur.get("goods") and not payload.get("goods"):
                     payload["goods"] = cur["goods"]
                 if cur.get("note") and "BACI" not in payload.get("note", ""):
                     payload["note"] = f"{payload.get('note', '')}; {cur['note']}".strip("; ")
@@ -539,14 +638,17 @@ def enrich_trade_energy(c: dict, wb: dict, oec: dict) -> None:
                 slot["kind"] = "trade"
                 slot["confidence"] = "medium"
                 slot["source"] = "BACI/OEC"
-                slot["tradeGoods"] = goods or slot.get("tradeGoods")
-    c["cooperationTop5"] = coop
+                slot["tradeGoods"] = goods_by_role.get("export") or slot.get("tradeGoods")
+                slot_iso = iso3_for(share.get("name")) or iso3_for(share.get("nameEn"))
+                if slot_iso:
+                    slot["iso3"] = slot_iso
+    c["cooperationTop5"] = dedupe_cooperation(coop, str(BACI_YEAR))
 
     # Energy facts: electrification series, rural, rents
     energy = c.setdefault("energy", {})
     e_facts = []
     for code in ("EG.ELC.ACCS.ZS", "EG.ELC.ACCS.RU.ZS", "NY.GDP.PETR.RT.ZS", "EG.FEC.RNEW.ZS", "TX.VAL.FUEL.ZS.UN", "TM.VAL.FUEL.ZS.UN"):
-        s, y = series_text(ind.get(code) or {})
+        s, y = series_text(ind.get(code) or {}, code=code)
         if s:
             e_facts.append(fact(WDI[code][0], s, y, "World Bank WDI", WDI[code][1]))
     energy["facts"] = merge_facts(energy.get("facts"), e_facts)
@@ -618,9 +720,9 @@ def agro_narrative(iso: str, name_ru: str, ind: dict) -> dict:
 
     facts = []
     for code in ("NV.AGR.TOTL.ZS", "AG.LND.AGRI.ZS", "AG.LND.ARBL.ZS", "AG.CON.FERT.ZS", "SN.ITK.DEFC.ZS", "TX.VAL.FOOD.ZS.UN", "TM.VAL.FOOD.ZS.UN"):
-        s, y = series_text(ind.get(code) or {})
+        s, y = series_text(ind.get(code) or {}, code=code)
         if s:
-            facts.append(fact(WDI[code][0], s, y, "World Bank WDI", WDI[code][1]))
+            facts.append(fact(WDI[code][0], s, y, "World Bank WDI", WDI[code][1], UNIT_LABEL.get(UNIT_KIND.get(code, ""))))
 
     fert_v, fert_y = latest(ind.get("AG.CON.FERT.ZS"))
     fert_txt = fert
@@ -884,15 +986,18 @@ def logistics_profile(iso: str, name_ru: str, ind: dict) -> dict:
 
     facts = []
     for code in ("IS.SHP.GOOD.TU", "LP.LPI.OVRL.XQ"):
-        s, y = series_text(ind.get(code) or {})
+        s, y = series_text(ind.get(code) or {}, code=code)
         if s:
-            # TEU not percent
-            if code == "IS.SHP.GOOD.TU":
-                items = sorted(((int(yy), vv) for yy, vv in (ind.get(code) or {}).items()), key=lambda x: x[0])
-                tail = items[-4:]
-                s = " → ".join(fmt_num(v) + " TEU" for _, v in tail)
-                y = f"{tail[0][0]}–{tail[-1][0]}" if len(tail) > 1 else str(tail[0][0])
-            facts.append(fact(WDI[code][0], s, y, "World Bank WDI", WDI[code][1]))
+            facts.append(
+                fact(
+                    WDI[code][0],
+                    s,
+                    y,
+                    "World Bank WDI",
+                    WDI[code][1],
+                    UNIT_LABEL.get(UNIT_KIND.get(code, "")),
+                )
+            )
 
     return {
         "summary": base["summary"],

@@ -920,10 +920,29 @@ def build_profile(c: dict, cache: dict) -> dict:
     elif code in {"NAD", "LSL", "SZL"}:
         peg_note = " Привязка к ZAR (Common Monetary Area)."
 
-    summary = (
-        f"{cname} ({code}): официальный курс {fmt_rate(v_first)} → {fmt_rate(v_last)} "
-        f"LCU за 1 USD ({first_y}–{last_y}, {chg:+.0f}%, WDI PA.NUS.FCRF).{peg_note}"
-    )
+    def ru_num(v: float, decimals: int) -> str:
+        return f"{v:.{decimals}f}".replace(".", ",")
+
+    if iso == "COD" and v_first:
+        usd_up = (v_last / v_first - 1) * 100
+        franc_px = (v_first / v_last - 1) * 100
+        summary = (
+            f"{cname} ({code}): официальный курс {fmt_rate(v_first).replace('.', ',')} → "
+            f"{fmt_rate(v_last).replace('.', ',')} {code} за 1 USD ({first_y}–{last_y}). "
+            f"Котировка: доллар дорожает на {ru_num(usd_up, 1)}%; "
+            f"долларовая цена франка падает примерно на {ru_num(abs(franc_px), 1)}%."
+        )
+    elif iso == "ZWE":
+        summary = (
+            f"{cname} ({code}): официальный ряд WDI PA.NUS.FCRF не соединяется через "
+            f"введение ZiG 5 апреля 2024. 2024 — переходный год. "
+            f"Сквозное изменение курса 2020–2025 не показывается: единицы несопоставимы."
+        )
+    else:
+        summary = (
+            f"{cname} ({code}): официальный курс {fmt_rate(v_first)} → {fmt_rate(v_last)} "
+            f"LCU за 1 USD ({first_y}–{last_y}, {chg:+.0f}%, WDI PA.NUS.FCRF).{peg_note}"
+        )
 
     facts: list[dict] = [
         {
@@ -973,6 +992,49 @@ def build_profile(c: dict, cache: dict) -> dict:
         )
 
     factors = merge_factors(iso, auto_factors(iso, fx, cpi, reserves))
+
+    if iso == "ZWE":
+        factors = [
+            f
+            for f in factors
+            if "укрепление" not in f.get("text", "")
+            and "Динамика официального курса" not in f.get("text", "")
+        ]
+        facts = [f for f in facts if not str(f.get("label", "")).startswith("Изменение к USD")]
+        zig_break = {
+            "afterYear": 2024,
+            "transitionYear": 2024,
+            "label": "Введение ZiG 5 апреля 2024: единицы несопоставимы, линия не соединяется",
+            "beforeUnit": "LCU/USD до ZiG",
+            "afterUnit": "ZiG/USD",
+        }
+        for s in series:
+            s["breaks"] = [zig_break]
+            s["note"] = (
+                "2024 — переходный год (ZiG с 5 апреля 2024). "
+                "Точка 2025 в единицах ZiG и не продолжение ряда 2020–2024."
+            )
+    elif iso == "COD" and v_first:
+        usd_up = (v_last / v_first - 1) * 100
+        franc_px = abs((v_first / v_last - 1) * 100)
+        direction = (
+            f"{fmt_rate(v_first).replace('.', ',')} → {fmt_rate(v_last).replace('.', ',')} "
+            f"CDF за 1 USD. Котировка: доллар дорожает на {ru_num(usd_up, 1)}%; "
+            f"долларовая цена франка падает примерно на {ru_num(franc_px, 1)}%."
+        )
+        for f in factors:
+            if "Динамика официального курса" in f.get("text", ""):
+                f["text"] = f"Динамика официального курса (WDI PA.NUS.FCRF): {direction}"
+        for fact_row in facts:
+            if str(fact_row.get("label", "")).startswith("Изменение к USD"):
+                fact_row["value"] = (
+                    f"доллар дорожает на {ru_num(usd_up, 1)}%; "
+                    f"долларовая цена франка падает примерно на {ru_num(franc_px, 1)}%"
+                )
+                fact_row["note"] = (
+                    "Котировка — национальная валюта за 1 USD. "
+                    "Рост этого курса значит, что дорожает доллар, а долларовая цена франка падает."
+                )
 
     conf = "high" if len(series) >= 1 and len(fx) >= 5 else "medium"
     if iso in {"ZWE", "SLE", "SDN"}:

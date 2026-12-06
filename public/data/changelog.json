@@ -6,6 +6,17 @@
   },
   "events": [
     {
+      "id": "audit-labels-2026-12-06",
+      "date": "2026-12-06",
+      "iso3": ["EGY", "ZWE", "COD", "ZAF", "NGA", "SDN"],
+      "kind": "risk",
+      "text": {
+        "ru": "Правка подписей: доли импорта больше не копируют экспорт; LPI — баллы 1–5, удобрения — кг/га; линии бедности — $3,00 и $4,20 (ППС 2021); партнёр в рейтинге один раз за год и направление; у Зимбабве разрыв ряда на ZiG, у ДР Конго направление котировки; военные расходы ЮАР 2022/2024 и Нигерии 2023 равны выпуску WDI, год наблюдения Судана — 2021.",
+        "en": "Label corrections: import shares no longer copy exports; LPI is a 1–5 score and fertilizer is kg/ha; poverty lines are $3.00 and $4.20 (2021 PPP); one partner per year and direction; Zimbabwe FX breaks at ZiG; DRC quote direction stated; South Africa 2022/2024 and Nigeria 2023 milex match the WDI release; Sudan’s observation year is 2021."
+      },
+      "sourceUrl": "https://data.worldbank.org/"
+    },
+    {
       "id": "t29-currency-rates-2026-12-06",
       "date": "2026-12-06",
       "iso3": [

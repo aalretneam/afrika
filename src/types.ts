@@ -48,8 +48,19 @@ export interface CurrencyProfile {
 }
 
 export interface DefenseYear {
+  /** Год слота в таблице бюджета */
   year: number
+  /** Год наблюдения, если он не совпадает со слотом */
+  observationYear?: number
   usdMillion: number | null
+  /** Точная величина WDI, USD, если она есть в выпуске */
+  exactUsd?: number | null
+  /**
+   * wdi — подпись равна выпуску WDI;
+   * published-rounding — опубликованное округление до $0,1 млрд, точная величина рядом;
+   * other — другой источник, не этот ряд WDI.
+   */
+  milexBasis?: 'wdi' | 'published-rounding' | 'other'
   pctGdp?: number | null
   note?: string
   asOf?: string
@@ -74,6 +85,8 @@ export interface EconomyFact {
   note?: string
   /** URL открытого источника для цифры/факта */
   sourceUrl?: string
+  /** Единица, привязанная к коду показателя (не выводится из величины) */
+  unit?: string
 }
 
 /** Цитируемое текстовое поле энергетики (опциональная метаданные) */
@@ -92,7 +105,12 @@ export interface TradePartner {
   asOf?: string
   sourceUrl?: string
   /** Доли топ-партнёров, если есть открытый ряд (BACI/WITS) */
-  partnerShares?: { name: string; pct: number | null; valueUsd?: string | null }[]
+  partnerShares?: {
+    name: string
+    iso3?: string
+    pct: number | null
+    valueUsd?: string | null
+  }[]
 }
 
 export interface DecisionMaker {
@@ -137,6 +155,8 @@ export interface MarketNeed {
 export interface CooperationPartner {
   rank: number
   country: string
+  /** ISO3 партнёра, если страна однозначно сопоставлена */
+  iso3?: string
   /** торговля / оборона / оба */
   kind: 'trade' | 'defense' | 'both'
   year?: string
@@ -210,6 +230,14 @@ export interface MetricSeries {
   note?: string
   /** Прокси / альтернативный источник (ESH и т.п.) */
   proxy?: boolean
+  /** Разрыв единиц: линия не соединяет точки по разные стороны afterYear */
+  breaks?: {
+    afterYear: number
+    transitionYear?: number
+    label: string
+    beforeUnit?: string
+    afterUnit?: string
+  }[]
 }
 
 /** Доля для бар-чарта (партнёры / commodity) */

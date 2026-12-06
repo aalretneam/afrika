@@ -19,6 +19,9 @@ interface LineChartProps {
   className?: string
   /** Открывать lightbox по клику (выкл. внутри lightbox) */
   enlargeable?: boolean
+  /** Год, который помечается на оси (переходный режим) */
+  markYear?: number
+  markLabel?: string
 }
 
 interface BarChartProps {
@@ -164,6 +167,94 @@ function ChartTooltip({ tip }: { tip: Tip | null }) {
   )
 }
 
+/** Два режима курса на разных шкалах: линия не перешагивает смену единицы. */
+function BrokenAxisChart({
+  series,
+  width = 420,
+  height = 118,
+  className = '',
+}: LineChartProps) {
+  const breaks = [...(series.breaks ?? [])].sort((a, b) => a.afterYear - b.afterYear)
+  const pts = [...(series.points ?? [])].sort((a, b) => a.year - b.year)
+  const chunks: {
+    points: SeriesPoint[]
+    unit: string
+    markYear?: number
+    afterLabel?: string
+  }[] = []
+  let rest = pts
+  for (const br of breaks) {
+    const left = rest.filter((p) => p.year <= br.afterYear)
+    rest = rest.filter((p) => p.year > br.afterYear)
+    if (left.length) {
+      chunks.push({
+        points: left,
+        unit: br.beforeUnit || series.unit,
+        markYear: br.transitionYear,
+        afterLabel: br.label,
+      })
+    }
+  }
+  if (rest.length) {
+    const last = breaks[breaks.length - 1]
+    chunks.push({
+      points: rest,
+      unit: last?.afterUnit || series.unit,
+    })
+  }
+
+  return (
+    <figure className={`chart chart--line chart--break ${className}`.trim()}>
+      <figcaption className="chart__caption">
+        <strong>{series.label}</strong>
+        {series.asOf ? <span className="muted"> · {series.asOf}</span> : null}
+        {series.unit ? <span className="muted"> · разрыв единиц</span> : null}
+      </figcaption>
+      {chunks.map((chunk, i) => {
+        const segment: MetricSeries = {
+          ...series,
+          breaks: undefined,
+          points: chunk.points,
+          unit: chunk.unit,
+          label: chunk.unit,
+          note: undefined,
+          sourceUrl: undefined,
+        }
+        const solo = chunk.points.length < 2 ? chunk.points[0] : null
+        return (
+          <div key={`${chunk.unit}-${i}`}>
+            {solo ? (
+              <p className="chart__solo">
+                {solo.year}: {formatTick(solo.value, chunk.unit)} {chunk.unit}
+              </p>
+            ) : (
+              <LineChart
+                series={segment}
+                width={width}
+                height={height}
+                enlargeable={false}
+                markYear={chunk.markYear}
+                markLabel="переход"
+              />
+            )}
+            {chunk.afterLabel ? (
+              <p className="chart__break muted small">{chunk.afterLabel}</p>
+            ) : null}
+          </div>
+        )
+      })}
+      {series.note ? <p className="chart__note muted small">{series.note}</p> : null}
+      {series.sourceUrl ? (
+        <p className="chart__src muted small">
+          <a href={series.sourceUrl} target="_blank" rel="noreferrer">
+            {series.sourceUrl}
+          </a>
+        </p>
+      ) : null}
+    </figure>
+  )
+}
+
 /** Линейный SVG-график: тултипы на экране, статичные подписи в печати */
 export function LineChart({
   series,
@@ -171,6 +262,8 @@ export function LineChart({
   height = 118,
   className = '',
   enlargeable = true,
+  markYear,
+  markLabel,
 }: LineChartProps) {
   const { t } = useLocale()
   const pts = [...(series.points ?? [])].sort((a, b) => a.year - b.year)
@@ -180,6 +273,18 @@ export function LineChart({
   const titleId = useId()
 
   const closeEnlarge = useCallback(() => setEnlarged(false), [])
+
+  if (series.breaks?.length) {
+    return (
+      <BrokenAxisChart
+        series={series}
+        width={width}
+        height={height}
+        className={className}
+        enlargeable={enlargeable}
+      />
+    )
+  }
 
   if (pts.length < 2) return null
 
@@ -349,6 +454,16 @@ export function LineChart({
                   {formatTick(pts[i].value, series.unit)}
                 </text>
               ) : null}
+              {markYear === pts[i].year ? (
+                <text
+                  x={c.x}
+                  y={height - 16}
+                  textAnchor="middle"
+                  className="chart__transition"
+                >
+                  {markLabel || 'переход'}
+                </text>
+              ) : null}
             </g>
           ))}
           {xTicks.map((y, i) => {
@@ -394,6 +509,8 @@ export function LineChart({
                 height={320}
                 enlargeable={false}
                 className="chart--lightbox"
+                markYear={markYear}
+                markLabel={markLabel}
               />
             </ChartLightbox>
           )
