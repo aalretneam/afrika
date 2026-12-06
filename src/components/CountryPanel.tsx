@@ -199,12 +199,30 @@ export function CountryPanel({ country, tab, onClose }: Props) {
                   )
                 })}
               </div>
-              {country.defenseBudget.some((b) => b.note) && (
+              {country.defenseBudget.some((b) => b.note || b.sourceUrl) && (
                 <p className="muted small">
                   {country.defenseBudget
-                    .filter((b) => b.note)
-                    .map((b) => `${b.year}: ${b.note}`)
+                    .filter((b) => b.note || b.sourceUrl)
+                    .map((b) => {
+                      const bits = [`${b.year}: ${b.note ?? ''}`.trim()]
+                      return bits[0]
+                    })
                     .join(' · ')}
+                  {country.defenseBudget.some((b) => b.sourceUrl) ? (
+                    <>
+                      {' · '}
+                      <a
+                        className="fact-source"
+                        href={
+                          country.defenseBudget.find((b) => b.sourceUrl)?.sourceUrl
+                        }
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        источник milex
+                      </a>
+                    </>
+                  ) : null}
                 </p>
               )}
             </section>
@@ -217,6 +235,20 @@ export function CountryPanel({ country, tab, onClose }: Props) {
                     <strong>{s.country}</strong> — {s.items}
                     <span className="chip">дост. {confidenceLabel(s.confidence)}</span>
                     {s.note ? <span className="muted"> · {s.note}</span> : null}
+                    {s.asOf ? <span className="muted"> · {s.asOf}</span> : null}
+                    {s.sourceUrl ? (
+                      <>
+                        {' '}
+                        <a
+                          className="fact-source"
+                          href={s.sourceUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          источник
+                        </a>
+                      </>
+                    ) : null}
                   </li>
                 ))}
               </ul>
@@ -257,10 +289,117 @@ export function CountryPanel({ country, tab, onClose }: Props) {
                     <strong>{d.name}</strong> — {d.role}
                     <span className="chip">дост. {confidenceLabel(d.confidence)}</span>
                     {d.note ? <span className="muted"> · {d.note}</span> : null}
+                    {d.sourceUrl ? (
+                      <>
+                        {' '}
+                        <a
+                          className="fact-source"
+                          href={d.sourceUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          источник
+                        </a>
+                      </>
+                    ) : null}
                   </li>
                 ))}
               </ul>
             </section>
+
+            {(country.agreements?.length ?? 0) > 0 && (
+              <section>
+                <h3>Соглашения / режимы</h3>
+                <ul className="stack-list">
+                  {country.agreements.map((a, i) => (
+                    <li key={i}>
+                      <strong>{a.title}</strong>
+                      {a.year ? <span className="muted"> · {a.year}</span> : null}
+                      {a.parties ? <span className="muted"> · {a.parties}</span> : null}
+                      <br />
+                      <span>{a.status}</span>
+                      <span className="chip">дост. {confidenceLabel(a.confidence)}</span>
+                      {a.note ? <span className="muted"> · {a.note}</span> : null}
+                      {a.sourceUrl ? (
+                        <>
+                          {' '}
+                          <a
+                            className="fact-source"
+                            href={a.sourceUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            источник
+                          </a>
+                        </>
+                      ) : null}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            {(country.marketNeeds?.length ?? 0) > 0 && (
+              <section>
+                <h3>Потребности рынка</h3>
+                <ul className="stack-list">
+                  {country.marketNeeds!.map((n) => (
+                    <li key={n.rank}>
+                      <strong>
+                        {n.rank}. {n.need}
+                      </strong>
+                      <span className="chip">дост. {confidenceLabel(n.confidence)}</span>
+                      <br />
+                      <span className="muted">{n.why}</span>
+                      {n.basis ? (
+                        <>
+                          <br />
+                          <span className="muted">опора: {n.basis}</span>
+                        </>
+                      ) : null}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            {(country.marketChannels?.length ?? 0) > 0 && (
+              <section>
+                <h3>Каналы входа</h3>
+                <ul className="stack-list">
+                  {country.marketChannels!.map((ch, i) => (
+                    <li key={i}>
+                      <strong>{ch.channel}</strong> — {ch.when}
+                      {ch.note ? <span className="muted"> · {ch.note}</span> : null}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            {(country.redFlags?.length ?? 0) > 0 && (
+              <section>
+                <h3>Red flags</h3>
+                <ul className="stack-list">
+                  {country.redFlags!.map((f, i) => (
+                    <li key={i}>{f}</li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            {(country.caveats?.length ?? 0) > 0 && (
+              <section>
+                <h3>Оговорки</h3>
+                <ul className="stack-list">
+                  {country.caveats!.map((f, i) => (
+                    <li key={i} className="muted">
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
             <section>
               <h3>Источники</h3>

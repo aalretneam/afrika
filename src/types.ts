@@ -8,6 +8,8 @@ export interface DefenseYear {
   usdMillion: number | null
   pctGdp?: number | null
   note?: string
+  asOf?: string
+  sourceUrl?: string
 }
 
 export interface Supplier {
@@ -15,6 +17,8 @@ export interface Supplier {
   items: string
   confidence: Confidence
   note?: string
+  asOf?: string
+  sourceUrl?: string
 }
 
 export interface EconomyFact {
@@ -48,6 +52,8 @@ export interface DecisionMaker {
   role: string
   note?: string
   confidence: Confidence
+  asOf?: string
+  sourceUrl?: string
 }
 
 export interface Agreement {
@@ -57,12 +63,16 @@ export interface Agreement {
   status: string
   confidence: Confidence
   note?: string
+  asOf?: string
+  sourceUrl?: string
 }
 
 export interface MarketChannel {
   channel: string
   when: string
   note?: string
+  asOf?: string
+  sourceUrl?: string
 }
 
 export interface MarketNeed {
@@ -71,6 +81,8 @@ export interface MarketNeed {
   why: string
   confidence: Confidence
   basis?: string
+  asOf?: string
+  sourceUrl?: string
 }
 
 /** Топ партнёр по торговле и/или ВТС — для оценки зависимости */

@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-06",
   "disclaimer": "Только открытые источники. Где цифр нет — «нет данных» / «с оговоркой». Не разведывательное заключение.",
-  "methodology": "Этап 1 (energy coverage): у каждой из 55 стран AFRICA_ISO — полная карточка в countries.json (0 resolveCountry-заглушек). Акцент на энергетике (нефть/газ/уголь/ВИЭ/электро/инфра/проекты/акторы). Цифры — только из открытых рядов (EIA, OPEC, WDI, SIPRI via WDI, PIAC, Woodside/BP, USGS, нац. отчёты); у фактов — sourceUrl + asOf. dataLevel выровнен с глубиной (rich/partial/minimal). ВТС-глубина (needs/channels/redFlags) сохранена у COD и не расширялась на остальные — это этап 2.",
+  "methodology": "Этап 1 — energy 55/55. Этап 2 — ВТС: defenseBudget (SIPRI Fact Sheets где были + SIPRI via WDI MS.MIL.XPND.CD) с sourceUrl+asOf; suppliers/products/agreements по SIPRI Arms Transfers, UNROCA/СБ ООН, DSCA/открытым отчётам; marketNeeds/channels/redFlags только где есть фактическая опора (COD сохранён; топ-рынки — умеренно). TIV построчно не выдумывались. PDF/compare/alerts не входят.",
   "primary": [
     {
       "id": "project-docs",
