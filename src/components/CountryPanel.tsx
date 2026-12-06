@@ -11,6 +11,8 @@ interface Props {
   onPrint?: (country: CountryProfile) => void
   onAddCompare?: (country: CountryProfile) => void
   compareMode?: boolean
+  watched?: boolean
+  onToggleWatch?: (country: CountryProfile) => void
 }
 
 function factAsOf(e: EconomyFact): string | undefined {
@@ -46,6 +48,8 @@ export function CountryPanel({
   onPrint,
   onAddCompare,
   compareMode = false,
+  watched = false,
+  onToggleWatch,
 }: Props) {
   const { locale, t } = useLocale()
   if (!country) return null
@@ -81,6 +85,17 @@ export function CountryPanel({
             <p className="muted small">{t('dataRuNote')}</p>
           ) : null}
           <div className="panel__tools">
+            {onToggleWatch ? (
+              <button
+                type="button"
+                className={`btn btn--small${watched ? ' is-active' : ' btn--ghost'}`}
+                aria-pressed={watched}
+                aria-label={watched ? t('watchlistUnstar') : t('watchlistStar')}
+                onClick={() => onToggleWatch(country)}
+              >
+                {watched ? `★ ${t('watchlistAdded')}` : `☆ ${t('watchlistAdd')}`}
+              </button>
+            ) : null}
             {onPrint ? (
               <button
                 type="button"

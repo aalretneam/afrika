@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { AfricaMap } from './components/AfricaMap'
+import { AlertsPanel } from './components/AlertsPanel'
 import { ComparePanel } from './components/ComparePanel'
 import { CountryPanel } from './components/CountryPanel'
 import { LanguageToggle } from './components/LanguageToggle'
@@ -7,6 +8,7 @@ import { OnePager } from './components/OnePager'
 import { ThemeToggle } from './components/ThemeToggle'
 import { VisitBeacon } from './components/VisitBeacon'
 import { byIso3, countries, sources } from './data'
+import { useWatchlist } from './hooks/useWatchlist'
 import { useLocale } from './i18n/LocaleContext'
 import type { CountryProfile, MapTab } from './types'
 import './App.css'
@@ -32,6 +34,9 @@ export default function App() {
   const [compareOpen, setCompareOpen] = useState(false)
   const [compareList, setCompareList] = useState<CountryProfile[]>([])
   const [printCountry, setPrintCountry] = useState<CountryProfile | null>(null)
+  const [alertsOpen, setAlertsOpen] = useState(false)
+  const { watchlist, isWatched, toggle: toggleWatch, clear: clearWatch } =
+    useWatchlist()
 
   const tabs = useMemo(
     () =>
@@ -104,19 +109,35 @@ export default function App() {
           setPrintCountry(null)
           return
         }
+        if (alertsOpen) {
+          setAlertsOpen(false)
+          return
+        }
         setSelected(null)
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [printCountry])
+  }, [printCountry, alertsOpen])
+
+  const selectFromAlerts = useCallback(
+    (iso3: string) => {
+      const c = byIso3.get(iso3)
+      if (!c) return
+      setAlertsOpen(false)
+      setCompareOpen(false)
+      setSelected(c)
+    },
+    [],
+  )
 
   const richCount = countries.filter((c) => c.dataLevel !== 'minimal').length
   const compareIsos = compareList.map((c) => c.isoNumeric)
+  const watchBadge = watchlist.length > 0 ? ` · ${watchlist.length}` : ''
 
   return (
     <div
-      className={`app${selected && !compareOpen ? ' app--panel-open' : ''}${compareOpen ? ' app--compare' : ''}${printCountry ? ' app--print-preview' : ''}`}
+      className={`app${selected && !compareOpen ? ' app--panel-open' : ''}${compareOpen ? ' app--compare' : ''}${alertsOpen ? ' app--alerts' : ''}${printCountry ? ' app--print-preview' : ''}`}
     >
       <div className="atmosphere no-print" aria-hidden="true" />
 
@@ -143,11 +164,28 @@ export default function App() {
           <div className="hero__tools">
             <button
               type="button"
+              className={`btn${alertsOpen ? ' is-active' : ''}`}
+              aria-pressed={alertsOpen}
+              onClick={() => {
+                setAlertsOpen((v) => !v)
+                if (!alertsOpen) {
+                  setCompareOpen(false)
+                }
+              }}
+            >
+              {t('alertsOpen')}
+              {watchBadge}
+            </button>
+            <button
+              type="button"
               className={`btn${compareOpen ? ' is-active' : ''}`}
               aria-pressed={compareOpen}
               onClick={() => {
                 setCompareOpen((v) => !v)
-                if (!compareOpen) setSelected(null)
+                if (!compareOpen) {
+                  setSelected(null)
+                  setAlertsOpen(false)
+                }
               }}
             >
               {compareOpen ? t('compareOn') : t('compareOff')}
@@ -192,9 +230,21 @@ export default function App() {
             onPrint={openPrint}
             onAddCompare={toggleCompareCountry}
             compareMode={compareOpen}
+            watched={selected ? isWatched(selected.iso3) : false}
+            onToggleWatch={(c) => toggleWatch(c.iso3)}
           />
         ) : null}
       </main>
+
+      <AlertsPanel
+        open={alertsOpen}
+        onClose={() => setAlertsOpen(false)}
+        watchlist={watchlist}
+        countries={countries}
+        onSelectCountry={selectFromAlerts}
+        onToggleWatch={toggleWatch}
+        onClearWatch={clearWatch}
+      />
 
       <ComparePanel
         open={compareOpen}
@@ -205,6 +255,8 @@ export default function App() {
         onRemove={(iso3) =>
           setCompareList((prev) => prev.filter((c) => c.iso3 !== iso3))
         }
+        isWatched={isWatched}
+        onToggleWatch={toggleWatch}
       />
 
       {printCountry ? (

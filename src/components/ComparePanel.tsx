@@ -18,6 +18,8 @@ interface Props {
   onClear: () => void
   onClose: () => void
   onRemove: (iso3: string) => void
+  isWatched?: (iso3: string) => boolean
+  onToggleWatch?: (iso3: string) => void
 }
 
 export function ComparePanel({
@@ -27,6 +29,8 @@ export function ComparePanel({
   onClear,
   onClose,
   onRemove,
+  isWatched,
+  onToggleWatch,
 }: Props) {
   const { locale, t } = useLocale()
   if (!open) return null
@@ -88,7 +92,20 @@ export function ComparePanel({
         </select>
         <ul className="compare__chips">
           {selected.map((c) => (
-            <li key={c.iso3}>
+            <li key={c.iso3} className="compare__chip-row">
+              {onToggleWatch ? (
+                <button
+                  type="button"
+                  className={`chip-star${isWatched?.(c.iso3) ? ' is-active' : ''}`}
+                  aria-label={
+                    isWatched?.(c.iso3) ? t('watchlistUnstar') : t('watchlistStar')
+                  }
+                  aria-pressed={isWatched?.(c.iso3) ?? false}
+                  onClick={() => onToggleWatch(c.iso3)}
+                >
+                  {isWatched?.(c.iso3) ? '★' : '☆'}
+                </button>
+              ) : null}
               <button
                 type="button"
                 className="chip-btn"
