@@ -55,6 +55,10 @@ export const messages = {
     socioCharts: 'Динамика',
     socioPartnersChart: 'Топ экспорт-партнёры',
     socioCommodityChart: 'Структура товарного экспорта',
+    chartEnlarge: 'Увеличить график',
+    chartInteractHint:
+      'Наведите или кликните точку/столбец — точное значение. Клик по полю графика — увеличить.',
+    chartTooltipHint: 'Наведите или кликните точку/столбец — точное значение. Esc или клик снаружи — закрыть.',
     socioGdp: 'ВВП',
     socioPopulation: 'Население',
     socioUnemployment: 'Безработица',
@@ -252,6 +256,11 @@ export const messages = {
     socioCharts: 'Trends',
     socioPartnersChart: 'Top export partners',
     socioCommodityChart: 'Merchandise export structure',
+    chartEnlarge: 'Enlarge chart',
+    chartInteractHint:
+      'Hover or click a point/bar for the exact value. Click the chart area to enlarge.',
+    chartTooltipHint:
+      'Hover or click a point/bar for the exact value. Esc or click outside to close.',
     socioGdp: 'GDP',
     socioPopulation: 'Population',
     socioUnemployment: 'Unemployment',
