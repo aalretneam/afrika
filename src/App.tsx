@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { AfricaMap } from './components/AfricaMap'
 import { AlertsPanel } from './components/AlertsPanel'
-import { ApiDataSection } from './components/ApiDataSection'
 import { ComparePanel } from './components/ComparePanel'
 import { CountryPanel } from './components/CountryPanel'
 import { LanguageToggle } from './components/LanguageToggle'
@@ -9,7 +8,7 @@ import { DetailedBrief } from './components/DetailedBrief'
 import { OnePager } from './components/OnePager'
 import { ThemeToggle } from './components/ThemeToggle'
 import { VisitBeacon } from './components/VisitBeacon'
-import { byIso3, countries, sources } from './data'
+import { byIso3, countries } from './data'
 import { useWatchlist } from './hooks/useWatchlist'
 import { useLocale } from './i18n/LocaleContext'
 import type { CountryProfile, MapTab } from './types'
@@ -152,7 +151,6 @@ export default function App() {
     [],
   )
 
-  const richCount = countries.filter((c) => c.dataLevel !== 'minimal').length
   const compareIsos = compareList.map((c) => c.isoNumeric)
   const watchBadge = watchlist.length > 0 ? ` · ${watchlist.length}` : ''
 
@@ -166,7 +164,6 @@ export default function App() {
         <div className="hero__brand">
           <p className="eyebrow">{t('eyebrow')}</p>
           <h1>{t('title')}</h1>
-          <p className="hero__lead">{t('lead')}</p>
           <div className="tabs" role="tablist" aria-label={t('tablistAria')}>
             {tabs.map((tabItem) => (
               <button
@@ -234,14 +231,6 @@ export default function App() {
         <div className="hero__meta">
           <LanguageToggle />
           <ThemeToggle theme={theme} onChange={onTheme} />
-          <div className="stat">
-            <span className="stat__n">{richCount}</span>
-            <span className="stat__l">{t('cardsWithData')}</span>
-          </div>
-          <div className="stat">
-            <span className="stat__n">55</span>
-            <span className="stat__l">{t('countriesOnMap')}</span>
-          </div>
         </div>
       </header>
 
@@ -313,14 +302,6 @@ export default function App() {
           <span className="swatch swatch--rich-mid" /> {t('legendMid')}
           <span className="swatch swatch--rich-high" /> {t('legendHigh')}
         </div>
-        <p className="footer__links">
-          <a href="#api-data">{t('apiOpen')}</a>
-        </p>
-        <ApiDataSection />
-        <p className="footer__note">
-          {sources.disclaimer} {sources.updated}.{' '}
-          {sources.primary.map((s) => s.label).join('; ')}.
-        </p>
         <VisitBeacon countryIso={selected?.iso3 ?? null} />
       </footer>
     </div>
