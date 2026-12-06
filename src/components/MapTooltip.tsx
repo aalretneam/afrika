@@ -27,12 +27,16 @@ export function MapTooltip({ country, x, y, visible }: Props) {
     .slice(0, 3)
   const richness = dataRichness(country)
 
+  const tipMax = Math.min(280, window.innerWidth - 24)
+  const left = Math.min(Math.max(8, x + 14), window.innerWidth - tipMax - 8)
+  const top = Math.max(8, Math.min(y - 12, window.innerHeight - 24))
+
   return (
     <div
       className="tooltip"
       style={{
-        left: Math.min(x + 14, window.innerWidth - 300),
-        top: Math.max(y - 12, 8),
+        left,
+        top,
       }}
       role="tooltip"
     >
