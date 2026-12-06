@@ -7,6 +7,7 @@ import type {
 import { confidenceLabel } from '../data'
 import { useLocale } from '../i18n/LocaleContext'
 import { lacksCheckDate } from '../lib/claims'
+import { countryTabHref } from '../lib/countryLink'
 import { countryDisplayName } from '../lib/metrics'
 import { defenseAmount, defenseYearLabel } from '../lib/milex'
 import {
@@ -175,6 +176,9 @@ export function CountryPanel({
                 {compareMode ? t('inCompare') : t('addCompare')}
               </button>
             ) : null}
+            <a className="btn btn--small btn--ghost" href={countryTabHref(country.iso3, tab)}>
+              {t('tabLink')}
+            </a>
           </div>
         </div>
         <button type="button" className="panel__close" onClick={onClose} aria-label={t('close')}>
