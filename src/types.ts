@@ -87,6 +87,12 @@ export interface EconomyFact {
   sourceUrl?: string
   /** Единица, привязанная к коду показателя (не выводится из величины) */
   unit?: string
+  /**
+   * editorial — своего URL нет, тезис не установлен.
+   * Дата в checkedAt — день этой пометки, не подтверждение содержания.
+   */
+  factStatus?: 'cited' | 'editorial'
+  checkedAt?: string
 }
 
 /** Цитируемое текстовое поле энергетики (опциональная метаданные) */
@@ -120,6 +126,8 @@ export interface DecisionMaker {
   confidence: Confidence
   asOf?: string
   sourceUrl?: string
+  /** Дата проверки. Без неё запись не является установленным фактом. */
+  checkedAt?: string
 }
 
 export interface Agreement {
@@ -179,6 +187,8 @@ export interface EnergyActor {
   confidence?: Confidence
   asOf?: string
   sourceUrl?: string
+  /** Дата проверки. Без неё участие компании не является установленным фактом. */
+  checkedAt?: string
 }
 
 export interface EnergyProject {
@@ -187,6 +197,8 @@ export interface EnergyProject {
   note?: string
   asOf?: string
   sourceUrl?: string
+  /** Дата проверки. Без неё проект не является установленным фактом. */
+  checkedAt?: string
 }
 
 /** Энергетика / углеводороды / смежные ресурсы */

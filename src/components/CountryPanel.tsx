@@ -6,6 +6,7 @@ import type {
 } from '../types'
 import { confidenceLabel } from '../data'
 import { useLocale } from '../i18n/LocaleContext'
+import { lacksCheckDate } from '../lib/claims'
 import { countryDisplayName } from '../lib/metrics'
 import { defenseAmount, defenseYearLabel } from '../lib/milex'
 import {
@@ -36,6 +37,7 @@ function factAsOf(e: EconomyFact): string | undefined {
 }
 
 function FactCite({ e, sourceLabel }: { e: EconomyFact; sourceLabel: string }) {
+  const { t } = useLocale()
   return (
     <>
       {e.value}
@@ -52,6 +54,12 @@ function FactCite({ e, sourceLabel }: { e: EconomyFact; sourceLabel: string }) {
             {sourceLabel}
           </a>
         </>
+      ) : null}
+      {e.factStatus === 'editorial' ? (
+        <span className="muted">
+          {' '}
+          — {t('editorialFlag').replace('{date}', e.checkedAt || '—')}
+        </span>
       ) : null}
     </>
   )
@@ -611,7 +619,13 @@ export function CountryPanel({
                 </div>
                 <div>
                   <dt>{t('exploration')}</dt>
-                  <dd>{energy.exploration ?? nd}</dd>
+                  <dd>
+                    {energy.exploration ?? nd}
+                    {energy.exploration &&
+                    !/нет данных/i.test(energy.exploration) ? (
+                      <span className="muted"> · {t('notEstablished')}</span>
+                    ) : null}
+                  </dd>
                 </div>
                 <div>
                   <dt>{t('exportShare')}</dt>
@@ -667,6 +681,9 @@ export function CountryPanel({
                       <span className="chip">{t('confShort')} {conf(a.confidence)}</span>
                     ) : null}
                     {a.note ? <span className="muted"> · {a.note}</span> : null}
+                    {lacksCheckDate(a) ? (
+                      <span className="muted"> · {t('notEstablished')}</span>
+                    ) : null}
                   </li>
                 ))}
               </ul>
@@ -682,6 +699,9 @@ export function CountryPanel({
                       <span className="chip">{t('confShort')} {conf(a.confidence)}</span>
                     ) : null}
                     {a.note ? <span className="muted"> · {a.note}</span> : null}
+                    {lacksCheckDate(a) ? (
+                      <span className="muted"> · {t('notEstablished')}</span>
+                    ) : null}
                   </li>
                 ))}
               </ul>
@@ -694,6 +714,9 @@ export function CountryPanel({
                   <li key={i}>
                     <strong>{pr.name}</strong> — {pr.status}
                     {pr.note ? <span className="muted"> · {pr.note}</span> : null}
+                    {lacksCheckDate(pr) ? (
+                      <span className="muted"> · {t('notEstablished')}</span>
+                    ) : null}
                   </li>
                 ))}
               </ul>

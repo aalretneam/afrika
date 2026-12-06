@@ -6,6 +6,16 @@
   },
   "events": [
     {
+      "id": "editorial-facts-2026-12-06",
+      "date": "2026-12-06",
+      "iso3": [],
+      "kind": "risk",
+      "text": {
+        "ru": "115 из 231 «интересных фактов» без собственного URL помечены как редакторские (дата пометки 2026-12-06). Они не входят в рейтинг насыщенности и в one-pager / подробную справку. Кадры, геологоразведка и участие компаний без даты проверки показаны как не установленный факт.",
+        "en": "115 of 231 notable facts with no source URL of their own are marked editorial (flagged 2026-12-06). They are left out of the richness score and out of the one-pager and detailed brief. Personnel, exploration, and company-participation lines without a check date are shown as not established."
+      }
+    },
+    {
       "id": "baci-2024-slice-2026-12-06",
       "date": "2026-12-06",
       "iso3": ["EGY", "COD"],
