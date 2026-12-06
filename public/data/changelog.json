@@ -6,6 +6,26 @@
   },
   "events": [
     {
+      "id": "t29-currency-rates-2026-12-06",
+      "date": "2026-12-06",
+      "iso3": [
+        "COD",
+        "NGA",
+        "EGY",
+        "ETH",
+        "ZAF",
+        "GHA",
+        "ESH",
+        "SOM"
+      ],
+      "kind": "risk",
+      "text": {
+        "ru": "T-29: вкладка «Курс валют» для всех 55 — ряд WDI PA.NUS.FCRF (~5 лет USD/EUR), факторы (сырьё, инфляция, резервы, контроль, смена власти) со ссылками, ЦБ; ESH/SOM — явный gap.",
+        "en": "T-29: FX rates tab for all 55 — WDI PA.NUS.FCRF (~5y USD/EUR), sourced drivers (commodities, inflation, reserves, controls, regime), central banks; ESH/SOM explicit gaps."
+      },
+      "sourceUrl": "https://data.worldbank.org/indicator/PA.NUS.FCRF"
+    },
+    {
       "id": "t27-brief-ux-lpr-2026-12-06",
       "date": "2026-12-06",
       "iso3": [

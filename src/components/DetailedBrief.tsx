@@ -10,9 +10,22 @@ import {
   topSuppliersShort,
   tradeHighlight,
 } from '../lib/metrics'
-import type { CountryProfile, EconomyFact, MetricSeries } from '../types'
+import type {
+  CountryProfile,
+  EconomyFact,
+  FxFactorKind,
+  MetricSeries,
+} from '../types'
 import { BarChart, LineChart } from './Charts'
 import { DecisionMakersList } from './DecisionMakersList'
+
+const FX_KIND_KEY: Record<FxFactorKind, 'fxKindCommodity' | 'fxKindInflation' | 'fxKindReserves' | 'fxKindControls' | 'fxKindRegime'> = {
+  commodity: 'fxKindCommodity',
+  inflation: 'fxKindInflation',
+  reserves: 'fxKindReserves',
+  capital_controls: 'fxKindControls',
+  regime: 'fxKindRegime',
+}
 
 interface Props {
   country: CountryProfile | null
@@ -95,6 +108,7 @@ export function DetailedBrief({
   const agro = country.agriculture
   const logistics = country.logistics
   const socio = country.socioeconomics
+  const currency = country.currency
   const display = countryDisplayName(country, locale)
   const asOf = latestAsOf(country) || sources.updated || '2024–2026'
   const srcList = [
@@ -102,8 +116,20 @@ export function DetailedBrief({
     ...(energy?.sources ?? []),
     ...(agro?.sources ?? []),
     ...(logistics?.sources ?? []),
+    ...(currency?.sources ?? []),
     ...(country.sources ?? []),
   ].filter(Boolean)
+  const fxChartIds = new Set(
+    (currency?.series ?? [])
+      .filter((s) => (s.points?.length ?? 0) >= 2)
+      .map((s) => s.id),
+  )
+  const currencyFacts = (currency?.facts ?? []).filter((f) => {
+    if (fxChartIds.has('fxUsd') && /LCU за 1 USD|Изменение к USD/i.test(f.label)) {
+      return false
+    }
+    return true
+  })
   const uniqSrc = [...new Set(srcList)]
   const seriesById = (id: string): MetricSeries | undefined =>
     (socio?.series ?? []).find((s) => s.id === id)
@@ -170,6 +196,7 @@ export function DetailedBrief({
             <a href="#brief-energy">{t('energy')}</a>
             <a href="#brief-agro">{t('tabAgro')}</a>
             <a href="#brief-logistics">{t('tabLogistics')}</a>
+            <a href="#brief-currency">{t('tabCurrency')}</a>
             <a href="#brief-vts">{t('vts')}</a>
             <a href="#brief-sources">{t('sources')}</a>
           </nav>
@@ -449,6 +476,63 @@ export function DetailedBrief({
           <DecisionMakersList makers={logistics?.decisionMakers} />
         </section>
 
+        <section className="detailed-brief__block" id="brief-currency">
+          <h2>{t('tabCurrency')}</h2>
+          <p>{currency?.summary ?? t('noData')}</p>
+          {currency?.note ? (
+            <p className="muted small">
+              {t('caveat')}: {currency.note}
+            </p>
+          ) : null}
+          {(currency?.series?.length ?? 0) > 0 ? (
+            <div className="detailed-brief__charts">
+              {currency!.series.map((s) => (
+                <LineChart key={s.id} series={s} />
+              ))}
+            </div>
+          ) : (
+            <p className="muted">
+              {currency?.seriesGap ?? t('currencyGap')}
+            </p>
+          )}
+          {currencyFacts.length > 0 ? (
+            <>
+              <h3>{t('briefOtherMetrics')}</h3>
+              <dl className="detailed-brief__facts">
+                {currencyFacts.map((e, i) => (
+                  <div key={`fxf-${i}`}>
+                    <dt>
+                      {e.label}
+                      {factAsOf(e) ? ` (${factAsOf(e)})` : ''}
+                    </dt>
+                    <dd>
+                      {e.value}
+                      {e.note ? ` — ${e.note}` : ''}
+                      {e.sourceUrl ? ` · ${e.sourceUrl}` : ''}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </>
+          ) : null}
+          <h3>{t('currencyFactors')}</h3>
+          {(currency?.factors?.length ?? 0) > 0 ? (
+            <ul className="detailed-brief__narrative">
+              {currency!.factors.map((f, i) => (
+                <li key={`fxk-${i}`}>
+                  <strong>{t(FX_KIND_KEY[f.kind])}</strong>
+                  {f.years ? ` · ${f.years}` : ''}: {f.text}
+                  {f.sourceUrl ? ` · ${f.sourceUrl}` : ''}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="muted small">{t('noData')}</p>
+          )}
+          <h3>{t('decisionMakersCurrency')}</h3>
+          <DecisionMakersList makers={currency?.decisionMakers} />
+        </section>
+
         <section className="detailed-brief__block" id="brief-vts">
           <h2>{t('vts')}</h2>
           <dl className="detailed-brief__facts">
@@ -527,6 +611,10 @@ function latestAsOf(c: CountryProfile): string | null {
     c.socioeconomics?.asOf,
     ...(c.socioeconomics?.facts ?? []).map((f) => f.asOf || f.year),
   ].filter(Boolean) as string[]
-  const all = [...socioAsOf, ...years, ...energyAsOf, ...agroAsOf]
+  const fxAsOf = [
+    c.currency?.asOf,
+    ...(c.currency?.facts ?? []).map((f) => f.asOf || f.year),
+  ].filter(Boolean) as string[]
+  const all = [...socioAsOf, ...fxAsOf, ...years, ...energyAsOf, ...agroAsOf]
   return all[0] ?? null
 }

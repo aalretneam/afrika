@@ -108,6 +108,17 @@ export function dataRichness(c: CountryProfile | null | undefined): number {
     ).length
   }
 
+  const fx = c.currency
+  if (fx) {
+    if (!isEmpty(fx.summary)) n += 2
+    n += (fx.series ?? []).filter((s) => (s.points?.length ?? 0) >= 2).length
+    n += Math.min(fx.factors?.length ?? 0, 5)
+    n += (fx.facts ?? []).filter((f) => !isEmpty(f.value)).length
+    n += (fx.decisionMakers ?? []).filter(
+      (d) => d.confidence !== 'none' && !isEmpty(d.name) && d.name !== '—',
+    ).length
+  }
+
   n += (c.interestingFacts ?? []).filter((f) => !isEmpty(f.value)).length * 2
   n += Math.min(
     (c.sources ?? []).filter((s) => !s.toLowerCase().includes('заглушка')).length,

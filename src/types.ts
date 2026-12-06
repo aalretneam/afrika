@@ -8,6 +8,44 @@ export type MapTab =
   | 'energy'
   | 'agro'
   | 'logistics'
+  | 'currency'
+
+/** Фактор колебаний курса (курируемый / из открытых рядов) */
+export type FxFactorKind =
+  | 'commodity'
+  | 'inflation'
+  | 'reserves'
+  | 'capital_controls'
+  | 'regime'
+
+export interface FxFactor {
+  kind: FxFactorKind
+  /** Годы / период, напр. "2022–2023" */
+  years: string
+  text: string
+  sourceUrl?: string
+  asOf?: string
+}
+
+/** Курс валют / FX (~5 лет) + факторы + ЦБ */
+export interface CurrencyProfile {
+  summary: string
+  currencyCode?: string
+  currencyName?: string
+  /** Ряды fxUsd / fxEur для LineChart */
+  series: MetricSeries[]
+  /** Явный gap, если ряда нет (ESH, SOM, …) */
+  seriesGap?: string
+  factors: FxFactor[]
+  /** ЦБ / курсовые ЛПР (институции; персоналии только если курированы) */
+  decisionMakers?: DecisionMaker[]
+  facts: EconomyFact[]
+  confidence: Confidence
+  sources?: string[]
+  note?: string
+  asOf?: string
+  sourceUrl?: string
+}
 
 export interface DefenseYear {
   year: number
@@ -274,6 +312,8 @@ export interface CountryProfile {
   energy: EnergyProfile
   agriculture?: AgroProfile
   logistics?: LogisticsProfile
+  /** Курс валют / FX + факторы колебаний */
+  currency?: CurrencyProfile
   /** ЛПР / структуры ВТС (оборона) */
   decisionMakers: DecisionMaker[]
   agreements: Agreement[]

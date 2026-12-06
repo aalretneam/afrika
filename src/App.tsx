@@ -63,6 +63,11 @@ export default function App() {
           label: t('tabLogistics'),
           hint: t('tabLogisticsHint'),
         },
+        {
+          id: 'currency' as const,
+          label: t('tabCurrency'),
+          hint: t('tabCurrencyHint'),
+        },
       ] as const,
     [t],
   )
