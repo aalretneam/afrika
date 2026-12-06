@@ -1,9 +1,9 @@
 {
-  "version": "0.11.0",
-  "stage": 11,
+  "version": "0.12.0",
+  "stage": 12,
   "lastUpdated": "2026-12-06",
   "countryCount": 55,
-  "changelogEventCount": 23,
+  "changelogEventCount": 24,
   "baseUrl": "https://arm.gorelikov.ae",
   "endpoints": [
     {
@@ -25,6 +25,13 @@
       "description": {
         "ru": "Запись каждого числа: территория, показатель, направление, период, версия, единица, источник.",
         "en": "One record per figure: territory, indicator, direction, period, version, unit, source."
+      }
+    },
+    {
+      "path": "/data/trade-partners-2022.json",
+      "description": {
+        "ru": "Архив долей топ-партнёров BACI HS92, 2022. Основной срез карточек — 2024.",
+        "en": "Archive of BACI HS92 top-partner shares, 2022. The card slice is 2024."
       }
     },
     {

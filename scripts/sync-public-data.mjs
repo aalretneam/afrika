@@ -19,6 +19,7 @@ copyFileSync(join(srcDir, 'countries.json'), join(outDir, 'countries.json'))
 copyFileSync(join(srcDir, 'changelog.json'), join(outDir, 'changelog.json'))
 copyFileSync(join(srcDir, 'observations.json'), join(outDir, 'observations.json'))
 copyFileSync(join(srcDir, 'observation-journal.json'), join(outDir, 'observation-journal.json'))
+copyFileSync(join(srcDir, 'trade-partners-2022.json'), join(outDir, 'trade-partners-2022.json'))
 
 const countries = JSON.parse(readFileSync(join(srcDir, 'countries.json'), 'utf8'))
 const changelog = JSON.parse(readFileSync(join(srcDir, 'changelog.json'), 'utf8'))
@@ -30,8 +31,8 @@ const lastUpdated =
   new Date().toISOString().slice(0, 10)
 
 const meta = {
-  version: '0.11.0',
-  stage: 11,
+  version: '0.12.0',
+  stage: 12,
   lastUpdated,
   countryCount: Array.isArray(countries) ? countries.length : 0,
   changelogEventCount: Array.isArray(changelog.events) ? changelog.events.length : 0,
@@ -56,6 +57,13 @@ const meta = {
       description: {
         ru: 'Запись каждого числа: территория, показатель, направление, период, версия, единица, источник.',
         en: 'One record per figure: territory, indicator, direction, period, version, unit, source.',
+      },
+    },
+    {
+      path: '/data/trade-partners-2022.json',
+      description: {
+        ru: 'Архив долей топ-партнёров BACI HS92, 2022. Основной срез карточек — 2024.',
+        en: 'Archive of BACI HS92 top-partner shares, 2022. The card slice is 2024.',
       },
     },
     {
