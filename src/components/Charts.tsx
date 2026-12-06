@@ -1,3 +1,15 @@
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type MouseEvent as ReactMouseEvent,
+  type ReactNode,
+} from 'react'
+import { createPortal } from 'react-dom'
+import { useLocale } from '../i18n/LocaleContext'
 import type { MetricSeries, SeriesPoint, ShareBar } from '../types'
 
 interface LineChartProps {
@@ -5,7 +17,32 @@ interface LineChartProps {
   width?: number
   height?: number
   className?: string
+  /** Открывать lightbox по клику (выкл. внутри lightbox) */
+  enlargeable?: boolean
 }
+
+interface BarChartProps {
+  title: string
+  bars: ShareBar[]
+  asOf?: string
+  sourceUrl?: string
+  note?: string
+  width?: number
+  height?: number
+  className?: string
+  enlargeable?: boolean
+}
+
+interface SparklineProps {
+  points: SeriesPoint[]
+  width?: number
+  height?: number
+  className?: string
+  ariaLabel?: string
+  unit?: string
+}
+
+type Tip = { x: number; y: number; text: string }
 
 function niceDomain(points: SeriesPoint[]): [number, number] {
   const vals = points.map((p) => p.value)
@@ -38,20 +75,107 @@ function formatTick(v: number, unit: string): string {
   return num
 }
 
-/** Какие точки подписывать: края + экстремум при длинном ряде. */
+/** Какие точки подписывать в печати: края + экстремум. */
 function labelPointIndexes(n: number): Set<number> {
   if (n <= 5) return new Set(Array.from({ length: n }, (_, i) => i))
   return new Set([0, Math.floor(n / 2), n - 1])
 }
 
-/** Линейный SVG-график (print-friendly, без JS-анимации) */
+function ChartLightbox({
+  title,
+  onClose,
+  children,
+}: {
+  title: string
+  onClose: () => void
+  children: ReactNode
+}) {
+  const { t } = useLocale()
+  const panelRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    panelRef.current?.focus()
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      e.preventDefault()
+      e.stopImmediatePropagation()
+      onClose()
+    }
+    window.addEventListener('keydown', onKey, true)
+    return () => {
+      document.body.style.overflow = prev
+      window.removeEventListener('keydown', onKey, true)
+    }
+  }, [onClose])
+
+  return createPortal(
+    <div
+      className="chart-lightbox no-print"
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) onClose()
+      }}
+    >
+      <div
+        className="chart-lightbox__panel"
+        ref={panelRef}
+        tabIndex={-1}
+        onMouseDown={(e) => e.stopPropagation()}
+      >
+        <header className="chart-lightbox__header">
+          <h2 className="chart-lightbox__title">{title}</h2>
+          <button
+            type="button"
+            className="panel__close"
+            onClick={onClose}
+            aria-label={t('close')}
+          >
+            ×
+          </button>
+        </header>
+        <div className="chart-lightbox__body">{children}</div>
+        <p className="chart-lightbox__hint muted small">{t('chartTooltipHint')}</p>
+      </div>
+    </div>,
+    document.body,
+  )
+}
+
+function ChartTooltip({ tip }: { tip: Tip | null }) {
+  if (!tip) return null
+  return (
+    <div
+      className="chart__tooltip no-print"
+      style={{ left: tip.x, top: tip.y }}
+      role="status"
+    >
+      {tip.text}
+    </div>
+  )
+}
+
+/** Линейный SVG-график: тултипы на экране, статичные подписи в печати */
 export function LineChart({
   series,
   width = 420,
   height = 118,
   className = '',
+  enlargeable = true,
 }: LineChartProps) {
+  const { t } = useLocale()
   const pts = [...(series.points ?? [])].sort((a, b) => a.year - b.year)
+  const [active, setActive] = useState<number | null>(null)
+  const [pinned, setPinned] = useState(false)
+  const [enlarged, setEnlarged] = useState(false)
+  const titleId = useId()
+
+  const closeEnlarge = useCallback(() => setEnlarged(false), [])
+
   if (pts.length < 2) return null
 
   const padL = 36
@@ -72,7 +196,9 @@ export function LineChart({
   }
 
   const coords = pts.map(xy)
-  const line = coords.map((c, i) => `${i === 0 ? 'M' : 'L'}${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(' ')
+  const line = coords
+    .map((c, i) => `${i === 0 ? 'M' : 'L'}${c.x.toFixed(1)} ${c.y.toFixed(1)}`)
+    .join(' ')
   const area =
     `${line} L${coords[coords.length - 1].x.toFixed(1)} ${(padT + ih).toFixed(1)}` +
     ` L${coords[0].x.toFixed(1)} ${(padT + ih).toFixed(1)} Z`
@@ -83,77 +209,163 @@ export function LineChart({
       ? pts.map((p) => p.year)
       : [pts[0].year, pts[Math.floor(pts.length / 2)].year, pts[pts.length - 1].year]
   const labeled = labelPointIndexes(pts.length)
-  // также подписать максимум, если не попал в края/середину
   let maxIdx = 0
   for (let i = 1; i < pts.length; i++) {
     if (pts[i].value > pts[maxIdx].value) maxIdx = i
   }
   labeled.add(maxIdx)
 
-  return (
-    <figure className={`chart chart--line ${className}`.trim()}>
-      <figcaption className="chart__caption">
+  const tip: Tip | null =
+    active != null && coords[active]
+      ? {
+          x: coords[active].x,
+          y: Math.max(8, coords[active].y - 10),
+          text: `${pts[active].year}: ${formatTick(pts[active].value, series.unit)}${
+            series.unit && series.unit !== '%' && !series.unit.includes('%')
+              ? ` ${series.unit}`
+              : ''
+          }`,
+        }
+      : null
+
+  const openEnlarge = () => {
+    if (!enlargeable) return
+    setEnlarged(true)
+  }
+
+  const onStageClick = (e: ReactMouseEvent) => {
+    if ((e.target as HTMLElement).closest('[data-chart-hit]')) return
+    openEnlarge()
+  }
+
+  const onStageKey = (e: ReactKeyboardEvent) => {
+    if (!enlargeable) return
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault()
+      openEnlarge()
+    }
+  }
+
+  const figure = (
+    <figure
+      className={`chart chart--line chart--interactive ${className}`.trim()}
+      aria-labelledby={titleId}
+    >
+      <figcaption className="chart__caption" id={titleId}>
         <strong>{series.label}</strong>
         {series.asOf ? <span className="muted"> · {series.asOf}</span> : null}
         {series.proxy ? <span className="muted"> · proxy</span> : null}
         {series.unit ? <span className="muted"> · {series.unit}</span> : null}
+        {enlargeable ? (
+          <button
+            type="button"
+            className="chart__enlarge no-print"
+            onClick={openEnlarge}
+            aria-label={t('chartEnlarge')}
+            title={t('chartEnlarge')}
+          >
+            ↗
+          </button>
+        ) : null}
       </figcaption>
-      <svg
-        className="chart__svg"
-        viewBox={`0 0 ${width} ${height}`}
-        width="100%"
-        role="img"
-        aria-label={series.label}
+      <div
+        className="chart__stage"
+        onClick={onStageClick}
+        onKeyDown={onStageKey}
+        role={enlargeable ? 'button' : undefined}
+        tabIndex={enlargeable ? 0 : undefined}
+        aria-label={enlargeable ? t('chartEnlarge') : undefined}
       >
-        {yTicks.map((v, i) => {
-          const y = padT + (1 - (v - ymin) / (ymax - ymin)) * ih
-          return (
-            <g key={`y-${i}`}>
-              <line
-                x1={padL}
-                x2={padL + iw}
-                y1={y}
-                y2={y}
-                className="chart__grid"
+        <svg
+          className="chart__svg"
+          viewBox={`0 0 ${width} ${height}`}
+          width="100%"
+          role="img"
+          aria-label={series.label}
+        >
+          {yTicks.map((v, i) => {
+            const y = padT + (1 - (v - ymin) / (ymax - ymin)) * ih
+            return (
+              <g key={`y-${i}`}>
+                <line
+                  x1={padL}
+                  x2={padL + iw}
+                  y1={y}
+                  y2={y}
+                  className="chart__grid"
+                />
+                <text x={padL - 4} y={y + 3} textAnchor="end" className="chart__tick">
+                  {formatTick(v, series.unit)}
+                </text>
+              </g>
+            )
+          })}
+          <path d={area} className="chart__area" />
+          <path d={line} className="chart__path" fill="none" />
+          {coords.map((c, i) => (
+            <g key={i}>
+              <circle
+                cx={c.x}
+                cy={c.y}
+                r={10}
+                className="chart__hit"
+                data-chart-hit
+                onMouseEnter={() => {
+                  if (!pinned) setActive(i)
+                }}
+                onMouseLeave={() => {
+                  if (!pinned) setActive(null)
+                }}
+                onClick={(e) => {
+                  e.stopPropagation()
+                  if (pinned && active === i) {
+                    setPinned(false)
+                    setActive(null)
+                  } else {
+                    setPinned(true)
+                    setActive(i)
+                  }
+                }}
               />
-              <text x={padL - 4} y={y + 3} textAnchor="end" className="chart__tick">
-                {formatTick(v, series.unit)}
-              </text>
+              <circle
+                cx={c.x}
+                cy={c.y}
+                r={active === i ? 3.4 : 2.2}
+                className={`chart__dot${active === i ? ' chart__dot--active' : ''}`}
+                pointerEvents="none"
+              />
+              {labeled.has(i) ? (
+                <text
+                  x={c.x}
+                  y={c.y - 6}
+                  textAnchor="middle"
+                  className="chart__value chart__value--print"
+                >
+                  {formatTick(pts[i].value, series.unit)}
+                </text>
+              ) : null}
             </g>
-          )
-        })}
-        <path d={area} className="chart__area" />
-        <path d={line} className="chart__path" fill="none" />
-        {coords.map((c, i) => (
-          <g key={i}>
-            <circle cx={c.x} cy={c.y} r={2.2} className="chart__dot" />
-            {labeled.has(i) ? (
+          ))}
+          {xTicks.map((y, i) => {
+            const x = padL + ((y - xmin) / xSpan) * iw
+            return (
               <text
-                x={c.x}
-                y={c.y - 6}
+                key={`x-${i}`}
+                x={x}
+                y={height - 4}
                 textAnchor="middle"
-                className="chart__value"
+                className="chart__tick"
               >
-                {formatTick(pts[i].value, series.unit)}
+                {y}
               </text>
-            ) : null}
-          </g>
-        ))}
-        {xTicks.map((y, i) => {
-          const x = padL + ((y - xmin) / xSpan) * iw
-          return (
-            <text
-              key={`x-${i}`}
-              x={x}
-              y={height - 4}
-              textAnchor="middle"
-              className="chart__tick"
-            >
-              {y}
-            </text>
-          )
-        })}
-      </svg>
+            )
+          })}
+        </svg>
+        <ChartTooltip tip={tip} />
+      </div>
+      {enlargeable ? (
+        <p className="chart__hint muted small no-print">{t('chartInteractHint')}</p>
+      ) : null}
       {series.note ? <p className="chart__note muted small">{series.note}</p> : null}
       {series.sourceUrl ? (
         <p className="chart__src muted small">
@@ -164,20 +376,28 @@ export function LineChart({
       ) : null}
     </figure>
   )
+
+  return (
+    <>
+      {figure}
+      {enlarged
+        ? (
+            <ChartLightbox title={series.label} onClose={closeEnlarge}>
+              <LineChart
+                series={series}
+                width={720}
+                height={320}
+                enlargeable={false}
+                className="chart--lightbox"
+              />
+            </ChartLightbox>
+          )
+        : null}
+    </>
+  )
 }
 
-interface BarChartProps {
-  title: string
-  bars: ShareBar[]
-  asOf?: string
-  sourceUrl?: string
-  note?: string
-  width?: number
-  height?: number
-  className?: string
-}
-
-/** Горизонтальный бар-чарт долей (партнёры / commodity) */
+/** Горизонтальный бар-чарт: тултипы на экране, % в печати */
 export function BarChart({
   title,
   bars,
@@ -187,8 +407,18 @@ export function BarChart({
   width = 420,
   height,
   className = '',
+  enlargeable = true,
 }: BarChartProps) {
-  const rows = (bars ?? []).filter((b) => b.pct != null && !Number.isNaN(b.pct)).slice(0, 8)
+  const { t } = useLocale()
+  const rows = (bars ?? [])
+    .filter((b) => b.pct != null && !Number.isNaN(b.pct))
+    .slice(0, 8)
+  const [active, setActive] = useState<number | null>(null)
+  const [pinned, setPinned] = useState(false)
+  const [enlarged, setEnlarged] = useState(false)
+  const titleId = useId()
+  const closeEnlarge = useCallback(() => setEnlarged(false), [])
+
   if (!rows.length) return null
 
   const rowH = 18
@@ -200,54 +430,127 @@ export function BarChart({
   const iw = width - padL - padR
   const maxPct = Math.max(100, ...rows.map((b) => b.pct))
 
-  return (
-    <figure className={`chart chart--bar ${className}`.trim()}>
-      <figcaption className="chart__caption">
+  const tip: Tip | null =
+    active != null && rows[active]
+      ? {
+          x: padL + Math.max(2, (rows[active].pct / maxPct) * iw) + 8,
+          y: padT + active * rowH + 8,
+          text: `${rows[active].name}: ${rows[active].pct.toFixed(1)}%${
+            rows[active].valueLabel ? ` · ${rows[active].valueLabel}` : ''
+          }`,
+        }
+      : null
+
+  const openEnlarge = () => {
+    if (!enlargeable) return
+    setEnlarged(true)
+  }
+
+  const onStageClick = (e: ReactMouseEvent) => {
+    if ((e.target as HTMLElement).closest('[data-chart-hit]')) return
+    openEnlarge()
+  }
+
+  const onStageKey = (e: ReactKeyboardEvent) => {
+    if (!enlargeable) return
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault()
+      openEnlarge()
+    }
+  }
+
+  const figure = (
+    <figure
+      className={`chart chart--bar chart--interactive ${className}`.trim()}
+      aria-labelledby={titleId}
+    >
+      <figcaption className="chart__caption" id={titleId}>
         <strong>{title}</strong>
         {asOf ? <span className="muted"> · {asOf}</span> : null}
+        {enlargeable ? (
+          <button
+            type="button"
+            className="chart__enlarge no-print"
+            onClick={openEnlarge}
+            aria-label={t('chartEnlarge')}
+            title={t('chartEnlarge')}
+          >
+            ↗
+          </button>
+        ) : null}
       </figcaption>
-      <svg
-        className="chart__svg"
-        viewBox={`0 0 ${width} ${h}`}
-        width="100%"
-        role="img"
-        aria-label={title}
+      <div
+        className="chart__stage"
+        onClick={onStageClick}
+        onKeyDown={onStageKey}
+        role={enlargeable ? 'button' : undefined}
+        tabIndex={enlargeable ? 0 : undefined}
+        aria-label={enlargeable ? t('chartEnlarge') : undefined}
       >
-        {rows.map((b, i) => {
-          const y = padT + i * rowH
-          const w = Math.max(2, (b.pct / maxPct) * iw)
-          const label =
-            b.name.length > 14 ? `${b.name.slice(0, 13)}…` : b.name
-          return (
-            <g key={i}>
-              <text
-                x={padL - 6}
-                y={y + 12}
-                textAnchor="end"
-                className="chart__tick"
-              >
-                {label}
-              </text>
-              <rect
-                x={padL}
-                y={y + 3}
-                width={w}
-                height={10}
-                rx={2}
-                className="chart__bar"
-              />
-              <text
-                x={padL + w + 4}
-                y={y + 12}
-                className="chart__value"
-              >
-                {b.pct.toFixed(1)}%
-                {b.valueLabel ? ` · ${b.valueLabel}` : ''}
-              </text>
-            </g>
-          )
-        })}
-      </svg>
+        <svg
+          className="chart__svg"
+          viewBox={`0 0 ${width} ${h}`}
+          width="100%"
+          role="img"
+          aria-label={title}
+        >
+          {rows.map((b, i) => {
+            const y = padT + i * rowH
+            const w = Math.max(2, (b.pct / maxPct) * iw)
+            const label =
+              b.name.length > 14 ? `${b.name.slice(0, 13)}…` : b.name
+            return (
+              <g key={i}>
+                <text
+                  x={padL - 6}
+                  y={y + 12}
+                  textAnchor="end"
+                  className="chart__tick"
+                >
+                  {label}
+                </text>
+                <rect
+                  x={padL}
+                  y={y + 3}
+                  width={w}
+                  height={10}
+                  rx={2}
+                  className={`chart__bar${active === i ? ' chart__bar--active' : ''}`}
+                  data-chart-hit
+                  onMouseEnter={() => {
+                    if (!pinned) setActive(i)
+                  }}
+                  onMouseLeave={() => {
+                    if (!pinned) setActive(null)
+                  }}
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    if (pinned && active === i) {
+                      setPinned(false)
+                      setActive(null)
+                    } else {
+                      setPinned(true)
+                      setActive(i)
+                    }
+                  }}
+                />
+                <text
+                  x={padL + w + 4}
+                  y={y + 12}
+                  className="chart__value chart__value--print"
+                >
+                  {b.pct.toFixed(1)}%
+                  {b.valueLabel ? ` · ${b.valueLabel}` : ''}
+                </text>
+              </g>
+            )
+          })}
+        </svg>
+        <ChartTooltip tip={tip} />
+      </div>
+      {enlargeable ? (
+        <p className="chart__hint muted small no-print">{t('chartInteractHint')}</p>
+      ) : null}
       {note ? <p className="chart__note muted small">{note}</p> : null}
       {sourceUrl ? (
         <p className="chart__src muted small">
@@ -258,25 +561,41 @@ export function BarChart({
       ) : null}
     </figure>
   )
+
+  return (
+    <>
+      {figure}
+      {enlarged
+        ? (
+            <ChartLightbox title={title} onClose={closeEnlarge}>
+              <BarChart
+                title={title}
+                bars={bars}
+                asOf={asOf}
+                sourceUrl={sourceUrl}
+                note={note}
+                width={680}
+                enlargeable={false}
+                className="chart--lightbox"
+              />
+            </ChartLightbox>
+          )
+        : null}
+    </>
+  )
 }
 
-interface SparklineProps {
-  points: SeriesPoint[]
-  width?: number
-  height?: number
-  className?: string
-  ariaLabel?: string
-}
-
-/** Мини-спарклайн для панели страны */
+/** Мини-спарклайн: native title + hover tip с крайними значениями */
 export function Sparkline({
   points,
   width = 72,
   height = 22,
   className = '',
   ariaLabel,
+  unit = '',
 }: SparklineProps) {
   const pts = [...(points ?? [])].sort((a, b) => a.year - b.year)
+  const [hover, setHover] = useState(false)
   if (pts.length < 2) return null
   const [ymin, ymax] = niceDomain(pts)
   const pad = 1
@@ -285,24 +604,46 @@ export function Sparkline({
   const xmin = pts[0].year
   const xmax = pts[pts.length - 1].year
   const xSpan = Math.max(1, xmax - xmin)
-  const d = pts
-    .map((p, i) => {
-      const x = pad + ((p.year - xmin) / xSpan) * iw
-      const y = pad + (1 - (p.value - ymin) / (ymax - ymin)) * ih
-      return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)} ${y.toFixed(1)}`
-    })
+  const coords = pts.map((p) => {
+    const x = pad + ((p.year - xmin) / xSpan) * iw
+    const y = pad + (1 - (p.value - ymin) / (ymax - ymin)) * ih
+    return { x, y, p }
+  })
+  const d = coords
+    .map((c, i) => `${i === 0 ? 'M' : 'L'}${c.x.toFixed(1)} ${c.y.toFixed(1)}`)
     .join(' ')
+  const first = pts[0]
+  const last = pts[pts.length - 1]
+  const summary = `${first.year}: ${formatTick(first.value, unit)} → ${last.year}: ${formatTick(last.value, unit)}`
 
   return (
-    <svg
-      className={`sparkline ${className}`.trim()}
-      viewBox={`0 0 ${width} ${height}`}
-      width={width}
-      height={height}
-      role="img"
-      aria-label={ariaLabel ?? 'sparkline'}
+    <span
+      className={`sparkline-wrap${hover ? ' sparkline-wrap--hover' : ''}`}
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => setHover(false)}
+      title={summary}
     >
-      <path d={d} className="sparkline__path" fill="none" />
-    </svg>
+      <svg
+        className={`sparkline ${className}`.trim()}
+        viewBox={`0 0 ${width} ${height}`}
+        width={width}
+        height={height}
+        role="img"
+        aria-label={ariaLabel ? `${ariaLabel}: ${summary}` : summary}
+      >
+        <path d={d} className="sparkline__path" fill="none" />
+        <circle
+          cx={coords[coords.length - 1].x}
+          cy={coords[coords.length - 1].y}
+          r={1.8}
+          className="sparkline__dot"
+        />
+      </svg>
+      {hover ? (
+        <span className="sparkline__tip no-print" role="status">
+          {summary}
+        </span>
+      ) : null}
+    </span>
   )
 }
