@@ -3,6 +3,7 @@ import { confidenceLabel, formatUsdMillion } from '../data'
 import { useLocale } from '../i18n/LocaleContext'
 import { countryDisplayName } from '../lib/metrics'
 import type { MessageKey } from '../i18n/messages'
+import { Sparkline } from './Charts'
 
 interface Props {
   country: CountryProfile | null
@@ -57,6 +58,7 @@ export function CountryPanel({
   if (!country) return null
 
   const tabEyebrow: Record<MapTab, MessageKey> = {
+    socio: 'panelSocio',
     trade: 'panelTrade',
     vts: 'panelVts',
     energy: 'panelEnergy',
@@ -73,8 +75,11 @@ export function CountryPanel({
   const energy = country.energy
   const agro = country.agriculture
   const logistics = country.logistics
+  const socio = country.socioeconomics
   const conf = (c: string) => confidenceLabel(c, locale)
   const nd = t('noData')
+  const seriesById = (id: string) =>
+    (socio?.series ?? []).find((s) => s.id === id)
 
   return (
     <aside className="panel no-print" aria-modal="true" role="dialog">
@@ -154,6 +159,64 @@ export function CountryPanel({
               ))}
             </dl>
           </section>
+        )}
+
+        {tab === 'socio' && (
+          <>
+            <section>
+              <h3>{t('socioSummary')}</h3>
+              <p>{socio?.summary ?? nd}</p>
+              {socio?.note ? (
+                <p className="muted small">
+                  {t('caveat')}: {socio.note}
+                </p>
+              ) : null}
+            </section>
+            <section>
+              <h3>{t('keyFigures')}</h3>
+              <dl className="facts">
+                {(socio?.facts ?? []).map((e, i) => {
+                  const sparkId =
+                    e.label.includes('ВВП (текущие')
+                      ? 'gdpUsd'
+                      : e.label.startsWith('Население')
+                        ? 'population'
+                        : e.label.includes('Безработица')
+                          ? 'unemployment'
+                          : e.label.includes('Инфляция')
+                            ? 'inflation'
+                            : null
+                  const spark = sparkId ? seriesById(sparkId) : null
+                  return (
+                    <div key={i}>
+                      <dt>
+                        {e.label}
+                        {factAsOf(e) ? ` (${factAsOf(e)})` : ''}
+                        {spark?.points && spark.points.length >= 2 ? (
+                          <>
+                            {' '}
+                            <Sparkline
+                              points={spark.points}
+                              ariaLabel={e.label}
+                            />
+                          </>
+                        ) : null}
+                      </dt>
+                      <dd>
+                        <FactCite e={e} sourceLabel={t('source')} />
+                      </dd>
+                    </div>
+                  )
+                })}
+              </dl>
+            </section>
+            {(socio?.sources?.length ?? 0) > 0 ? (
+              <section>
+                <h3>{t('sources')}</h3>
+                <p className="muted small">{socio!.sources!.join(' · ')}</p>
+              </section>
+            ) : null}
+          </>
         )}
 
         {tab === 'trade' && (

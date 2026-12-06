@@ -6,6 +6,26 @@
   },
   "events": [
     {
+      "id": "t26-socioeconomics-charts-2026-12-06",
+      "date": "2026-12-06",
+      "iso3": [
+        "COD",
+        "NGA",
+        "ZAF",
+        "EGY",
+        "KEN",
+        "ETH",
+        "MAR",
+        "ESH"
+      ],
+      "kind": "energy",
+      "text": {
+        "ru": "T-26: социоэкономика на всех 55 (ВВП, население, безработица, бедность, инфляция, долг/FDI, HDI) + SVG-графики в подробной справке; ESH — честные прокси без фейкового GDP.",
+        "en": "T-26: socioeconomics for all 55 (GDP, population, unemployment, poverty, inflation, debt/FDI, HDI) + SVG charts in the detailed brief; ESH uses honest proxies without fake GDP."
+      },
+      "sourceUrl": "https://data.worldbank.org/"
+    },
+    {
       "id": "t25-trade-agro-logistics-2026-12-06",
       "date": "2026-12-06",
       "iso3": [

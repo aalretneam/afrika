@@ -30,6 +30,15 @@ export function dataRichness(c: CountryProfile | null | undefined): number {
     (p) => p.confidence !== 'none' && !isEmpty(p.country) && p.country !== '—',
   ).length
 
+  const socio = c.socioeconomics
+  if (socio) {
+    if (!isEmpty(socio.summary)) n += 2
+    n += (socio.facts ?? []).filter((f) => !isEmpty(f.value)).length
+    n += (socio.series ?? []).filter((s) => (s.points?.length ?? 0) >= 2).length
+    n += Math.min(socio.exportPartnerBars?.length ?? 0, 5)
+    n += Math.min(socio.commodityBars?.length ?? 0, 3)
+  }
+
   const e = c.energy
   if (e) {
     const fields = [

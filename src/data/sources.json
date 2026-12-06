@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-06",
   "disclaimer": "Только открытые источники. Где цифр нет — «нет данных» / «с оговоркой». Не разведывательное заключение.",
-  "methodology": "Этапы 1–8 + T-25: trade/energy углублены (WDI ряды + BACI/OEC доли партнёров); вкладки АПК и Транспорт/коридоры на всех 55; подробная справка (print/PDF) сверх one-pager. ESH — non-WDI/BACI. EN-контент карточек не переводился. Qualitative COD/energy не затирается.",
+  "methodology": "Этапы 1–8 + T-25 + социоэкономика: вкладка макро (ВВП/население/безработица/бедность/инфляция/долг/FDI/HDI) на всех 55; SVG-графики в подробной справке. Trade/АПК/логистика/ESH сохранены. ESH — честные прокси без фейкового GDP/BACI. EN-контент карточек не переводился.",
   "primary": [
     {
       "id": "project-docs",
@@ -93,6 +93,20 @@
       "label": "АПК и транспорт/коридоры: WDI + AfDB corridor notes + портовые администрации + EIA logistics",
       "years": "2018–2024",
       "note": "Культуры/коридоры — качественный открытый профиль; кг/га, % еды, TEU/LPI — только при наличии WDI"
+    },
+    {
+      "id": "wdi-socio",
+      "label": "World Bank WDI: GDP USD/PPP/pc, population, unemployment, poverty, CPI, debt, FDI, life expectancy, urbanisation, electricity, milex",
+      "years": "2015–2024",
+      "url": "https://data.worldbank.org/",
+      "note": "T-26 socioeconomics; scripts/wb_socio_cache.json; ESH skipped"
+    },
+    {
+      "id": "hdi-owid",
+      "label": "Human Development Index (UNDP via Our World in Data)",
+      "years": "2015–2022+",
+      "url": "https://ourworldindata.org/grapher/human-development-index",
+      "note": "scripts/hdi_owid.csv / hdi_cache.json; ESH нет"
     }
   ]
 }

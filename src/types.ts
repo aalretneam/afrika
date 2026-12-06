@@ -1,7 +1,13 @@
 export type Confidence = 'high' | 'medium' | 'low' | 'none'
 
 /** Режим вкладок карты */
-export type MapTab = 'trade' | 'vts' | 'energy' | 'agro' | 'logistics'
+export type MapTab =
+  | 'trade'
+  | 'socio'
+  | 'vts'
+  | 'energy'
+  | 'agro'
+  | 'logistics'
 
 export interface DefenseYear {
   year: number
@@ -148,6 +154,51 @@ export interface EnergyProfile {
   note?: string
 }
 
+/** Точка числового ряда для SVG-графиков (print-friendly) */
+export interface SeriesPoint {
+  year: number
+  value: number
+}
+
+/** Числовой ряд + метаданные источника */
+export interface MetricSeries {
+  /** Стабильный id: gdpUsd | population | milex | electricity | … */
+  id: string
+  label: string
+  unit: string
+  points: SeriesPoint[]
+  asOf?: string
+  sourceUrl?: string
+  note?: string
+  /** Прокси / альтернативный источник (ESH и т.п.) */
+  proxy?: boolean
+}
+
+/** Доля для бар-чарта (партнёры / commodity) */
+export interface ShareBar {
+  name: string
+  pct: number
+  valueLabel?: string
+}
+
+/** Социоэкономика / макро */
+export interface SocioProfile {
+  summary: string
+  /** Ключевые факты (ВВП, население, безработица, бедность, …) */
+  facts: EconomyFact[]
+  /** Ряды для графиков в справке / спарклайнах */
+  series: MetricSeries[]
+  /** Топ экспорт-партнёры для бар-чарта (если есть) */
+  exportPartnerBars?: ShareBar[]
+  /** Commodity shares экспорта (топливо / еда / руды) */
+  commodityBars?: ShareBar[]
+  confidence: Confidence
+  sources?: string[]
+  note?: string
+  asOf?: string
+  sourceUrl?: string
+}
+
 /** АПК / продовольствие */
 export interface AgroProfile {
   summary: string
@@ -208,6 +259,8 @@ export interface CountryProfile {
   products: string[]
   economy: EconomyFact[]
   trade: TradePartner[]
+  /** Социоэкономика / макро (WDI + честные прокси для ESH) */
+  socioeconomics?: SocioProfile
   /** Топ‑5 стран сотрудничества (торговля + ВТС, где известно) */
   cooperationTop5: CooperationPartner[]
   energy: EnergyProfile
