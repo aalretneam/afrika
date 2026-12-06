@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { AfricaMap } from './components/AfricaMap'
+import { AfricaMap, type MapLayer } from './components/AfricaMap'
 import { AlertsPanel } from './components/AlertsPanel'
 import { ComparePanel } from './components/ComparePanel'
 import { CountryPanel } from './components/CountryPanel'
+import { CountrySearch } from './components/CountrySearch'
 import { LanguageToggle } from './components/LanguageToggle'
 import { DetailedBrief } from './components/DetailedBrief'
 import { DrcDossier } from './components/DrcDossier'
@@ -12,6 +13,18 @@ import { VisitBeacon } from './components/VisitBeacon'
 import { byIso3, countries } from './data'
 import { useWatchlist } from './hooks/useWatchlist'
 import { useLocale } from './i18n/LocaleContext'
+import { parseCountryLink } from './lib/countryLink'
+import {
+  cellsFor,
+  choiceByKey,
+  defaultIndicatorSelection,
+  fillFromIndicator,
+  formatObserved,
+  indicatorChoices,
+  indicatorScale,
+  noObservationFill,
+  selectionFor,
+} from './lib/indicatorMap'
 import type { CountryProfile, MapTab } from './types'
 import './App.css'
 
@@ -28,11 +41,24 @@ function readTheme(): Theme {
   return 'light'
 }
 
+const initialLink = parseCountryLink(
+  typeof window === 'undefined' ? '' : window.location.search,
+)
+
 export default function App() {
   const { t } = useLocale()
   const focus = byIso3.get('COD') ?? null
-  const [selected, setSelected] = useState<CountryProfile | null>(null)
-  const [tab, setTab] = useState<MapTab>('trade')
+  const [selected, setSelected] = useState<CountryProfile | null>(() => {
+    if (!initialLink.iso3) return null
+    return byIso3.get(initialLink.iso3) ?? null
+  })
+  const [tab, setTab] = useState<MapTab>(initialLink.tab ?? 'trade')
+  const indicatorDefaults = useMemo(() => defaultIndicatorSelection(), [])
+  const indicatorOptions = useMemo(() => indicatorChoices(), [])
+  const [mapLayer, setMapLayer] = useState<MapLayer>('indicator')
+  const [mapKey, setMapKey] = useState(indicatorDefaults.key)
+  const [mapUnit, setMapUnit] = useState(indicatorDefaults.unit)
+  const [mapYear, setMapYear] = useState(indicatorDefaults.year)
   const [theme, setTheme] = useState<Theme>(() => readTheme())
   const [compareOpen, setCompareOpen] = useState(false)
   const [compareList, setCompareList] = useState<CountryProfile[]>([])
@@ -141,6 +167,55 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey)
   }, [printCountry, alertsOpen])
 
+  const openCountry = useCallback((country: CountryProfile) => {
+    setAlertsOpen(false)
+    setCompareOpen(false)
+    setSelected(country)
+  }, [])
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    if (selected) params.set('country', selected.iso3)
+    else params.delete('country')
+    params.set('tab', tab)
+    const next = params.toString()
+    const current = window.location.search.replace(/^\?/, '')
+    if (next !== current) {
+      window.history.replaceState(null, '', next ? `?${next}` : window.location.pathname)
+    }
+  }, [selected, tab])
+
+  useEffect(() => {
+    const onPop = () => {
+      const link = parseCountryLink(window.location.search)
+      if (link.tab) setTab(link.tab)
+      if (link.iso3) {
+        const country = byIso3.get(link.iso3)
+        if (country) {
+          setCompareOpen(false)
+          setAlertsOpen(false)
+          setSelected(country)
+        }
+      } else {
+        setSelected(null)
+      }
+    }
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
+
+  const mapChoice = choiceByKey(mapKey)
+  const mapUnits = mapChoice?.units ?? []
+  const mapYears = mapUnits.find((item) => item.unit === mapUnit)?.years ?? []
+  const mapCells = useMemo(() => {
+    if (mapLayer !== 'indicator') return new Map<string, ReturnType<typeof cellsFor>[number]>()
+    return new Map(cellsFor(mapKey, mapYear, mapUnit).map((cell) => [cell.iso3, cell]))
+  }, [mapLayer, mapKey, mapYear, mapUnit])
+  const mapScale = useMemo(
+    () => (mapLayer === 'indicator' ? indicatorScale([...mapCells.values()]) : null),
+    [mapLayer, mapCells],
+  )
+
   const selectFromAlerts = useCallback(
     (iso3: string) => {
       const c = byIso3.get(iso3)
@@ -180,6 +255,7 @@ export default function App() {
               </button>
             ))}
           </div>
+          <CountrySearch onSelect={openCountry} />
           <div className="hero__tools">
             <button
               type="button"
@@ -245,11 +321,108 @@ export default function App() {
       </header>
 
       <main className="stage no-print">
+        <div className="map-toolbar">
+          <div className="map-layer" role="group" aria-label={t('mapLayerAria')}>
+            <button
+              type="button"
+              className={`btn btn--small${mapLayer === 'richness' ? ' is-active' : ' btn--ghost'}`}
+              aria-pressed={mapLayer === 'richness'}
+              onClick={() => setMapLayer('richness')}
+            >
+              {t('layerRichness')}
+            </button>
+            <button
+              type="button"
+              className={`btn btn--small${mapLayer === 'indicator' ? ' is-active' : ' btn--ghost'}`}
+              aria-pressed={mapLayer === 'indicator'}
+              onClick={() => setMapLayer('indicator')}
+            >
+              {t('layerIndicator')}
+            </button>
+          </div>
+          {mapLayer === 'indicator' ? (
+            <>
+              <label className="map-field" htmlFor="map-indicator">
+                {t('mapIndicator')}
+                <select
+                  id="map-indicator"
+                  value={mapKey}
+                  onChange={(event) => {
+                    const next = event.target.value
+                    setMapKey(next)
+                    const picked = selectionFor(next)
+                    if (!picked) return
+                    setMapUnit(picked.unit)
+                    setMapYear(picked.year)
+                  }}
+                >
+                  {indicatorOptions.map((item) => (
+                    <option key={item.key} value={item.key}>
+                      {item.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="map-field" htmlFor="map-year">
+                {t('mapYear')}
+                <select
+                  id="map-year"
+                  value={String(mapYear)}
+                  onChange={(event) => setMapYear(Number(event.target.value))}
+                >
+                  {mapYears.map((item) => (
+                    <option key={item} value={item}>
+                      {item}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="map-field" htmlFor="map-unit">
+                {t('mapUnit')}
+                {mapUnits.length > 1 ? (
+                  <select
+                    id="map-unit"
+                    value={mapUnit}
+                    onChange={(event) => {
+                      const next = event.target.value
+                      setMapUnit(next)
+                      const picked = selectionFor(mapKey, next)
+                      if (picked) setMapYear(picked.year)
+                    }}
+                  >
+                    {mapUnits.map((item) => (
+                      <option key={item.unit} value={item.unit}>
+                        {item.unit}
+                      </option>
+                    ))}
+                  </select>
+                ) : (
+                  <span id="map-unit" className="map-unit">
+                    {mapUnit}
+                  </span>
+                )}
+              </label>
+              <span className="map-note">
+                <span
+                  className="swatch swatch--none"
+                  style={{ background: noObservationFill(theme) }}
+                />
+                {t('legendNoObservation')}
+              </span>
+            </>
+          ) : null}
+        </div>
         <AfricaMap
           selectedIso={selected?.isoNumeric ?? null}
           compareIsos={compareOpen ? compareIsos : []}
           onSelect={onSelect}
           theme={theme}
+          layer={mapLayer}
+          cells={mapCells}
+          scale={mapScale}
+          indicatorLabel={mapChoice?.label ?? ''}
+          indicatorYear={mapYear}
+          indicatorUnit={mapUnit}
         />
         {!compareOpen ? (
           <CountryPanel
@@ -316,11 +489,42 @@ export default function App() {
       ) : null}
 
       <footer id="legend" className="footer no-print">
-        <div className="legend">
-          <span className="swatch swatch--rich-low" /> {t('legendLow')}
-          <span className="swatch swatch--rich-mid" /> {t('legendMid')}
-          <span className="swatch swatch--rich-high" /> {t('legendHigh')}
-        </div>
+        {mapLayer === 'richness' ? (
+          <div className="legend">
+            <span className="swatch swatch--rich-low" /> {t('legendLow')}
+            <span className="swatch swatch--rich-mid" /> {t('legendMid')}
+            <span className="swatch swatch--rich-high" /> {t('legendHigh')}
+          </div>
+        ) : (
+          <div className="legend" data-layer="indicator">
+            <span
+              className="swatch swatch--none"
+              style={{ background: noObservationFill(theme) }}
+            />{' '}
+            {t('legendNoObservation')}
+            {mapScale ? (
+              <>
+                <span
+                  className="swatch"
+                  style={{ background: fillFromIndicator(0, theme) }}
+                />
+                {formatObserved(mapScale.min)}
+                {mapScale.max !== mapScale.min ? (
+                  <>
+                    <span
+                      className="swatch"
+                      style={{ background: fillFromIndicator(1, theme) }}
+                    />
+                    {formatObserved(mapScale.max)}
+                  </>
+                ) : null}
+                <span>
+                  {mapChoice?.label} · {mapYear} · {mapUnit}
+                </span>
+              </>
+            ) : null}
+          </div>
+        )}
         <VisitBeacon countryIso={selected?.iso3 ?? null} />
       </footer>
     </div>

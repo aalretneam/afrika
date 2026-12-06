@@ -10,10 +10,17 @@ import {
   fillFromRichness,
   richnessNorm,
 } from '../data/richness'
+import {
+  fillFromIndicator,
+  noObservationFill,
+  type MapCell,
+} from '../lib/indicatorMap'
 import type { CountryProfile } from '../types'
 import { useLocale } from '../i18n/LocaleContext'
 import { countryDisplayName } from '../lib/metrics'
 import { MapTooltip } from './MapTooltip'
+
+export type MapLayer = 'richness' | 'indicator'
 
 interface Props {
   selectedIso: string | null
@@ -21,6 +28,13 @@ interface Props {
   compareIsos?: string[]
   onSelect: (country: CountryProfile) => void
   theme?: 'light' | 'dark'
+  layer?: MapLayer
+  /** Наблюдения выбранного показателя, года и единицы. Ключ — ISO3. */
+  cells?: ReadonlyMap<string, MapCell>
+  scale?: { min: number; max: number } | null
+  indicatorLabel?: string
+  indicatorYear?: number
+  indicatorUnit?: string
 }
 
 type Topo = Topology<{ countries: GeometryCollection }>
@@ -30,6 +44,12 @@ export function AfricaMap({
   compareIsos = [],
   onSelect,
   theme = 'light',
+  layer = 'richness',
+  cells,
+  scale = null,
+  indicatorLabel = '',
+  indicatorYear,
+  indicatorUnit = '',
 }: Props) {
   const compareSet = useMemo(() => new Set(compareIsos), [compareIsos])
   const { locale, t } = useLocale()
@@ -37,6 +57,7 @@ export function AfricaMap({
   const [topo, setTopo] = useState<FeatureCollection<Geometry> | null>(null)
   const [hover, setHover] = useState<{
     country: CountryProfile
+    iso3: string
     x: number
     y: number
   } | null>(null)
@@ -93,7 +114,11 @@ export function AfricaMap({
         viewBox={`0 0 ${size.w} ${size.h}`}
         className="map-svg"
         role="img"
-        aria-label={t('mapAria')}
+        aria-label={
+          layer === 'indicator'
+            ? `${t('mapAria')}: ${indicatorLabel}, ${indicatorYear ?? ''}, ${indicatorUnit}`
+            : t('mapAria')
+        }
       >
         <defs>
           <radialGradient id="mapGlow" cx="50%" cy="40%" r="65%">
@@ -115,8 +140,20 @@ export function AfricaMap({
             const id = String(f.id ?? '')
             const meta = AFRICA_ISO[id]
             const profile = byIsoNumeric.get(id)
+            const iso3 = meta?.iso3 ?? profile?.iso3 ?? ''
+            const cell = layer === 'indicator' && iso3 ? cells?.get(iso3) : undefined
             const score = dataRichness(profile)
-            const fill = fillFromRichness(richnessNorm(score), theme)
+            let fill = fillFromRichness(richnessNorm(score), theme)
+            if (layer === 'indicator') {
+              if (!cell || !scale) {
+                fill = noObservationFill(theme)
+              } else if (scale.max === scale.min) {
+                fill = fillFromIndicator(0.72, theme)
+              } else {
+                const tNorm = (cell.value - scale.min) / (scale.max - scale.min)
+                fill = fillFromIndicator(tNorm, theme)
+              }
+            }
             const isSelected = selectedIso === id
             const inCompare = compareSet.has(id)
             const d = pathGen(f as GeoPermissibleObjects) ?? ''
@@ -127,10 +164,14 @@ export function AfricaMap({
               <path
                 key={id}
                 d={d}
+                data-iso={iso3}
+                data-layer={layer}
+                data-observation={layer === 'indicator' && cell ? String(cell.value) : undefined}
                 className={[
                   'country',
                   isSelected ? 'country--selected' : '',
                   inCompare ? 'country--compare' : '',
+                  layer === 'indicator' && !cell ? 'country--empty' : '',
                 ]
                   .filter(Boolean)
                   .join(' ')}
@@ -138,7 +179,7 @@ export function AfricaMap({
                 onMouseEnter={(e) => {
                   const c = resolveCountry(id)
                   if (!c) return
-                  setHover({ country: c, x: e.clientX, y: e.clientY })
+                  setHover({ country: c, iso3, x: e.clientX, y: e.clientY })
                 }}
                 onMouseMove={(e) => {
                   setHover((h) =>
@@ -190,6 +231,10 @@ export function AfricaMap({
           x={hover.x}
           y={hover.y}
           visible
+          layer={layer}
+          cell={layer === 'indicator' ? cells?.get(hover.iso3) : undefined}
+          indicatorYear={indicatorYear}
+          indicatorUnit={indicatorUnit}
         />
       )}
     </div>

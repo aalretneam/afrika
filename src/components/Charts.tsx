@@ -10,6 +10,7 @@ import {
 } from 'react'
 import { createPortal } from 'react-dom'
 import { useLocale } from '../i18n/LocaleContext'
+import { downloadChartSvgs, seriesDate, seriesSource } from '../lib/chartExport'
 import type { MetricSeries, SeriesPoint, ShareBar } from '../types'
 
 interface LineChartProps {
@@ -22,6 +23,8 @@ interface LineChartProps {
   /** Год, который помечается на оси (переходный режим) */
   markYear?: number
   markLabel?: string
+  /** Внутренний фрагмент разрыва единиц не экспортируется отдельно. */
+  exportable?: boolean
 }
 
 interface BarChartProps {
@@ -168,12 +171,29 @@ function ChartTooltip({ tip }: { tip: Tip | null }) {
 }
 
 /** Два режима курса на разных шкалах: линия не перешагивает смену единицы. */
+function exportMeta(
+  title: string,
+  date: string,
+  source: string,
+  dateLabel: string,
+  sourceLabel: string,
+  empty: string,
+) {
+  return {
+    title,
+    dateLine: `${dateLabel}: ${date || empty}`,
+    sourceLine: `${sourceLabel}: ${source || empty}`,
+  }
+}
+
 function BrokenAxisChart({
   series,
   width = 420,
   height = 118,
   className = '',
 }: LineChartProps) {
+  const { t } = useLocale()
+  const figureRef = useRef<HTMLElement>(null)
   const breaks = [...(series.breaks ?? [])].sort((a, b) => a.afterYear - b.afterYear)
   const pts = [...(series.points ?? [])].sort((a, b) => a.year - b.year)
   const chunks: {
@@ -204,11 +224,34 @@ function BrokenAxisChart({
   }
 
   return (
-    <figure className={`chart chart--line chart--break ${className}`.trim()}>
+    <figure
+      ref={figureRef}
+      className={`chart chart--line chart--break ${className}`.trim()}
+    >
       <figcaption className="chart__caption">
         <strong>{series.label}</strong>
         {series.asOf ? <span className="muted"> · {series.asOf}</span> : null}
         {series.unit ? <span className="muted"> · разрыв единиц</span> : null}
+        <span className="chart__actions no-print">
+          <button
+            type="button"
+            className="chart__export"
+            onClick={() => {
+              const nodes = figureRef.current?.querySelectorAll('svg.chart__svg')
+              if (!nodes?.length) return
+              downloadChartSvgs(Array.from(nodes, (node) => node as SVGSVGElement), exportMeta(
+                series.label,
+                seriesDate(series),
+                seriesSource(series),
+                t('chartExportDate'),
+                t('chartExportSource'),
+                t('noData'),
+              ))
+            }}
+          >
+            {t('chartExport')}
+          </button>
+        </span>
       </figcaption>
       {chunks.map((chunk, i) => {
         const segment: MetricSeries = {
@@ -233,6 +276,7 @@ function BrokenAxisChart({
                 width={width}
                 height={height}
                 enlargeable={false}
+                exportable={false}
                 markYear={chunk.markYear}
                 markLabel="переход"
               />
@@ -264,8 +308,10 @@ export function LineChart({
   enlargeable = true,
   markYear,
   markLabel,
+  exportable = true,
 }: LineChartProps) {
   const { t } = useLocale()
+  const svgRef = useRef<SVGSVGElement>(null)
   const pts = [...(series.points ?? [])].sort((a, b) => a.year - b.year)
   const [active, setActive] = useState<number | null>(null)
   const [pinned, setPinned] = useState(false)
@@ -366,16 +412,40 @@ export function LineChart({
         {series.asOf ? <span className="muted"> · {series.asOf}</span> : null}
         {series.proxy ? <span className="muted"> · proxy</span> : null}
         {series.unit ? <span className="muted"> · {series.unit}</span> : null}
-        {enlargeable ? (
-          <button
-            type="button"
-            className="chart__enlarge no-print"
-            onClick={openEnlarge}
-            aria-label={t('chartEnlarge')}
-            title={t('chartEnlarge')}
-          >
-            ↗
-          </button>
+        {enlargeable || exportable ? (
+          <span className="chart__actions no-print">
+            {exportable ? (
+              <button
+                type="button"
+                className="chart__export"
+                onClick={() => {
+                  const svg = svgRef.current
+                  if (!svg) return
+                  downloadChartSvgs([svg], exportMeta(
+                    series.label,
+                    seriesDate(series),
+                    seriesSource(series),
+                    t('chartExportDate'),
+                    t('chartExportSource'),
+                    t('noData'),
+                  ))
+                }}
+              >
+                {t('chartExport')}
+              </button>
+            ) : null}
+            {enlargeable ? (
+              <button
+                type="button"
+                className="chart__enlarge"
+                onClick={openEnlarge}
+                aria-label={t('chartEnlarge')}
+                title={t('chartEnlarge')}
+              >
+                ↗
+              </button>
+            ) : null}
+          </span>
         ) : null}
       </figcaption>
       <div
@@ -387,6 +457,7 @@ export function LineChart({
         aria-label={enlargeable ? t('chartEnlarge') : undefined}
       >
         <svg
+          ref={svgRef}
           className="chart__svg"
           viewBox={`0 0 ${width} ${height}`}
           width="100%"
@@ -540,6 +611,7 @@ export function BarChart({
   const [pinned, setPinned] = useState(false)
   const [enlarged, setEnlarged] = useState(false)
   const titleId = useId()
+  const svgRef = useRef<SVGSVGElement>(null)
   const closeEnlarge = useCallback(() => setEnlarged(false), [])
 
   if (!rows.length) return null
@@ -611,17 +683,37 @@ export function BarChart({
       <figcaption className="chart__caption" id={titleId}>
         <strong>{title}</strong>
         {asOf ? <span className="muted"> · {asOf}</span> : null}
-        {enlargeable ? (
+        <span className="chart__actions no-print">
           <button
             type="button"
-            className="chart__enlarge no-print"
-            onClick={openEnlarge}
-            aria-label={t('chartEnlarge')}
-            title={t('chartEnlarge')}
+            className="chart__export"
+            onClick={() => {
+              const svg = svgRef.current
+              if (!svg) return
+              downloadChartSvgs([svg], exportMeta(
+                title,
+                asOf?.trim() || '',
+                sourceUrl?.trim() || '',
+                t('chartExportDate'),
+                t('chartExportSource'),
+                t('noData'),
+              ))
+            }}
           >
-            ↗
+            {t('chartExport')}
           </button>
-        ) : null}
+          {enlargeable ? (
+            <button
+              type="button"
+              className="chart__enlarge"
+              onClick={openEnlarge}
+              aria-label={t('chartEnlarge')}
+              title={t('chartEnlarge')}
+            >
+              ↗
+            </button>
+          ) : null}
+        </span>
       </figcaption>
       <div
         className="chart__stage"
@@ -632,6 +724,7 @@ export function BarChart({
         aria-label={enlargeable ? t('chartEnlarge') : undefined}
       >
         <svg
+          ref={svgRef}
           className="chart__svg"
           viewBox={`0 0 ${width} ${h}`}
           width="100%"

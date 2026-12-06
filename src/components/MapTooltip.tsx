@@ -2,19 +2,65 @@ import { defenseAmount, defenseYearLabel } from '../lib/milex'
 import { readDefense } from '../lib/observations'
 import { dataRichness } from '../data/richness'
 import { useLocale } from '../i18n/LocaleContext'
+import { formatObserved, type MapCell } from '../lib/indicatorMap'
 import { countryDisplayName } from '../lib/metrics'
 import type { CountryProfile } from '../types'
+import type { MapLayer } from './AfricaMap'
 
 interface Props {
   country: CountryProfile
   x: number
   y: number
   visible: boolean
+  layer?: MapLayer
+  cell?: MapCell
+  indicatorYear?: number
+  indicatorUnit?: string
 }
 
-export function MapTooltip({ country, x, y, visible }: Props) {
+export function MapTooltip({
+  country,
+  x,
+  y,
+  visible,
+  layer = 'richness',
+  cell,
+  indicatorYear,
+  indicatorUnit,
+}: Props) {
   const { locale, t } = useLocale()
   if (!visible) return null
+
+  if (layer === 'indicator') {
+    const tipMax = Math.min(280, window.innerWidth - 24)
+    const left = Math.min(Math.max(8, x + 14), window.innerWidth - tipMax - 8)
+    const top = Math.max(8, Math.min(y - 12, window.innerHeight - 24))
+    return (
+      <div className="tooltip" style={{ left, top }} role="tooltip">
+        <div className="tooltip__head">
+          <strong>{countryDisplayName(country, locale)}</strong>
+          <span className="muted small">{country.iso3}</span>
+        </div>
+        {cell ? (
+          <>
+            <p className="tooltip__budget">
+              {formatObserved(cell.value)} {cell.unit}
+              <span className="muted"> · {cell.year}</span>
+            </p>
+            {cell.sourceRelease ? (
+              <p className="tooltip__hint">{cell.sourceRelease}</p>
+            ) : null}
+          </>
+        ) : (
+          <p className="tooltip__budget">
+            {t('legendNoObservation')}
+            {indicatorYear ? ` · ${indicatorYear}` : ''}
+            {indicatorUnit ? ` · ${indicatorUnit}` : ''}
+          </p>
+        )}
+      </div>
+    )
+  }
 
   const budgetLine = readDefense(country)
     .filter((b) => b.year >= 2022 && b.year <= 2025)

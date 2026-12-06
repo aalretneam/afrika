@@ -901,11 +901,162 @@
   filter: brightness(1.06);
 }
 
+.search {
+  position: relative;
+  margin-top: 0.75rem;
+  max-width: 28rem;
+}
+
+.search__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.search__input,
+.map-field select,
+.compare__filters select {
+  width: 100%;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--stroke);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+}
+
+.search__list,
+.search__empty {
+  position: absolute;
+  z-index: 30;
+  left: 0;
+  right: 0;
+  margin: 0.2rem 0 0;
+  padding: 0.25rem;
+  list-style: none;
+  background: var(--surface-strong);
+  border: 1px solid var(--stroke-strong);
+  box-shadow: var(--shadow);
+}
+
+.search__empty {
+  padding: 0.55rem 0.7rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.search__option {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  padding: 0.4rem 0.5rem;
+  cursor: pointer;
+}
+
+.search__option.is-active,
+.search__option:hover {
+  background: color-mix(in srgb, var(--mint) 16%, transparent);
+}
+
+.map-toolbar {
+  width: min(1100px, 100%);
+  margin: 0 auto 0.55rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 0.75rem;
+  align-items: end;
+}
+
+.map-layer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.map-field {
+  display: grid;
+  gap: 0.2rem;
+  min-width: min(100%, 11rem);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.map-field select {
+  min-width: 11rem;
+}
+
+.map-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.1rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.map-unit,
+.compare__unit {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.1rem;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid var(--stroke);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.compare__filters {
+  margin-top: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 0.9rem;
+  align-items: end;
+}
+
+.compare__filters .compare__label {
+  display: grid;
+  gap: 0.2rem;
+  min-width: min(100%, 12rem);
+}
+
+.compare__filters .compare__select {
+  max-width: none;
+}
+
+.compare__year,
+.compare__gap {
+  margin: 0.75rem 0 0.4rem;
+  font-size: 0.88rem;
+}
+
+.compare__gap {
+  color: var(--copper);
+}
+
 .hero__tools {
   display: flex;
   flex-wrap: wrap;
   gap: 0.55rem;
   margin-top: 0.7rem;
+}
+
+a.btn {
+  display: inline-block;
+  text-decoration: none;
+  text-align: center;
 }
 
 .lang-toggle {
@@ -1634,8 +1785,30 @@
   overflow-wrap: anywhere;
 }
 
-.chart__enlarge {
+.chart__actions {
   margin-left: auto;
+  display: inline-flex;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+.chart__export {
+  border: 1px solid var(--stroke);
+  background: transparent;
+  color: var(--muted, #6b7280);
+  font-size: 0.68rem;
+  line-height: 1.2;
+  padding: 0.2rem 0.4rem;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.chart__export:hover {
+  border-color: var(--copper, #b86b3c);
+  color: var(--copper, #b86b3c);
+}
+
+.chart__enlarge {
   border: 1px solid var(--stroke);
   background: transparent;
   color: var(--muted, #6b7280);
@@ -1920,6 +2093,7 @@
 
   .chart-lightbox,
   .chart__enlarge,
+  .chart__export,
   .chart__hint,
   .chart__tooltip,
   .sparkline__tip {
