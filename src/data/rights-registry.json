@@ -1,0 +1,525 @@
+{
+  "updated": "2026-12-06",
+  "termsChecked": "2026-12-06",
+  "channels": [
+    "pdf",
+    "table",
+    "api"
+  ],
+  "series": [
+    {
+      "id": "BACI-V202601",
+      "supplier": "CEPII",
+      "license": "Etalab Open Licence 2.0",
+      "commercialUse": "allowed",
+      "indicators": [],
+      "prefixes": [
+        "trade.partner."
+      ],
+      "termsUrl": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+      "sourceUrl": "https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37",
+      "attribution": "CEPII, BACI V202601 (Gaulier et Zignago, 2010). Licence Ouverte / Etalab 2.0.",
+      "basis": "BACI V202601 указана как Etalab Open Licence 2.0. Лицензия разрешает коммерческое повторное использование, в том числе в PDF, таблице и API, если назван источник и лицензия."
+    },
+    {
+      "id": "UN-COMTRADE",
+      "supplier": "UN Statistics Division",
+      "license": "UN Comtrade: выдержка отдельно от перераспространения базы",
+      "commercialUse": "extract_only",
+      "indicators": [
+        "wdi:TX.VAL.FUEL.ZS.UN",
+        "wdi:TX.VAL.FOOD.ZS.UN",
+        "wdi:TX.VAL.MMTL.ZS.UN",
+        "wdi:TM.VAL.FUEL.ZS.UN",
+        "wdi:TM.VAL.FOOD.ZS.UN",
+        "wdi:TM.VAL.MMTL.ZS.UN"
+      ],
+      "prefixes": [],
+      "termsUrl": "https://uncomtrade.org/docs/re-dissemination-of-data/",
+      "sourceUrl": "https://comtradeplus.un.org/",
+      "attribution": "Source: UN Comtrade.",
+      "basis": "Выдержка и перераспространение базы разведены. Небольшая выдержка в отчёте, графике или нескольких таблицах публикации разрешена и для платного текста. Перераспространение исходных записей таблицей или коммерческим API требует распределения, которого в этой сборке нет. Производный показатель в PDF — выдержка, не база."
+    },
+    {
+      "id": "SIPRI-MILEX",
+      "supplier": "SIPRI",
+      "license": "SIPRI Terms and Conditions",
+      "commercialUse": "not_established",
+      "indicators": [
+        "milex",
+        "wdi:MS.MIL.XPND.CD"
+      ],
+      "prefixes": [],
+      "termsUrl": "https://www.sipri.org/about/terms-and-conditions",
+      "sourceUrl": "https://www.sipri.org/databases/milex",
+      "attribution": "SIPRI Military Expenditure Database.",
+      "basis": "Коммерческое использование данных SIPRI только с письменного разрешения. Публично такое разрешение для этой сборки не установлено. Ряд WDI MS.MIL.XPND.CD не становится разрешённым: в метаданных sourceOrganization — SIPRI."
+    },
+    {
+      "id": "WDI-NATIONAL-ACCOUNTS",
+      "supplier": "World Bank",
+      "license": "CC BY 4.0",
+      "commercialUse": "allowed",
+      "indicators": [
+        "gdpUsd",
+        "wdi:NY.GDP.MKTP.CD",
+        "wdi:NY.GDP.MKTP.KD.ZG",
+        "wdi:NE.EXP.GNFS.CD",
+        "wdi:NE.IMP.GNFS.CD"
+      ],
+      "prefixes": [],
+      "termsUrl": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
+      "sourceUrl": "https://data.worldbank.org/summary-terms-of-use",
+      "attribution": "The World Bank: World Development Indicators.",
+      "basis": "Каталог данных Всемирного банка: CC BY 4.0, если метаданные показателя не говорят иное. У NY.GDP.MKTP.CD, NY.GDP.MKTP.KD.ZG, NE.EXP.GNFS.CD и NE.IMP.GNFS.CD в sourceOrganization названы официальная статистика, центральные банки и оценки персонала ВБ; у ВВП в целом также файлы ОЭСР. Отдельного запрета на повторное использование в этих метаданных нет. Нужна атрибуция и пометка, что Всемирный банк не одобряет использование."
+    },
+    {
+      "id": "WDI-IMF",
+      "supplier": "IMF",
+      "license": "IMF Copyright and Usage, statistical data, effective 2024-10-11",
+      "commercialUse": "not_established",
+      "indicators": [
+        "fxUsd",
+        "fxEur",
+        "inflation",
+        "wdi:PA.NUS.FCRF",
+        "wdi:FI.RES.TOTL.CD",
+        "wdi:FI.RES.TOTL.MO",
+        "wdi:FP.CPI.TOTL.ZG",
+        "wdi:GC.DOD.TOTL.GD.ZS"
+      ],
+      "prefixes": [],
+      "termsUrl": "https://www.imf.org/en/about/copyright-and-terms",
+      "sourceUrl": "https://data.worldbank.org/indicator/PA.NUS.FCRF",
+      "attribution": "Source: International Monetary Fund.",
+      "basis": "У части рядов WDI действуют условия исходного поставщика. PA.NUS.FCRF, FI.RES.TOTL.CD, FI.RES.TOTL.MO и FP.CPI.TOTL.ZG — International Financial Statistics; GC.DOD.TOTL.GD.ZS — Government Finance Statistics. Условия МВФ от 11.10.2024: коммерческое повторное использование статистических данных требует письма на copyright@imf.org. Такого письма нет, коммерческое использование не установлено. Условия CC BY 4.0 каталога ВБ на эти ряды не переносятся."
+    },
+    {
+      "id": "WDI-FAO",
+      "supplier": "FAO",
+      "license": "условия исходного поставщика FAO",
+      "commercialUse": "not_established",
+      "indicators": [
+        "wdi:AG.CON.FERT.ZS",
+        "wdi:SN.ITK.DEFC.ZS"
+      ],
+      "prefixes": [],
+      "termsUrl": "https://www.fao.org/contact-us/terms/en",
+      "sourceUrl": "https://data.worldbank.org/indicator/AG.CON.FERT.ZS",
+      "attribution": "Food and Agriculture Organization of the United Nations.",
+      "basis": "В метаданных WDI sourceOrganization — FAO. Это условия исходного поставщика, не общая лицензия CC BY 4.0 на весь выпуск WDI. Коммерческое использование в этой сборке не установлено."
+    },
+    {
+      "id": "WDI-ILO",
+      "supplier": "ILO",
+      "license": "условия исходного поставщика ILO",
+      "commercialUse": "not_established",
+      "indicators": [
+        "unemployment",
+        "wdi:SL.UEM.TOTL.ZS"
+      ],
+      "prefixes": [],
+      "termsUrl": "https://ilostat.ilo.org/",
+      "sourceUrl": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS",
+      "attribution": "ILO Modelled Estimates, ILOSTAT.",
+      "basis": "В метаданных WDI sourceOrganization — ILO (ILOEST). Коммерческое использование ряда в этой сборке не установлено."
+    },
+    {
+      "id": "WDI-UN-POPULATION",
+      "supplier": "UN Population Division",
+      "license": "условия исходного поставщика",
+      "commercialUse": "not_established",
+      "indicators": [
+        "population",
+        "wdi:SP.POP.TOTL",
+        "wdi:SP.POP.GROW"
+      ],
+      "prefixes": [],
+      "termsUrl": "https://population.un.org/wpp/",
+      "sourceUrl": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "attribution": "United Nations, World Population Prospects.",
+      "basis": "В метаданных WDI sourceOrganization — UN Population Division. Отдельное коммерческое разрешение в этой сборке не установлено."
+    },
+    {
+      "id": "WDI-WTO-MERCH",
+      "supplier": "WTO",
+      "license": "условия исходного поставщика WTO",
+      "commercialUse": "not_established",
+      "indicators": [
+        "wdi:TX.VAL.MRCH.CD.WT"
+      ],
+      "prefixes": [],
+      "termsUrl": "https://www.wto.org/",
+      "sourceUrl": "https://data.worldbank.org/indicator/TX.VAL.MRCH.CD.WT",
+      "attribution": "World Trade Organization.",
+      "basis": "У TX.VAL.MRCH.CD.WT sourceOrganization — World Trade Organization, не UN Comtrade. Коммерческие условия ВТО по этой сборке не установлены, поэтому долларовый товарный итог в платный PDF не входит. Групповые доли с суффиксом .UN остаются рядом UN-COMTRADE."
+    },
+    {
+      "id": "LOI-FINANCES-RDC",
+      "supplier": "Ministère du Budget, RDC",
+      "license": "цитата опубликованного закона",
+      "commercialUse": "citation",
+      "indicators": [],
+      "prefixes": [],
+      "termsUrl": "https://www.budget.gouv.cd/wp-content/uploads/budget2025/budget_citoyen/budget_citoyen_lf_2025.pdf",
+      "sourceUrl": "https://www.budget.gouv.cd/wp-content/uploads/budget2025/budget_citoyen/budget_citoyen_lf_2025.pdf",
+      "attribution": "Ministère du Budget, Budget citoyen, Loi de finances 2025, Kinshasa, janvier 2025.",
+      "basis": "Гражданский бюджет закона о финансах 2025 — опубликованный текст министерства на французском. В PDF допускается цитата названной строки с номером страницы. Переиздание закона как таблицы данных или API не разрешено: такого канала эта запись не открывает."
+    },
+    {
+      "id": "BCC-BULLETIN",
+      "supplier": "Banque Centrale du Congo",
+      "license": "tous droits réservés; non commercial",
+      "commercialUse": "not_established",
+      "indicators": [],
+      "prefixes": [],
+      "termsUrl": "https://resources.bcc.cd/publications/bulletin-de-statistiques/bulletin_mensuel_d_informations_statistiques_mars_2026.pdf",
+      "sourceUrl": "https://resources.bcc.cd/publications/bulletin-de-statistiques/bulletin_mensuel_d_informations_statistiques_mars_2026.pdf",
+      "attribution": "BCC, Bulletin mensuel d'informations statistiques, mars 2026.",
+      "basis": "На странице 3 бюллетеня за март 2026: «Tous droits réservés. Les reproductions à usage pédagogique et non commercial sont autorisées sous réserve de citer la source.» Коммерческое воспроизведение публично не разрешено."
+    },
+    {
+      "id": "UNSOURCED-FISCAL",
+      "supplier": "не назван",
+      "license": "нет",
+      "commercialUse": "not_established",
+      "indicators": [
+        "fact:Доходы без грантов (% ВВП)",
+        "fact:Расходы (% ВВП)",
+        "fact:Mining revenues (% ВВП)"
+      ],
+      "prefixes": [],
+      "termsUrl": "",
+      "sourceUrl": "",
+      "attribution": "",
+      "basis": "У строк доходов, расходов и mining revenues на карточке нет собственного URL первичного ряда. В платный PDF, таблицу и API они не входят."
+    }
+  ],
+  "rows": [
+    {
+      "seriesId": "BACI-V202601",
+      "channel": "pdf",
+      "use": "reuse",
+      "decision": "allowed",
+      "commercialUse": "allowed",
+      "license": "Etalab Open Licence 2.0",
+      "supplier": "CEPII"
+    },
+    {
+      "seriesId": "BACI-V202601",
+      "channel": "table",
+      "use": "reuse",
+      "decision": "allowed",
+      "commercialUse": "allowed",
+      "license": "Etalab Open Licence 2.0",
+      "supplier": "CEPII"
+    },
+    {
+      "seriesId": "BACI-V202601",
+      "channel": "api",
+      "use": "reuse",
+      "decision": "allowed",
+      "commercialUse": "allowed",
+      "license": "Etalab Open Licence 2.0",
+      "supplier": "CEPII"
+    },
+    {
+      "seriesId": "UN-COMTRADE",
+      "channel": "pdf",
+      "use": "extract",
+      "decision": "allowed",
+      "commercialUse": "extract_only",
+      "license": "UN Comtrade: выдержка отдельно от перераспространения базы",
+      "supplier": "UN Statistics Division"
+    },
+    {
+      "seriesId": "UN-COMTRADE",
+      "channel": "table",
+      "use": "redistribution",
+      "decision": "not_allowed",
+      "commercialUse": "extract_only",
+      "license": "UN Comtrade: выдержка отдельно от перераспространения базы",
+      "supplier": "UN Statistics Division"
+    },
+    {
+      "seriesId": "UN-COMTRADE",
+      "channel": "api",
+      "use": "redistribution",
+      "decision": "not_allowed",
+      "commercialUse": "extract_only",
+      "license": "UN Comtrade: выдержка отдельно от перераспространения базы",
+      "supplier": "UN Statistics Division"
+    },
+    {
+      "seriesId": "SIPRI-MILEX",
+      "channel": "pdf",
+      "use": "commercial",
+      "decision": "not_allowed",
+      "commercialUse": "not_established",
+      "license": "SIPRI Terms and Conditions",
+      "supplier": "SIPRI"
+    },
+    {
+      "seriesId": "SIPRI-MILEX",
+      "channel": "table",
+      "use": "commercial",
+      "decision": "not_allowed",
+      "commercialUse": "not_established",
+      "license": "SIPRI Terms and Conditions",
+      "supplier": "SIPRI"
+    },
+    {
+      "seriesId": "SIPRI-MILEX",
+      "channel": "api",
+      "use": "commercial",
+      "decision": "not_allowed",
+      "commercialUse": "not_established",
+      "license": "SIPRI Terms and Conditions",
+      "supplier": "SIPRI"
+    },
+    {
+      "seriesId": "WDI-NATIONAL-ACCOUNTS",
+      "channel": "pdf",
+      "use": "reuse",
+      "decision": "allowed",
+      "commercialUse": "allowed",
+      "license": "CC BY 4.0",
+      "supplier": "World Bank"
+    },
+    {
+      "seriesId": "WDI-NATIONAL-ACCOUNTS",
+      "channel": "table",
+      "use": "reuse",
+      "decision": "allowed",
+      "commercialUse": "allowed",
+      "license": "CC BY 4.0",
+      "supplier": "World Bank"
+    },
+    {
+      "seriesId": "WDI-NATIONAL-ACCOUNTS",
+      "channel": "api",
+      "use": "reuse",
+      "decision": "allowed",
+      "commercialUse": "allowed",
+      "license": "CC BY 4.0",
+      "supplier": "World Bank"
+    },
+    {
+      "seriesId": "WDI-IMF",
+      "channel": "pdf",
+      "use": "commercial",
+      "decision": "not_allowed",
+      "commercialUse": "not_established",
+      "license": "IMF Copyright and Usage, statistical data, effective 2024-10-11",
+      "supplier": "IMF"
+    },
+    {
+      "seriesId": "WDI-IMF",
+      "channel": "table",
+      "use": "commercial",
+      "decision": "not_allowed",
+      "commercialUse": "not_established",
+      "license": "IMF Copyright and Usage, statistical data, effective 2024-10-11",
+      "supplier": "IMF"
+    },
+    {
+      "seriesId": "WDI-IMF",
+      "channel": "api",
+      "use": "commercial",
+      "decision": "not_allowed",
+      "commercialUse": "not_established",
+      "license": "IMF Copyright and Usage, statistical data, effective 2024-10-11",
+      "supplier": "IMF"
+    },
+    {
+      "seriesId": "WDI-FAO",
+      "channel": "pdf",
+      "use": "commercial",
+      "decision": "not_allowed",
+      "commercialUse": "not_established",
+      "license": "условия исходного поставщика FAO",
+      "supplier": "FAO"
+    },
+    {
+      "seriesId": "WDI-FAO",
+      "channel": "table",
+      "use": "commercial",
+      "decision": "not_allowed",
+      "commercialUse": "not_established",
+      "license": "условия исходного поставщика FAO",
+      "supplier": "FAO"
+    },
+    {
+      "seriesId": "WDI-FAO",
+      "channel": "api",
+      "use": "commercial",
+      "decision": "not_allowed",
+      "commercialUse": "not_established",
+      "license": "условия исходного поставщика FAO",
+      "supplier": "FAO"
+    },
+    {
+      "seriesId": "WDI-ILO",
+      "channel": "pdf",
+      "use": "commercial",
+      "decision": "not_allowed",
+      "commercialUse": "not_established",
+      "license": "условия исходного поставщика ILO",
+      "supplier": "ILO"
+    },
+    {
+      "seriesId": "WDI-ILO",
+      "channel": "table",
+      "use": "commercial",
+      "decision": "not_allowed",
+      "commercialUse": "not_established",
+      "license": "условия исходного поставщика ILO",
+      "supplier": "ILO"
+    },
+    {
+      "seriesId": "WDI-ILO",
+      "channel": "api",
+      "use": "commercial",
+      "decision": "not_allowed",
+      "commercialUse": "not_established",
+      "license": "условия исходного поставщика ILO",
+      "supplier": "ILO"
+    },
+    {
+      "seriesId": "WDI-UN-POPULATION",
+      "channel": "pdf",
+      "use": "commercial",
+      "decision": "not_allowed",
+      "commercialUse": "not_established",
+      "license": "условия исходного поставщика",
+      "supplier": "UN Population Division"
+    },
+    {
+      "seriesId": "WDI-UN-POPULATION",
+      "channel": "table",
+      "use": "commercial",
+      "decision": "not_allowed",
+      "commercialUse": "not_established",
+      "license": "условия исходного поставщика",
+      "supplier": "UN Population Division"
+    },
+    {
+      "seriesId": "WDI-UN-POPULATION",
+      "channel": "api",
+      "use": "commercial",
+      "decision": "not_allowed",
+      "commercialUse": "not_established",
+      "license": "условия исходного поставщика",
+      "supplier": "UN Population Division"
+    },
+    {
+      "seriesId": "WDI-WTO-MERCH",
+      "channel": "pdf",
+      "use": "commercial",
+      "decision": "not_allowed",
+      "commercialUse": "not_established",
+      "license": "условия исходного поставщика WTO",
+      "supplier": "WTO"
+    },
+    {
+      "seriesId": "WDI-WTO-MERCH",
+      "channel": "table",
+      "use": "commercial",
+      "decision": "not_allowed",
+      "commercialUse": "not_established",
+      "license": "условия исходного поставщика WTO",
+      "supplier": "WTO"
+    },
+    {
+      "seriesId": "WDI-WTO-MERCH",
+      "channel": "api",
+      "use": "commercial",
+      "decision": "not_allowed",
+      "commercialUse": "not_established",
+      "license": "условия исходного поставщика WTO",
+      "supplier": "WTO"
+    },
+    {
+      "seriesId": "LOI-FINANCES-RDC",
+      "channel": "pdf",
+      "use": "citation",
+      "decision": "allowed",
+      "commercialUse": "citation",
+      "license": "цитата опубликованного закона",
+      "supplier": "Ministère du Budget, RDC"
+    },
+    {
+      "seriesId": "LOI-FINANCES-RDC",
+      "channel": "table",
+      "use": "redistribution",
+      "decision": "not_allowed",
+      "commercialUse": "citation",
+      "license": "цитата опубликованного закона",
+      "supplier": "Ministère du Budget, RDC"
+    },
+    {
+      "seriesId": "LOI-FINANCES-RDC",
+      "channel": "api",
+      "use": "redistribution",
+      "decision": "not_allowed",
+      "commercialUse": "citation",
+      "license": "цитата опубликованного закона",
+      "supplier": "Ministère du Budget, RDC"
+    },
+    {
+      "seriesId": "BCC-BULLETIN",
+      "channel": "pdf",
+      "use": "commercial",
+      "decision": "not_allowed",
+      "commercialUse": "not_established",
+      "license": "tous droits réservés; non commercial",
+      "supplier": "Banque Centrale du Congo"
+    },
+    {
+      "seriesId": "BCC-BULLETIN",
+      "channel": "table",
+      "use": "commercial",
+      "decision": "not_allowed",
+      "commercialUse": "not_established",
+      "license": "tous droits réservés; non commercial",
+      "supplier": "Banque Centrale du Congo"
+    },
+    {
+      "seriesId": "BCC-BULLETIN",
+      "channel": "api",
+      "use": "commercial",
+      "decision": "not_allowed",
+      "commercialUse": "not_established",
+      "license": "tous droits réservés; non commercial",
+      "supplier": "Banque Centrale du Congo"
+    },
+    {
+      "seriesId": "UNSOURCED-FISCAL",
+      "channel": "pdf",
+      "use": "commercial",
+      "decision": "not_allowed",
+      "commercialUse": "not_established",
+      "license": "нет",
+      "supplier": "не назван"
+    },
+    {
+      "seriesId": "UNSOURCED-FISCAL",
+      "channel": "table",
+      "use": "commercial",
+      "decision": "not_allowed",
+      "commercialUse": "not_established",
+      "license": "нет",
+      "supplier": "не назван"
+    },
+    {
+      "seriesId": "UNSOURCED-FISCAL",
+      "channel": "api",
+      "use": "commercial",
+      "decision": "not_allowed",
+      "commercialUse": "not_established",
+      "license": "нет",
+      "supplier": "не назван"
+    }
+  ],
+  "releases": []
+}
