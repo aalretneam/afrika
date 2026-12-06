@@ -20,8 +20,19 @@ export interface Supplier {
 export interface EconomyFact {
   label: string
   value: string
+  /** Год или дата среза (предпочтительно asOf; year — совместимость) */
   year?: string
+  asOf?: string
   note?: string
+  /** URL открытого источника для цифры/факта */
+  sourceUrl?: string
+}
+
+/** Цитируемое текстовое поле энергетики (опциональная метаданные) */
+export interface CitedValue {
+  text: string
+  asOf?: string
+  sourceUrl?: string
 }
 
 export interface TradePartner {
@@ -86,12 +97,16 @@ export interface EnergyActor {
   role: string
   note?: string
   confidence?: Confidence
+  asOf?: string
+  sourceUrl?: string
 }
 
 export interface EnergyProject {
   name: string
   status: string
   note?: string
+  asOf?: string
+  sourceUrl?: string
 }
 
 /** Энергетика / углеводороды / смежные ресурсы */

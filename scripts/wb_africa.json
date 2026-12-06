@@ -1,0 +1,1130 @@
+{
+  "AGO": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 55.5
+    },
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 924256506.059926
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2024,
+      "value": 19.3230942751925
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2021,
+      "value": 52.9
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 28.2744398825844
+    }
+  },
+  "BDI": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 20.1
+    },
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 171829784.578258
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2023,
+      "value": 22.1468728188694
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2022,
+      "value": 83
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 0
+    }
+  },
+  "BEN": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 59
+    },
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 167317204.239969
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2024,
+      "value": 13.6543859922376
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2021,
+      "value": 54.5
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 0
+    }
+  },
+  "BFA": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 34
+    },
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 1023776390.19843
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2024,
+      "value": 41.1489198830035
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2022,
+      "value": 71.4
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 0
+    }
+  },
+  "BWA": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 80.2
+    },
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 519369295.197276
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2023,
+      "value": 20.4858120264251
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2021,
+      "value": 27.4
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 0
+    }
+  },
+  "CAF": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 18.2
+    },
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 71181660.7569885
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2024,
+      "value": 26.4837219261723
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2022,
+      "value": 90.9
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 0
+    }
+  },
+  "CIV": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 72.9
+    },
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 658420212.994546
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2024,
+      "value": 26.8631231620144
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2021,
+      "value": 58.2
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 0.70017290136454
+    }
+  },
+  "CMR": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 72
+    },
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 534906432.488102
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2023,
+      "value": 24.177985544591
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2021,
+      "value": 79.2
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 2.36159953238547
+    }
+  },
+  "COD": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 22.5
+    },
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 899187778.403836
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2024,
+      "value": 19.0419021863281
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2021,
+      "value": 96.3
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 0.649836903019219
+    }
+  },
+  "COG": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 53
+    },
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 182061515.626288
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2023,
+      "value": 5.20235326326698
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2021,
+      "value": 71.4
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 34.3828809069635
+    }
+  },
+  "COM": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 91.7
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2023,
+      "value": 10.2282290869938
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2022,
+      "value": 39.3
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 0
+    }
+  },
+  "CPV": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 98.4
+    },
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 16829866.5620094
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2024,
+      "value": 14.3586623750179
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2022,
+      "value": 21.8
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 0
+    }
+  },
+  "DJI": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 69.2
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2023,
+      "value": 7.90590995018332
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2022,
+      "value": 26.9
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 0
+    }
+  },
+  "DZA": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 100
+    },
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 21811242555.0313
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2024,
+      "value": 1.24224501474775
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2021,
+      "value": 0.1
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 14.4615654623053
+    }
+  },
+  "EGY": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 100
+    },
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 2398424389.27258
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2024,
+      "value": 17.9457381562454
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2021,
+      "value": 6.1
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 2.98581458250197
+    }
+  },
+  "ERI": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 55.3
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2021,
+      "value": 80.7
+    }
+  },
+  "ETH": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 56.6
+    },
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 700351865.429189
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2023,
+      "value": 15.4335701862855
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2021,
+      "value": 90.6
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 0
+    }
+  },
+  "GAB": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 95.1
+    },
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 319128392.292339
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2023,
+      "value": 6.88585907492956
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2021,
+      "value": 91.3
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 15.5565091491463
+    }
+  },
+  "GHA": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 91.9
+    },
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 274377098.105397
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2024,
+      "value": 25.9530752762537
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2021,
+      "value": 39
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 4.05501917796431
+    }
+  },
+  "GIN": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 53.8
+    },
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 562455950.499682
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2022,
+      "value": 66.6
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 0
+    }
+  },
+  "GMB": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 69
+    },
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 14674916.178744
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2024,
+      "value": 31.7361392582179
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2022,
+      "value": 47.7
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 0
+    }
+  },
+  "GNB": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 43.7
+    },
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 23221751.7898164
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2022,
+      "value": 87.4
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 0
+    }
+  },
+  "GNQ": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 65.1
+    },
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 114534738.331188
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2022,
+      "value": 4.2
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 14.9400221325798
+    }
+  },
+  "KEN": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 77
+    },
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 1256429906.04942
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2024,
+      "value": 23.5371563835675
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2021,
+      "value": 67.7
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 0
+    }
+  },
+  "LBR": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 34.9
+    },
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 33825000
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2023,
+      "value": 31.7718187978539
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2022,
+      "value": 92.8
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 0
+    }
+  },
+  "LBY": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 77.4
+    },
+    "MS.MIL.XPND.CD": {
+      "year": 2023,
+      "value": 1572965616.59158
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2019,
+      "value": 13.1447030667713
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2021,
+      "value": 3.1
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 56.3779371892049
+    }
+  },
+  "LSO": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 60.6
+    },
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 36702087.8723139
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2024,
+      "value": 15.3279368245863
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2022,
+      "value": 34.9
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 0
+    }
+  },
+  "MAR": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 100
+    },
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 5516970248.6065
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2024,
+      "value": 11.8267590738376
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2021,
+      "value": 10.9
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 0.00101118511153249
+    }
+  },
+  "MDG": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 42.5
+    },
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 121981920.821578
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2024,
+      "value": 18.8436059997335
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2022,
+      "value": 83.1
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 0.0838298700394072
+    }
+  },
+  "MLI": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 49.5
+    },
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 932976642.567675
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2023,
+      "value": 36.2630278592849
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2022,
+      "value": 71.1
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 0
+    }
+  },
+  "MOZ": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 36.9
+    },
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 483865112.276035
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2024,
+      "value": 21.3176355219055
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2021,
+      "value": 76.9
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 0.0793125662089328
+    }
+  },
+  "MRT": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 52.2
+    },
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 275398669.541092
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2024,
+      "value": 34.714707134872
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2022,
+      "value": 19.6
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 0
+    }
+  },
+  "MUS": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 100
+    },
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 19011371.8727774
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2024,
+      "value": 21.6254587882767
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2021,
+      "value": 8.6
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 0
+    }
+  },
+  "MWI": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 15.6
+    },
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 117589994.544906
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2024,
+      "value": 16.4553421488919
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2022,
+      "value": 62.9
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 0
+    }
+  },
+  "NAM": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 59.3
+    },
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 367985199.862329
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2024,
+      "value": 15.8698537415937
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2021,
+      "value": 30
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 0
+    }
+  },
+  "NER": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 21.3
+    },
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 435924878.18784
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2024,
+      "value": 12.8037029715253
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2021,
+      "value": 79.6
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 0.622678205533793
+    }
+  },
+  "NGA": {
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 1134847529.1713
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2024,
+      "value": 37.9573777611274
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2021,
+      "value": 80.3
+    },
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 62.5
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 6.24674969005013
+    }
+  },
+  "RWA": {
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 175324351.922397
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2022,
+      "value": 15.332553606977
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2022,
+      "value": 79.9
+    },
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 72
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 0
+    }
+  },
+  "SDN": {
+    "MS.MIL.XPND.CD": {
+      "year": 2021,
+      "value": 369443039.163841
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2021,
+      "value": 61
+    },
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 66
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 3.30226845710475
+    }
+  },
+  "SEN": {
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 638824014.514267
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2024,
+      "value": 31.525943618789
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2021,
+      "value": 35.4
+    },
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 82.9
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 0
+    }
+  },
+  "SLE": {
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 51318582.8599676
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2022,
+      "value": 71.6
+    },
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 39.2
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 0
+    }
+  },
+  "SOM": {
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 201854000
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2022,
+      "value": 95.4
+    },
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 54.4
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 0
+    }
+  },
+  "SSD": {
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 168803668.081232
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2021,
+      "value": 32.4
+    },
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 5.4
+    }
+  },
+  "STP": {
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2023,
+      "value": 29.2784424515327
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2022,
+      "value": 42.5
+    },
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 77.7
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 0
+    }
+  },
+  "SWZ": {
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 83157552.2633675
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2023,
+      "value": 18.703917943106
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2022,
+      "value": 64.7
+    },
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 89.3
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 0
+    }
+  },
+  "SYC": {
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 27628250.2823607
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2024,
+      "value": 20.4471796843364
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2022,
+      "value": 1.9
+    },
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 100
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 0
+    }
+  },
+  "TCD": {
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 557767993.114709
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2022,
+      "value": 70
+    },
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 13.4
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 16.7515661611417
+    }
+  },
+  "TGO": {
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 212949035.131123
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2024,
+      "value": 15.1662509384785
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2021,
+      "value": 75.1
+    },
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 61.1
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 0
+    }
+  },
+  "TUN": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 100
+    },
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 1315226310.96237
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2024,
+      "value": 18.7802982787949
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2021,
+      "value": 11.6
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 1.5489621013289
+    }
+  },
+  "TZA": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 52.4
+    },
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 929494827.634049
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2024,
+      "value": 19.855548846494
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2021,
+      "value": 78.3
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 0
+    }
+  },
+  "UGA": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 55.3
+    },
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 1116609489.07563
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2024,
+      "value": 15.6725044455644
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2022,
+      "value": 90.9
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 0
+    }
+  },
+  "ZAF": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 90.2
+    },
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 3033251335.88321
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2024,
+      "value": 19.4234393329532
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2021,
+      "value": 9.7
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 0.395954206545834
+    }
+  },
+  "ZMB": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 53.6
+    },
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 348993115.04378
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2024,
+      "value": 22.9348804021921
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2021,
+      "value": 83
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 0
+    }
+  },
+  "ZWE": {
+    "EG.ELC.ACCS.ZS": {
+      "year": 2024,
+      "value": 62
+    },
+    "MS.MIL.XPND.CD": {
+      "year": 2024,
+      "value": 98394292.7162675
+    },
+    "TM.VAL.FUEL.ZS.UN": {
+      "year": 2024,
+      "value": 21.125590188411
+    },
+    "EG.FEC.RNEW.ZS": {
+      "year": 2021,
+      "value": 82.4
+    },
+    "NY.GDP.PETR.RT.ZS": {
+      "year": 2021,
+      "value": 0.0477688089316108
+    }
+  }
+}

@@ -511,6 +511,13 @@
   color: var(--muted);
 }
 
+.fact-source {
+  font-size: 0.78em;
+  color: var(--mint);
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+
 .small {
   font-size: 0.78rem;
   line-height: 1.4;

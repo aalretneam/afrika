@@ -1,10 +1,36 @@
-import type { CountryProfile, MapTab } from '../types'
+import type { CountryProfile, EconomyFact, MapTab } from '../types'
 import { confidenceLabel, formatUsdMillion } from '../data'
 
 interface Props {
   country: CountryProfile | null
   tab: MapTab
   onClose: () => void
+}
+
+function factAsOf(e: EconomyFact): string | undefined {
+  return e.asOf || e.year
+}
+
+function FactCite({ e }: { e: EconomyFact }) {
+  return (
+    <>
+      {e.value}
+      {e.note ? <span className="muted"> — {e.note}</span> : null}
+      {e.sourceUrl ? (
+        <>
+          {' '}
+          <a
+            className="fact-source"
+            href={e.sourceUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            источник
+          </a>
+        </>
+      ) : null}
+    </>
+  )
 }
 
 const TAB_EYEBROW: Record<MapTab, string> = {
@@ -49,11 +75,10 @@ export function CountryPanel({ country, tab, onClose }: Props) {
                 <div key={i}>
                   <dt>
                     {e.label}
-                    {e.year ? ` (${e.year})` : ''}
+                    {factAsOf(e) ? ` (${factAsOf(e)})` : ''}
                   </dt>
                   <dd>
-                    {e.value}
-                    {e.note ? <span className="muted"> — {e.note}</span> : null}
+                    <FactCite e={e} />
                   </dd>
                 </div>
               ))}
@@ -70,11 +95,10 @@ export function CountryPanel({ country, tab, onClose }: Props) {
                   <div key={i}>
                     <dt>
                       {e.label}
-                      {e.year ? ` (${e.year})` : ''}
+                      {factAsOf(e) ? ` (${factAsOf(e)})` : ''}
                     </dt>
                     <dd>
-                      {e.value}
-                      {e.note ? <span className="muted"> — {e.note}</span> : null}
+                      <FactCite e={e} />
                     </dd>
                   </div>
                 ))}
@@ -308,11 +332,10 @@ export function CountryPanel({ country, tab, onClose }: Props) {
                     <div key={i}>
                       <dt>
                         {e.label}
-                        {e.year ? ` (${e.year})` : ''}
+                        {factAsOf(e) ? ` (${factAsOf(e)})` : ''}
                       </dt>
                       <dd>
-                        {e.value}
-                        {e.note ? <span className="muted"> — {e.note}</span> : null}
+                        <FactCite e={e} />
                       </dd>
                     </div>
                   ))}
