@@ -1,6 +1,7 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "disclaimer": "Только открытые источники. Где цифр нет — «нет данных» / «с оговоркой». Не разведывательное заключение.",
+  "methodology": "Этап 1 (energy coverage): у каждой из 55 стран AFRICA_ISO — полная карточка в countries.json (0 resolveCountry-заглушек). Акцент на энергетике (нефть/газ/уголь/ВИЭ/электро/инфра/проекты/акторы). Цифры — только из открытых рядов (EIA, OPEC, WDI, SIPRI via WDI, PIAC, Woodside/BP, USGS, нац. отчёты); у фактов — sourceUrl + asOf. dataLevel выровнен с глубиной (rich/partial/minimal). ВТС-глубина (needs/channels/redFlags) сохранена у COD и не расширялась на остальные — это этап 2.",
   "primary": [
     {
       "id": "project-docs",
@@ -17,7 +18,27 @@
       "id": "sipri-wdi",
       "label": "SIPRI via World Bank WDI (MS.MIL.XPND.CD)",
       "years": "2022–2024",
+      "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.CD",
       "note": "Используется, когда Fact Sheet не даёт страновую цифру"
+    },
+    {
+      "id": "wdi-energy",
+      "label": "World Bank WDI: access to electricity, fuel imports, renewables, oil rents",
+      "years": "2019–2024",
+      "url": "https://data.worldbank.org/",
+      "note": "EG.ELC.ACCS.ZS, TM.VAL.FUEL.ZS.UN, EG.FEC.RNEW.ZS, NY.GDP.PETR.RT.ZS — срез API 2026-12-06"
+    },
+    {
+      "id": "eia",
+      "label": "EIA Country Analysis / International Energy Statistics",
+      "years": "2022–2025",
+      "url": "https://www.eia.gov/international/"
+    },
+    {
+      "id": "opec",
+      "label": "OPEC Annual Statistical Bulletin / open production notes",
+      "years": "2023–2024",
+      "url": "https://www.opec.org/"
     },
     {
       "id": "unroca",
@@ -33,24 +54,25 @@
     {
       "id": "wits",
       "label": "WITS / WTO / UN Comtrade",
-      "years": "2022–2025"
+      "years": "2022–2025",
+      "url": "https://wits.worldbank.org/"
     },
     {
       "id": "imf-wb",
-      "label": "МВФ / Всемирный банк (фиск ДРК)",
+      "label": "МВФ / Всемирный банк (фиск ДРК и страновые notes)",
       "years": "2022–2026"
     },
     {
       "id": "coop-top5",
       "label": "Топ‑5 партнёров: WITS/Comtrade + SIPRI/UNROCA/docs (ВТС)",
       "years": "2022–2025",
-      "note": "Где нет цифр — «нет данных»; не выдумывать обороты"
+      "note": "Где нет цифр — «нет данных»; не выдумывать обороты. Полная заливка top‑5 вне COD — не цель этапа 1."
     },
     {
       "id": "energy",
-      "label": "Энергетика: EIA, OPEC ASB, NUPRC, ANPG, Sonatrach, WITS, IEA, отраслевые обзоры + docs ДРК",
+      "label": "Энергетика: EIA, OPEC, NUPRC, ANPG, Sonatrach, PIAC, Woodside, BP GTA, USGS, IRENA, WITS, WDI + docs ДРК",
       "years": "2022–2026",
-      "note": "Нефтегазёры (NGA/AGO/DZA/EGY/COG) — цифры с первичными ссылками; остальные — структура карточки ДРК с «нет данных» где пробел"
+      "note": "Этап 1: все 55 стран с energy-блоком и цитируемыми фактами; нефтегазёры — глубина ~NGA/AGO где open data позволяет; без углеводородов — electricity access / fuel import / hydro-solar / milex."
     }
   ]
 }
