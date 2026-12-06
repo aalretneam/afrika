@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-06",
   "disclaimer": "Только открытые источники. Где цифр нет — «нет данных» / «с оговоркой». Не разведывательное заключение.",
-  "methodology": "Этапы 1–8 + T-25/T-26/T-27: макро+SVG в справке; T-27 — компактные графики с подписями, без дублей чисел; ЛПР по доменам (trade/socio/energy/VTS/agro/logistics) для ключевых стран, иначе «нет открытых данных». ESH — честные прокси без фейкового GDP/BACI. EN-контент карточек не переводился.",
+  "methodology": "Этапы 1–8 + T-25…T-29: макро+SVG; ЛПР по доменам; T-29 — вкладка «Курс валют» (WDI PA.NUS.FCRF ~5 лет, факторы, ЦБ). ESH/SOM — явный gap без фейкового ряда. EN-контент карточек не переводился.",
   "primary": [
     {
       "id": "project-docs",
@@ -107,6 +107,13 @@
       "years": "2015–2022+",
       "url": "https://ourworldindata.org/grapher/human-development-index",
       "note": "scripts/hdi_owid.csv / hdi_cache.json; ESH нет"
+    },
+    {
+      "id": "wdi-fx",
+      "label": "World Bank WDI / IMF IFS: official exchange rate LCU per USD (PA.NUS.FCRF); CPI; total reserves",
+      "years": "2019–2025",
+      "url": "https://data.worldbank.org/indicator/PA.NUS.FCRF",
+      "note": "T-29 currency tab; scripts/wb_fx_cache.json; EUR кросс через DEU; ESH/SOM — gap"
     }
   ]
 }

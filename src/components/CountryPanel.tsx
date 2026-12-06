@@ -1,9 +1,14 @@
-import type { CountryProfile, EconomyFact, MapTab } from '../types'
+import type {
+  CountryProfile,
+  EconomyFact,
+  FxFactorKind,
+  MapTab,
+} from '../types'
 import { confidenceLabel, formatUsdMillion } from '../data'
 import { useLocale } from '../i18n/LocaleContext'
 import { countryDisplayName } from '../lib/metrics'
 import type { MessageKey } from '../i18n/messages'
-import { Sparkline } from './Charts'
+import { LineChart, Sparkline } from './Charts'
 import { DecisionMakersList } from './DecisionMakersList'
 
 interface Props {
@@ -65,6 +70,15 @@ export function CountryPanel({
     energy: 'panelEnergy',
     agro: 'panelAgro',
     logistics: 'panelLogistics',
+    currency: 'panelCurrency',
+  }
+
+  const fxKindLabel: Record<FxFactorKind, MessageKey> = {
+    commodity: 'fxKindCommodity',
+    inflation: 'fxKindInflation',
+    reserves: 'fxKindReserves',
+    capital_controls: 'fxKindControls',
+    regime: 'fxKindRegime',
   }
 
   const coopTrade = (country.cooperationTop5 ?? []).filter(
@@ -77,6 +91,7 @@ export function CountryPanel({
   const agro = country.agriculture
   const logistics = country.logistics
   const socio = country.socioeconomics
+  const currency = country.currency
   const conf = (c: string) => confidenceLabel(c, locale)
   const nd = t('noData')
   const seriesById = (id: string) =>
@@ -884,6 +899,99 @@ export function CountryPanel({
               <h3>{t('sources')}</h3>
               <p className="muted small">
                 {(logistics?.sources ?? country.sources).join(' · ')}
+              </p>
+            </section>
+          </>
+        )}
+
+        {tab === 'currency' && (
+          <>
+            <section>
+              <h3>{t('currencySummary')}</h3>
+              <p className="panel__summary">{currency?.summary ?? nd}</p>
+              {currency ? (
+                <p className="muted small">
+                  {t('energyConfidence')}: {conf(currency.confidence)}
+                  {currency.note ? ` · ${currency.note}` : ''}
+                  {currency.asOf ? ` · ${currency.asOf}` : ''}
+                </p>
+              ) : null}
+            </section>
+
+            <section>
+              <h3>{t('currencyCharts')}</h3>
+              {(currency?.series?.length ?? 0) > 0 ? (
+                <div className="detailed-brief__charts">
+                  {currency!.series.map((s) => (
+                    <LineChart key={s.id} series={s} />
+                  ))}
+                </div>
+              ) : (
+                <p className="muted">
+                  {currency?.seriesGap ?? t('currencyGap')}
+                </p>
+              )}
+            </section>
+
+            {(currency?.facts?.length ?? 0) > 0 ? (
+              <section>
+                <h3>{t('keyFigures')}</h3>
+                <dl className="facts">
+                  {currency!.facts.map((e, i) => (
+                    <div key={i}>
+                      <dt>
+                        {e.label}
+                        {factAsOf(e) ? ` (${factAsOf(e)})` : ''}
+                      </dt>
+                      <dd>
+                        <FactCite e={e} sourceLabel={t('source')} />
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            ) : null}
+
+            <section>
+              <h3>{t('currencyFactors')}</h3>
+              {(currency?.factors?.length ?? 0) > 0 ? (
+                <ul className="stack-list">
+                  {currency!.factors.map((f, i) => (
+                    <li key={i}>
+                      <strong>{t(fxKindLabel[f.kind])}</strong>
+                      <span className="muted"> · {f.years}</span>
+                      <br />
+                      <span>{f.text}</span>
+                      {f.sourceUrl ? (
+                        <>
+                          {' '}
+                          <a
+                            className="fact-source"
+                            href={f.sourceUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            {t('source')}
+                          </a>
+                        </>
+                      ) : null}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="muted small">{nd}</p>
+              )}
+            </section>
+
+            <section>
+              <h3>{t('decisionMakersCurrency')}</h3>
+              <DecisionMakersList makers={currency?.decisionMakers} />
+            </section>
+
+            <section>
+              <h3>{t('sources')}</h3>
+              <p className="muted small">
+                {(currency?.sources ?? country.sources).join(' · ')}
               </p>
             </section>
           </>
