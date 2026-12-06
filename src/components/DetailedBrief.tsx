@@ -10,6 +10,11 @@ import {
   topSuppliersShort,
   tradeHighlight,
 } from '../lib/metrics'
+import {
+  observationYear,
+  visualizeLeftoverFacts,
+  type OffChartVisual,
+} from '../lib/offChartMetrics'
 import type {
   CountryProfile,
   EconomyFact,
@@ -95,6 +100,55 @@ function isChartedEconomyFact(
   return false
 }
 
+function OffChartSection({
+  heading,
+  visual,
+  block,
+}: {
+  heading: string
+  visual: OffChartVisual
+  block: string
+}) {
+  const hasCharts = visual.lines.length > 0 || visual.bars.length > 0
+  if (!hasCharts && visual.notes.length === 0) return null
+  return (
+    <>
+      <h3>{heading}</h3>
+      {hasCharts ? (
+        <div className="detailed-brief__charts" data-offchart={block}>
+          {visual.lines.map((s) => (
+            <LineChart key={s.id} series={s} />
+          ))}
+          {visual.bars.map((g) => (
+            <BarChart
+              key={g.id}
+              title={g.title}
+              bars={g.bars}
+              asOf={g.asOf}
+              note={g.note}
+              sourceUrl={g.sourceUrl}
+              scale={g.scale}
+            />
+          ))}
+        </div>
+      ) : null}
+      {visual.notes.length > 0 ? (
+        <ul className="detailed-brief__narrative">
+          {visual.notes.map((n, i) => (
+            <li key={`${block}-note-${i}`}>
+              <strong>
+                {n.label}
+                {n.asOf ? ` (${n.asOf})` : ''}:
+              </strong>{' '}
+              {n.value}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </>
+  )
+}
+
 export function DetailedBrief({
   country,
   preview = false,
@@ -150,6 +204,31 @@ export function DetailedBrief({
         charted,
       ),
   )
+
+  const inflationFact =
+    (currency?.facts ?? []).find((f) => /Инфляция CPI/i.test(f.label)) ?? null
+  const offSocio = visualizeLeftoverFacts({
+    facts: socioFacts,
+    series: socio?.series,
+    excludeSeriesIds: charted,
+    appendInflation: inflationFact,
+    snapshotTitle: t('briefSnapshotChart'),
+    levelTitle: t('briefLevelChart'),
+  })
+  const inflationLine = offSocio.lines.find((s) => s.id === 'inflation')
+  const currencyFactsForCharts = currencyFacts.filter((f) => {
+    if (!/Инфляция CPI/i.test(f.label)) return true
+    if (!inflationLine) return true
+    const y = observationYear(f.asOf || f.year)
+    if (y == null) return false
+    return !inflationLine.points.some((p) => p.year === y)
+  })
+  const offCurrency = visualizeLeftoverFacts({
+    facts: currencyFactsForCharts,
+    excludeSeriesIds: fxChartIds,
+    snapshotTitle: t('briefSnapshotChart'),
+    levelTitle: t('briefLevelChart'),
+  })
 
   return (
     <div
@@ -249,26 +328,11 @@ export function DetailedBrief({
               <LineChart series={seriesById('hdi')!} />
             ) : null}
           </div>
-          {socioFacts.length > 0 ? (
-            <>
-              <h3>{t('briefOtherMetrics')}</h3>
-              <dl className="detailed-brief__facts">
-                {socioFacts.map((e, i) => (
-                  <div key={`sf-${i}`}>
-                    <dt>
-                      {e.label}
-                      {factAsOf(e) ? ` (${factAsOf(e)})` : ''}
-                    </dt>
-                    <dd>
-                      {e.value}
-                      {e.note ? ` — ${e.note}` : ''}
-                      {e.sourceUrl ? ` · ${e.sourceUrl}` : ''}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </>
-          ) : null}
+          <OffChartSection
+            heading={t('briefOtherMetrics')}
+            visual={offSocio}
+            block="socio"
+          />
           <h3>{t('decisionMakersSocio')}</h3>
           <DecisionMakersList makers={socio?.decisionMakers} />
         </section>
@@ -495,26 +559,11 @@ export function DetailedBrief({
               {currency?.seriesGap ?? t('currencyGap')}
             </p>
           )}
-          {currencyFacts.length > 0 ? (
-            <>
-              <h3>{t('briefOtherMetrics')}</h3>
-              <dl className="detailed-brief__facts">
-                {currencyFacts.map((e, i) => (
-                  <div key={`fxf-${i}`}>
-                    <dt>
-                      {e.label}
-                      {factAsOf(e) ? ` (${factAsOf(e)})` : ''}
-                    </dt>
-                    <dd>
-                      {e.value}
-                      {e.note ? ` — ${e.note}` : ''}
-                      {e.sourceUrl ? ` · ${e.sourceUrl}` : ''}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </>
-          ) : null}
+          <OffChartSection
+            heading={t('briefOtherMetrics')}
+            visual={offCurrency}
+            block="currency"
+          />
           <h3>{t('currencyFactors')}</h3>
           {(currency?.factors?.length ?? 0) > 0 ? (
             <ul className="detailed-brief__narrative">
