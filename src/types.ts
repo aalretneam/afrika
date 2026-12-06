@@ -1,7 +1,7 @@
 export type Confidence = 'high' | 'medium' | 'low' | 'none'
 
 /** Режим вкладок карты */
-export type MapTab = 'trade' | 'vts' | 'energy'
+export type MapTab = 'trade' | 'vts' | 'energy' | 'agro' | 'logistics'
 
 export interface DefenseYear {
   year: number
@@ -45,6 +45,10 @@ export interface TradePartner {
   year?: string
   goods?: string
   note?: string
+  asOf?: string
+  sourceUrl?: string
+  /** Доли топ-партнёров, если есть открытый ряд (BACI/WITS) */
+  partnerShares?: { name: string; pct: number | null; valueUsd?: string | null }[]
 }
 
 export interface DecisionMaker {
@@ -144,6 +148,52 @@ export interface EnergyProfile {
   note?: string
 }
 
+/** АПК / продовольствие */
+export interface AgroProfile {
+  summary: string
+  /** Ключевые культуры / продукты */
+  crops: string | null
+  /** Экспорт продовольствия / с/х сырья */
+  foodExport: string | null
+  /** Импорт еды / зависимость */
+  foodImport: string | null
+  /** Удобрения (потребление / импорт) */
+  fertilizers: string | null
+  /** Риски (засуха, вредители, конфликт, цены) */
+  risks: string | null
+  facts: EconomyFact[]
+  confidence: Confidence
+  sources?: string[]
+  note?: string
+  asOf?: string
+  sourceUrl?: string
+}
+
+export interface LogisticsNode {
+  name: string
+  kind: 'port' | 'rail' | 'road' | 'corridor' | 'airport' | 'pipeline' | 'other'
+  note?: string
+  asOf?: string
+  sourceUrl?: string
+}
+
+/** Транспорт / коридоры / логистика добычи */
+export interface LogisticsProfile {
+  summary: string
+  ports: LogisticsNode[]
+  corridors: LogisticsNode[]
+  rail: LogisticsNode[]
+  bottlenecks: string[]
+  /** Связка с mining / oil / gas экспортом */
+  miningOilLink: string | null
+  facts: EconomyFact[]
+  confidence: Confidence
+  sources?: string[]
+  note?: string
+  asOf?: string
+  sourceUrl?: string
+}
+
 export interface CountryProfile {
   iso3: string
   isoNumeric: string
@@ -161,6 +211,8 @@ export interface CountryProfile {
   /** Топ‑5 стран сотрудничества (торговля + ВТС, где известно) */
   cooperationTop5: CooperationPartner[]
   energy: EnergyProfile
+  agriculture?: AgroProfile
+  logistics?: LogisticsProfile
   decisionMakers: DecisionMaker[]
   agreements: Agreement[]
   marketChannels?: MarketChannel[]
