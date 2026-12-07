@@ -7,6 +7,8 @@ import { CountrySearch } from './components/CountrySearch'
 import { LanguageToggle } from './components/LanguageToggle'
 import { DetailedBrief } from './components/DetailedBrief'
 import { DrcDossier } from './components/DrcDossier'
+import { ZmbDossier } from './components/ZmbDossier'
+import { hasPaidDossier } from './lib/paidDossier'
 import { OnePager } from './components/OnePager'
 import { ThemeToggle } from './components/ThemeToggle'
 import { VisitBeacon } from './components/VisitBeacon'
@@ -301,7 +303,7 @@ export default function App() {
                 >
                   {t('detailedBriefPdf')}
                 </button>
-                {selected.iso3 === 'COD' ? (
+                {hasPaidDossier(selected.iso3) ? (
                   <button
                     type="button"
                     className="btn btn--ghost"
@@ -479,8 +481,16 @@ export default function App() {
           onPrint={runPrint}
         />
       ) : null}
-      {printCountry && printMode === 'dossier' ? (
+      {printCountry && printMode === 'dossier' && printCountry.iso3 === 'COD' ? (
         <DrcDossier
+          iso3={printCountry.iso3}
+          preview
+          onClosePreview={() => setPrintCountry(null)}
+          onPrint={runPrint}
+        />
+      ) : null}
+      {printCountry && printMode === 'dossier' && printCountry.iso3 === 'ZMB' ? (
+        <ZmbDossier
           iso3={printCountry.iso3}
           preview
           onClosePreview={() => setPrintCountry(null)}

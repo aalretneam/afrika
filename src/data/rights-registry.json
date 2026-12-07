@@ -533,6 +533,17 @@
         "LOI-FINANCES-RDC"
       ],
       "offeredForSale": true
+    },
+    {
+      "id": "zmb-dossier-2026-12",
+      "title": "Замбия: структура экспорта, партнёры и торговля рядом с ВВП",
+      "channel": "pdf",
+      "seriesIds": [
+        "UN-COMTRADE",
+        "BACI-V202601",
+        "WDI-NATIONAL-ACCOUNTS"
+      ],
+      "offeredForSale": true
     }
   ]
 }

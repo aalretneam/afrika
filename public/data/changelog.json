@@ -6,6 +6,17 @@
   },
   "events": [
     {
+      "id": "zmb-dossier-2026-12-07",
+      "date": "2026-12-07",
+      "iso3": ["ZMB"],
+      "kind": "risk",
+      "text": {
+        "ru": "Досье «Замбия: структура экспорта, партнёры и торговля рядом с ВВП», версия 1. В PDF только выдержка UN Comtrade, BACI V202601 и национальные счета WDI. Курса, кассы, резервов в месяцах импорта, военных расходов и долларового итога товарного экспорта нет: ряда с допуском нет. На карточке две страницы: о чём выпуск и что в полном тексте. Английский перевод карточки не делался.",
+        "en": "A paid Zambia dossier was added. The card and the dossier stay in Russian."
+      },
+      "sourceUrl": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG"
+    },
+    {
       "id": "drc-dossier-sample-2026-12-07",
       "date": "2026-12-07",
       "iso3": ["COD"],
