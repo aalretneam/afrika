@@ -73,19 +73,23 @@ if (dossier) {
     fail('прирост закона не сходится')
   }
 
-  const text = [
-    ...dossier.sample.pages.flatMap((page) => page.paragraphs),
-    ...dossier.conclusions,
-  ].join('\n')
+  const sampleText = dossier.sample.pages.flatMap((page) => [page.heading, ...page.paragraphs]).join('\n')
+  const text = [sampleText, ...dossier.conclusions].join('\n')
   const forbidden = ['1647', '2693', '1 647', '2 693', 'Наведите', 'кликните', '26,60', '26.60']
   for (const token of forbidden) {
     if (text.includes(token) || component.includes(token)) fail(`в досье попало запрещённое «${token}»`)
   }
-  if (!text.includes(fmtNum(wdi2024 - law2024, 3).replace('−', '-'))) {
-    /* gap text uses the unicode minus only for negatives; 2024 gap is positive */
-  }
-  if (!text.includes('5,4') || !text.includes('6,1025294442863')) {
+  const gapText = fmtNum(wdi2024 - law2024, 3)
+  if (!sampleText.includes(gapText)) fail(`образец не показывает разность ${gapText}`)
+  if (!sampleText.includes('5,4') || !sampleText.includes('6,1025294442863')) {
     fail('образец не показывает обе величины расхождения')
+  }
+  if (!sampleText.includes('О чём этот выпуск') || !sampleText.includes('Что в полном выпуске')) {
+    fail('образец не объясняет тему выпуска и состав полного текста')
+  }
+  const sampleJargon = ['NY.GDP', 'PA.NUS', 'lastupdated', 'кадраж', 'decimal', 'CC BY', 'лист ']
+  for (const token of sampleJargon) {
+    if (sampleText.includes(token)) fail(`в образце остался жаргон «${token}»`)
   }
   if (component.includes('chartInteractHint') || component.includes('Наведите')) {
     fail('в компоненте досье есть подсказка наведения')
