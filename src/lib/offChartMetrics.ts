@@ -24,6 +24,8 @@ export interface OffChartVisual {
   lines: MetricSeries[]
   bars: OffChartBarGroup[]
   notes: OffChartNote[]
+  /** Подписи фактов, которые уже на графике — не повторять списком. */
+  chartedLabels: string[]
 }
 
 const SERIES_ORDER = [
@@ -53,7 +55,8 @@ const SERIES_LABEL: { id: string; test: (label: string) => boolean }[] = [
   { id: 'urbanisation', test: (l) => /Городское население/i.test(l) },
   {
     id: 'electricity',
-    test: (l) => /Доступ к электроэнергии|Electricity access/i.test(l),
+    test: (l) =>
+      /Доступ к электроэнергии|Electricity access/i.test(l) && !/сельск/i.test(l),
   },
   {
     id: 'milex',
@@ -63,13 +66,32 @@ const SERIES_LABEL: { id: string; test: (label: string) => boolean }[] = [
   { id: 'fxUsd', test: (l) => /LCU за 1 USD|Изменение к USD/i.test(l) },
 ]
 
-function seriesIdForLabel(label: string): string | undefined {
+export function seriesIdForLabel(label: string): string | undefined {
   return SERIES_LABEL.find((m) => m.test(label))?.id
 }
 
-/** Чистое число: проценты, деньги со шкалой, годы жизни. Проза и «нет данных» — нет. */
+/** В тексте есть ряд чисел через «→», даже если вокруг него проза. */
+export function containsNumericSeries(text: string): boolean {
+  const parts = text.split(/\s*→\s*/)
+  if (parts.length < 2) return false
+  const unit = String.raw`(?:трлн|млрд|млн|тыс\.?|%|кг\/га|TEU|балл(?:а|ов)?|т)`
+  for (let i = 0; i < parts.length - 1; i++) {
+    const left = parts[i].match(
+      new RegExp(String.raw`(\d[\d\s\u00a0\u202f.,]*)(?:\s*${unit})?\s*$`, 'i'),
+    )
+    const right = parts[i + 1].match(
+      new RegExp(String.raw`^\s*[≈~∼$€£]?\s*(\d[\d\s\u00a0\u202f.,]*)`, 'i'),
+    )
+    if (left && right && isCleanNumeric(left[1]) && isCleanNumeric(right[1])) return true
+  }
+  return false
+}
+
+/** Одно число с единицей. Две величины в одной строке и «нет данных» — не число. */
 export function isCleanNumeric(segment: string): boolean {
   if (/нет данных/i.test(segment)) return false
+  const tokens = segment.match(/\d[\d\s\u00a0\u202f.,]*/g) ?? []
+  if (tokens.length !== 1) return false
   const rest = segment
     .replace(/[≈~∼]/g, '')
     .replace(/[$€£]/g, '')
@@ -77,9 +99,36 @@ export function isCleanNumeric(segment: string): boolean {
     .replace(/\d[\d\s\u00a0\u202f.,]*/g, '')
     .replace(/%/g, '')
     .replace(/трлн|млрд|млн|тыс\.?/gi, '')
+    .replace(/кг\/га/gi, '')
+    .replace(/TEU/gi, '')
+    .replace(/балл(?:а|ов)?/gi, '')
     .replace(/лет/gi, '')
+    .replace(/(^|[^0-9A-Za-zА-Яа-яЁё])т(?=$|[^0-9A-Za-zА-Яа-яЁё])/gi, '$1')
     .replace(/[\s.,;:()/]/g, '')
   return rest.length === 0
+}
+
+function scaleWord(sample: string): number {
+  if (/трлн/i.test(sample)) return 1e12
+  if (/млрд/i.test(sample)) return 1e9
+  if (/млн/i.test(sample)) return 1e6
+  if (/тыс/i.test(sample)) return 1e3
+  return 1
+}
+
+/** Шкала с последнего числа ряда («115 → 201 тыс. т») относится и к голым числам. */
+function parseSeriesValues(parts: string[]): number[] | null {
+  const scales = parts.map(scaleWord)
+  const explicit = [...new Set(scales.filter((s) => s !== 1))]
+  const shared = explicit.length === 1 ? explicit[0] : null
+  const nums = parts.map((part, i) => {
+    const value = parseNumericToken(part)
+    if (value == null) return null
+    if (scales[i] === 1 && shared != null) return value * shared
+    return value
+  })
+  if (nums.some((n) => n == null)) return null
+  return nums as number[]
 }
 
 export function parseNumericToken(raw: string): number | null {
@@ -108,8 +157,10 @@ export function parseNumericToken(raw: string): number | null {
 }
 
 function unitOf(sample: string): string {
-  if (/кг\/га/.test(sample)) return 'кг/га'
-  if (/балл/.test(sample)) return 'баллы (1–5)'
+  if (/кг\/га/i.test(sample)) return 'кг/га'
+  if (/TEU/i.test(sample)) return 'TEU'
+  if (/балл/i.test(sample)) return 'баллы (1–5)'
+  if (/(^|[^0-9A-Za-zА-Яа-яЁё])т(?=$|[^0-9A-Za-zА-Яа-яЁё])/i.test(sample)) return 'т'
   if (/%/.test(sample)) return '%'
   if (/лет/i.test(sample)) return 'лет'
   if (/\$|трлн|млрд|млн|тыс/i.test(sample)) return 'USD'
@@ -120,7 +171,10 @@ function unitForFact(fact: EconomyFact, sample: string): string {
   if (fact.unit) return fact.unit
   const bound = unitForIndicator(indicatorCode(fact.sourceUrl))
   if (bound) return bound
-  return unitOf(sample)
+  const parsed = unitOf(sample)
+  if (parsed) return parsed
+  if (/%/.test(fact.label)) return '%'
+  return ''
 }
 
 function yearWindow(asOf?: string): { start: number; end: number } | null {
@@ -238,6 +292,10 @@ export function visualizeLeftoverFacts(args: {
   const exclude = args.excludeSeriesIds ?? new Set<string>()
   const facts = args.facts ?? []
   const consumed = new Set<number>()
+  const chartedLabels: string[] = []
+  const take = (fact: EconomyFact) => {
+    chartedLabels.push(fact.label)
+  }
 
   const prepared = (args.series ?? [])
     .filter((s) => !exclude.has(s.id))
@@ -256,13 +314,17 @@ export function visualizeLeftoverFacts(args: {
   facts.forEach((f, i) => {
     const id = seriesIdForLabel(f.label)
     if (!id) return
-    if (exclude.has(id) || plottedIds.has(id)) consumed.add(i)
+    if (exclude.has(id) || plottedIds.has(id)) {
+      consumed.add(i)
+      take(f)
+    }
   })
 
   const lines: MetricSeries[] = plotted.map((s) => ({
     ...s,
     points: [...s.points],
   }))
+  for (const series of lines) chartedLabels.push(series.label)
   const snapshot: { fact: EconomyFact; value: number }[] = []
   const magnitudes: { fact: EconomyFact; value: number }[] = []
   const notes: OffChartNote[] = []
@@ -287,9 +349,10 @@ export function visualizeLeftoverFacts(args: {
           sourceUrl: f.sourceUrl || stored.sourceUrl,
           note: f.note || stored.note,
         })
+        take(f)
         return
       }
-      if (stored && stored.points.length === 1) {
+      if (stored && stored.points.length === 1 && !containsNumericSeries(f.value)) {
         const only = stored.points[0]
         const stamped = { ...f, asOf: String(only.year), year: String(only.year) }
         if (stored.unit === '%') snapshot.push({ fact: stamped, value: only.value })
@@ -305,13 +368,12 @@ export function visualizeLeftoverFacts(args: {
       pushNote(f)
       return
     }
-    const nums = parts.map(parseNumericToken)
-    if (nums.some((n) => n == null)) {
+    const values = parseSeriesValues(parts)
+    if (!values) {
       pushNote(f)
       return
     }
-    const values = nums as number[]
-    const unit = unitForFact(f, parts[0])
+    const unit = unitForFact(f, parts[parts.length - 1] || parts[0])
     const years = assignYears(yearWindow(f.asOf || f.year), values.length)
     if (years) {
       lines.push({
@@ -323,6 +385,7 @@ export function visualizeLeftoverFacts(args: {
         sourceUrl: f.sourceUrl,
         note: f.note,
       })
+      take(f)
       return
     }
     if (values.length >= 2) {
@@ -330,8 +393,14 @@ export function visualizeLeftoverFacts(args: {
       pushNote(f)
       return
     }
-    if (unit === '%') snapshot.push({ fact: f, value: values[0] })
-    else magnitudes.push({ fact: f, value: values[0] })
+    const y = observationYear(f.asOf || f.year)
+    if (y == null) {
+      pushNote(f)
+      return
+    }
+    const dated = { ...f, asOf: String(y), year: String(y) }
+    if (unit === '%') snapshot.push({ fact: dated, value: values[0] })
+    else magnitudes.push({ fact: dated, value: values[0] })
   })
 
   const bars: OffChartBarGroup[] = []
@@ -351,6 +420,7 @@ export function visualizeLeftoverFacts(args: {
         valueLabel: sameYear ? undefined : yearOf(s.fact) || undefined,
       })),
     })
+    for (const s of snapshot) take(s.fact)
   }
 
   const groups = new Map<string, typeof magnitudes>()
@@ -380,6 +450,7 @@ export function visualizeLeftoverFacts(args: {
           },
         ],
       })
+      take(item.fact)
     } else {
       bars.push({
         id: `mag:${key}`,
@@ -393,8 +464,36 @@ export function visualizeLeftoverFacts(args: {
           valueLabel: item.fact.value,
         })),
       })
+      for (const item of items) take(item.fact)
     }
   }
 
-  return { lines, bars, notes }
+  return { lines, bars, notes, chartedLabels }
+}
+
+/** Два края ряда из фразы «a → b», если период однозначно задаёт годы. */
+export function arrowLine(args: {
+  id: string
+  label: string
+  text: string
+  years?: string
+  sourceUrl?: string
+}): MetricSeries | null {
+  const found = args.text.match(
+    /([$€£]?\s*[≈~∼]?\s*\d[\d\s\u00a0\u202f.,]*\s*(?:трлн|млрд|млн|тыс\.?|%|кг\/га|TEU)?)\s*→\s*([$€£]?\s*[≈~∼]?\s*\d[\d\s\u00a0\u202f.,]*\s*(?:трлн|млрд|млн|тыс\.?|%|кг\/га|TEU)?)/,
+  )
+  if (!found) return null
+  if (!isCleanNumeric(found[1]) || !isCleanNumeric(found[2])) return null
+  const values = parseSeriesValues([found[1], found[2]])
+  if (!values) return null
+  const years = assignYears(yearWindow(args.years), values.length)
+  if (!years) return null
+  return {
+    id: args.id,
+    label: args.label,
+    unit: unitOf(found[2]) || (/%/.test(args.label) ? '%' : ''),
+    points: years.map((year, index) => ({ year, value: values[index] })),
+    asOf: args.years,
+    sourceUrl: args.sourceUrl,
+  }
 }
