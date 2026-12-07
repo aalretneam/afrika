@@ -54,7 +54,7 @@ if (dossier) {
   if (dossier.metrics.merchandiseUsd !== null) fail('долларовый товарный итог напечатан')
   if (!dossier.metrics.exportConcentration) fail('нет концентрации экспорта')
   if (dossier.conclusions.length !== 3) fail(`выводов ${dossier.conclusions.length}, нужно 3`)
-  if (!dossier.sample || dossier.sample.pages.length !== 2) fail('образец не из двух страниц')
+  if (!dossier.sample || dossier.sample.pages.length !== 1) fail('вступление не собралось')
   if (!dossier.metalsImportMissing) fail('доля руд в импорте напечатана, хотя записи нет')
 
   const conc = dossier.metrics.exportConcentration
@@ -96,18 +96,36 @@ if (dossier) {
 
   const sampleText = dossier.sample.pages.flatMap((page) => [page.heading, ...page.paragraphs]).join('\n')
   const text = [sampleText, ...dossier.conclusions, component].join('\n')
-  if (!sampleText.includes('О чём этот выпуск') || !sampleText.includes('Что в полном выпуске')) {
-    fail('образец не объясняет тему и состав полного текста')
+  if (!sampleText.includes('Замбии')) fail('вступление не называет Замбию')
+  if (!sampleText.includes(dossier.exportPartners.rows[0].name)) {
+    fail('вступление не называет крупнейшего покупателя')
   }
   if (!sampleText.includes(fmtExact(api2024)) || !sampleText.includes(fmtExact(gdp2024))) {
-    fail('образец не показывает точный рост и точный ВВП')
+    fail('вступление не показывает точный рост и точный ВВП')
   }
-  if (sampleText.includes('расхождение двух источников') && !sampleText.includes('не объявляет расхождение')) {
-    fail('образец объявляет расхождение, которого в рядах нет')
-  }
-  const jargon = ['NY.GDP', 'PA.NUS', 'lastupdated', 'decimal', 'Наведите', 'кликните']
-  for (const token of jargon) {
-    if (sampleText.includes(token)) fail(`в образце жаргон «${token}»`)
+  if (!component.includes('Источник:')) fail('в тексте нет строки источника')
+  const banned = [
+    'образец',
+    'платн',
+    'реестр',
+    'допущен',
+    'запись наблюдения',
+    'не переиздание',
+    'выдержка',
+    'Выпуск можно предлагать',
+    'Английский перевод',
+    'Одна справка по Замбии',
+    'Это платная справка',
+    'WDI, выпуск',
+    'направление экспорт',
+    'lastupdated',
+    'нет в записи',
+    'NY.GDP',
+    'PA.NUS',
+  ]
+  const lowered = text.toLowerCase()
+  for (const token of banned) {
+    if (lowered.includes(token.toLowerCase())) fail(`в тексте досье «${token}»`)
   }
   if (component.includes('chartInteractHint') || component.includes('Наведите')) {
     fail('в компоненте досье есть подсказка наведения')
@@ -138,4 +156,4 @@ if (errors.length) {
   for (const error of errors) console.error(`- ${error}`)
   process.exit(1)
 }
-console.log('check-zmb-dossier: ok, ZMB, 3 вывода, образец 2 страницы, курс, касса, резервы и военные расходы пустые')
+console.log('check-zmb-dossier: ok, ZMB, 3 вывода, вступление без служебных пометок, курс, касса, резервы и военные расходы пустые')

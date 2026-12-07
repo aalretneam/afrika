@@ -231,13 +231,20 @@ export function buildZambiaDossier({ iso, observations, growthFile, registry }) 
     }
   }
 
-  const sample = zambiaSample({ concentration, exportPartners, growth, accounts })
+  const sample = zambiaOpening({
+    concentration,
+    exportPartners,
+    importPartners,
+    growth,
+    accounts,
+  })
   const conclusions = zambiaConclusions({
     concentration,
     exportPartners,
+    importPartners,
+    importShares,
     growth,
     accounts,
-    forSale,
   })
 
   return {
@@ -276,46 +283,59 @@ function point(growth, year) {
   return growth?.points.find((item) => item.year === year) ?? null
 }
 
-function zambiaSample({ concentration, exportPartners, growth, accounts }) {
+function namedPart(parts, prefix) {
+  return parts?.find((part) => part.name.startsWith(prefix)) ?? null
+}
+
+function importCell(importShares, year, name) {
+  const row = importShares?.find((item) => item.year === year)
+  return row?.cells.find((cell) => cell.name === name) ?? null
+}
+
+function zambiaOpening({ concentration, exportPartners, importPartners, growth, accounts }) {
   const g2024 = point(growth, 2024)
   const y2024 = yearRow(accounts, 2024)
   const y2023 = yearRow(accounts, 2023)
-  if (!g2024 || !y2024?.gdp || !y2023?.gdp || !concentration || !exportPartners) return null
+  const metals = namedPart(concentration?.parts, 'Руды')
+  const fuel = namedPart(concentration?.parts, 'Топливо')
+  const food = namedPart(concentration?.parts, 'Продоволь')
+  if (!g2024 || !y2024?.gdp || !y2023?.gdp || !metals || !fuel || !food || !exportPartners) return null
   const buyer = exportPartners.rows[0]
+  const supplier = importPartners?.rows[0]
   const fell = y2024.gdpYoy < 0
+  const supplierSentence = supplier
+    ? ` Крупнейший поставщик — ${supplier.name}, ${fmtShare(supplier.pct)}% импорта.`
+    : ''
   return {
     pages: [
       {
-        id: 'sample-1',
-        kicker: 'Образец, страница 1',
-        heading: 'О чём этот выпуск',
+        id: 'opening',
+        kicker: '',
+        heading: '',
         paragraphs: [
-          'Это платная справка по Замбии. В ней три темы: из чего состоит товарный экспорт, кто покупает замбийские товары и кто продаёт товары в Замбию, и как экспорт и импорт товаров и услуг стоят рядом с ВВП и с реальным ростом. Цифры взяты только из рядов, которые можно печатать в платном PDF.',
-          `Двух оценок одного и того же показателя в этих рядах нет, поэтому справка не объявляет расхождение двух источников. Реальный рост за 2024 год — точное значение ${fmtExact(g2024.value)}% (на один знак ${fmtNum(g2024.oneDecimal, 1)}%). ВВП в текущих долларах за 2024 год — ${fmtExact(y2024.gdp)}. Годом раньше он был ${fmtExact(y2023.gdp)}: в долларах этого года он ${fell ? 'снизился' : 'вырос'} на ${fmtNum(Math.abs(y2024.gdpYoy), 1)}%. Это не спор двух оценок роста. Реальный рост и долларовый ВВП считают разное, а курс квачи, которым их можно было бы связать, в справку не входит.`,
-          `Товарный экспорт ${concentration.year} года в разрешённой выдержке держится на рудах и металлах: ${fmtShare(concentration.parts.find((part) => part.name.startsWith('Руды')).pct)}%. Крупнейший покупатель в записи за этот год — ${buyer.name}, ${fmtShare(buyer.pct)}%. Медь внутри группы руд и металлов не выделена.`,
-        ],
-      },
-      {
-        id: 'sample-2',
-        kicker: 'Образец, страница 2',
-        heading: 'Что в полном выпуске',
-        paragraphs: [
-          'Полный текст длиннее этих двух страниц и открывается отдельно. В нём доли топлива, продовольствия, руд и металлов в экспорте за 2021–2024 годы и интервал индекса за 2024 год. Это интервал по трём опубликованным группам, не индекс по отдельным товарам.',
-          `Дальше пять крупнейших покупателей и пять крупнейших поставщиков за 2024 год. Сумма покупателей ${fmtShare(exportPartners.topSum)}%, на остальные страны остаётся ${fmtShare(exportPartners.tail)}%. Индекс по всем странам не строится: хвост в записи не разложен.`,
-          'Затем таблица экспорта и импорта товаров и услуг рядом с ВВП и таблица реального роста с 2015 по 2024 год. Не напечатаны курс, кассовое исполнение бюджета, резервы в месяцах импорта, военные расходы и долларовый итог только товарного экспорта: для них нет ряда с допуском в PDF. В конце — три вывода, границы оценок, версия и список источников.',
+          `В ${concentration.year} году руды и металлы составили ${fmtShare(metals.pct)}% товарного экспорта Замбии. На топливо пришлось ${fmtShare(fuel.pct)}%, на продовольствие — ${fmtShare(food.pct)}%. Три группы вместе — ${fmtShare(concentration.sum)}%, остальные товары — ${fmtShare(concentration.residual)}%. Индекс концентрации по трём группам лежит между ${fmtNum(concentration.lower, 3)} и ${fmtNum(concentration.upper, 3)}.`,
+          `Крупнейший покупатель — ${buyer.name}, ${fmtShare(buyer.pct)}% экспорта. Пять крупнейших покупателей вместе — ${fmtShare(exportPartners.topSum)}%, на остальные страны приходится ${fmtShare(exportPartners.tail)}%.${supplierSentence}`,
+          `Экспорт товаров и услуг в ${y2024.year} году — ${fmtExact(y2024.exp)} долларов, импорт — ${fmtExact(y2024.imp)} долларов, сальдо — ${fmtExact(y2024.balance)} долларов. ВВП в текущих долларах — ${fmtExact(y2024.gdp)}. В ${y2023.year} году он был ${fmtExact(y2023.gdp)}: в долларах это ${fell ? 'снижение' : 'рост'} на ${fmtNum(Math.abs(y2024.gdpYoy), 1)}%. Реальный рост за ${g2024.year} год — ${fmtExact(g2024.value)}%, на один знак ${fmtNum(g2024.oneDecimal, 1)}%.`,
         ],
       },
     ],
   }
 }
 
-function zambiaConclusions({ concentration, exportPartners, growth, accounts, forSale }) {
+function zambiaConclusions({
+  concentration,
+  exportPartners,
+  importPartners,
+  importShares,
+  growth,
+  accounts,
+}) {
   const lines = []
   if (concentration && exportPartners) {
-    const metals = concentration.parts.find((part) => part.name.startsWith('Руды'))
+    const metals = namedPart(concentration.parts, 'Руды')
     const buyer = exportPartners.rows[0]
     lines.push(
-      `Товарный экспорт ${concentration.year} года держится на рудах и металлах: ${fmtShare(metals.pct)}% при сумме трёх опубликованных групп ${fmtShare(concentration.sum)}%. Индекс по этим группам лежит между ${fmtNum(concentration.lower, 3)} и ${fmtNum(concentration.upper, 3)}: нижняя граница, если остаток ${fmtShare(concentration.residual)}% распылён, верхняя — если остаток одна корзина. Это не индекс по отдельным товарам и не доля меди. Крупнейший покупатель — ${buyer.name}, ${fmtShare(buyer.pct)}%.`,
+      `Товарный экспорт ${concentration.year} года на ${fmtShare(metals.pct)}% состоит из руд и металлов. Топливо, продовольствие и руды и металлы вместе — ${fmtShare(concentration.sum)}%, остальные товары — ${fmtShare(concentration.residual)}%. Индекс концентрации по трём группам лежит между ${fmtNum(concentration.lower, 3)} и ${fmtNum(concentration.upper, 3)}. Это не доля меди и не индекс отдельных товаров. Крупнейший покупатель — ${buyer.name}, ${fmtShare(buyer.pct)}%.`,
     )
   }
   const g2024 = point(growth, 2024)
@@ -324,11 +344,25 @@ function zambiaConclusions({ concentration, exportPartners, growth, accounts, fo
   if (g2024 && y2024?.exp != null && y2024.imp != null && y2024.gdp != null && y2023?.gdp != null) {
     const balanceWord = y2024.balance >= 0 ? 'больше' : 'меньше'
     lines.push(
-      `В 2024 году экспорт товаров и услуг ${fmtExact(y2024.exp)} долларов, импорт ${fmtExact(y2024.imp)}. Экспорт ${balanceWord} импорта на ${fmtExact(Math.abs(y2024.balance))} долларов. ВВП в текущих долларах ${fmtExact(y2024.gdp)}; к ${y2023.year} году это ${y2024.gdpYoy < 0 ? 'снижение' : 'рост'} на ${fmtNum(Math.abs(y2024.gdpYoy), 1)}% в тех же текущих долларах. Реальный рост за 2024 год — ${fmtExact(g2024.value)}%, на один знак ${fmtNum(g2024.oneDecimal, 1)}%. Курс для перевода одного в другое в выпуск не входит.`,
+      `В ${y2024.year} году экспорт товаров и услуг — ${fmtExact(y2024.exp)} долларов, импорт — ${fmtExact(y2024.imp)}. Экспорт ${balanceWord} импорта на ${fmtExact(Math.abs(y2024.balance))} долларов. ВВП в текущих долларах — ${fmtExact(y2024.gdp)}; к ${y2023.year} году это ${y2024.gdpYoy < 0 ? 'снижение' : 'рост'} на ${fmtNum(Math.abs(y2024.gdpYoy), 1)}%. Реальный рост за ${g2024.year} год — ${fmtExact(g2024.value)}%, на один знак ${fmtNum(g2024.oneDecimal, 1)}%. Реальный рост и изменение долларового ВВП — разные величины.`,
     )
   }
-  lines.push(
-    `Курс, кассовое исполнение, резервы в месяцах импорта, военные расходы и долларовый товарный итог не напечатаны: ряда с допуском в PDF для них нет. ${forSale ? 'Выпуск можно предлагать: каждый ряд внутри него в реестре допущен в PDF.' : 'Выпуск на продажу не выставляется: внутри остался неклассифицированный или не допущенный ряд.'}`,
-  )
+  const supplier = importPartners?.rows[0]
+  const fuelNow = importCell(importShares, importPartners?.year, 'Топливо')
+  const foodNow = importCell(importShares, importPartners?.year, 'Продовольствие')
+  const earliest = importShares?.[0]
+  const fuelThen =
+    earliest && earliest.year !== importPartners?.year
+      ? importCell(importShares, earliest.year, 'Топливо')
+      : null
+  if (supplier && importPartners && fuelNow?.pct != null && foodNow?.pct != null) {
+    const fuelThenText =
+      fuelThen?.pct != null
+        ? ` В ${earliest.year} году доля топлива была ${fmtShare(fuelThen.pct)}%.`
+        : ''
+    lines.push(
+      `В товарном импорте ${importPartners.year} года на топливо приходится ${fmtShare(fuelNow.pct)}%, на продовольствие — ${fmtShare(foodNow.pct)}%.${fuelThenText} Крупнейший поставщик — ${supplier.name}, ${fmtShare(supplier.pct)}% импорта. Пять крупнейших поставщиков вместе — ${fmtShare(importPartners.topSum)}%, на остальные страны приходится ${fmtShare(importPartners.tail)}%.`,
+    )
+  }
   return lines
 }
