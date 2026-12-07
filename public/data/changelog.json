@@ -1,10 +1,21 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "disclaimer": {
     "ru": "Курируемая лента открытых событий (не real-time API). Не разведывательное заключение.",
     "en": "Curated open-source event feed (not a real-time API). Not an intelligence product."
   },
   "events": [
+    {
+      "id": "drc-dossier-sample-2026-12-07",
+      "date": "2026-12-07",
+      "iso3": ["COD"],
+      "kind": "risk",
+      "text": {
+        "ru": "Образец платного досье ДР Конго переписан. Страница 1: о чём выпуск и одно расхождение роста 2024 года — 5,4% в законе и 6,1025294442863% в национальных счетах. Страница 2: что есть в полном тексте. Числа выпуска не менялись. Английский перевод карточки не делался.",
+        "en": "The open DR Congo dossier sample was rewritten. The card and the dossier stay in Russian."
+      },
+      "sourceUrl": "https://www.budget.gouv.cd/wp-content/uploads/budget2025/budget_citoyen/budget_citoyen_lf_2025.pdf"
+    },
     {
       "id": "drc-dossier-2026-12-06",
       "date": "2026-12-06",
