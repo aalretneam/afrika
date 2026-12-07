@@ -2,16 +2,16 @@ import { sources } from '../data'
 import { useLocale } from '../i18n/LocaleContext'
 import {
   countryDisplayName,
-  electricityMetric,
-  exportRoleMetric,
-  milexLabel,
-  oilMetric,
   richnessScore,
   topSuppliersShort,
   tradeHighlight,
 } from '../lib/metrics'
 import {
+  arrowLine,
+  containsNumericSeries,
+  isCleanNumeric,
   observationYear,
+  seriesIdForLabel,
   visualizeLeftoverFacts,
   type OffChartVisual,
 } from '../lib/offChartMetrics'
@@ -22,10 +22,8 @@ import type {
   MetricSeries,
 } from '../types'
 import { isEstablishedFact, lacksCheckDate } from '../lib/claims'
-import { defenseAmount, defenseYearLabel } from '../lib/milex'
 import {
   readCommodityChart,
-  readDefense,
   readPartnerBars,
   readPartnerRank,
   readPartnerSlice,
@@ -69,7 +67,8 @@ const SERIES_FACT_MATCH: Record<string, (label: string) => boolean> = {
   gdpUsd: (l) => /ВВП \(текущие USD\)/i.test(l) || /^Nominal GDP/i.test(l),
   population: (l) => /^Население$/i.test(l) || /^Population$/i.test(l),
   milex: (l) => /Военные расходы|Military expenditure|Milex/i.test(l),
-  electricity: (l) => /Доступ к электроэнергии|Electricity access/i.test(l),
+  electricity: (l) =>
+    /Доступ к электроэнергии|Electricity access/i.test(l) && !/сельск/i.test(l),
   hdi: (l) => /\bHDI\b/i.test(l),
 }
 
@@ -84,30 +83,50 @@ function isChartedSocioFact(
   return false
 }
 
-/** Economy/trade facts, дублирующие partner/commodity бары или GDP/pop ряды. */
-function isChartedEconomyFact(
-  label: string,
-  hasPartnerBars: boolean,
-  hasCommodityBars: boolean,
-  charted: Set<string>,
-): boolean {
-  if (isChartedSocioFact(label, charted)) return true
-  if (
-    charted.has('gdpUsd') &&
-    (/^Номинальный ВВП$/i.test(label) || /ВВП \(текущие USD\)/i.test(label))
-  ) {
-    return true
+function absorbVisual(
+  visual: OffChartVisual,
+  ids: Set<string>,
+  labels: Set<string>,
+) {
+  for (const series of visual.lines) {
+    ids.add(series.id)
+    const mapped = seriesIdForLabel(series.label)
+    if (mapped) ids.add(mapped)
+    labels.add(series.label)
   }
-  if (hasCommodityBars) {
-    if (
-      /Топливо в товарном (экспорте|импорте)/i.test(label) ||
-      /Продовольствие в товарном (экспорте|импорте)/i.test(label) ||
-      /Руды и металлы в товарном/i.test(label)
-    ) {
-      return true
-    }
-  }
-  if (hasPartnerBars && /доля.*партн|partner share/i.test(label)) return true
+  for (const label of visual.chartedLabels) labels.add(label)
+}
+
+function unseenFacts(
+  facts: EconomyFact[],
+  ids: Set<string>,
+  labels: Set<string>,
+): EconomyFact[] {
+  return facts.filter((fact) => {
+    if (labels.has(fact.label)) return false
+    const id = seriesIdForLabel(fact.label)
+    if (!id || !ids.has(id)) return true
+    const parts = fact.value
+      .split(/\s*→\s*/)
+      .map((p) => p.trim())
+      .filter(Boolean)
+    const numeric = parts.length > 0 && parts.every((p) => isCleanNumeric(p))
+    return !(numeric || containsNumericSeries(fact.value))
+  })
+}
+
+/** Профиль без ряда. Стрелочный ряд не дублируем: его рисует график. */
+function profileText(
+  text: string | null | undefined,
+  gap: string,
+): string | null {
+  if (text && containsNumericSeries(text)) return null
+  if (!text || !text.trim()) return gap
+  return text
+}
+
+function labelCharted(labels: Set<string>, test: (label: string) => boolean): boolean {
+  for (const label of labels) if (test(label)) return true
   return false
 }
 
@@ -189,15 +208,43 @@ export function DetailedBrief({
       .filter((s) => (s.points?.length ?? 0) >= 2)
       .map((s) => s.id),
   )
+  const reserveLine =
+    (currency?.factors ?? [])
+      .filter((f) => f.kind === 'reserves' && containsNumericSeries(f.text))
+      .map((f) =>
+        arrowLine({
+          id: 'reserves',
+          label: 'Валютные резервы (вкл. золото)',
+          text: f.text,
+          years: f.years,
+          sourceUrl: f.sourceUrl,
+        }),
+      )
+      .find((s) => s != null) ?? null
   const currencyFacts = (currency?.facts ?? []).filter((f) => {
     if (fxChartIds.has('fxUsd') && /LCU за 1 USD|Изменение к USD/i.test(f.label)) {
       return false
     }
+    if (reserveLine && /резерв/i.test(f.label)) return false
     return true
   })
+  const currencyFactors = (currency?.factors ?? []).filter((f) => {
+    if (
+      fxChartIds.has('fxUsd') &&
+      containsNumericSeries(f.text) &&
+      /за 1 USD|PA\.NUS|LCU/i.test(f.text)
+    ) {
+      return false
+    }
+    if (reserveLine && f.kind === 'reserves' && containsNumericSeries(f.text)) return false
+    return true
+  })
+  const showCurrencySummary = Boolean(
+    currency?.summary &&
+      !(fxChartIds.has('fxUsd') && containsNumericSeries(currency.summary)),
+  )
   const uniqSrc = [...new Set(srcList)]
   const seriesById = (id: string): MetricSeries | undefined => readSeries(country, id)
-  const defense = readDefense(country)
   const partnerBars = readPartnerBars(country, 'export')
   const partnerSlice = readPartnerSlice(country, 'export')
   const commodity = readCommodityChart(country)
@@ -205,20 +252,15 @@ export function DetailedBrief({
   const charted = chartedSeriesIds(socio)
   const hasPartnerBars = partnerBars.length > 0
   const hasCommodityBars = (commodity?.bars.length ?? 0) > 0
+  const plottedIds = new Set<string>(charted)
+  for (const id of fxChartIds) plottedIds.add(id)
+  const shownLabels = new Set<string>()
+  const snapshotTitle = t('briefSnapshotChart')
+  const levelTitle = t('briefLevelChart')
 
   const socioFacts = (socio?.facts ?? []).filter(
     (f) => !isChartedSocioFact(f.label, charted),
   )
-  const economyFacts = (country.economy ?? []).filter(
-    (f) =>
-      !isChartedEconomyFact(
-        f.label,
-        hasPartnerBars,
-        hasCommodityBars,
-        charted,
-      ),
-  )
-
   const inflationFact =
     (currency?.facts ?? []).find((f) => /Инфляция CPI/i.test(f.label)) ?? null
   const offSocio = visualizeLeftoverFacts({
@@ -227,24 +269,110 @@ export function DetailedBrief({
     series: (socio?.series ?? []).map((s) => readSeries(country, s.id) ?? s),
     excludeSeriesIds: charted,
     appendInflation: inflationFact,
-    snapshotTitle: t('briefSnapshotChart'),
-    levelTitle: t('briefLevelChart'),
+    snapshotTitle,
+    levelTitle,
   })
+  absorbVisual(offSocio, plottedIds, shownLabels)
+
   const inflationLine = offSocio.lines.find((s) => s.id === 'inflation')
-  const currencyFactsForCharts = currencyFacts.filter((f) => {
-    if (!/Инфляция CPI/i.test(f.label)) return true
-    if (!inflationLine) return true
-    const y = observationYear(f.asOf || f.year)
-    if (y == null) return false
-    return !inflationLine.points.some((p) => p.year === y)
-  })
+  const currencyFactsForCharts = unseenFacts(
+    currencyFacts.filter((f) => {
+      if (!/Инфляция CPI/i.test(f.label)) return true
+      if (!inflationLine) return true
+      const y = observationYear(f.asOf || f.year)
+      if (y == null) return false
+      return !inflationLine.points.some((p) => p.year === y)
+    }),
+    plottedIds,
+    shownLabels,
+  )
   const offCurrency = visualizeLeftoverFacts({
     territory: country.iso3,
     facts: currencyFactsForCharts,
-    excludeSeriesIds: fxChartIds,
-    snapshotTitle: t('briefSnapshotChart'),
-    levelTitle: t('briefLevelChart'),
+    excludeSeriesIds: plottedIds,
+    snapshotTitle,
+    levelTitle,
   })
+  absorbVisual(offCurrency, plottedIds, shownLabels)
+
+  const offEnergy = visualizeLeftoverFacts({
+    territory: country.iso3,
+    facts: unseenFacts(energy?.facts ?? [], plottedIds, shownLabels),
+    excludeSeriesIds: plottedIds,
+    snapshotTitle,
+    levelTitle,
+  })
+  absorbVisual(offEnergy, plottedIds, shownLabels)
+
+  const offAgro = visualizeLeftoverFacts({
+    territory: country.iso3,
+    facts: unseenFacts(agro?.facts ?? [], plottedIds, shownLabels),
+    excludeSeriesIds: plottedIds,
+    snapshotTitle,
+    levelTitle,
+  })
+  absorbVisual(offAgro, plottedIds, shownLabels)
+
+  const offLogistics = visualizeLeftoverFacts({
+    territory: country.iso3,
+    facts: unseenFacts(logistics?.facts ?? [], plottedIds, shownLabels),
+    excludeSeriesIds: plottedIds,
+    snapshotTitle,
+    levelTitle,
+  })
+  absorbVisual(offLogistics, plottedIds, shownLabels)
+
+  const ownedBySection = new Set(
+    [...(energy?.facts ?? []), ...(agro?.facts ?? []), ...(logistics?.facts ?? [])].map(
+      (f) => f.label,
+    ),
+  )
+  const offTrade = visualizeLeftoverFacts({
+    territory: country.iso3,
+    facts: unseenFacts(country.economy ?? [], plottedIds, shownLabels).filter(
+      (f) => !ownedBySection.has(f.label),
+    ),
+    excludeSeriesIds: plottedIds,
+    snapshotTitle,
+    levelTitle,
+  })
+  absorbVisual(offTrade, plottedIds, shownLabels)
+
+  const milexSeries = seriesById('milex')
+  const milexChart =
+    milexSeries && (milexSeries.points?.length ?? 0) >= 2 ? milexSeries : null
+  const milexGapNotes = milexChart
+    ? []
+    : [
+        ...new Set(
+          (country.defenseBudget ?? [])
+            .map((b) => b.note?.trim())
+            .filter((n): n is string => Boolean(n)),
+        ),
+      ]
+
+  const foodExportLabel = labelCharted(shownLabels, (l) =>
+    /Продовольствие в товарном экспорте/i.test(l),
+  )
+    ? null
+    : profileText(agro?.foodExport, t('noData'))
+  const foodImportLabel = labelCharted(shownLabels, (l) =>
+    /Продовольствие в товарном импорте/i.test(l),
+  )
+    ? null
+    : profileText(agro?.foodImport, t('noData'))
+  const fertilizerLabel = labelCharted(shownLabels, (l) => /Удобрения/i.test(l))
+    ? null
+    : profileText(agro?.fertilizers, t('noData'))
+
+  const interesting = (country.interestingFacts ?? [])
+    .filter(isEstablishedFact)
+    .filter((f) => {
+      if (shownLabels.has(f.label)) return false
+      const id = seriesIdForLabel(f.label)
+      if (!id || !plottedIds.has(id)) return true
+      return !(containsNumericSeries(f.value) || isCleanNumeric(f.value))
+    })
 
   return (
     <div
@@ -335,9 +463,6 @@ export function DetailedBrief({
                 sourceUrl={commodity.sourceUrl}
               />
             ) : null}
-            {seriesById('milex') ? (
-              <LineChart series={seriesById('milex')!} />
-            ) : null}
             {seriesById('electricity') ? (
               <LineChart series={seriesById('electricity')!} />
             ) : null}
@@ -357,20 +482,8 @@ export function DetailedBrief({
               <dt>{t('exportPartners')}</dt>
               <dd>{tradeHighlight(country, locale)}</dd>
             </div>
-            {economyFacts.map((e, i) => (
-              <div key={`econ-${i}`}>
-                <dt>
-                  {e.label}
-                  {factAsOf(e) ? ` (${factAsOf(e)})` : ''}
-                </dt>
-                <dd>
-                  {e.value}
-                  {e.note ? ` — ${e.note}` : ''}
-                  {e.sourceUrl ? ` · ${e.sourceUrl}` : ''}
-                </dd>
-              </div>
-            ))}
           </dl>
+          <OffChartSection visual={offTrade} block="trade" />
           <ul className="detailed-brief__narrative">
             {(country.trade ?? []).map((row, i) => (
               <li key={`tr-${i}`}>
@@ -401,43 +514,26 @@ export function DetailedBrief({
         <section className="detailed-brief__block" id="brief-energy">
           <h2>{t('energy')}</h2>
           <p>{energy?.summary ?? t('noData')}</p>
+          <OffChartSection visual={offEnergy} block="energy" />
           <dl className="detailed-brief__facts">
-            <div>
-              <dt>{t('oil')}</dt>
-              <dd>{oilMetric(country, locale)}</dd>
-            </div>
-            <div>
-              <dt>{t('gasProduction')}</dt>
-              <dd>{energy?.gasProduction ?? t('noData')}</dd>
-            </div>
-            <div>
-              <dt>{t('power')}</dt>
-              <dd>{electricityMetric(country, locale)}</dd>
-            </div>
-            <div>
-              <dt>{t('exportFuel')}</dt>
-              <dd>{exportRoleMetric(country, locale)}</dd>
-            </div>
-            <div>
-              <dt>{t('minerals')}</dt>
-              <dd>{energy?.minerals ?? t('noData')}</dd>
-            </div>
-            <div>
-              <dt>{t('infrastructure')}</dt>
-              <dd>{energy?.infrastructure ?? t('noData')}</dd>
-            </div>
+            {(
+              [
+                [t('oil'), profileText(energy?.oilProduction, t('noData'))],
+                [t('gasProduction'), profileText(energy?.gasProduction, t('noData'))],
+                [t('power'), profileText(energy?.electricity, t('noData'))],
+                [t('exportFuel'), profileText(energy?.exportShare, t('noData'))],
+                [t('minerals'), profileText(energy?.minerals, t('noData'))],
+                [t('infrastructure'), profileText(energy?.infrastructure, t('noData'))],
+              ] as [string, string | null][]
+            ).map(([label, value]) =>
+              value ? (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ) : null,
+            )}
           </dl>
-          {(energy?.facts?.length ?? 0) > 0 ? (
-            <ul className="detailed-brief__narrative">
-              {energy!.facts.map((f, i) => (
-                <li key={`ef-${i}`}>
-                  <strong>{f.label}:</strong> {f.value}
-                  {factAsOf(f) ? ` (${factAsOf(f)})` : ''}
-                  {f.sourceUrl ? ` · ${f.sourceUrl}` : ''}
-                </li>
-              ))}
-            </ul>
-          ) : null}
           {(energy?.keyProjects?.length ?? 0) > 0 ? (
             <>
               <h3>{t('keyProjects')}</h3>
@@ -460,39 +556,25 @@ export function DetailedBrief({
         <section className="detailed-brief__block" id="brief-agro">
           <h2>{t('tabAgro')}</h2>
           <p>{agro?.summary ?? t('noData')}</p>
+          <OffChartSection visual={offAgro} block="agro" />
           <dl className="detailed-brief__facts">
-            <div>
-              <dt>{t('agroCrops')}</dt>
-              <dd>{agro?.crops ?? t('noData')}</dd>
-            </div>
-            <div>
-              <dt>{t('agroFoodExport')}</dt>
-              <dd>{agro?.foodExport ?? t('noData')}</dd>
-            </div>
-            <div>
-              <dt>{t('agroFoodImport')}</dt>
-              <dd>{agro?.foodImport ?? t('noData')}</dd>
-            </div>
-            <div>
-              <dt>{t('agroFertilizers')}</dt>
-              <dd>{agro?.fertilizers ?? t('noData')}</dd>
-            </div>
-            <div>
-              <dt>{t('agroRisks')}</dt>
-              <dd>{agro?.risks ?? t('noData')}</dd>
-            </div>
+            {(
+              [
+                [t('agroCrops'), agro?.crops?.trim() ? agro.crops : t('noData')],
+                [t('agroFoodExport'), foodExportLabel],
+                [t('agroFoodImport'), foodImportLabel],
+                [t('agroFertilizers'), fertilizerLabel],
+                [t('agroRisks'), agro?.risks?.trim() ? agro.risks : t('noData')],
+              ] as [string, string | null][]
+            ).map(([label, value]) =>
+              value ? (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ) : null,
+            )}
           </dl>
-          {(agro?.facts?.length ?? 0) > 0 ? (
-            <ul className="detailed-brief__narrative">
-              {agro!.facts.map((f, i) => (
-                <li key={`af-${i}`}>
-                  <strong>{f.label}:</strong> {f.value}
-                  {factAsOf(f) ? ` (${factAsOf(f)})` : ''}
-                  {f.sourceUrl ? ` · ${f.sourceUrl}` : ''}
-                </li>
-              ))}
-            </ul>
-          ) : null}
           <h3>{t('decisionMakersAgro')}</h3>
           <DecisionMakersList makers={agro?.decisionMakers} />
         </section>
@@ -538,34 +620,25 @@ export function DetailedBrief({
             <strong>{t('logisticsMiningOil')}:</strong>{' '}
             {logistics?.miningOilLink ?? t('noData')}
           </p>
-          {(logistics?.facts?.length ?? 0) > 0 ? (
-            <ul className="detailed-brief__narrative">
-              {logistics!.facts.map((f, i) => (
-                <li key={`lf-${i}`}>
-                  <strong>{f.label}:</strong> {f.value}
-                  {factAsOf(f) ? ` (${factAsOf(f)})` : ''}
-                  {f.sourceUrl ? ` · ${f.sourceUrl}` : ''}
-                </li>
-              ))}
-            </ul>
-          ) : null}
+          <OffChartSection visual={offLogistics} block="logistics" />
           <h3>{t('decisionMakersLogistics')}</h3>
           <DecisionMakersList makers={logistics?.decisionMakers} />
         </section>
 
         <section className="detailed-brief__block" id="brief-currency">
           <h2>{t('tabCurrency')}</h2>
-          <p>{currency?.summary ?? t('noData')}</p>
+          {showCurrencySummary ? <p>{currency?.summary}</p> : null}
           {currency?.note ? (
             <p className="muted small">
               {t('caveat')}: {currency.note}
             </p>
           ) : null}
-          {(currency?.series?.length ?? 0) > 0 ? (
+          {(currency?.series?.length ?? 0) > 0 || reserveLine ? (
             <div className="detailed-brief__charts">
-              {currency!.series.map((s) => (
+              {(currency?.series ?? []).map((s) => (
                 <LineChart key={s.id} series={readSeries(country, s.id) ?? s} />
               ))}
+              {reserveLine ? <LineChart series={reserveLine} /> : null}
             </div>
           ) : (
             <p className="muted">
@@ -578,9 +651,9 @@ export function DetailedBrief({
             block="currency"
           />
           <h3>{t('currencyFactors')}</h3>
-          {(currency?.factors?.length ?? 0) > 0 ? (
+          {currencyFactors.length > 0 ? (
             <ul className="detailed-brief__narrative">
-              {currency!.factors.map((f, i) => (
+              {currencyFactors.map((f, i) => (
                 <li key={`fxk-${i}`}>
                   <strong>{t(FX_KIND_KEY[f.kind])}</strong>
                   {f.years ? ` · ${f.years}` : ''}: {f.text}
@@ -597,29 +670,29 @@ export function DetailedBrief({
 
         <section className="detailed-brief__block" id="brief-vts">
           <h2>{t('vts')}</h2>
-          <dl className="detailed-brief__facts">
-            <div>
-              <dt>Milex</dt>
-              <dd>
-                {milexLabel(country, locale)}
-                {defense.length ? (
-                  <ul className="detailed-brief__narrative">
-                    {defense.map((b) => (
-                      <li key={`${b.year}-${b.observationYear ?? ''}`}>
-                        {defenseYearLabel(b)}: {defenseAmount(b, locale)}
-                        {b.note ? ` — ${b.note}` : ''}
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-                <SourceVersions territory={country.iso3} indicator="milex" />
-              </dd>
+          {milexChart ? (
+            <div className="detailed-brief__charts" data-offchart="vts">
+              <LineChart series={milexChart} />
             </div>
+          ) : (
+            <p>
+              <strong>Milex:</strong> {t('noData')}
+            </p>
+          )}
+          {milexGapNotes.length > 0 ? (
+            <ul className="detailed-brief__narrative">
+              {milexGapNotes.map((note) => (
+                <li key={note}>{note}</li>
+              ))}
+            </ul>
+          ) : null}
+          <dl className="detailed-brief__facts">
             <div>
               <dt>{t('suppliers')}</dt>
               <dd>{topSuppliersShort(country, 5, locale)}</dd>
             </div>
           </dl>
+          <SourceVersions territory={country.iso3} indicator="milex" />
           {(country.redFlags?.length ?? 0) > 0 ? (
             <>
               <h3>{t('redFlags')}</h3>
@@ -634,11 +707,11 @@ export function DetailedBrief({
           <DecisionMakersList makers={country.decisionMakers} />
         </section>
 
-        {(country.interestingFacts ?? []).some(isEstablishedFact) ? (
+        {interesting.length > 0 ? (
           <section className="detailed-brief__block" id="brief-facts">
             <h2>{t('facts')}</h2>
             <ul className="detailed-brief__narrative">
-              {(country.interestingFacts ?? []).filter(isEstablishedFact).map((f, i) => (
+              {interesting.map((f, i) => (
                 <li key={`if-${i}`}>
                   <strong>{f.label}:</strong> {f.value}
                   {factAsOf(f) ? ` (${factAsOf(f)})` : ''}
