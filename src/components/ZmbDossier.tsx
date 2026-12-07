@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { useLocale } from '../i18n/LocaleContext'
 import { fmtExact, fmtNum } from '../lib/drcDossier.mjs'
 import { fmtShare } from '../lib/zmbDossier.mjs'
@@ -8,6 +9,43 @@ interface PreviewProps {
   preview?: boolean
   onClosePreview?: () => void
   onPrint?: () => void
+}
+
+const RU_MONTHS = [
+  'января',
+  'февраля',
+  'марта',
+  'апреля',
+  'мая',
+  'июня',
+  'июля',
+  'августа',
+  'сентября',
+  'октября',
+  'ноября',
+  'декабря',
+]
+
+function ruLongDate(iso: string) {
+  const [year, month, day] = iso.split('-').map(Number)
+  const name = RU_MONTHS[month - 1]
+  if (!year || !name || !day) return iso
+  return `${day} ${name} ${year}`
+}
+
+function releaseYear(release: string | undefined) {
+  return release?.match(/20\d{2}/)?.[0] ?? ''
+}
+
+function yearSpan(years: number[]) {
+  if (!years.length) return ''
+  const min = Math.min(...years)
+  const max = Math.max(...years)
+  return min === max ? String(min) : `${min}–${max}`
+}
+
+function namedPart(parts: { name: string; pct: number }[] | undefined, prefix: string) {
+  return parts?.find((part) => part.name.startsWith(prefix)) ?? null
 }
 
 function Bars({ rows }: { rows: { name: string; value: number; hint?: string }[] }) {
@@ -77,39 +115,30 @@ function GrowthLine({ points }: { points: { year: number; value: number }[] }) {
   )
 }
 
-function SamplePages({ model }: { model: ZambiaDossier }) {
-  if (!model.sample) return null
+function Lead({ model }: { model: ZambiaDossier }) {
+  const page = model.sample?.pages[0]
+  if (!page) return null
   return (
     <>
-      {model.sample.pages.map((page) => (
-        <section
-          key={page.id}
-          className={`dossier__section${page.id === 'sample-2' ? ' dossier__break' : ''}`}
-          id={page.id}
-        >
-          <p className="eyebrow">{page.kicker}</p>
-          <h2>{page.heading}</h2>
-          {page.paragraphs.map((paragraph) => (
-            <p key={paragraph.slice(0, 48)}>{paragraph}</p>
-          ))}
-        </section>
+      {page.paragraphs.map((paragraph) => (
+        <p key={paragraph.slice(0, 48)}>{paragraph}</p>
       ))}
     </>
   )
 }
 
+function Source({ children }: { children: ReactNode }) {
+  return <p className="muted small">Источник: {children}</p>
+}
+
 export function ZambiaDossierSample({ iso3 }: { iso3: string }) {
-  const { locale, t } = useLocale()
   const model = zambiaDossierFor(iso3)
   if (!model?.sample) return null
   return (
     <section className="dossier-card">
+      <p className="eyebrow">Замбия · {ruLongDate(model.date)}</p>
       <h3>{model.title}</h3>
-      {locale === 'en' ? <p className="muted small">{t('dataRuNote')}</p> : null}
-      <p className="muted small">
-        Версия {model.version}, {model.date}. Две страницы образца: о чём справка и что есть в полном тексте.
-      </p>
-      <SamplePages model={model} />
+      <Lead model={model} />
     </section>
   )
 }
@@ -124,20 +153,50 @@ export function ZmbDossier({
   onClosePreview,
   onPrint,
 }: PreviewProps) {
-  const { locale, t } = useLocale()
+  const { t } = useLocale()
   const model = zambiaDossierFor(iso3)
   if (!model) return null
   const concentration = model.concentration
   const tradeRows = (model.accounts?.rows ?? []).filter((row) => row.exp != null && row.imp != null)
   const gdpRows = (model.accounts?.rows ?? []).filter((row) => row.gdp != null)
+  const wdiYear = releaseYear(model.accounts?.release || concentration?.release)
+  const baciYear = releaseYear(model.exportPartners?.release)
+  const wdi = `Всемирный банк, World Development Indicators${wdiYear ? `, ${wdiYear}` : ''}`
+  const baci = `CEPII, BACI${baciYear ? `, ${baciYear}` : ''}`
+  const exportSpan = yearSpan(model.concentrationYears.map((item) => item.year))
+  const importSpan = yearSpan(model.importShares.map((item) => item.year))
+  const growthSpan = yearSpan((model.growth?.points ?? []).map((item) => item.year))
+  const importColumnNames = ['Топливо', 'Продовольствие', 'Руды и металлы'].filter((name) =>
+    model.importShares.some((year) => year.cells.some((cell) => cell.name === name && cell.pct != null)),
+  )
+  const metalsNow = namedPart(concentration?.parts, 'Руды')
+  const fuelNow = namedPart(concentration?.parts, 'Топливо')
+  const foodNow = namedPart(concentration?.parts, 'Продоволь')
+  const firstExport = model.concentrationYears[0]
+  const metalsThen = namedPart(firstExport?.parts, 'Руды')
+  const latestTrade = tradeRows[tradeRows.length - 1]
+  const g2024 = model.growth?.points.find((item) => item.year === 2024)
+  const gdp2024 = gdpRows.find((row) => row.year === 2024)
+  const gdp2023 = gdpRows.find((row) => row.year === 2023)
+  const importFuelNow = model.importShares
+    .find((year) => year.year === model.importPartners?.year)
+    ?.cells.find((cell) => cell.name === 'Топливо')
+  const importFoodNow = model.importShares
+    .find((year) => year.year === model.importPartners?.year)
+    ?.cells.find((cell) => cell.name === 'Продовольствие')
+  const earliestImport = model.importShares[0]
+  const importFuelThen =
+    earliestImport && earliestImport.year !== model.importPartners?.year
+      ? earliestImport.cells.find((cell) => cell.name === 'Топливо')
+      : null
+  const supplier = model.importPartners?.rows[0]
+  const buyer = model.exportPartners?.rows[0]
 
   return (
     <div className={`dossier${preview ? ' dossier--preview' : ''}`} data-print-root>
       {preview ? (
         <div className="one-pager__toolbar no-print">
-          <p className="muted small">
-            {model.title}. Версия {model.version}.
-          </p>
+          <p className="muted small">{model.title}</p>
           <div className="one-pager__toolbar-actions">
             <button type="button" className="btn" onClick={onPrint}>
               {t('printPdf')}
@@ -151,34 +210,38 @@ export function ZmbDossier({
 
       <article className="dossier__sheet">
         <header className="dossier__section">
-          <p className="eyebrow">
-            Платный выпуск · версия {model.version} · {model.date}
-          </p>
+          <p className="eyebrow">Замбия · {ruLongDate(model.date)}</p>
           <h1>{model.title}</h1>
-          {locale === 'en' ? <p className="muted small">{t('dataRuNote')}</p> : null}
-          <p>
-            Одна справка по Замбии. Текст на русском. Английский перевод карточки и этого досье не делался.
-            {model.forSale
-              ? ' Выпуск можно предлагать: каждый ряд внутри него классифицирован и допущен реестром в PDF.'
-              : ' Выпуск на продажу не выставляется: внутри есть ряд без классификации или без допуска в PDF.'}
-          </p>
-          <p className="muted small">
-            Ряды выпуска: {model.usedSeries.join(', ')}. Курс, кассовое исполнение, резервы в месяцах импорта,
-            военные расходы и долларовый итог товарного экспорта не посчитаны: допущенного ряда для них нет.
-          </p>
+          <Lead model={model} />
         </header>
 
-        <SamplePages model={model} />
-
-        {concentration ? (
+        {concentration && metalsNow && fuelNow && foodNow ? (
           <section className="dossier__section dossier__break">
             <h2>Состав товарного экспорта</h2>
             <p>
-              Три доли — запись наблюдения, направление экспорт, выпуск «{concentration.release}». Это выдержка, не
-              переиздание базы. Ссылка показателя: {concentration.sourceUrl}.
+              В {concentration.year} году на руды и металлы пришлось {fmtShare(metalsNow.pct)}%, на
+              продовольствие — {fmtShare(foodNow.pct)}%, на топливо — {fmtShare(fuelNow.pct)}%.
+            </p>
+            {firstExport && metalsThen && firstExport.year !== concentration.year ? (
+              <p>
+                С {firstExport.year} по {concentration.year} год доля руд и металлов{' '}
+                {metalsThen.pct === metalsNow.pct
+                  ? `осталась ${fmtShare(metalsNow.pct)}%`
+                  : `${metalsThen.pct > metalsNow.pct ? 'снизилась' : 'выросла'} с ${fmtShare(metalsThen.pct)}% до ${fmtShare(metalsNow.pct)}%`}
+                .
+              </p>
+            ) : null}
+            <p>
+              Нижняя граница индекса за {concentration.year} год, {fmtNum(concentration.lower, 3)}, — сумма
+              квадратов трёх известных долей, если остальные {fmtShare(concentration.residual)}% разложены по
+              мелким позициям. Верхняя, {fmtNum(concentration.upper, 3)}, — если эти{' '}
+              {fmtShare(concentration.residual)}% считать одной группой. Индекс отдельных товаров, включая медь,
+              этими границами не измеряется.
             </p>
             <table className="dossier__table">
-              <caption>Доли трёх групп и интервал индекса. Индекс — сумма квадратов долей.</caption>
+              <caption>
+                Доли топлива, продовольствия, руд и металлов в товарном экспорте и границы индекса концентрации.
+              </caption>
               <thead>
                 <tr>
                   <th>Год</th>
@@ -213,23 +276,20 @@ export function ZmbDossier({
                 hint: `${fmtShare(part.pct)}%`,
               }))}
             />
-            <p>
-              Нижняя граница {fmtNum(concentration.lower, 3)} — квадраты только трёх известных долей за {concentration.year}{' '}
-              год, остаток как будто распылён до нуля. Верхняя {fmtNum(concentration.upper, 3)} — тот же остаток как одна
-              корзина. Настоящий индекс по отдельным товарам между этими границами не лежит обязательно. Медь и кобальт
-              этим рядом не разделяются. Долларовый итог товарного экспорта в таблицу не подставлен: ряд ВТО в PDF не
-              допущен.
-            </p>
+            <Source>
+              {wdi}. Доли топлива, продовольствия, руд и металлов в товарном экспорте, {exportSpan}, по данным UN
+              Comtrade.
+            </Source>
           </section>
         ) : null}
 
-        {model.exportPartners ? (
+        {model.exportPartners && buyer ? (
           <section className="dossier__section dossier__break">
             <h2>Покупатели, {model.exportPartners.year}</h2>
             <p>
-              Доли — запись наблюдения {model.exportPartners.release}. В файле пять мест, не весь список стран. Сумма
-              пяти мест {fmtShare(model.exportPartners.topSum)}%, на остальные страны остаётся{' '}
-              {fmtShare(model.exportPartners.tail)}%. Индекс по всем покупателям из этих пяти чисел не строится.
+              Крупнейший покупатель — {buyer.name}, {fmtShare(buyer.pct)}% экспорта. Пять крупнейших покупателей
+              вместе — {fmtShare(model.exportPartners.topSum)}%. На остальные страны приходится{' '}
+              {fmtShare(model.exportPartners.tail)}%.
             </p>
             <Bars
               rows={model.exportPartners.rows.map((row) => ({
@@ -238,19 +298,28 @@ export function ZmbDossier({
                 hint: `${fmtShare(row.pct)}%`,
               }))}
             />
-            <p className="muted small">
-              Атрибуция: CEPII, BACI V202601, Etalab Open Licence 2.0. {model.exportPartners.sourceUrl}
-            </p>
+            <Source>{baci}. Пять крупнейших покупателей, {model.exportPartners.year}.</Source>
           </section>
         ) : null}
 
-        {model.importPartners ? (
+        {model.importPartners && supplier ? (
           <section className="dossier__section dossier__break">
             <h2>Поставщики и состав импорта</h2>
             <p>
-              Пять мест импорта, та же запись {model.importPartners.release}. Сумма {fmtShare(model.importPartners.topSum)}
-              %, хвост {fmtShare(model.importPartners.tail)}%. Индекс по всем поставщикам не строится.
+              Крупнейший поставщик в {model.importPartners.year} году — {supplier.name}, {fmtShare(supplier.pct)}%
+              импорта.
+              Пять крупнейших поставщиков вместе — {fmtShare(model.importPartners.topSum)}%, на остальные страны
+              приходится {fmtShare(model.importPartners.tail)}%.
             </p>
+            {importFuelNow?.pct != null && importFoodNow?.pct != null ? (
+              <p>
+                В товарном импорте {model.importPartners.year} года на топливо приходится{' '}
+                {fmtShare(importFuelNow.pct)}%, на продовольствие — {fmtShare(importFoodNow.pct)}%.
+                {importFuelThen?.pct != null
+                  ? ` В ${earliestImport.year} году доля топлива была ${fmtShare(importFuelThen.pct)}%.`
+                  : ''}
+              </p>
+            ) : null}
             <Bars
               rows={model.importPartners.rows.map((row) => ({
                 name: row.name,
@@ -258,46 +327,62 @@ export function ZmbDossier({
                 hint: `${fmtShare(row.pct)}%`,
               }))}
             />
-            <table className="dossier__table">
-              <caption>Топливо и продовольствие в товарном импорте. Доля руд и металлов в этой записи не лежит.</caption>
-              <thead>
-                <tr>
-                  <th>Год</th>
-                  <th>Топливо</th>
-                  <th>Продовольствие</th>
-                  <th>Руды и металлы</th>
-                </tr>
-              </thead>
-              <tbody>
-                {model.importShares.map((year) => (
-                  <tr key={year.year}>
-                    <td>{year.year}</td>
-                    {year.cells.map((cell) => (
-                      <td key={cell.indicator}>{cell.pct == null ? 'нет в записи' : `${fmtShare(cell.pct)}%`}</td>
+            {importColumnNames.length ? (
+              <table className="dossier__table">
+                <caption>
+                  {importColumnNames.length === 2 &&
+                  importColumnNames[0] === 'Топливо' &&
+                  importColumnNames[1] === 'Продовольствие'
+                    ? 'Топливо и продовольствие в товарном импорте, %.'
+                    : `${importColumnNames.join(', ')} в товарном импорте, %.`}
+                </caption>
+                <thead>
+                  <tr>
+                    <th>Год</th>
+                    {importColumnNames.map((name) => (
+                      <th key={name}>{name}</th>
                     ))}
                   </tr>
-                ))}
-              </tbody>
-            </table>
-            {model.metalsImportMissing ? (
-              <p>
-                Доля руд и металлов в товарном импорте за эти годы в файле наблюдений отсутствует, поэтому число не
-                печатается. Пустую клетку нельзя заполнить долей экспорта: это другой поток.
-              </p>
+                </thead>
+                <tbody>
+                  {model.importShares.map((year) => (
+                    <tr key={year.year}>
+                      <td>{year.year}</td>
+                      {importColumnNames.map((name) => {
+                        const cell = year.cells.find((item) => item.name === name)
+                        return <td key={name}>{cell?.pct == null ? '—' : `${fmtShare(cell.pct)}%`}</td>
+                      })}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             ) : null}
+            <Source>
+              {baci}. Пять крупнейших поставщиков, {model.importPartners.year}. Доли топлива и продовольствия в
+              товарном импорте за {importSpan} — {wdi}, по данным UN Comtrade.
+            </Source>
           </section>
         ) : null}
 
-        {tradeRows.length ? (
+        {tradeRows.length && latestTrade ? (
           <section className="dossier__section dossier__break">
             <h2>Товары и услуги рядом с ВВП</h2>
             <p>
-              Экспорт и импорт товаров и услуг — национальные счета, не долларовый итог только товаров. В записи они есть
-              за {tradeRows[0].year}–{tradeRows[tradeRows.length - 1].year}. Суммы ниже — точные значения наблюдения.
-              Сальдо — экспорт минус импорт. Доля в ВВП — сумма экспорта и импорта, делённая на ВВП того же года.
+              Экспорт и импорт товаров и услуг, текущие доллары. Сальдо — разница экспорта и импорта. Доля в ВВП —
+              их сумма, делённая на ВВП того же года.
+            </p>
+            <p>
+              В {latestTrade.year} году экспорт — {fmtExact(latestTrade.exp ?? 0)} долларов, импорт —{' '}
+              {fmtExact(latestTrade.imp ?? 0)}, сальдо — {fmtExact(latestTrade.balance ?? 0)}.
+              {latestTrade.openness == null
+                ? ''
+                : ` Сумма экспорта и импорта — ${fmtNum(latestTrade.openness, 1)}% ВВП.`}
             </p>
             <table className="dossier__table">
-              <caption>Текущие доллары. Сальдо и доля в ВВП посчитаны из этих столбцов.</caption>
+              <caption>
+                Текущие доллары. Сальдо — экспорт минус импорт. Доля в ВВП — сумма экспорта и импорта к ВВП того же
+                года.
+              </caption>
               <thead>
                 <tr>
                   <th>Год</th>
@@ -305,7 +390,7 @@ export function ZmbDossier({
                   <th>Импорт</th>
                   <th>Сальдо</th>
                   <th>ВВП</th>
-                  <th>Э+И к ВВП</th>
+                  <th>Доля в ВВП</th>
                 </tr>
               </thead>
               <tbody>
@@ -315,7 +400,7 @@ export function ZmbDossier({
                     <td>{fmtExact(row.exp ?? 0)}</td>
                     <td>{fmtExact(row.imp ?? 0)}</td>
                     <td>{fmtExact(row.balance ?? 0)}</td>
-                    <td>{row.gdp == null ? 'нет в записи' : fmtExact(row.gdp)}</td>
+                    <td>{row.gdp == null ? '—' : fmtExact(row.gdp)}</td>
                     <td>{row.openness == null ? '—' : `${fmtNum(row.openness, 1)}%`}</td>
                   </tr>
                 ))}
@@ -323,7 +408,7 @@ export function ZmbDossier({
             </table>
             <div className="dossier__charts">
               <figure>
-                <figcaption>Экспорт товаров и услуг, млрд долларов. Три знака: наблюдение, делённое на 1 000 000 000.</figcaption>
+                <figcaption>Экспорт товаров и услуг, млрд долларов.</figcaption>
                 <Bars
                   rows={tradeRows.map((row) => ({
                     name: String(row.year),
@@ -333,7 +418,7 @@ export function ZmbDossier({
                 />
               </figure>
               <figure>
-                <figcaption>Импорт товаров и услуг, млрд долларов, тем же делением.</figcaption>
+                <figcaption>Импорт товаров и услуг, млрд долларов.</figcaption>
                 <Bars
                   rows={tradeRows.map((row) => ({
                     name: String(row.year),
@@ -343,24 +428,31 @@ export function ZmbDossier({
                 />
               </figure>
             </div>
-            <p className="muted small">
-              Экспорт: {model.accounts?.expSourceUrl}. Импорт: {model.accounts?.impSourceUrl}. ВВП:{' '}
-              {model.accounts?.gdpSourceUrl}. Выпуск «{model.accounts?.release}».
-            </p>
+            <Source>{wdi}. ВВП, экспорт и импорт товаров и услуг в текущих долларах.</Source>
           </section>
         ) : null}
 
-        {model.growth && gdpRows.length ? (
+        {model.growth && g2024 && gdpRows.length ? (
           <section className="dossier__section dossier__break">
             <h2>Реальный рост и ВВП в текущих долларах</h2>
             <p>
-              Линия — реальный рост, только Замбия, ответ API с lastupdated {model.growth.lastupdated}, снят{' '}
-              {model.growth.retrievedAt}. Подписи оси округлены до одного знака. Точные значения — в таблице. Рядом ВВП в
-              текущих долларах из записи наблюдения. Это не пересчёт роста в доллары и не курс.
+              Реальный рост ВВП{growthSpan ? `, ${growthSpan}` : ''}. В {g2024.year} году точное значение —{' '}
+              {fmtExact(g2024.value)}%, на один знак {fmtNum(g2024.oneDecimal, 1)}%.
             </p>
+            {gdp2024?.gdp != null && gdp2023?.gdp != null && gdp2024.gdpYoy != null ? (
+              <p>
+                ВВП в текущих долларах в {gdp2024.year} году — {fmtExact(gdp2024.gdp)}. В {gdp2023.year} году он был{' '}
+                {fmtExact(gdp2023.gdp)}: {gdp2024.gdpYoy < 0 ? 'снижение' : 'рост'} на{' '}
+                {fmtNum(Math.abs(gdp2024.gdpYoy), 1)}%. Реальный рост и изменение долларового ВВП друг в друга не
+                пересчитываются.
+              </p>
+            ) : null}
             <GrowthLine points={model.growth.points.map((item) => ({ year: item.year, value: item.value }))} />
             <table className="dossier__table">
-              <caption>Реальный рост — точное значение API. Изменение ВВП — к предыдущему году, в текущих долларах.</caption>
+              <caption>
+                Реальный рост — точное значение и округление до одного знака. Изменение ВВП — к предыдущему году, в
+                текущих долларах.
+              </caption>
               <thead>
                 <tr>
                   <th>Год</th>
@@ -378,95 +470,50 @@ export function ZmbDossier({
                       <td>{item.year}</td>
                       <td>{fmtExact(item.value)}</td>
                       <td>{fmtNum(item.oneDecimal, 1)}</td>
-                      <td>{gdp?.gdp == null ? 'нет в записи' : fmtExact(gdp.gdp)}</td>
+                      <td>{gdp?.gdp == null ? '—' : fmtExact(gdp.gdp)}</td>
                       <td>{gdp?.gdpYoy == null ? '—' : `${fmtNum(gdp.gdpYoy, 1)}%`}</td>
                     </tr>
                   )
                 })}
               </tbody>
             </table>
-            <p className="muted small">
-              Атрибуция роста: The World Bank: World Development Indicators, {model.growth.indicatorPage}. Атрибуция ВВП:{' '}
-              {model.accounts?.gdpSourceUrl}.
-            </p>
+            <Source>{wdi}. Реальный рост ВВП{growthSpan ? `, ${growthSpan}` : ''}.</Source>
           </section>
         ) : null}
 
         <section className="dossier__section dossier__break">
-          <h2>Что не напечатано</h2>
-          <ul>
-            <li>
-              Курс квачи к доллару не входит. Ряд относится к МВФ, коммерческое использование не установлено. Рядом с
-              реальным ростом стоит ВВП в текущих долларах, не курс.
-            </li>
-            <li>
-              Резервы в месяцах импорта не считаются и не печатаются. Запас резервов в метаданных идёт от МВФ.
-              Импорт товаров и услуг в эту дробь не подставляется: без допущенного запаса частного нет.
-            </li>
-            <li>
-              Кассовое исполнение бюджета не посчитано. В реестре нет закона о финансах Замбии, который можно цитировать
-              в платном PDF.
-            </li>
-            <li>Военные расходы не печатаются: коммерческое использование SIPRI не установлено.</li>
-            <li>
-              Долларовый итог только товарного экспорта не печатается: это ряд ВТО. Экспорт товаров и услуг из
-              национальных счетов его не заменяет.
-            </li>
-          </ul>
-        </section>
-
-        <section className="dossier__section dossier__break">
-          <h2>Три вывода</h2>
+          <h2>Выводы</h2>
           <ol className="dossier__conclusions">
             {model.conclusions.map((line) => (
               <li key={line.slice(0, 40)}>{line}</li>
             ))}
           </ol>
-          <h2>Границы оценки</h2>
+          <h2>Оговорки</h2>
           <ul>
-            <li>Индекс товарной концентрации — интервал по трём долям и остатку, не индекс отдельных товаров и не доля меди.</li>
-            <li>Пять покупателей и пять поставщиков не дают индекса по всем странам: хвост одной строкой не разложен.</li>
-            <li>Сальдо и доля торговли в ВВП — арифметика трёх допущенных рядов национальных счетов, не наблюдение платёжного баланса отдельной строкой.</li>
-            <li>Реальный рост и изменение ВВП в текущих долларах не переводятся друг в друга: курса в выпуске нет.</li>
-            <li>Курс, касса, резервы в месяцах импорта, военные расходы и долларовый товарный итог не опубликованы числом.</li>
-          </ul>
-          <h2>Версия и журнал исправлений</h2>
-          <p>
-            Версия {model.version}. Дата выпуска {model.date}.
-          </p>
-          <ol>
             <li>
-              {model.date}, версия 1. Первая редакция. В PDF вошли выдержка групповых долей UN Comtrade, партнёры BACI
-              V202601 и национальные счета WDI: ВВП в текущих долларах, экспорт и импорт товаров и услуг, реальный рост.
-              Не вошли SIPRI, ряды МВФ, FAO, ILO, население ООН, товарный итог ВТО и закон о финансах: для Замбии такой
-              цитаты в реестре нет.
+              Индекс концентрации построен по трём группам товаров и остатку, а не по отдельным товарам. Медь внутри
+              руд и металлов отдельно не выделена.
             </li>
-          </ol>
-        </section>
-
-        <section className="dossier__section dossier__break">
+            <li>Пять покупателей и пять поставщиков — крупнейшие страны года, не полный список партнёров.</li>
+            <li>Сальдо и доля торговли в ВВП посчитаны из экспорта, импорта и ВВП за тот же год.</li>
+            <li>Реальный рост и изменение ВВП в текущих долларах описывают разные вещи.</li>
+          </ul>
           <h2>Источники</h2>
           <ul className="dossier__sources">
             <li>
-              UN Comtrade, доли топлива, продовольствия, руд и металлов в экспорте, 2021–2024, через запись наблюдения.
-              {concentration ? ` ${concentration.sourceUrl}` : ''}
+              {wdi}. Доли топлива, продовольствия, руд и металлов в товарном экспорте, {exportSpan}, по данным UN
+              Comtrade.
             </li>
             <li>
-              UN Comtrade, доли топлива и продовольствия в импорте, 2021–2024. Доля руд и металлов в импорте в записи
-              отсутствует.
+              {wdi}. Доли топлива и продовольствия в товарном импорте, {importSpan}, по данным UN Comtrade.
             </li>
             <li>
-              CEPII, BACI V202601, Etalab Open Licence 2.0, покупатели и поставщики 2024.
-              {model.exportPartners ? ` ${model.exportPartners.sourceUrl}` : ''}
+              {baci}. Крупнейшие покупатели и поставщики, {model.exportPartners?.year}. Лицензия Etalab Open Licence
+              2.0.
             </li>
+            <li>{wdi}. ВВП, экспорт и импорт товаров и услуг в текущих долларах.</li>
             <li>
-              World Bank, World Development Indicators, ВВП NY.GDP.MKTP.CD, экспорт и импорт товаров и услуг
-              NE.EXP.GNFS.CD и NE.IMP.GNFS.CD, выпуск «{model.accounts?.release}».{' '}
-              {model.accounts?.gdpSourceUrl}
-            </li>
-            <li>
-              World Bank, World Development Indicators, реальный рост NY.GDP.MKTP.KD.ZG, lastupdated{' '}
-              {model.growth?.lastupdated}, запрос снят {model.growth?.retrievedAt}. {model.growth?.sourceUrl}
+              {wdi}. Реальный рост ВВП{growthSpan ? `, ${growthSpan}` : ''}.
             </li>
           </ul>
         </section>
