@@ -18,7 +18,9 @@ import {
 } from '../lib/observations'
 import type { MessageKey } from '../i18n/messages'
 import { LineChart, Sparkline } from './Charts'
+import { hasPaidDossier } from '../lib/paidDossier'
 import { DossierSample } from './DrcDossier'
+import { ZambiaDossierSample } from './ZmbDossier'
 import { SourceVersions } from './SourceVersions'
 import { DecisionMakersList } from './DecisionMakersList'
 
@@ -158,7 +160,7 @@ export function CountryPanel({
                 {t('detailedBriefPdf')}
               </button>
             ) : null}
-            {onOpenDossier && country.iso3 === 'COD' ? (
+            {onOpenDossier && hasPaidDossier(country.iso3) ? (
               <button
                 type="button"
                 className="btn btn--small btn--ghost"
@@ -188,6 +190,7 @@ export function CountryPanel({
 
       <div className="panel__body">
         {country.iso3 === 'COD' ? <DossierSample iso3={country.iso3} /> : null}
+        {country.iso3 === 'ZMB' ? <ZambiaDossierSample iso3={country.iso3} /> : null}
         {(country.interestingFacts?.length ?? 0) > 0 && (
           <section className="panel__facts-highlight">
             <h3>{t('facts')}</h3>

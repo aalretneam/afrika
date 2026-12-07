@@ -1,0 +1,179 @@
+{
+  "indicator": "NY.GDP.MKTP.KD.ZG",
+  "territory": "ZMB",
+  "sourceUrl": "https://api.worldbank.org/v2/country/ZMB/indicator/NY.GDP.MKTP.KD.ZG?format=json&date=2015:2024&per_page=20",
+  "indicatorPage": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
+  "retrievedAt": "2026-12-07",
+  "api": [
+    {
+      "page": 1,
+      "pages": 1,
+      "per_page": 20,
+      "total": 10,
+      "sourceid": "2",
+      "lastupdated": "2026-11-11"
+    },
+    [
+      {
+        "indicator": {
+          "id": "NY.GDP.MKTP.KD.ZG",
+          "value": "GDP growth (annual %)"
+        },
+        "country": {
+          "id": "ZM",
+          "value": "Zambia"
+        },
+        "countryiso3code": "ZMB",
+        "date": "2024",
+        "value": 3.82004825518591,
+        "unit": "",
+        "obs_status": "",
+        "decimal": 1
+      },
+      {
+        "indicator": {
+          "id": "NY.GDP.MKTP.KD.ZG",
+          "value": "GDP growth (annual %)"
+        },
+        "country": {
+          "id": "ZM",
+          "value": "Zambia"
+        },
+        "countryiso3code": "ZMB",
+        "date": "2023",
+        "value": 5.36794285493059,
+        "unit": "",
+        "obs_status": "",
+        "decimal": 1
+      },
+      {
+        "indicator": {
+          "id": "NY.GDP.MKTP.KD.ZG",
+          "value": "GDP growth (annual %)"
+        },
+        "country": {
+          "id": "ZM",
+          "value": "Zambia"
+        },
+        "countryiso3code": "ZMB",
+        "date": "2022",
+        "value": 5.21122360356247,
+        "unit": "",
+        "obs_status": "",
+        "decimal": 1
+      },
+      {
+        "indicator": {
+          "id": "NY.GDP.MKTP.KD.ZG",
+          "value": "GDP growth (annual %)"
+        },
+        "country": {
+          "id": "ZM",
+          "value": "Zambia"
+        },
+        "countryiso3code": "ZMB",
+        "date": "2021",
+        "value": 6.23492204726448,
+        "unit": "",
+        "obs_status": "",
+        "decimal": 1
+      },
+      {
+        "indicator": {
+          "id": "NY.GDP.MKTP.KD.ZG",
+          "value": "GDP growth (annual %)"
+        },
+        "country": {
+          "id": "ZM",
+          "value": "Zambia"
+        },
+        "countryiso3code": "ZMB",
+        "date": "2020",
+        "value": -2.78505506545167,
+        "unit": "",
+        "obs_status": "",
+        "decimal": 1
+      },
+      {
+        "indicator": {
+          "id": "NY.GDP.MKTP.KD.ZG",
+          "value": "GDP growth (annual %)"
+        },
+        "country": {
+          "id": "ZM",
+          "value": "Zambia"
+        },
+        "countryiso3code": "ZMB",
+        "date": "2019",
+        "value": 1.44130602603785,
+        "unit": "",
+        "obs_status": "",
+        "decimal": 1
+      },
+      {
+        "indicator": {
+          "id": "NY.GDP.MKTP.KD.ZG",
+          "value": "GDP growth (annual %)"
+        },
+        "country": {
+          "id": "ZM",
+          "value": "Zambia"
+        },
+        "countryiso3code": "ZMB",
+        "date": "2018",
+        "value": 4.03449389667165,
+        "unit": "",
+        "obs_status": "",
+        "decimal": 1
+      },
+      {
+        "indicator": {
+          "id": "NY.GDP.MKTP.KD.ZG",
+          "value": "GDP growth (annual %)"
+        },
+        "country": {
+          "id": "ZM",
+          "value": "Zambia"
+        },
+        "countryiso3code": "ZMB",
+        "date": "2017",
+        "value": 3.52586277149926,
+        "unit": "",
+        "obs_status": "",
+        "decimal": 1
+      },
+      {
+        "indicator": {
+          "id": "NY.GDP.MKTP.KD.ZG",
+          "value": "GDP growth (annual %)"
+        },
+        "country": {
+          "id": "ZM",
+          "value": "Zambia"
+        },
+        "countryiso3code": "ZMB",
+        "date": "2016",
+        "value": 3.75510031678988,
+        "unit": "",
+        "obs_status": "",
+        "decimal": 1
+      },
+      {
+        "indicator": {
+          "id": "NY.GDP.MKTP.KD.ZG",
+          "value": "GDP growth (annual %)"
+        },
+        "country": {
+          "id": "ZM",
+          "value": "Zambia"
+        },
+        "countryiso3code": "ZMB",
+        "date": "2015",
+        "value": 2.92037511217961,
+        "unit": "",
+        "obs_status": "",
+        "decimal": 1
+      }
+    ]
+  ]
+}
