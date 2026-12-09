@@ -21,6 +21,7 @@ import { LineChart, Sparkline } from './Charts'
 import { hasPaidDossier } from '../lib/paidDossier'
 import { DossierSample } from './DrcDossier'
 import { ZambiaDossierSample } from './ZmbDossier'
+import { ZambiaMarketEntrySample } from './ZmbMarketEntry'
 import { SourceVersions } from './SourceVersions'
 import { DecisionMakersList } from './DecisionMakersList'
 
@@ -31,6 +32,7 @@ interface Props {
   onPrint?: (country: CountryProfile) => void
   onPrintBrief?: (country: CountryProfile) => void
   onOpenDossier?: (country: CountryProfile) => void
+  onOpenMarket?: (country: CountryProfile) => void
   onAddCompare?: (country: CountryProfile) => void
   compareMode?: boolean
   watched?: boolean
@@ -77,6 +79,7 @@ export function CountryPanel({
   onPrint,
   onPrintBrief,
   onOpenDossier,
+  onOpenMarket,
   onAddCompare,
   compareMode = false,
   watched = false,
@@ -169,6 +172,15 @@ export function CountryPanel({
                 {t('dossierPdf')}
               </button>
             ) : null}
+            {onOpenMarket && country.iso3 === 'ZMB' ? (
+              <button
+                type="button"
+                className="btn btn--small btn--ghost"
+                onClick={() => onOpenMarket(country)}
+              >
+                Выход на рынок
+              </button>
+            ) : null}
             {onAddCompare ? (
               <button
                 type="button"
@@ -191,6 +203,7 @@ export function CountryPanel({
       <div className="panel__body">
         {country.iso3 === 'COD' ? <DossierSample iso3={country.iso3} /> : null}
         {country.iso3 === 'ZMB' ? <ZambiaDossierSample iso3={country.iso3} /> : null}
+        {country.iso3 === 'ZMB' ? <ZambiaMarketEntrySample iso3={country.iso3} /> : null}
         {(country.interestingFacts?.length ?? 0) > 0 && (
           <section className="panel__facts-highlight">
             <h3>{t('facts')}</h3>

@@ -2155,6 +2155,10 @@ a.btn {
   overflow-wrap: anywhere;
 }
 
+.dossier__section a {
+  overflow-wrap: anywhere;
+}
+
 .dossier__section h2,
 .dossier__section h3 {
   break-after: avoid;
@@ -2247,5 +2251,11 @@ a.btn {
   .dossier__chart-label,
   .dossier__chart-value {
     fill: #111;
+  }
+
+  .dossier__hint,
+  .dossier__tip,
+  .dossier--market [title] {
+    display: none !important;
   }
 }
