@@ -8,6 +8,7 @@ import { LanguageToggle } from './components/LanguageToggle'
 import { DetailedBrief } from './components/DetailedBrief'
 import { DrcDossier } from './components/DrcDossier'
 import { ZmbDossier } from './components/ZmbDossier'
+import { ZmbMarketEntry } from './components/ZmbMarketEntry'
 import { hasPaidDossier } from './lib/paidDossier'
 import { OnePager } from './components/OnePager'
 import { ThemeToggle } from './components/ThemeToggle'
@@ -31,7 +32,7 @@ import type { CountryProfile, MapTab } from './types'
 import './App.css'
 
 type Theme = 'light' | 'dark'
-type PrintMode = 'onepager' | 'brief' | 'dossier'
+type PrintMode = 'onepager' | 'brief' | 'dossier' | 'market'
 
 function readTheme(): Theme {
   try {
@@ -312,6 +313,15 @@ export default function App() {
                     {t('dossierPdf')}
                   </button>
                 ) : null}
+                {selected.iso3 === 'ZMB' ? (
+                  <button
+                    type="button"
+                    className="btn btn--ghost"
+                    onClick={() => openPrint(selected, 'market')}
+                  >
+                    Выход на рынок
+                  </button>
+                ) : null}
               </>
             ) : null}
           </div>
@@ -434,6 +444,7 @@ export default function App() {
             onPrint={(c) => openPrint(c, 'onepager')}
             onPrintBrief={(c) => openPrint(c, 'brief')}
             onOpenDossier={(c) => openPrint(c, 'dossier')}
+            onOpenMarket={(c) => openPrint(c, 'market')}
             onAddCompare={toggleCompareCountry}
             compareMode={compareOpen}
             watched={selected ? isWatched(selected.iso3) : false}
@@ -491,6 +502,14 @@ export default function App() {
       ) : null}
       {printCountry && printMode === 'dossier' && printCountry.iso3 === 'ZMB' ? (
         <ZmbDossier
+          iso3={printCountry.iso3}
+          preview
+          onClosePreview={() => setPrintCountry(null)}
+          onPrint={runPrint}
+        />
+      ) : null}
+      {printCountry && printMode === 'market' && printCountry.iso3 === 'ZMB' ? (
+        <ZmbMarketEntry
           iso3={printCountry.iso3}
           preview
           onClosePreview={() => setPrintCountry(null)}
