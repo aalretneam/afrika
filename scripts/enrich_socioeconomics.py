@@ -620,6 +620,15 @@ def enrich_country(c: dict, wb: dict, hdi: dict) -> None:
         + (f": {'; '.join(bits)}." if bits else ".")
         + " Бедность и госдолг — где ряд опубликован; иначе gap."
     )
+    socio_note = "WDI keyless API; poverty/debt coverage неполное по странам"
+    if iso == "ZMB" and gdp_v is not None and pop_v is not None and u_v is not None:
+        summary = (
+            "Валюта держится на меди. "
+            f"В {gdp_y} году ВВП в текущих долларах — {fmt_usd(gdp_v).replace('$', '').replace('.', ',')}, "
+            f"население — {fmt_pop(pop_v).replace('.', ',')}, "
+            f"безработица — {fmt_pct(u_v).replace('.', ',')}."
+        )
+        socio_note = ""
 
     sources = [
         "https://data.worldbank.org/",
@@ -656,7 +665,7 @@ def enrich_country(c: dict, wb: dict, hdi: dict) -> None:
         "commodityBars": commod,
         "confidence": conf,
         "sources": sources,
-        "note": "WDI keyless API; poverty/debt coverage неполное по странам",
+        "note": socio_note,
         "asOf": as_of,
         "sourceUrl": "https://data.worldbank.org/",
     }

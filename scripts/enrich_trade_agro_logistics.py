@@ -745,6 +745,28 @@ def agro_narrative(iso: str, name_ru: str, ind: dict) -> dict:
     summary = f"АПК {name_ru}: {crops}."
     if agr_v is not None:
         summary += f" Доля с/х в ВВП {fmt_pct(agr_v)} ({agr_y}, WDI)."
+    if iso == "ZMB":
+        summary = "Кукуруза, соя, табак и сахар."
+        if agr_v is not None:
+            summary += (
+                f" В {agr_y} году доля сельского хозяйства в ВВП — {fmt_pct(agr_v).replace('.', ',')}."
+            )
+        food_ex = "Кукуруза уходит в регион в урожайные годы."
+        if food_ex_v is not None:
+            food_ex += (
+                f" В {food_ex_y} году доля продовольствия в товарном экспорте — {fmt_pct(food_ex_v).replace('.', ',')}."
+            )
+        food_im = "Страна ввозит удобрения и пшеницу."
+        if food_im_v is not None:
+            food_im += (
+                f" В {food_im_y} году доля продовольствия в товарном импорте — {fmt_pct(food_im_v).replace('.', ',')}."
+            )
+        fert_txt = "Для кукурузного пояса удобрения критичны."
+        if fert_v is not None:
+            fert_txt += (
+                f" В {fert_y} году внесение — {fmt_num(fert_v).replace('.', ',')} кг на гектар пашни."
+            )
+        risks = "Засухи Эль-Ниньо. Нехватка электроэнергии бьёт по поливу и холоду."
 
     return {
         "summary": summary,
@@ -758,7 +780,7 @@ def agro_narrative(iso: str, name_ru: str, ind: dict) -> dict:
         "sources": ["World Bank WDI", "FAO/WDI food trade mirrors", "открытые страновые обзоры"],
         "asOf": "2018–2024",
         "sourceUrl": "https://data.worldbank.org/",
-        "note": "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
+        "note": "" if iso == "ZMB" else "Качественные культуры — открытый профиль; доли/кг — только WDI. Не выдумывать урожайность.",
     }
 
 
@@ -883,14 +905,14 @@ def logistics_profile(iso: str, name_ru: str, ind: dict) -> dict:
             "miningOilLink": "Фосфаты/удобрения — якорный экспорт; нефть почти не добывается.",
         },
         "ZMB": {
-            "summary": "Замбия — landlocked copperbelt: экспорт через Дарбиан/Дурбан/Бейра/Лобито; импорт топлива и удобрений теми же коридорами.",
+            "summary": "Своего моря нет. Медь, топливо и удобрения идут через Дар-эс-Салам, Дурбан, Бейру и Лобито.",
             "ports": [{"name": "Транзитные: Дар-эс-Салам, Дурбан, Бейра, Лобито", "kind": "port", "note": "нет собственного моря", "sourceUrl": AFDB}],
             "corridors": [
-                {"name": "North–South / Dar / Beira / Lobito", "kind": "corridor", "note": "конкуренция маршрутов меди", "sourceUrl": AFDB},
+                {"name": "Север–Юг, Дар-эс-Салам, Бейра и Лобито", "kind": "corridor", "note": "конкуренция маршрутов меди", "sourceUrl": AFDB},
             ],
-            "rail": [{"name": "TAZARA + interconnectors к ЮАР/МОЗ", "kind": "rail", "note": "надёжность переменная"}],
+            "rail": [{"name": "TAZARA и стыковки к ЮАР и Мозамбику", "kind": "rail", "note": "надёжность переменная"}],
             "bottlenecks": ["стоимость транзита", "энергодефицит (гидро/засухи)", "пограничные задержки"],
-            "miningOilLink": "Медь/кобальт — почти весь экспорт; топливо полностью импорт.",
+            "miningOilLink": "Медь и кобальт — почти весь экспорт. Топливо полностью ввозится.",
         },
         "SSD": {
             "summary": "Южный Судан: нефть — трубопровод через Судан к Порт-Судану; остальная логистика — авто/река, крайне хрупкая.",
@@ -1016,7 +1038,7 @@ def logistics_profile(iso: str, name_ru: str, ind: dict) -> dict:
         "sources": ["World Bank WDI (TEU/LPI)", "AfDB corridor notes", "EIA (oil/gas logistics)", "открытые портовые администрации"],
         "asOf": "2018–2024",
         "sourceUrl": WB_INFRA,
-        "note": "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
+        "note": "" if iso == "ZMB" else "Качественные коридоры — открытые описания; TEU/LPI — только при наличии WDI. Без выдуманных мощностей.",
     }
 
 
