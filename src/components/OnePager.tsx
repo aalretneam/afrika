@@ -31,13 +31,17 @@ export function OnePager({
   if (!country) return null
 
   const energy = country.energy
+  const zambia = country.iso3 === 'ZMB'
   const asOf = latestAsOf(country) || sources.updated || '2024–2026'
   const srcList = [
     ...(energy?.sources ?? []),
     ...(country.sources ?? []),
   ].filter(Boolean)
-  const uniqSrc = [...new Set(srcList)].slice(0, 10)
+  const uniqSrc = [
+    ...new Set(zambia ? srcList.map(publisherName) : srcList),
+  ].slice(0, 10)
   const display = countryDisplayName(country, locale)
+  const tradeLead = country.economy.find((item) => item.label === 'Профиль')?.value
 
   return (
     <div
@@ -47,7 +51,9 @@ export function OnePager({
       {preview ? (
         <div className="one-pager__toolbar no-print">
           <p className="muted small">
-            {t('onePagerToolbar').replace('{name}', display)}
+            {zambia
+              ? 'Замбия. Сохраните как PDF через диалог печати браузера.'
+              : t('onePagerToolbar').replace('{name}', display)}
           </p>
           <div className="one-pager__toolbar-actions">
             <button type="button" className="btn" onClick={onPrint}>
@@ -66,24 +72,38 @@ export function OnePager({
 
       <article className="one-pager__sheet">
         <header className="one-pager__header">
-          <p className="eyebrow">{t('onePagerEyebrow')}</p>
-          <h1>{display}</h1>
-          <p className="one-pager__en">
-            {country.nameEn} · {country.iso3} · {t('richness')}{' '}
-            {richnessScore(country)} ({country.dataLevel})
-          </p>
-          <p className="one-pager__asof">
-            {t('asOf')}: {asOf}
-          </p>
-          {locale === 'en' ? (
-            <p className="muted small">{t('dataRuNote')}</p>
-          ) : null}
+          {zambia ? (
+            <>
+              <p className="eyebrow">Замбия · 2024</p>
+              <h1>Замбия: торговля, электроэнергия и коридоры</h1>
+              {tradeLead ? <p>{tradeLead}</p> : null}
+              {energy?.summary ? <p>{energy.summary}</p> : null}
+              {country.logistics?.summary ? <p>{country.logistics.summary}</p> : null}
+            </>
+          ) : (
+            <>
+              <p className="eyebrow">{t('onePagerEyebrow')}</p>
+              <h1>{display}</h1>
+              <p className="one-pager__en">
+                {country.nameEn} · {country.iso3} · {t('richness')}{' '}
+                {richnessScore(country)} ({country.dataLevel})
+              </p>
+              <p className="one-pager__asof">
+                {t('asOf')}: {asOf}
+              </p>
+              {locale === 'en' ? (
+                <p className="muted small">{t('dataRuNote')}</p>
+              ) : null}
+            </>
+          )}
         </header>
 
-        <section>
-          <h2>{t('briefly')}</h2>
-          <p>{country.summary}</p>
-        </section>
+        {zambia ? null : (
+          <section>
+            <h2>{t('briefly')}</h2>
+            <p>{country.summary}</p>
+          </section>
+        )}
 
         <div className="one-pager__grid">
           <section>
@@ -91,9 +111,13 @@ export function OnePager({
             <dl>
               <div>
                 <dt>{t('exportPartners')}</dt>
-                <dd>{tradeHighlight(country, locale)}</dd>
+                <dd>{zambia ? country.summary : tradeHighlight(country, locale)}</dd>
               </div>
-              {(country.economy ?? []).slice(0, 2).map((e, i) => (
+              {(country.economy ?? [])
+                .filter((e) => !(zambia && e.value.includes('→')))
+                .filter((e) => !(zambia && e.label === 'Профиль'))
+                .slice(0, 2)
+                .map((e, i) => (
                 <div key={i}>
                   <dt>
                     {e.label}
@@ -114,13 +138,21 @@ export function OnePager({
               </div>
               <div>
                 <dt>{t('power')}</dt>
-                <dd>{electricityMetric(country, locale)}</dd>
+                <dd>
+                  {zambia
+                    ? energy?.electricity || electricityMetric(country, locale)
+                    : electricityMetric(country, locale)}
+                </dd>
               </div>
               <div>
                 <dt>{t('exportFuel')}</dt>
-                <dd>{exportRoleMetric(country, locale)}</dd>
+                <dd>
+                  {zambia
+                    ? energy?.exportShare || exportRoleMetric(country, locale)
+                    : exportRoleMetric(country, locale)}
+                </dd>
               </div>
-              {energy?.summary ? (
+              {energy?.summary && !zambia ? (
                 <div>
                   <dt>{t('overview')}</dt>
                   <dd>{clip(energy.summary, 280)}</dd>
@@ -135,7 +167,7 @@ export function OnePager({
               <div>
                 <dt>Milex</dt>
                 <dd>
-                  {milexLabel(country, locale)}
+                  {zambia ? milexWithoutCode(milexLabel(country, locale)) : milexLabel(country, locale)}
                   <SourceVersions territory={country.iso3} indicator="milex" />
                 </dd>
               </div>
@@ -175,11 +207,26 @@ export function OnePager({
           <p className="one-pager__sources">
             {uniqSrc.length ? uniqSrc.join(' · ') : t('sourcesFallback')}
           </p>
-          <p className="one-pager__disclaimer">{sources.disclaimer}</p>
+          {zambia ? null : <p className="one-pager__disclaimer">{sources.disclaimer}</p>}
         </section>
       </article>
     </div>
   )
+}
+
+function milexWithoutCode(label: string): string {
+  const year = label.match(/\((20\d{2})\)/)
+  const head = label.split(' · ')[0]
+  return year ? `${head} (${year[1]})` : head
+}
+
+function publisherName(source: string): string {
+  if (/world bank|^https:\/\/data\.worldbank\.org/i.test(source)) return 'Всемирный банк'
+  if (/ilostat\.ilo\.org/i.test(source)) return 'МОТ'
+  if (/undp\.org/i.test(source)) return 'ПРООН'
+  if (/^SIPRI via WDI$/i.test(source)) return 'SIPRI'
+  if (/^FAO\/WDI/i.test(source)) return 'FAO'
+  return source
 }
 
 function clip(s: string, n: number): string {

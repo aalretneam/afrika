@@ -25,6 +25,8 @@ interface LineChartProps {
   markLabel?: string
   /** Внутренний фрагмент разрыва единиц не экспортируется отдельно. */
   exportable?: boolean
+  /** Текст ссылки на источник. Адрес остаётся в href. */
+  cite?: string
 }
 
 interface BarChartProps {
@@ -42,6 +44,8 @@ interface BarChartProps {
    * magnitude — сравнение уровней (деньги и пр.), шкала по максимуму, подпись valueLabel.
    */
   scale?: 'share' | 'magnitude'
+  /** Текст ссылки на источник. Адрес остаётся в href. */
+  cite?: string
 }
 
 interface SparklineProps {
@@ -191,6 +195,7 @@ function BrokenAxisChart({
   width = 420,
   height = 118,
   className = '',
+  cite,
 }: LineChartProps) {
   const { t } = useLocale()
   const figureRef = useRef<HTMLElement>(null)
@@ -291,7 +296,7 @@ function BrokenAxisChart({
       {series.sourceUrl ? (
         <p className="chart__src muted small">
           <a href={series.sourceUrl} target="_blank" rel="noreferrer">
-            {series.sourceUrl}
+            {cite || series.sourceUrl}
           </a>
         </p>
       ) : null}
@@ -309,6 +314,7 @@ export function LineChart({
   markYear,
   markLabel,
   exportable = true,
+  cite,
 }: LineChartProps) {
   const { t } = useLocale()
   const svgRef = useRef<SVGSVGElement>(null)
@@ -561,7 +567,7 @@ export function LineChart({
       {series.sourceUrl ? (
         <p className="chart__src muted small">
           <a href={series.sourceUrl} target="_blank" rel="noreferrer">
-            {series.sourceUrl}
+            {cite || series.sourceUrl}
           </a>
         </p>
       ) : null}
@@ -582,6 +588,7 @@ export function LineChart({
                 className="chart--lightbox"
                 markYear={markYear}
                 markLabel={markLabel}
+                cite={cite}
               />
             </ChartLightbox>
           )
@@ -602,6 +609,7 @@ export function BarChart({
   className = '',
   enlargeable = true,
   scale = 'share',
+  cite,
 }: BarChartProps) {
   const { t } = useLocale()
   const rows = (bars ?? [])
@@ -794,7 +802,7 @@ export function BarChart({
       {sourceUrl ? (
         <p className="chart__src muted small">
           <a href={sourceUrl} target="_blank" rel="noreferrer">
-            {sourceUrl}
+            {cite || sourceUrl}
           </a>
         </p>
       ) : null}
@@ -817,6 +825,7 @@ export function BarChart({
                 scale={scale}
                 enlargeable={false}
                 className="chart--lightbox"
+                cite={cite}
               />
             </ChartLightbox>
           )
