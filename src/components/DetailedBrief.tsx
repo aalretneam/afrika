@@ -134,10 +134,12 @@ function OffChartSection({
   heading,
   visual,
   block,
+  zambia = false,
 }: {
   heading?: string
   visual: OffChartVisual
   block: string
+  zambia?: boolean
 }) {
   const hasCharts = visual.lines.length > 0 || visual.bars.length > 0
   if (!hasCharts && visual.notes.length === 0) return null
@@ -147,7 +149,11 @@ function OffChartSection({
       {hasCharts ? (
         <div className="detailed-brief__charts" data-offchart={block}>
           {visual.lines.map((s) => (
-            <LineChart key={s.id} series={s} />
+            <LineChart
+              key={s.id}
+              series={presentSeries(s, zambia)}
+              cite={chartCite(s.sourceUrl, zambia)}
+            />
           ))}
           {visual.bars.map((g) => (
             <BarChart
@@ -155,9 +161,10 @@ function OffChartSection({
               title={g.title}
               bars={g.bars}
               asOf={g.asOf}
-              note={g.note}
+              note={zambia ? cleanChartNote(g.note) : g.note}
               sourceUrl={g.sourceUrl}
               scale={g.scale}
+              cite={chartCite(g.sourceUrl, zambia)}
             />
           ))}
         </div>
@@ -188,6 +195,7 @@ export function DetailedBrief({
   const { locale, t } = useLocale()
   if (!country) return null
 
+  const zambia = country.iso3 === 'ZMB'
   const energy = country.energy
   const agro = country.agriculture
   const logistics = country.logistics
@@ -243,7 +251,9 @@ export function DetailedBrief({
     currency?.summary &&
       !(fxChartIds.has('fxUsd') && containsNumericSeries(currency.summary)),
   )
-  const uniqSrc = [...new Set(srcList)]
+  const uniqSrc = [
+    ...new Set(country.iso3 === 'ZMB' ? srcList.map(publisherName) : srcList),
+  ]
   const seriesById = (id: string): MetricSeries | undefined => readSeries(country, id)
   const partnerBars = readPartnerBars(country, 'export')
   const partnerSlice = readPartnerSlice(country, 'export')
@@ -330,7 +340,9 @@ export function DetailedBrief({
   const offTrade = visualizeLeftoverFacts({
     territory: country.iso3,
     facts: unseenFacts(country.economy ?? [], plottedIds, shownLabels).filter(
-      (f) => !ownedBySection.has(f.label),
+      (f) =>
+        !ownedBySection.has(f.label) &&
+        !(country.iso3 === 'ZMB' && f.label === 'Профиль'),
     ),
     excludeSeriesIds: plottedIds,
     snapshotTitle,
@@ -382,7 +394,9 @@ export function DetailedBrief({
       {preview ? (
         <div className="one-pager__toolbar no-print">
           <p className="muted small">
-            {t('detailedBriefToolbar').replace('{name}', display)}
+            {country.iso3 === 'ZMB'
+              ? 'Замбия. Печать / PDF браузера.'
+              : t('detailedBriefToolbar').replace('{name}', display)}
           </p>
           <div className="one-pager__toolbar-actions">
             <button type="button" className="btn" onClick={onPrint}>
@@ -401,18 +415,33 @@ export function DetailedBrief({
 
       <article className="one-pager__sheet detailed-brief__sheet">
         <header className="one-pager__header">
-          <p className="eyebrow">{t('detailedBriefEyebrow')}</p>
-          <h1>{display}</h1>
-          <p className="one-pager__en">
-            {country.nameEn} · {country.iso3} · {t('richness')}{' '}
-            {richnessScore(country)} ({country.dataLevel})
-          </p>
-          <p className="one-pager__asof">
-            {t('asOf')}: {asOf}
-          </p>
-          {locale === 'en' ? (
-            <p className="muted small">{t('dataRuNote')}</p>
-          ) : null}
+          {country.iso3 === 'ZMB' ? (
+            <>
+              <p className="eyebrow">Замбия · 2024</p>
+              <h1>Замбия: торговля, электроэнергия и коридоры</h1>
+              <p>
+                {country.economy.find((item) => item.label === 'Профиль')?.value ??
+                  country.summary}
+              </p>
+              {energy?.summary ? <p>{energy.summary}</p> : null}
+              {logistics?.summary ? <p>{logistics.summary}</p> : null}
+            </>
+          ) : (
+            <>
+              <p className="eyebrow">{t('detailedBriefEyebrow')}</p>
+              <h1>{display}</h1>
+              <p className="one-pager__en">
+                {country.nameEn} · {country.iso3} · {t('richness')}{' '}
+                {richnessScore(country)} ({country.dataLevel})
+              </p>
+              <p className="one-pager__asof">
+                {t('asOf')}: {asOf}
+              </p>
+              {locale === 'en' ? (
+                <p className="muted small">{t('dataRuNote')}</p>
+              ) : null}
+            </>
+          )}
           <nav className="detailed-brief__toc" aria-label={t('briefToc')}>
             <a href="#brief-socio">{t('socio')}</a>
             <a href="#brief-trade">{t('trade')}</a>
@@ -425,10 +454,12 @@ export function DetailedBrief({
           </nav>
         </header>
 
-        <section className="detailed-brief__block" id="brief-summary">
-          <h2>{t('briefly')}</h2>
-          <p>{country.summary}</p>
-        </section>
+        {country.iso3 === 'ZMB' ? null : (
+          <section className="detailed-brief__block" id="brief-summary">
+            <h2>{t('briefly')}</h2>
+            <p>{country.summary}</p>
+          </section>
+        )}
 
         <section className="detailed-brief__block" id="brief-socio">
           <h2>{t('socio')}</h2>
@@ -440,18 +471,25 @@ export function DetailedBrief({
           ) : null}
           <div className="detailed-brief__charts">
             {seriesById('gdpUsd') ? (
-              <LineChart series={seriesById('gdpUsd')!} />
+              <LineChart
+                series={presentSeries(seriesById('gdpUsd')!, zambia)}
+                cite={chartCite(seriesById('gdpUsd')!.sourceUrl, zambia)}
+              />
             ) : null}
             {seriesById('population') ? (
-              <LineChart series={seriesById('population')!} />
+              <LineChart
+                series={presentSeries(seriesById('population')!, zambia)}
+                cite={chartCite(seriesById('population')!.sourceUrl, zambia)}
+              />
             ) : null}
             {hasPartnerBars ? (
               <BarChart
                 title={t('socioPartnersChart')}
                 bars={partnerBars}
                 asOf={partnerSlice.year}
-                note={partnerSlice.release}
+                note={zambia ? cleanChartNote(partnerSlice.release) : partnerSlice.release}
                 sourceUrl={partnerSlice.sourceUrl}
+                cite={chartCite(partnerSlice.sourceUrl, zambia)}
               />
             ) : null}
             {commodity && hasCommodityBars ? (
@@ -459,31 +497,46 @@ export function DetailedBrief({
                 title={t('socioCommodityChart')}
                 bars={commodity.bars}
                 asOf={commodity.asOf}
-                note={commodity.note}
+                note={zambia ? cleanChartNote(commodity.note) : commodity.note}
                 sourceUrl={commodity.sourceUrl}
+                cite={chartCite(commodity.sourceUrl, zambia)}
               />
             ) : null}
             {seriesById('electricity') ? (
-              <LineChart series={seriesById('electricity')!} />
+              <LineChart
+                series={presentSeries(seriesById('electricity')!, zambia)}
+                cite={chartCite(seriesById('electricity')!.sourceUrl, zambia)}
+              />
             ) : null}
             {seriesById('hdi') ? (
-              <LineChart series={seriesById('hdi')!} />
+              <LineChart
+                series={presentSeries(seriesById('hdi')!, zambia)}
+                cite={chartCite(seriesById('hdi')!.sourceUrl, zambia)}
+              />
             ) : null}
           </div>
-          <OffChartSection visual={offSocio} block="socio" />
+          <OffChartSection visual={offSocio} block="socio" zambia={zambia} />
           <h3>{t('decisionMakersSocio')}</h3>
-          <DecisionMakersList makers={socio?.decisionMakers} />
+          <DecisionMakersList
+            makers={socio?.decisionMakers}
+            hideUnestablished={country.iso3 === 'ZMB'}
+          />
         </section>
 
         <section className="detailed-brief__block" id="brief-trade">
           <h2>{t('trade')}</h2>
-          <dl className="detailed-brief__facts">
-            <div>
-              <dt>{t('exportPartners')}</dt>
-              <dd>{tradeHighlight(country, locale)}</dd>
-            </div>
-          </dl>
-          <OffChartSection visual={offTrade} block="trade" />
+          {country.iso3 === 'ZMB' ? (
+            <p>{country.economy.find((item) => item.label === 'Профиль')?.value}</p>
+          ) : (
+            <dl className="detailed-brief__facts">
+              <div>
+                <dt>{t('exportPartners')}</dt>
+                <dd>{tradeHighlight(country, locale)}</dd>
+              </div>
+            </dl>
+          )}
+          <OffChartSection visual={offTrade} block="trade" zambia={zambia} />
+          {country.iso3 === 'ZMB' ? null : (
           <ul className="detailed-brief__narrative">
             {(country.trade ?? []).map((row, i) => (
               <li key={`tr-${i}`}>
@@ -507,14 +560,18 @@ export function DetailedBrief({
               </li>
             ))}
           </ul>
+          )}
           <h3>{t('decisionMakersTrade')}</h3>
-          <DecisionMakersList makers={country.tradeDecisionMakers} />
+          <DecisionMakersList
+            makers={country.tradeDecisionMakers}
+            hideUnestablished={country.iso3 === 'ZMB'}
+          />
         </section>
 
         <section className="detailed-brief__block" id="brief-energy">
           <h2>{t('energy')}</h2>
           <p>{energy?.summary ?? t('noData')}</p>
-          <OffChartSection visual={offEnergy} block="energy" />
+          <OffChartSection visual={offEnergy} block="energy" zambia={zambia} />
           <dl className="detailed-brief__facts">
             {(
               [
@@ -542,21 +599,24 @@ export function DetailedBrief({
                   <li key={`ep-${i}`}>
                     <strong>{p.name}</strong> — {p.status}
                     {p.note ? ` · ${p.note}` : ''}
-                    {p.sourceUrl ? ` · ${p.sourceUrl}` : ''}
-                    {lacksCheckDate(p) ? ` · ${t('notEstablished')}` : ''}
+                    {!zambia && p.sourceUrl ? ` · ${p.sourceUrl}` : ''}
+                    {country.iso3 !== 'ZMB' && lacksCheckDate(p) ? ` · ${t('notEstablished')}` : ''}
                   </li>
                 ))}
               </ul>
             </>
           ) : null}
           <h3>{t('energyDms')}</h3>
-          <DecisionMakersList makers={energy?.decisionMakers} />
+          <DecisionMakersList
+            makers={energy?.decisionMakers}
+            hideUnestablished={country.iso3 === 'ZMB'}
+          />
         </section>
 
         <section className="detailed-brief__block" id="brief-agro">
           <h2>{t('tabAgro')}</h2>
           <p>{agro?.summary ?? t('noData')}</p>
-          <OffChartSection visual={offAgro} block="agro" />
+          <OffChartSection visual={offAgro} block="agro" zambia={zambia} />
           <dl className="detailed-brief__facts">
             {(
               [
@@ -576,7 +636,10 @@ export function DetailedBrief({
             )}
           </dl>
           <h3>{t('decisionMakersAgro')}</h3>
-          <DecisionMakersList makers={agro?.decisionMakers} />
+          <DecisionMakersList
+            makers={agro?.decisionMakers}
+            hideUnestablished={country.iso3 === 'ZMB'}
+          />
         </section>
 
         <section className="detailed-brief__block" id="brief-logistics">
@@ -588,7 +651,7 @@ export function DetailedBrief({
               <li key={`lp-${i}`}>
                 <strong>{n.name}</strong>
                 {n.note ? ` — ${n.note}` : ''}
-                {n.sourceUrl ? ` · ${n.sourceUrl}` : ''}
+                {!zambia && n.sourceUrl ? ` · ${n.sourceUrl}` : ''}
               </li>
             ))}
           </ul>
@@ -620,9 +683,12 @@ export function DetailedBrief({
             <strong>{t('logisticsMiningOil')}:</strong>{' '}
             {logistics?.miningOilLink ?? t('noData')}
           </p>
-          <OffChartSection visual={offLogistics} block="logistics" />
+          <OffChartSection visual={offLogistics} block="logistics" zambia={zambia} />
           <h3>{t('decisionMakersLogistics')}</h3>
-          <DecisionMakersList makers={logistics?.decisionMakers} />
+          <DecisionMakersList
+            makers={logistics?.decisionMakers}
+            hideUnestablished={country.iso3 === 'ZMB'}
+          />
         </section>
 
         <section className="detailed-brief__block" id="brief-currency">
@@ -635,10 +701,22 @@ export function DetailedBrief({
           ) : null}
           {(currency?.series?.length ?? 0) > 0 || reserveLine ? (
             <div className="detailed-brief__charts">
-              {(currency?.series ?? []).map((s) => (
-                <LineChart key={s.id} series={readSeries(country, s.id) ?? s} />
-              ))}
-              {reserveLine ? <LineChart series={reserveLine} /> : null}
+              {(currency?.series ?? []).map((s) => {
+                const series = readSeries(country, s.id) ?? s
+                return (
+                  <LineChart
+                    key={s.id}
+                    series={presentSeries(series, zambia)}
+                    cite={chartCite(series.sourceUrl, zambia)}
+                  />
+                )
+              })}
+              {reserveLine ? (
+                <LineChart
+                  series={presentSeries(reserveLine, zambia)}
+                  cite={chartCite(reserveLine.sourceUrl, zambia)}
+                />
+              ) : null}
             </div>
           ) : (
             <p className="muted">
@@ -646,9 +724,10 @@ export function DetailedBrief({
             </p>
           )}
           <OffChartSection
-            heading={t('briefOtherMetrics')}
+            heading={country.iso3 === 'ZMB' ? undefined : t('briefOtherMetrics')}
             visual={offCurrency}
             block="currency"
+            zambia={zambia}
           />
           <h3>{t('currencyFactors')}</h3>
           {currencyFactors.length > 0 ? (
@@ -657,7 +736,7 @@ export function DetailedBrief({
                 <li key={`fxk-${i}`}>
                   <strong>{t(FX_KIND_KEY[f.kind])}</strong>
                   {f.years ? ` · ${f.years}` : ''}: {f.text}
-                  {f.sourceUrl ? ` · ${f.sourceUrl}` : ''}
+                  {!zambia && f.sourceUrl ? ` · ${f.sourceUrl}` : ''}
                 </li>
               ))}
             </ul>
@@ -665,14 +744,20 @@ export function DetailedBrief({
             <p className="muted small">{t('noData')}</p>
           )}
           <h3>{t('decisionMakersCurrency')}</h3>
-          <DecisionMakersList makers={currency?.decisionMakers} />
+          <DecisionMakersList
+            makers={currency?.decisionMakers}
+            hideUnestablished={country.iso3 === 'ZMB'}
+          />
         </section>
 
         <section className="detailed-brief__block" id="brief-vts">
           <h2>{t('vts')}</h2>
           {milexChart ? (
             <div className="detailed-brief__charts" data-offchart="vts">
-              <LineChart series={milexChart} />
+              <LineChart
+                series={presentSeries(milexChart, zambia)}
+                cite={chartCite(milexChart.sourceUrl, zambia)}
+              />
             </div>
           ) : (
             <p>
@@ -704,7 +789,10 @@ export function DetailedBrief({
             </>
           ) : null}
           <h3>{t('decisionMakersVts')}</h3>
-          <DecisionMakersList makers={country.decisionMakers} />
+          <DecisionMakersList
+            makers={country.decisionMakers}
+            hideUnestablished={country.iso3 === 'ZMB'}
+          />
         </section>
 
         {interesting.length > 0 ? (
@@ -715,7 +803,7 @@ export function DetailedBrief({
                 <li key={`if-${i}`}>
                   <strong>{f.label}:</strong> {f.value}
                   {factAsOf(f) ? ` (${factAsOf(f)})` : ''}
-                  {f.sourceUrl ? ` · ${f.sourceUrl}` : ''}
+                  {!zambia && f.sourceUrl ? ` · ${f.sourceUrl}` : ''}
                 </li>
               ))}
             </ul>
@@ -738,11 +826,61 @@ export function DetailedBrief({
           <p className="one-pager__sources">
             {uniqSrc.length ? uniqSrc.join(' · ') : t('sourcesFallback')}
           </p>
-          <p className="one-pager__disclaimer">{sources.disclaimer}</p>
+          {country.iso3 === 'ZMB' ? null : (
+            <p className="one-pager__disclaimer">{sources.disclaimer}</p>
+          )}
         </section>
       </article>
     </div>
   )
+}
+
+function chartCite(url: string | undefined, zambia: boolean): string | undefined {
+  if (!zambia || !url) return undefined
+  if (/worldbank\.org/i.test(url)) return 'Всемирный банк'
+  if (/oec\.world/i.test(url)) return 'BACI / OEC'
+  if (/sipri/i.test(url)) return 'SIPRI'
+  if (/comtrade/i.test(url)) return 'UN Comtrade'
+  if (/fao\.org/i.test(url)) return 'FAO'
+  if (/ilostat\.ilo\.org/i.test(url)) return 'МОТ'
+  if (/undp\.org|ourworldindata\.org/i.test(url)) return 'ПРООН'
+  return undefined
+}
+
+function softenCodes(text: string): string {
+  let next = text.replace(/World Bank WDI/gi, 'Всемирный банк')
+  next = next.replace(/\b[A-Z]{2}(?:\.[A-Z0-9]+)+\b/g, '')
+  next = next.replace(/\s+via\s+WDI\b/gi, '')
+  next = next.replace(/\bWDI\b/g, 'Всемирный банк')
+  return next
+    .replace(/\s+/g, ' ')
+    .replace(/\s+([,.;)])/g, '$1')
+    .replace(/\(\s*\)/g, '')
+    .trim()
+}
+
+function cleanChartNote(note?: string): string | undefined {
+  if (!note) return note
+  const text = softenCodes(note)
+  if (!text || text === 'Всемирный банк') return undefined
+  return text
+}
+
+function presentSeries(series: MetricSeries, zambia: boolean): MetricSeries {
+  if (!zambia) return series
+  const note = cleanChartNote(series.note)
+  const label = softenCodes(series.label) || series.label
+  if (note === series.note && label === series.label) return series
+  return { ...series, note, label }
+}
+
+function publisherName(source: string): string {
+  if (/world bank|^https:\/\/data\.worldbank\.org/i.test(source)) return 'Всемирный банк'
+  if (/ilostat\.ilo\.org/i.test(source)) return 'МОТ'
+  if (/undp\.org/i.test(source)) return 'ПРООН'
+  if (/^SIPRI via WDI$/i.test(source)) return 'SIPRI'
+  if (/^FAO\/WDI/i.test(source)) return 'FAO'
+  return source
 }
 
 function latestAsOf(c: CountryProfile): string | null {
