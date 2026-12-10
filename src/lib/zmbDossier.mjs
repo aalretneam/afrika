@@ -240,10 +240,9 @@ export function buildZambiaDossier({ iso, observations, growthFile, registry }) 
   })
   const conclusions = zambiaConclusions({
     concentration,
-    exportPartners,
+    concentrationYears,
     importPartners,
     importShares,
-    growth,
     accounts,
   })
 
@@ -315,7 +314,7 @@ function zambiaOpening({ concentration, exportPartners, importPartners, growth, 
         paragraphs: [
           `В ${concentration.year} году руды и металлы составили ${fmtShare(metals.pct)}% товарного экспорта Замбии. На топливо пришлось ${fmtShare(fuel.pct)}%, на продовольствие — ${fmtShare(food.pct)}%. Три группы вместе — ${fmtShare(concentration.sum)}%, остальные товары — ${fmtShare(concentration.residual)}%. Индекс концентрации по трём группам лежит между ${fmtNum(concentration.lower, 3)} и ${fmtNum(concentration.upper, 3)}.`,
           `Крупнейший покупатель — ${buyer.name}, ${fmtShare(buyer.pct)}% экспорта. Пять крупнейших покупателей вместе — ${fmtShare(exportPartners.topSum)}%, на остальные страны приходится ${fmtShare(exportPartners.tail)}%.${supplierSentence}`,
-          `Экспорт товаров и услуг в ${y2024.year} году — ${fmtExact(y2024.exp)} долларов, импорт — ${fmtExact(y2024.imp)} долларов, сальдо — ${fmtExact(y2024.balance)} долларов. ВВП в текущих долларах — ${fmtExact(y2024.gdp)}. В ${y2023.year} году он был ${fmtExact(y2023.gdp)}: в долларах это ${fell ? 'снижение' : 'рост'} на ${fmtNum(Math.abs(y2024.gdpYoy), 1)}%. Реальный рост за ${g2024.year} год — ${fmtExact(g2024.value)}%, на один знак ${fmtNum(g2024.oneDecimal, 1)}%.`,
+          `Экспорт товаров и услуг в ${y2024.year} году — ${fmtExact(y2024.exp)} долларов, импорт — ${fmtExact(y2024.imp)} долларов, сальдо — ${fmtExact(y2024.balance)} долларов. ВВП в текущих долларах — ${fmtExact(y2024.gdp)}. В ${y2023.year} году он был ${fmtExact(y2023.gdp)}: в долларах это ${fell ? 'снижение' : 'рост'} на ${fmtNum(Math.abs(y2024.gdpYoy), 1)}%. Реальный рост за ${g2024.year} год — ${fmtNum(g2024.oneDecimal, 1)}%.`,
         ],
       },
     ],
@@ -324,30 +323,33 @@ function zambiaOpening({ concentration, exportPartners, importPartners, growth, 
 
 function zambiaConclusions({
   concentration,
-  exportPartners,
+  concentrationYears,
   importPartners,
   importShares,
-  growth,
   accounts,
 }) {
   const lines = []
-  if (concentration && exportPartners) {
-    const metals = namedPart(concentration.parts, 'Руды')
-    const buyer = exportPartners.rows[0]
-    lines.push(
-      `Товарный экспорт ${concentration.year} года на ${fmtShare(metals.pct)}% состоит из руд и металлов. Топливо, продовольствие и руды и металлы вместе — ${fmtShare(concentration.sum)}%, остальные товары — ${fmtShare(concentration.residual)}%. Индекс концентрации по трём группам лежит между ${fmtNum(concentration.lower, 3)} и ${fmtNum(concentration.upper, 3)}. Это не доля меди и не индекс отдельных товаров. Крупнейший покупатель — ${buyer.name}, ${fmtShare(buyer.pct)}%.`,
-    )
+  const first = concentrationYears?.[0]
+  const metalsNow = namedPart(concentration?.parts, 'Руды')
+  const metalsThen = namedPart(first?.parts, 'Руды')
+  if (metalsNow && metalsThen && first && concentration && first.year !== concentration.year) {
+    if (metalsThen.pct === metalsNow.pct) {
+      lines.push(
+        `Доля руд и металлов в товарном экспорте с ${first.year} по ${concentration.year} год не изменилась.`,
+      )
+    } else {
+      const verb = metalsThen.pct > metalsNow.pct ? 'снизилась' : 'выросла'
+      lines.push(
+        `Доля руд и металлов в товарном экспорте с ${first.year} по ${concentration.year} год ${verb}: в ${first.year} году она была ${fmtShare(metalsThen.pct)}%.`,
+      )
+    }
   }
-  const g2024 = point(growth, 2024)
   const y2024 = yearRow(accounts, 2024)
-  const y2023 = yearRow(accounts, 2023)
-  if (g2024 && y2024?.exp != null && y2024.imp != null && y2024.gdp != null && y2023?.gdp != null) {
-    const balanceWord = y2024.balance >= 0 ? 'больше' : 'меньше'
+  if (y2024?.openness != null) {
     lines.push(
-      `В ${y2024.year} году экспорт товаров и услуг — ${fmtExact(y2024.exp)} долларов, импорт — ${fmtExact(y2024.imp)}. Экспорт ${balanceWord} импорта на ${fmtExact(Math.abs(y2024.balance))} долларов. ВВП в текущих долларах — ${fmtExact(y2024.gdp)}; к ${y2023.year} году это ${y2024.gdpYoy < 0 ? 'снижение' : 'рост'} на ${fmtNum(Math.abs(y2024.gdpYoy), 1)}%. Реальный рост за ${g2024.year} год — ${fmtExact(g2024.value)}%, на один знак ${fmtNum(g2024.oneDecimal, 1)}%. Реальный рост и изменение долларового ВВП — разные величины.`,
+      `Сумма экспорта и импорта товаров и услуг в ${y2024.year} году — ${fmtNum(y2024.openness, 1)}% ВВП.`,
     )
   }
-  const supplier = importPartners?.rows[0]
   const fuelNow = importCell(importShares, importPartners?.year, 'Топливо')
   const foodNow = importCell(importShares, importPartners?.year, 'Продовольствие')
   const earliest = importShares?.[0]
@@ -355,13 +357,13 @@ function zambiaConclusions({
     earliest && earliest.year !== importPartners?.year
       ? importCell(importShares, earliest.year, 'Топливо')
       : null
-  if (supplier && importPartners && fuelNow?.pct != null && foodNow?.pct != null) {
+  if (importPartners && fuelNow?.pct != null && foodNow?.pct != null) {
     const fuelThenText =
       fuelThen?.pct != null
         ? ` В ${earliest.year} году доля топлива была ${fmtShare(fuelThen.pct)}%.`
         : ''
     lines.push(
-      `В товарном импорте ${importPartners.year} года на топливо приходится ${fmtShare(fuelNow.pct)}%, на продовольствие — ${fmtShare(foodNow.pct)}%.${fuelThenText} Крупнейший поставщик — ${supplier.name}, ${fmtShare(supplier.pct)}% импорта. Пять крупнейших поставщиков вместе — ${fmtShare(importPartners.topSum)}%, на остальные страны приходится ${fmtShare(importPartners.tail)}%.`,
+      `В товарном импорте ${importPartners.year} года на топливо приходится ${fmtShare(fuelNow.pct)}%, на продовольствие — ${fmtShare(foodNow.pct)}%.${fuelThenText}`,
     )
   }
   return lines

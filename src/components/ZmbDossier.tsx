@@ -44,10 +44,6 @@ function yearSpan(years: number[]) {
   return min === max ? String(min) : `${min}–${max}`
 }
 
-function namedPart(parts: { name: string; pct: number }[] | undefined, prefix: string) {
-  return parts?.find((part) => part.name.startsWith(prefix)) ?? null
-}
-
 function Bars({ rows }: { rows: { name: string; value: number; hint?: string }[] }) {
   const width = 640
   const labelW = 168
@@ -169,26 +165,7 @@ export function ZmbDossier({
   const importColumnNames = ['Топливо', 'Продовольствие', 'Руды и металлы'].filter((name) =>
     model.importShares.some((year) => year.cells.some((cell) => cell.name === name && cell.pct != null)),
   )
-  const metalsNow = namedPart(concentration?.parts, 'Руды')
-  const fuelNow = namedPart(concentration?.parts, 'Топливо')
-  const foodNow = namedPart(concentration?.parts, 'Продоволь')
-  const firstExport = model.concentrationYears[0]
-  const metalsThen = namedPart(firstExport?.parts, 'Руды')
-  const latestTrade = tradeRows[tradeRows.length - 1]
   const g2024 = model.growth?.points.find((item) => item.year === 2024)
-  const gdp2024 = gdpRows.find((row) => row.year === 2024)
-  const gdp2023 = gdpRows.find((row) => row.year === 2023)
-  const importFuelNow = model.importShares
-    .find((year) => year.year === model.importPartners?.year)
-    ?.cells.find((cell) => cell.name === 'Топливо')
-  const importFoodNow = model.importShares
-    .find((year) => year.year === model.importPartners?.year)
-    ?.cells.find((cell) => cell.name === 'Продовольствие')
-  const earliestImport = model.importShares[0]
-  const importFuelThen =
-    earliestImport && earliestImport.year !== model.importPartners?.year
-      ? earliestImport.cells.find((cell) => cell.name === 'Топливо')
-      : null
   const supplier = model.importPartners?.rows[0]
   const buyer = model.exportPartners?.rows[0]
 
@@ -215,60 +192,9 @@ export function ZmbDossier({
           <Lead model={model} />
         </header>
 
-        {concentration && metalsNow && fuelNow && foodNow ? (
+        {concentration ? (
           <section className="dossier__section dossier__break">
             <h2>Состав товарного экспорта</h2>
-            <p>
-              В {concentration.year} году на руды и металлы пришлось {fmtShare(metalsNow.pct)}%, на
-              продовольствие — {fmtShare(foodNow.pct)}%, на топливо — {fmtShare(fuelNow.pct)}%.
-            </p>
-            {firstExport && metalsThen && firstExport.year !== concentration.year ? (
-              <p>
-                С {firstExport.year} по {concentration.year} год доля руд и металлов{' '}
-                {metalsThen.pct === metalsNow.pct
-                  ? `осталась ${fmtShare(metalsNow.pct)}%`
-                  : `${metalsThen.pct > metalsNow.pct ? 'снизилась' : 'выросла'} с ${fmtShare(metalsThen.pct)}% до ${fmtShare(metalsNow.pct)}%`}
-                .
-              </p>
-            ) : null}
-            <p>
-              Нижняя граница индекса за {concentration.year} год, {fmtNum(concentration.lower, 3)}, — сумма
-              квадратов трёх известных долей, если остальные {fmtShare(concentration.residual)}% разложены по
-              мелким позициям. Верхняя, {fmtNum(concentration.upper, 3)}, — если эти{' '}
-              {fmtShare(concentration.residual)}% считать одной группой. Индекс отдельных товаров, включая медь,
-              этими границами не измеряется.
-            </p>
-            <table className="dossier__table">
-              <caption>
-                Доли топлива, продовольствия, руд и металлов в товарном экспорте и границы индекса концентрации.
-              </caption>
-              <thead>
-                <tr>
-                  <th>Год</th>
-                  <th>Топливо</th>
-                  <th>Продовольствие</th>
-                  <th>Руды и металлы</th>
-                  <th>Сумма</th>
-                  <th>Остаток</th>
-                  <th>Нижняя</th>
-                  <th>Верхняя</th>
-                </tr>
-              </thead>
-              <tbody>
-                {model.concentrationYears.map((year) => (
-                  <tr key={year.year}>
-                    <td>{year.year}</td>
-                    <td>{fmtShare(year.parts[0].pct)}%</td>
-                    <td>{fmtShare(year.parts[1].pct)}%</td>
-                    <td>{fmtShare(year.parts[2].pct)}%</td>
-                    <td>{fmtShare(year.sum)}%</td>
-                    <td>{fmtShare(year.residual)}%</td>
-                    <td>{fmtNum(year.lower, 3)}</td>
-                    <td>{fmtNum(year.upper, 3)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
             <Bars
               rows={concentration.parts.map((part) => ({
                 name: part.name,
@@ -286,11 +212,6 @@ export function ZmbDossier({
         {model.exportPartners && buyer ? (
           <section className="dossier__section dossier__break">
             <h2>Покупатели, {model.exportPartners.year}</h2>
-            <p>
-              Крупнейший покупатель — {buyer.name}, {fmtShare(buyer.pct)}% экспорта. Пять крупнейших покупателей
-              вместе — {fmtShare(model.exportPartners.topSum)}%. На остальные страны приходится{' '}
-              {fmtShare(model.exportPartners.tail)}%.
-            </p>
             <Bars
               rows={model.exportPartners.rows.map((row) => ({
                 name: row.name,
@@ -306,20 +227,9 @@ export function ZmbDossier({
           <section className="dossier__section dossier__break">
             <h2>Поставщики и состав импорта</h2>
             <p>
-              Крупнейший поставщик в {model.importPartners.year} году — {supplier.name}, {fmtShare(supplier.pct)}%
-              импорта.
               Пять крупнейших поставщиков вместе — {fmtShare(model.importPartners.topSum)}%, на остальные страны
               приходится {fmtShare(model.importPartners.tail)}%.
             </p>
-            {importFuelNow?.pct != null && importFoodNow?.pct != null ? (
-              <p>
-                В товарном импорте {model.importPartners.year} года на топливо приходится{' '}
-                {fmtShare(importFuelNow.pct)}%, на продовольствие — {fmtShare(importFoodNow.pct)}%.
-                {importFuelThen?.pct != null
-                  ? ` В ${earliestImport.year} году доля топлива была ${fmtShare(importFuelThen.pct)}%.`
-                  : ''}
-              </p>
-            ) : null}
             <Bars
               rows={model.importPartners.rows.map((row) => ({
                 name: row.name,
@@ -364,48 +274,9 @@ export function ZmbDossier({
           </section>
         ) : null}
 
-        {tradeRows.length && latestTrade ? (
+        {tradeRows.length ? (
           <section className="dossier__section dossier__break">
             <h2>Товары и услуги рядом с ВВП</h2>
-            <p>
-              Экспорт и импорт товаров и услуг, текущие доллары. Сальдо — разница экспорта и импорта. Доля в ВВП —
-              их сумма, делённая на ВВП того же года.
-            </p>
-            <p>
-              В {latestTrade.year} году экспорт — {fmtExact(latestTrade.exp ?? 0)} долларов, импорт —{' '}
-              {fmtExact(latestTrade.imp ?? 0)}, сальдо — {fmtExact(latestTrade.balance ?? 0)}.
-              {latestTrade.openness == null
-                ? ''
-                : ` Сумма экспорта и импорта — ${fmtNum(latestTrade.openness, 1)}% ВВП.`}
-            </p>
-            <table className="dossier__table">
-              <caption>
-                Текущие доллары. Сальдо — экспорт минус импорт. Доля в ВВП — сумма экспорта и импорта к ВВП того же
-                года.
-              </caption>
-              <thead>
-                <tr>
-                  <th>Год</th>
-                  <th>Экспорт</th>
-                  <th>Импорт</th>
-                  <th>Сальдо</th>
-                  <th>ВВП</th>
-                  <th>Доля в ВВП</th>
-                </tr>
-              </thead>
-              <tbody>
-                {tradeRows.map((row) => (
-                  <tr key={row.year}>
-                    <td>{row.year}</td>
-                    <td>{fmtExact(row.exp ?? 0)}</td>
-                    <td>{fmtExact(row.imp ?? 0)}</td>
-                    <td>{fmtExact(row.balance ?? 0)}</td>
-                    <td>{row.gdp == null ? '—' : fmtExact(row.gdp)}</td>
-                    <td>{row.openness == null ? '—' : `${fmtNum(row.openness, 1)}%`}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
             <div className="dossier__charts">
               <figure>
                 <figcaption>Экспорт товаров и услуг, млрд долларов.</figcaption>
@@ -435,48 +306,8 @@ export function ZmbDossier({
         {model.growth && g2024 && gdpRows.length ? (
           <section className="dossier__section dossier__break">
             <h2>Реальный рост и ВВП в текущих долларах</h2>
-            <p>
-              Реальный рост ВВП{growthSpan ? `, ${growthSpan}` : ''}. В {g2024.year} году точное значение —{' '}
-              {fmtExact(g2024.value)}%, на один знак {fmtNum(g2024.oneDecimal, 1)}%.
-            </p>
-            {gdp2024?.gdp != null && gdp2023?.gdp != null && gdp2024.gdpYoy != null ? (
-              <p>
-                ВВП в текущих долларах в {gdp2024.year} году — {fmtExact(gdp2024.gdp)}. В {gdp2023.year} году он был{' '}
-                {fmtExact(gdp2023.gdp)}: {gdp2024.gdpYoy < 0 ? 'снижение' : 'рост'} на{' '}
-                {fmtNum(Math.abs(gdp2024.gdpYoy), 1)}%. Реальный рост и изменение долларового ВВП друг в друга не
-                пересчитываются.
-              </p>
-            ) : null}
+            <p>Точное значение реального роста за {g2024.year} год — {fmtExact(g2024.value)}%.</p>
             <GrowthLine points={model.growth.points.map((item) => ({ year: item.year, value: item.value }))} />
-            <table className="dossier__table">
-              <caption>
-                Реальный рост — точное значение и округление до одного знака. Изменение ВВП — к предыдущему году, в
-                текущих долларах.
-              </caption>
-              <thead>
-                <tr>
-                  <th>Год</th>
-                  <th>Рост, точно</th>
-                  <th>Рост, 1 знак</th>
-                  <th>ВВП, долларов</th>
-                  <th>ВВП к прошлому году</th>
-                </tr>
-              </thead>
-              <tbody>
-                {model.growth.points.map((item) => {
-                  const gdp = gdpRows.find((row) => row.year === item.year)
-                  return (
-                    <tr key={item.year}>
-                      <td>{item.year}</td>
-                      <td>{fmtExact(item.value)}</td>
-                      <td>{fmtNum(item.oneDecimal, 1)}</td>
-                      <td>{gdp?.gdp == null ? '—' : fmtExact(gdp.gdp)}</td>
-                      <td>{gdp?.gdpYoy == null ? '—' : `${fmtNum(gdp.gdpYoy, 1)}%`}</td>
-                    </tr>
-                  )
-                })}
-              </tbody>
-            </table>
             <Source>{wdi}. Реальный рост ВВП{growthSpan ? `, ${growthSpan}` : ''}.</Source>
           </section>
         ) : null}
@@ -495,7 +326,6 @@ export function ZmbDossier({
               руд и металлов отдельно не выделена.
             </li>
             <li>Пять покупателей и пять поставщиков — крупнейшие страны года, не полный список партнёров.</li>
-            <li>Сальдо и доля торговли в ВВП посчитаны из экспорта, импорта и ВВП за тот же год.</li>
             <li>Реальный рост и изменение ВВП в текущих долларах описывают разные вещи.</li>
           </ul>
           <h2>Источники</h2>
