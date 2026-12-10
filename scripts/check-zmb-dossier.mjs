@@ -100,8 +100,14 @@ if (dossier) {
   if (!sampleText.includes(dossier.exportPartners.rows[0].name)) {
     fail('вступление не называет крупнейшего покупателя')
   }
-  if (!sampleText.includes(fmtExact(api2024)) || !sampleText.includes(fmtExact(gdp2024))) {
-    fail('вступление не показывает точный рост и точный ВВП')
+  if (!sampleText.includes(fmtExact(gdp2024))) {
+    fail('вступление не показывает точный ВВП')
+  }
+  if (sampleText.includes(fmtExact(api2024))) {
+    fail('шапка повторяет точный рост')
+  }
+  if (!sampleText.includes(fmtNum(api2024, 1))) {
+    fail('в шапке нет роста, округлённого до одного знака')
   }
   if (!component.includes('Источник:')) fail('в тексте нет строки источника')
   const banned = [
