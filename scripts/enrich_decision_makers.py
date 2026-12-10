@@ -170,13 +170,13 @@ CURATED: dict[str, dict] = {
     },
     "ZMB": {
         "trade": [
-            dm("Ministry of Commerce, Trade and Industry", "Торговая политика",
-               conf="medium", note="Сверять актуальное название портфеля на gov.zm"),
+            dm("Министерство торговли, коммерции и промышленности", "Торговая политика",
+               conf="medium"),
         ],
         "socio": [
             dm("Министерство финансов и национального планирования", "Макро / бюджет",
                conf="medium", source="https://www.mofnp.gov.zm/"),
-            dm("Bank of Zambia", "Центральный банк",
+            dm("Банк Замбии (Bank of Zambia)", "Центральный банк",
                conf="medium", source="https://www.boz.zm/"),
         ],
         "agro": [
@@ -187,7 +187,7 @@ CURATED: dict[str, dict] = {
             dm("Министерство транспорта и логистики", "Транспорт / коридоры",
                conf="medium"),
             dm("Zambia Railways / TAZARA", "Ж/д экспорт меди",
-               conf="medium", note="Связка с коридорами Дар/Лобиту"),
+               conf="medium", note="Связка с коридорами Дар-эс-Салама и Лобито"),
         ],
     },
     "COG": {

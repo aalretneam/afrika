@@ -151,7 +151,7 @@ CENTRAL_BANKS: dict[str, tuple[str, str, str | None]] = {
     "TZA": ("Bank of Tanzania", "Центральный банк", "https://www.bot.go.tz/"),
     "UGA": ("Bank of Uganda", "Центральный банк", "https://www.bou.or.ug/"),
     "ZAF": ("SARB (South African Reserve Bank)", "Центральный банк", "https://www.resbank.co.za/"),
-    "ZMB": ("Bank of Zambia", "Центральный банк", "https://www.boz.zm/"),
+    "ZMB": ("Банк Замбии (Bank of Zambia)", "Центральный банк", "https://www.boz.zm/"),
     "ZWE": ("RBZ (Reserve Bank of Zimbabwe)", "Центральный банк", "https://www.rbz.co.zw/"),
 }
 
@@ -384,7 +384,7 @@ CURATED: dict[str, list[dict[str, str]]] = {
         {
             "kind": "commodity",
             "years": "2019–2025",
-            "text": "Медь — главный источник валюты; долговой дефолт/реструктуризация и цены на медь задавали давление на квачу.",
+            "text": "Медь — главный источник валюты. Долговой дефолт, реструктуризация и цена меди давили на квачу.",
             "sourceUrl": "https://www.imf.org/en/Countries/ZMB",
         },
     ],
@@ -673,10 +673,9 @@ def auto_factors(
     reserves: dict[str, float],
 ) -> list[dict[str, str]]:
     """Quantitative companions from open series (not political claims)."""
-    del iso  # reserved for future per-ISO heuristics
     out: list[dict[str, str]] = []
     ys = sorted(fx.keys(), key=int)
-    if len(ys) >= 2:
+    if iso != "ZMB" and len(ys) >= 2:
         a, b = fx[ys[0]], fx[ys[-1]]
         if a > 0:
             chg = (b / a - 1) * 100
@@ -710,9 +709,19 @@ def auto_factors(
                     "kind": "inflation",
                     "years": f"{cys[0]}–{cys[-1]}",
                     "text": (
-                        f"Инфляция CPI (WDI): пик {peak_v:.1f}% в {peak_y}; "
-                        f"последнее {last_v:.1f}% ({last_y}). "
-                        f"Высокая инфляция обычно сопровождается ослаблением LCU."
+                        (
+                            "Инфляция потребительских цен: пик "
+                            f"{peak_v:.1f}".replace(".", ",")
+                            + f"% в {peak_y} году, в {last_y} году — "
+                            + f"{last_v:.1f}".replace(".", ",")
+                            + "%."
+                        )
+                        if iso == "ZMB"
+                        else (
+                            f"Инфляция CPI (WDI): пик {peak_v:.1f}% в {peak_y}; "
+                            f"последнее {last_v:.1f}% ({last_y}). "
+                            f"Высокая инфляция обычно сопровождается ослаблением LCU."
+                        )
                     ),
                     "sourceUrl": CPI_URL,
                 }
@@ -932,6 +941,11 @@ def build_profile(c: dict, cache: dict) -> dict:
             f"Котировка: доллар дорожает на {ru_num(usd_up, 1)}%; "
             f"долларовая цена франка падает примерно на {ru_num(abs(franc_px), 1)}%."
         )
+    elif iso == "ZMB":
+        summary = (
+            f"Квача ({code}). В {last_y} году официальный курс — {ru_num(v_last, 3)} квачи за доллар. "
+            f"С {first_y} года национальная валюта к доллару ослабла на {ru_num(abs(chg), 1)}%."
+        )
     elif iso == "ZWE":
         summary = (
             f"{cname} ({code}): официальный ряд WDI PA.NUS.FCRF не соединяется через "
@@ -1035,6 +1049,13 @@ def build_profile(c: dict, cache: dict) -> dict:
                     "Котировка — национальная валюта за 1 USD. "
                     "Рост этого курса значит, что дорожает доллар, а долларовая цена франка падает."
                 )
+
+    if iso == "ZMB":
+        for series_row in series:
+            if series_row.get("id") == "fxUsd":
+                series_row["note"] = "Международный валютный фонд, среднее за период, через Всемирный банк."
+            elif series_row.get("id") == "fxEur":
+                series_row["note"] = "Кросс-курс к евро через официальный курс Германии."
 
     conf = "high" if len(series) >= 1 and len(fx) >= 5 else "medium"
     if iso in {"ZWE", "SLE", "SDN"}:

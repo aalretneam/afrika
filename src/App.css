@@ -2110,6 +2110,21 @@ a.btn {
   padding-left: 1.1rem;
 }
 
+.panel__doc-line {
+  margin: 0 0 1rem;
+}
+
+.panel__doc-line button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--mint);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .dossier-card {
   margin: 0 0 1.25rem;
   padding-bottom: 0.5rem;

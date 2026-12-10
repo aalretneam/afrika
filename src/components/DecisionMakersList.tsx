@@ -8,6 +8,8 @@ interface Props {
   /** Если пусто / только «нет данных» — показать честный gap */
   emptyLabel?: string
   className?: string
+  /** Замбия: не дописывать пометку про неустановленный факт. */
+  hideUnestablished?: boolean
 }
 
 function isGap(d: DecisionMaker): boolean {
@@ -27,6 +29,7 @@ export function DecisionMakersList({
   makers,
   emptyLabel,
   className = 'stack-list',
+  hideUnestablished = false,
 }: Props) {
   const { locale, t } = useLocale()
   const list = makers ?? []
@@ -48,7 +51,7 @@ export function DecisionMakersList({
           </span>
           {d.asOf ? <span className="muted"> · {d.asOf}</span> : null}
           {d.note ? <span className="muted"> · {d.note}</span> : null}
-          {lacksCheckDate(d) ? (
+          {!hideUnestablished && lacksCheckDate(d) ? (
             <span className="muted"> · {t('notEstablished')}</span>
           ) : null}
           {d.sourceUrl ? (
