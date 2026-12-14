@@ -18,10 +18,12 @@ import { hasPaidDossier } from './lib/paidDossier'
 import { OnePager } from './components/OnePager'
 import { ThemeToggle } from './components/ThemeToggle'
 import { VisitBeacon } from './components/VisitBeacon'
+import { ZambiaMapPage } from './components/ZambiaMapPage'
 import { byIso3, countries } from './data'
 import { useWatchlist } from './hooks/useWatchlist'
 import { useLocale } from './i18n/LocaleContext'
 import { parseCountryLink } from './lib/countryLink'
+import { isZambiaMapPath, ZAMBIA_MAP_PATH } from './lib/zambiaMap'
 import {
   cellsFor,
   choiceByKey,
@@ -56,7 +58,11 @@ const initialLink = parseCountryLink(
 export default function App() {
   const { t } = useLocale()
   const focus = byIso3.get('COD') ?? null
+  const [zambiaMap, setZambiaMap] = useState(
+    () => typeof window !== 'undefined' && isZambiaMapPath(window.location.pathname),
+  )
   const [selected, setSelected] = useState<CountryProfile | null>(() => {
+    if (typeof window !== 'undefined' && isZambiaMapPath(window.location.pathname)) return null
     if (!initialLink.iso3) return null
     return byIso3.get(initialLink.iso3) ?? null
   })
@@ -122,13 +128,32 @@ export default function App() {
         toggleCompareCountry(c)
         return
       }
+      if (c.iso3 === 'ZMB') {
+        window.history.pushState(null, '', ZAMBIA_MAP_PATH)
+        setZambiaMap(true)
+        setSelected(null)
+        setAlertsOpen(false)
+        return
+      }
       setSelected(c)
     },
     [compareOpen, toggleCompareCountry],
   )
 
+  const closeZambiaMap = useCallback(() => {
+    const params = new URLSearchParams()
+    params.set('tab', tab)
+    if (selected) params.set('country', selected.iso3)
+    window.history.pushState(null, '', `/?${params.toString()}`)
+    setZambiaMap(false)
+  }, [selected, tab])
+
   const openTab = useCallback(
     (id: MapTab) => {
+      if (isZambiaMapPath(window.location.pathname)) {
+        window.history.replaceState(null, '', '/')
+      }
+      setZambiaMap(false)
       setTab(id)
       setSelected((cur) => cur ?? focus)
     },
@@ -168,20 +193,29 @@ export default function App() {
           setAlertsOpen(false)
           return
         }
+        if (zambiaMap) {
+          closeZambiaMap()
+          return
+        }
         setSelected(null)
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [printCountry, alertsOpen])
+  }, [printCountry, alertsOpen, zambiaMap, closeZambiaMap])
 
   const openCountry = useCallback((country: CountryProfile) => {
+    if (isZambiaMapPath(window.location.pathname)) {
+      window.history.replaceState(null, '', '/')
+    }
+    setZambiaMap(false)
     setAlertsOpen(false)
     setCompareOpen(false)
     setSelected(country)
   }, [])
 
   useEffect(() => {
+    if (zambiaMap || isZambiaMapPath(window.location.pathname)) return
     const params = new URLSearchParams(window.location.search)
     if (selected) params.set('country', selected.iso3)
     else params.delete('country')
@@ -189,14 +223,20 @@ export default function App() {
     const next = params.toString()
     const current = window.location.search.replace(/^\?/, '')
     if (next !== current) {
-      window.history.replaceState(null, '', next ? `?${next}` : window.location.pathname)
+      window.history.replaceState(null, '', next ? `?${next}` : '/')
     }
-  }, [selected, tab])
+  }, [selected, tab, zambiaMap])
 
   useEffect(() => {
     const onPop = () => {
+      const onZambia = isZambiaMapPath(window.location.pathname)
+      setZambiaMap(onZambia)
       const link = parseCountryLink(window.location.search)
       if (link.tab) setTab(link.tab)
+      if (onZambia) {
+        setSelected(null)
+        return
+      }
       if (link.iso3) {
         const country = byIso3.get(link.iso3)
         if (country) {
@@ -228,6 +268,10 @@ export default function App() {
     (iso3: string) => {
       const c = byIso3.get(iso3)
       if (!c) return
+      if (isZambiaMapPath(window.location.pathname)) {
+        window.history.replaceState(null, '', '/')
+      }
+      setZambiaMap(false)
       setAlertsOpen(false)
       setCompareOpen(false)
       setSelected(c)
@@ -343,6 +387,10 @@ export default function App() {
       </header>
 
       <main className="stage no-print">
+        {zambiaMap ? (
+          <ZambiaMapPage onBack={closeZambiaMap} />
+        ) : (
+          <>
         <div className="map-toolbar">
           <div className="map-layer" role="group" aria-label={t('mapLayerAria')}>
             <button
@@ -461,6 +509,8 @@ export default function App() {
             onToggleWatch={(c) => toggleWatch(c.iso3)}
           />
         ) : null}
+          </>
+        )}
       </main>
 
       <AlertsPanel
@@ -552,7 +602,7 @@ export default function App() {
       ) : null}
 
       <footer id="legend" className="footer no-print">
-        {mapLayer === 'richness' ? (
+        {zambiaMap ? null : mapLayer === 'richness' ? (
           <div className="legend">
             <span className="swatch swatch--rich-low" /> {t('legendLow')}
             <span className="swatch swatch--rich-mid" /> {t('legendMid')}
