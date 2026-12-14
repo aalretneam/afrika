@@ -2294,3 +2294,81 @@ a.btn {
     display: none !important;
   }
 }
+
+.request-dialog {
+  margin: auto;
+  border: 1px solid var(--stroke);
+  padding: 0;
+  background: var(--surface-strong);
+  color: var(--text);
+  width: min(28rem, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  overflow: auto;
+  box-shadow: var(--shadow);
+}
+
+.request-dialog::backdrop {
+  background: rgba(7, 17, 14, 0.62);
+}
+
+.request-dialog__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.request-dialog__head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+
+.request-form {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem 1.05rem 1.15rem;
+}
+
+.request-form label {
+  display: grid;
+  gap: 0.28rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.request-form input,
+.request-form textarea {
+  width: 100%;
+  border: 1px solid var(--stroke);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+  padding: 0.5rem 0.65rem;
+}
+
+.request-form textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.request-form__error,
+.request-form__ok {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.request-form__error {
+  color: var(--copper);
+}
+
+.request-form__ok {
+  color: var(--mint);
+}
+
+.request-form__actions {
+  display: flex;
+  justify-content: flex-end;
+}

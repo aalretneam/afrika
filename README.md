@@ -40,3 +40,5 @@ npm run sync-data        # обновить public/data dumps после apply
 
 Фронт → `/api/visit`. Полная статистика: `https://arm.gorelikov.ae/stats/?token=…`  
 Токен на VPS: `cat /etc/arm-visit-counter/token` (см. DEPLOY.md).
+
+Кнопка «Заявка на аналитику» шлёт форму в Telegram. `TELEGRAM_BOT_TOKEN` и `TELEGRAM_CHAT_ID` задаются только на сервере, см. DEPLOY.md.

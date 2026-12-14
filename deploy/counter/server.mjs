@@ -4,6 +4,7 @@
  * Данные: JSON-файл. Статистика: /stats/?token=… и /api/stats?token=…
  */
 import http from 'node:http'
+import https from 'node:https'
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
@@ -130,6 +131,240 @@ function json(res, code, obj, extraHeaders = {}) {
   res.end(body)
 }
 
+// Токен и chat id только из env процесса. Не писать их в лог, ответ или файл.
+const TELEGRAM_TOKEN_RE = /^[0-9]{6,15}:[A-Za-z0-9_-]{20,}$/
+const TELEGRAM_CHAT_RE = /^-?[0-9]{1,20}$/
+const ANALYTICS_LIMITS = { name: 80, contact: 160, country: 80, need: 2000 }
+const analyticsHits = new Map()
+
+function telegramConfig() {
+  const token = String(process.env.TELEGRAM_BOT_TOKEN || '').trim()
+  const chatId = String(process.env.TELEGRAM_CHAT_ID || '').trim()
+  if (!token || !chatId) return null
+  if (!TELEGRAM_TOKEN_RE.test(token) || !TELEGRAM_CHAT_RE.test(chatId)) return null
+  return { token, chatId }
+}
+
+function logTelegramState() {
+  const token = String(process.env.TELEGRAM_BOT_TOKEN || '').trim()
+  const chatId = String(process.env.TELEGRAM_CHAT_ID || '').trim()
+  if (!token || !chatId) {
+    console.log('telegram analytics: not configured')
+    return
+  }
+  if (!TELEGRAM_TOKEN_RE.test(token) || !TELEGRAM_CHAT_RE.test(chatId)) {
+    console.log('telegram analytics: env format rejected')
+    return
+  }
+  console.log('telegram analytics: configured')
+}
+
+function cleanField(value, max, multiline) {
+  if (typeof value !== 'string') return null
+  let text = ''
+  for (const ch of value) {
+    const code = ch.codePointAt(0)
+    if (code === 9 || code === 10 || code === 13) {
+      if (multiline) text += ch === '\r' ? '\n' : ch
+      continue
+    }
+    if (code < 32 || code === 127) continue
+    text += ch
+  }
+  text = text.replace(/\n{3,}/g, '\n\n').trim()
+  if (!text || text.length > max) return null
+  return text
+}
+
+function readJsonLimited(req, max = 16384) {
+  return new Promise((resolve, reject) => {
+    const chunks = []
+    let n = 0
+    let failed = false
+    req.on('data', (chunk) => {
+      if (failed) return
+      n += chunk.length
+      if (n > max) {
+        failed = true
+        reject(Object.assign(new Error('too_large'), { code: 'too_large' }))
+        req.destroy()
+        return
+      }
+      chunks.push(chunk)
+    })
+    req.on('end', () => {
+      if (failed) return
+      const raw = Buffer.concat(chunks).toString('utf8')
+      if (!raw.trim()) {
+        reject(Object.assign(new Error('bad_json'), { code: 'bad_json' }))
+        return
+      }
+      try {
+        const parsed = JSON.parse(raw)
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+          reject(Object.assign(new Error('bad_json'), { code: 'bad_json' }))
+          return
+        }
+        resolve(parsed)
+      } catch {
+        reject(Object.assign(new Error('bad_json'), { code: 'bad_json' }))
+      }
+    })
+    req.on('error', () => {
+      if (!failed) reject(Object.assign(new Error('bad_json'), { code: 'bad_json' }))
+    })
+  })
+}
+
+function clientIp(req) {
+  const real = String(req.headers['x-real-ip'] || '').split(',')[0].trim()
+  if (real) return real.slice(0, 64)
+  return String(req.socket.remoteAddress || 'local').slice(0, 64)
+}
+
+function allowAnalytics(ip) {
+  const now = Date.now()
+  const windowMs = 10 * 60 * 1000
+  const prev = analyticsHits.get(ip) || []
+  const fresh = prev.filter((ts) => now - ts < windowMs)
+  if (fresh.length >= 8) {
+    analyticsHits.set(ip, fresh)
+    return false
+  }
+  fresh.push(now)
+  analyticsHits.set(ip, fresh)
+  if (analyticsHits.size > 4000) {
+    for (const [key, times] of analyticsHits) {
+      if (!times.some((ts) => now - ts < windowMs)) analyticsHits.delete(key)
+    }
+  }
+  return true
+}
+
+function sendTelegram(token, chatId, text) {
+  const payload = JSON.stringify({
+    chat_id: chatId,
+    text,
+    disable_web_page_preview: true,
+  })
+  return new Promise((resolve) => {
+    const req = https.request(
+      {
+        hostname: 'api.telegram.org',
+        method: 'POST',
+        path: `/bot${token}/sendMessage`,
+        headers: {
+          'Content-Type': 'application/json',
+          'Content-Length': Buffer.byteLength(payload),
+        },
+        timeout: 12000,
+      },
+      (resp) => {
+        const chunks = []
+        resp.on('data', (chunk) => {
+          if (chunks.reduce((sum, item) => sum + item.length, 0) < 65536) chunks.push(chunk)
+        })
+        resp.on('end', () => {
+          if (resp.statusCode !== 200) {
+            resolve({ ok: false, error: 'telegram_failed' })
+            return
+          }
+          try {
+            const data = JSON.parse(Buffer.concat(chunks).toString('utf8'))
+            resolve(
+              data && data.ok === true
+                ? { ok: true }
+                : { ok: false, error: 'telegram_failed' },
+            )
+          } catch {
+            resolve({ ok: false, error: 'telegram_failed' })
+          }
+        })
+      },
+    )
+    req.on('timeout', () => {
+      req.destroy()
+      resolve({ ok: false, error: 'telegram_failed' })
+    })
+    req.on('error', () => {
+      resolve({ ok: false, error: 'telegram_failed' })
+    })
+    req.end(payload)
+  })
+}
+
+async function handleAnalyticsRequest(req, res) {
+  if (req.method === 'OPTIONS') {
+    res.writeHead(204, { Allow: 'POST' })
+    res.end()
+    return
+  }
+  if (req.method !== 'POST') {
+    res.setHeader('Allow', 'POST')
+    json(res, 405, { ok: false, error: 'method' })
+    return
+  }
+  if (!telegramConfig()) {
+    req.resume()
+    json(res, 503, { ok: false, error: 'not_configured' })
+    return
+  }
+  const ctype = String(req.headers['content-type'] || '')
+  if (!ctype.toLowerCase().includes('application/json')) {
+    req.resume()
+    json(res, 415, { ok: false, error: 'invalid' })
+    return
+  }
+  const declared = Number(req.headers['content-length'] || 0)
+  if (Number.isFinite(declared) && declared > 16384) {
+    req.resume()
+    json(res, 413, { ok: false, error: 'too_large' })
+    return
+  }
+  if (!allowAnalytics(clientIp(req))) {
+    req.resume()
+    json(res, 429, { ok: false, error: 'rate_limited' })
+    return
+  }
+
+  let body
+  try {
+    body = await readJsonLimited(req)
+  } catch (err) {
+    const code = err && err.code === 'too_large' ? 413 : 400
+    json(res, code, { ok: false, error: code === 413 ? 'too_large' : 'invalid' })
+    return
+  }
+
+  const name = cleanField(body.name, ANALYTICS_LIMITS.name, false)
+  const contact = cleanField(body.contact, ANALYTICS_LIMITS.contact, false)
+  const country = cleanField(body.country, ANALYTICS_LIMITS.country, false)
+  const need = cleanField(body.need, ANALYTICS_LIMITS.need, true)
+  if (!name || !contact || !country || !need) {
+    json(res, 400, { ok: false, error: 'invalid' })
+    return
+  }
+
+  const cfg = telegramConfig()
+  if (!cfg) {
+    json(res, 503, { ok: false, error: 'not_configured' })
+    return
+  }
+  const text = [
+    'Заявка на аналитику',
+    `Имя: ${name}`,
+    `Контакт: ${contact}`,
+    `Страна: ${country}`,
+    `Что нужно: ${need}`,
+  ].join('\n')
+  const sent = await sendTelegram(cfg.token, cfg.chatId, text)
+  if (!sent.ok) {
+    json(res, 502, { ok: false, error: 'telegram_failed' })
+    return
+  }
+  json(res, 200, { ok: true })
+}
+
 function htmlStats(store, token) {
   const day = todayKey()
   const days = Object.entries(store.days || {})
@@ -206,6 +441,15 @@ let store = loadStore()
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`)
   const pathname = url.pathname.replace(/\/+$/, '') || '/'
+
+  if (pathname === '/api/analytics-request') {
+    try {
+      await handleAnalyticsRequest(req, res)
+    } catch {
+      if (!res.headersSent) json(res, 500, { ok: false, error: 'telegram_failed' })
+    }
+    return
+  }
 
   if (req.method === 'OPTIONS') {
     res.writeHead(204, {
@@ -357,4 +601,5 @@ const server = http.createServer(async (req, res) => {
 server.listen(PORT, HOST, () => {
   console.log(`arm-visit-counter on http://${HOST}:${PORT}`)
   console.log(`stats token file: ${TOKEN_FILE}`)
+  logTelegramState()
 })

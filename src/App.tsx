@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { AfricaMap, type MapLayer } from './components/AfricaMap'
+import { AnalyticsRequest } from './components/AnalyticsRequest'
 import { AlertsPanel } from './components/AlertsPanel'
 import { ComparePanel } from './components/ComparePanel'
 import { CountryPanel } from './components/CountryPanel'
@@ -264,6 +265,7 @@ export default function App() {
           </div>
           <CountrySearch onSelect={openCountry} />
           <div className="hero__tools">
+            <AnalyticsRequest />
             <button
               type="button"
               className={`btn${alertsOpen ? ' is-active' : ''}`}
