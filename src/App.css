@@ -2241,6 +2241,16 @@ a.btn {
   overflow-wrap: anywhere;
 }
 
+.template-sheet .dossier__table {
+  table-layout: fixed;
+  width: 100%;
+}
+
+.template-sheet .dossier__table th,
+.template-sheet .dossier__table td {
+  overflow-wrap: anywhere;
+}
+
 .dossier__conclusions,
 .dossier__sources {
   padding-left: 1.2rem;

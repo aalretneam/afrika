@@ -10,6 +10,9 @@ import { DrcDossier } from './components/DrcDossier'
 import { DrcMarketEntry } from './components/DrcMarketEntry'
 import { ZmbDossier } from './components/ZmbDossier'
 import { ZmbMarketEntry } from './components/ZmbMarketEntry'
+import { isTemplateCountry } from './content/templateCountries'
+import { TemplateDossier } from './components/TemplateDossier'
+import { TemplateMarketEntry } from './components/TemplateMarketEntry'
 import { hasPaidDossier } from './lib/paidDossier'
 import { OnePager } from './components/OnePager'
 import { ThemeToggle } from './components/ThemeToggle'
@@ -296,14 +299,14 @@ export default function App() {
                   className="btn btn--ghost"
                   onClick={() => openPrint(selected, 'onepager')}
                 >
-                  {selected.iso3 === 'ZMB' || selected.iso3 === 'COD' ? 'Краткая справка' : t('onePagerPdf')}
+                  {selected.iso3 === 'ZMB' || selected.iso3 === 'COD' || isTemplateCountry(selected.iso3) ? 'Краткая справка' : t('onePagerPdf')}
                 </button>
                 <button
                   type="button"
                   className="btn btn--ghost"
                   onClick={() => openPrint(selected, 'brief')}
                 >
-                  {selected.iso3 === 'ZMB' || selected.iso3 === 'COD' ? 'Экономика и риски' : t('detailedBriefPdf')}
+                  {selected.iso3 === 'ZMB' || selected.iso3 === 'COD' || isTemplateCountry(selected.iso3) ? 'Экономика и риски' : t('detailedBriefPdf')}
                 </button>
                 {hasPaidDossier(selected.iso3) ? (
                   <button
@@ -315,10 +318,10 @@ export default function App() {
                       ? 'Сырье и внешняя торговля'
                       : selected.iso3 === 'ZMB'
                         ? 'Медь и внешняя торговля'
-                        : t('dossierPdf')}
+                        : 'Внешняя торговля'}
                   </button>
                 ) : null}
-                {selected.iso3 === 'ZMB' || selected.iso3 === 'COD' ? (
+                {selected.iso3 === 'ZMB' || selected.iso3 === 'COD' || isTemplateCountry(selected.iso3) ? (
                   <button
                     type="button"
                     className="btn btn--ghost"
@@ -513,9 +516,25 @@ export default function App() {
           onPrint={runPrint}
         />
       ) : null}
+      {printCountry && printMode === 'dossier' && isTemplateCountry(printCountry.iso3) ? (
+        <TemplateDossier
+          country={printCountry}
+          preview
+          onClosePreview={() => setPrintCountry(null)}
+          onPrint={runPrint}
+        />
+      ) : null}
       {printCountry && printMode === 'market' && printCountry.iso3 === 'ZMB' ? (
         <ZmbMarketEntry
           iso3={printCountry.iso3}
+          preview
+          onClosePreview={() => setPrintCountry(null)}
+          onPrint={runPrint}
+        />
+      ) : null}
+      {printCountry && printMode === 'market' && isTemplateCountry(printCountry.iso3) ? (
+        <TemplateMarketEntry
+          country={printCountry}
           preview
           onClosePreview={() => setPrintCountry(null)}
           onPrint={runPrint}

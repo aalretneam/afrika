@@ -13,7 +13,9 @@ import {
 import { isEstablishedFact } from '../lib/claims'
 import type { CountryProfile } from '../types'
 import { SourceVersions } from './SourceVersions'
+import { isTemplateCountry } from '../content/templateCountries'
 import { DrcPassport } from './DrcPassport'
+import { TemplatePassport } from './TemplatePassport'
 import { ZmbPassport } from './ZmbPassport'
 
 interface Props {
@@ -48,6 +50,26 @@ export function OnePager({
           </div>
         ) : null}
         <DrcPassport />
+      </div>
+    )
+  }
+  if (isTemplateCountry(country.iso3)) {
+    return (
+      <div className={`one-pager${preview ? ' one-pager--preview' : ''}`} data-print-root>
+        {preview ? (
+          <div className="one-pager__toolbar no-print">
+            <p className="muted small">{country.nameRu}. Печать или сохранение в PDF.</p>
+            <div className="one-pager__toolbar-actions">
+              <button type="button" className="btn" onClick={onPrint}>
+                {t('printPdf')}
+              </button>
+              <button type="button" className="btn btn--ghost" onClick={onClosePreview}>
+                {t('close')}
+              </button>
+            </div>
+          </div>
+        ) : null}
+        <TemplatePassport country={country} />
       </div>
     )
   }
