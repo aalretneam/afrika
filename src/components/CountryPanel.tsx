@@ -505,7 +505,7 @@ export function CountryPanel({
                         title={row.role === 'export' ? 'Покупатели' : 'Поставщики'}
                         bars={ranked
                           .filter((s) => s.pct != null)
-                          .map((s) => ({ name: s.name, pct: s.pct as number }))}
+                          .map((s) => ({ name: template ? hyphenate(s.name) : s.name, pct: s.pct as number }))}
                         asOf={year ? (template ? hyphenate(year) : year) : undefined}
                         scale="share"
                         cite="CEPII, BACI, 2024"

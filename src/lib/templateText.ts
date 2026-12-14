@@ -82,7 +82,7 @@ export function topExportShare(country: CountryProfile): { name: string; pct: nu
   const chart = readCommodityChart(country)
   if (!chart?.bars.length) return null
   const top = [...chart.bars].sort((a, b) => b.pct - a.pct)[0]
-  return { name: top.name, pct: top.pct, year: chart.asOf }
+  return { name: hyphenate(top.name), pct: top.pct, year: chart.asOf }
 }
 
 export function topPartner(
@@ -93,7 +93,7 @@ export function topPartner(
   const top = bars[0]
   if (!top) return null
   const slice = readPartnerSlice(country, direction)
-  return { name: top.name, pct: top.pct, year: slice.year, sourceUrl: slice.sourceUrl }
+  return { name: hyphenate(top.name), pct: top.pct, year: slice.year, sourceUrl: slice.sourceUrl }
 }
 
 /** Две записи карточки с одной ролью и разными именами не схлопываются. */
