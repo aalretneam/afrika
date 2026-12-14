@@ -2372,3 +2372,90 @@ a.btn {
   display: flex;
   justify-content: flex-end;
 }
+
+.zambia-page {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.zambia-page__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.zambia-page__bar h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+}
+
+.zambia-page__lead,
+.zambia-page__source {
+  margin: 0;
+  max-width: 46rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.zambia-page__layout {
+  display: grid;
+  grid-template-columns: minmax(15rem, 20rem) minmax(0, 1fr);
+  gap: 0.85rem;
+  align-items: start;
+  min-width: 0;
+}
+
+.zambia-layers {
+  margin: 0;
+  padding: 0.75rem 0.85rem 0.9rem;
+  border: 1px solid var(--stroke);
+  background: var(--surface-strong);
+  display: grid;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.zambia-layers legend {
+  padding: 0 0.25rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+}
+
+.zambia-layers__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  font-size: 0.92rem;
+}
+
+.zambia-layers__gap {
+  color: var(--copper);
+  font-size: 0.82rem;
+}
+
+.zambia-map__shape {
+  fill: color-mix(in srgb, var(--mint) 24%, var(--surface-strong));
+  stroke: var(--mint);
+  stroke-width: 1.4;
+}
+
+.zambia-map__missing {
+  margin: 0;
+  padding: 1rem;
+  color: var(--copper);
+}
+
+@media (max-width: 800px) {
+  .zambia-page__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .zambia-map {
+    order: -1;
+  }
+}
