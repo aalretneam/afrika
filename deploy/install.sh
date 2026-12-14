@@ -90,9 +90,29 @@ install_counter() {
     /etc/systemd/system/arm-visit-counter.service
   systemctl daemon-reload
   systemctl enable --now arm-visit-counter.service
-  systemctl is-active --quiet arm-visit-counter.service && \
-    echo "Счётчик: active (токен: cat /etc/arm-visit-counter/token)" || \
+  # Перезапуск только если сменился server.mjs или unit. Cron каждые 5 минут
+  # иначе не роняет счётчик. telegram.env в хеш не входит: после записи файла
+  # нужен systemctl restart arm-visit-counter.service
+  local stamp="/var/lib/arm-visit-counter/release.sha"
+  local next prev=""
+  next="$(sha256sum \
+    "$APP_DIR/deploy/counter/server.mjs" \
+    "$APP_DIR/deploy/counter/arm-visit-counter.service" \
+    | sha256sum | awk 'NR==1{print $1}')"
+  if [[ -f "$stamp" ]]; then
+    prev="$(tr -d '[:space:]' < "$stamp")"
+  fi
+  if [[ "$next" != "$prev" ]]; then
+    systemctl restart arm-visit-counter.service || true
+  fi
+  if systemctl is-active --quiet arm-visit-counter.service; then
+    if [[ "$next" != "$prev" ]]; then
+      printf '%s\n' "$next" > "$stamp"
+    fi
+    echo "Счётчик: active (токен статистики: cat /etc/arm-visit-counter/token)"
+  else
     echo "WARN: arm-visit-counter не active — проверьте journalctl -u arm-visit-counter"
+  fi
 }
 install_counter
 

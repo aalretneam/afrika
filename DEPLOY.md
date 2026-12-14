@@ -23,6 +23,34 @@ ssh root@161.104.29.220 'cat /etc/arm-visit-counter/token'
 
 Данные: `/var/lib/arm-visit-counter/data.json`.
 
+## Заявка на аналитику (Telegram)
+
+Кнопка «Заявка на аналитику» шлёт текст формы в группу через Bot API. Токен и chat id только в env процесса `arm-visit-counter`. В репозиторий, в клиентский бандл и в лог их не писать.
+
+Файл на VPS, две строки, без кавычек и без `export`:
+
+```
+TELEGRAM_BOT_TOKEN=ВСТАВЬТЕ_ТОКЕН
+TELEGRAM_CHAT_ID=ВСТАВЬТЕ_CHAT_ID
+```
+
+```sh
+install -d -m 700 /etc/arm-visit-counter
+umask 077
+printf '%s\n' \
+  'TELEGRAM_BOT_TOKEN=ВСТАВЬТЕ_ТОКЕН' \
+  'TELEGRAM_CHAT_ID=ВСТАВЬТЕ_CHAT_ID' \
+  > /etc/arm-visit-counter/telegram.env
+chmod 600 /etc/arm-visit-counter/telegram.env
+chown root:root /etc/arm-visit-counter/telegram.env
+systemctl daemon-reload
+systemctl restart arm-visit-counter.service
+```
+
+`CHAT_ID` группы - целое число, часто с минусом (`-100...`). Пока файла нет или строки пустые, форма показывает ошибку «Сервер не настроен» и не рисует успех.
+
+Nginx уже проксирует `POST /api/analytics-request` на `127.0.0.1:4317` (тот же `arm-visit-counter`). Отдельный процесс не нужен. `install.sh` перезапускает службу, только если изменились `deploy/counter/server.mjs` или unit-файл. После правки `telegram.env` рестарт обязателен: cron сам его не делает.
+
 ## 0. DNS (один раз)
 
 В панели Reg.ru для зоны `gorelikov.ae`:
