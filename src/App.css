@@ -2392,8 +2392,7 @@ a.btn {
   font-size: clamp(1.4rem, 3vw, 1.8rem);
 }
 
-.zambia-page__lead,
-.zambia-page__source {
+.zambia-page__lead {
   margin: 0;
   max-width: 46rem;
   color: var(--muted);
@@ -2438,16 +2437,108 @@ a.btn {
   font-size: 0.82rem;
 }
 
+.zambia-layers__swatch {
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 1px solid var(--stroke);
+  display: inline-block;
+  flex: 0 0 auto;
+  align-self: center;
+}
+
+.zambia-layers__swatch--relief {
+  background: linear-gradient(135deg, #ececec, #6a6a6a);
+}
+
+.zambia-layers__swatch--corridors {
+  height: 0.18rem;
+  background: var(--text);
+  border: none;
+}
+
+.zambia-layers__swatch--reserves {
+  background: var(--copper);
+  border-radius: 50%;
+}
+
+.zambia-layers__swatch--cities {
+  background: var(--text);
+  border-radius: 50%;
+}
+
+.zambia-layers__swatch--infrastructure {
+  background: var(--surface-strong);
+  border: 2px solid var(--gold);
+}
+
 .zambia-map__shape {
   fill: color-mix(in srgb, var(--mint) 24%, var(--surface-strong));
   stroke: var(--mint);
   stroke-width: 1.4;
 }
 
+.zambia-map__shape--over-relief {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.5;
+}
+
+.zambia-map__corridor {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.zambia-map__reserve {
+  fill: var(--copper);
+  stroke: var(--label-stroke);
+  stroke-width: 0.7;
+}
+
+.zambia-map__infra {
+  fill: var(--surface-strong);
+  stroke: var(--gold);
+  stroke-width: 1.4;
+}
+
+.zambia-map__city {
+  fill: var(--text);
+  stroke: var(--label-stroke);
+  stroke-width: 1;
+}
+
+.zambia-map__label {
+  font-size: 12px;
+  stroke-width: 2px;
+}
+
 .zambia-map__missing {
   margin: 0;
   padding: 1rem;
   color: var(--copper);
+}
+
+.zambia-page__sources {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.4rem;
+  max-width: 48rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.zambia-page__source-label {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.zambia-page__sources a {
+  color: var(--mint);
 }
 
 @media (max-width: 800px) {
