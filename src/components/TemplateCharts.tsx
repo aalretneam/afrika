@@ -54,7 +54,7 @@ export function PartnerBars({
   return (
     <BarChart
       title={title}
-      bars={bars}
+      bars={bars.map((bar) => ({ ...bar, name: hyphenate(bar.name) }))}
       asOf={slice.year}
       sourceUrl={slice.sourceUrl}
       cite="CEPII, BACI"
@@ -68,7 +68,7 @@ export function CommodityBars({ country }: { country: CountryProfile }) {
   return (
     <BarChart
       title="Состав товарного экспорта"
-      bars={chart.bars}
+      bars={chart.bars.map((bar) => ({ ...bar, name: hyphenate(bar.name) }))}
       asOf={chart.asOf ? hyphenate(chart.asOf) : chart.asOf}
       sourceUrl={chart.sourceUrl}
       note={chart.note ? hyphenate(chart.note) : chart.note}

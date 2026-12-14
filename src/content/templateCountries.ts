@@ -15,6 +15,11 @@ export const TEMPLATE_COUNTRIES = [
   'DZA',
   'EGY',
   'ERI',
+  'ESH',
+  'ETH',
+  'GAB',
+  'GHA',
+  'GIN',
 ] as const
 
 export const TEMPLATE_ISSUE_LABEL = '14 декабря 2026'

@@ -5,6 +5,7 @@ import {
   fmtCompactUsd,
   fmtExactUsd,
   fmtPct,
+  hyphenate,
   observed,
   topExportShare,
   topPartner,
@@ -150,7 +151,7 @@ export function TemplatePassport({ country }: { country: CountryProfile }) {
         </p>
         <p>
           {country.suppliers.length
-            ? `На карточке названы поставщики: ${country.suppliers.map((item) => item.country).join(', ')}. Это перечень записей, не подтверждённый контрактный итог.`
+            ? `На карточке названы поставщики: ${country.suppliers.map((item) => hyphenate(item.country)).join(', ')}. Это перечень записей, не подтверждённый контрактный итог.`
             : `Поставщики вооружения на карточке не названы: ${ND}.`}
         </p>
       </section>
