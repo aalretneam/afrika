@@ -13,6 +13,7 @@ import {
 import { isEstablishedFact } from '../lib/claims'
 import type { CountryProfile } from '../types'
 import { SourceVersions } from './SourceVersions'
+import { ZmbPassport } from './ZmbPassport'
 
 interface Props {
   country: CountryProfile | null
@@ -29,6 +30,26 @@ export function OnePager({
 }: Props) {
   const { locale, t } = useLocale()
   if (!country) return null
+  if (country.iso3 === 'ZMB') {
+    return (
+      <div className={`one-pager${preview ? ' one-pager--preview' : ''}`} data-print-root>
+        {preview ? (
+          <div className="one-pager__toolbar no-print">
+            <p className="muted small">Замбия. Печать или сохранение в PDF.</p>
+            <div className="one-pager__toolbar-actions">
+              <button type="button" className="btn" onClick={onPrint}>
+                {t('printPdf')}
+              </button>
+              <button type="button" className="btn btn--ghost" onClick={onClosePreview}>
+                {t('close')}
+              </button>
+            </div>
+          </div>
+        ) : null}
+        <ZmbPassport />
+      </div>
+    )
+  }
 
   const energy = country.energy
   const zambia = country.iso3 === 'ZMB'

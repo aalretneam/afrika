@@ -190,10 +190,143 @@ export function ZmbDossier({
           <p className="eyebrow">Замбия · {ruLongDate(model.date)}</p>
           <h1>{model.title}</h1>
           <Lead model={model} />
+          <p>
+            В 2025 году таможенная статистика показывает другой год и другой учёт, чем покупатели 2024 года на графике
+            ниже. Товарный экспорт вырос с 11 275,830 до 13 328,687 млн долларов, на 18,2%. Почти 68,3% прироста
+            обеспечили три позиции медной продукции, включая руды и концентраты. Крупнейший покупатель 2024 года в этой
+            шапке не заменён: это проверенный срез партнёров, а не декларации 2025 года.
+          </p>
         </header>
 
+        <section className="dossier__section">
+          <h2>Таможенная статистика, млн долларов</h2>
+          <table className="dossier__table">
+            <thead>
+              <tr>
+                <th>Показатель</th>
+                <th>2024</th>
+                <th>2025</th>
+                <th>Год к году</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Экспорт, FOB</td>
+                <td>11 275,830</td>
+                <td>13 328,687</td>
+                <td>+18,2%</td>
+              </tr>
+              <tr>
+                <td>Импорт, CIF</td>
+                <td>11 268,011</td>
+                <td>13 184,865</td>
+                <td>+17,0%</td>
+              </tr>
+              <tr>
+                <td>Сальдо</td>
+                <td>+7,819</td>
+                <td>+143,822</td>
+                <td>+136,003 млн долларов</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            Стоимость FOB включает погрузку при отправке, CIF — также фрахт и страхование до места ввоза. Для вклада меди
+            взяты позиции 7402, 7403 и 2603. Платёжный баланс и национальные счета измеряют другие итоги. Разность между
+            ними не равна стоимости услуг.
+          </p>
+          <Source>Статистический отдел ООН, UN Comtrade, декларации Замбии, редакция HS 2022, 2024 и 2025.</Source>
+        </section>
+
+        <section className="dossier__section">
+          <h2>Медь и соседние позиции экспорта, 2025</h2>
+          <p>
+            Нерафинированная и рафинированная медь вместе формируют 65,0% вывоза. Это не доля «руды и металлы» на графике
+            состава: та доля шире и относится к 2024 году.
+          </p>
+          <table className="dossier__table">
+            <caption>Стоимость в млн долларов. Доля и масса нетто — за 2025 год.</caption>
+            <thead>
+              <tr>
+                <th>Код</th>
+                <th>Позиция</th>
+                <th>2024</th>
+                <th>2025</th>
+                <th>Доля</th>
+                <th>Год к году</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>7402</td>
+                <td>Медь нерафинированная, аноды</td>
+                <td>5 844,5</td>
+                <td>6 313,3</td>
+                <td>47,4%</td>
+                <td>+8,0%</td>
+              </tr>
+              <tr>
+                <td>7403</td>
+                <td>Медь рафинированная и сплавы</td>
+                <td>1 665,1</td>
+                <td>2 354,8</td>
+                <td>17,7%</td>
+                <td>+41,4%</td>
+              </tr>
+              <tr>
+                <td>2603</td>
+                <td>Медные руды и концентраты</td>
+                <td>27,0</td>
+                <td>271,1</td>
+                <td>2,0%</td>
+                <td>+902,7%</td>
+              </tr>
+              <tr>
+                <td>2608</td>
+                <td>Цинковые руды и концентраты</td>
+                <td>116,4</td>
+                <td>382,2</td>
+                <td>2,9%</td>
+                <td>+228,2%</td>
+              </tr>
+              <tr>
+                <td>2716</td>
+                <td>Электроэнергия</td>
+                <td>278,7</td>
+                <td>275,0</td>
+                <td>2,1%</td>
+                <td>−1,3%</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            По коду 7402 масса уменьшилась с 621,4 до 612,6 тыс. т, а стоимость тонны по декларациям выросла с 9 406 до
+            10 306 долларов. По коду 7403 масса выросла с 180,6 до 243,9 тыс. т. Складывать коды 7402 и 7403 с итогом
+            главы 74 нельзя. Сумма трёх медных позиций в 2025 году — 8 939,2 млн долларов, или 67,1% вывоза. Она включает
+            руды и концентраты. Строка меди в платёжном балансе использует другую сумму и другой итог товарного экспорта.
+          </p>
+          <Source>Статистический отдел ООН, UN Comtrade, HS4, 2024 и 2025.</Source>
+        </section>
+
+        <section className="dossier__section">
+          <h2>Куда сдвинулся учёт экспорта в 2025 году</h2>
+          <p>
+            В декларациях 2025 года первое место по стоимости заняла Канада: 3 437,6 млн долларов, 25,79%. Из них на
+            нерафинированную медь и аноды пришлось 3 128,8 млн, или 91,0%. Экспорт по коду 7402 в Швейцарию сократился с
+            3 765,7 до 822,9 млн долларов. Страна торгового учёта может отличаться от страны потребления. Пять лидеров
+            экспорта 2025 года — Канада, Швейцария, Сингапур, ДР Конго и Китай — вместе 76,74%, против 81,71% у пятёрки
+            2024 года. Пятёрка каждого года определяется заново.
+          </p>
+          <p>
+            Среди поставщиков 2025 года первые пять — ЮАР (24,15%), Китай (20,32%), ОАЭ (7,95%), Индия (4,52%) и Танзания
+            (4,00%). ЮАР и Китай вместе — 44,5% стоимости импорта. В розничной фасовке моющих средств, код 340250, на ЮАР
+            приходилось 94,6% поставок.
+          </p>
+          <Source>Статистический отдел ООН, UN Comtrade, партнёры и код 7402, 2024 и 2025.</Source>
+        </section>
+
         {concentration ? (
-          <section className="dossier__section dossier__break">
+          <section className="dossier__section">
             <h2>Состав товарного экспорта</h2>
             <Bars
               rows={concentration.parts.map((part) => ({
@@ -210,7 +343,7 @@ export function ZmbDossier({
         ) : null}
 
         {model.exportPartners && buyer ? (
-          <section className="dossier__section dossier__break">
+          <section className="dossier__section">
             <h2>Покупатели, {model.exportPartners.year}</h2>
             <Bars
               rows={model.exportPartners.rows.map((row) => ({
@@ -224,7 +357,7 @@ export function ZmbDossier({
         ) : null}
 
         {model.importPartners && supplier ? (
-          <section className="dossier__section dossier__break">
+          <section className="dossier__section">
             <h2>Поставщики и состав импорта</h2>
             <p>
               Пять крупнейших поставщиков вместе — {fmtShare(model.importPartners.topSum)}%, на остальные страны
@@ -237,36 +370,23 @@ export function ZmbDossier({
                 hint: `${fmtShare(row.pct)}%`,
               }))}
             />
-            {importColumnNames.length ? (
-              <table className="dossier__table">
-                <caption>
-                  {importColumnNames.length === 2 &&
-                  importColumnNames[0] === 'Топливо' &&
-                  importColumnNames[1] === 'Продовольствие'
-                    ? 'Топливо и продовольствие в товарном импорте, %.'
-                    : `${importColumnNames.join(', ')} в товарном импорте, %.`}
-                </caption>
-                <thead>
-                  <tr>
-                    <th>Год</th>
-                    {importColumnNames.map((name) => (
-                      <th key={name}>{name}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {model.importShares.map((year) => (
-                    <tr key={year.year}>
-                      <td>{year.year}</td>
-                      {importColumnNames.map((name) => {
-                        const cell = year.cells.find((item) => item.name === name)
-                        return <td key={name}>{cell?.pct == null ? '—' : `${fmtShare(cell.pct)}%`}</td>
-                      })}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            ) : null}
+            <div className="dossier__charts">
+              {importColumnNames.map((name) => {
+                const rows = model.importShares
+                  .map((year) => {
+                    const cell = year.cells.find((item) => item.name === name && item.pct != null)
+                    return cell ? { name: String(year.year), value: cell.pct as number, hint: `${fmtShare(cell.pct as number)}%` } : null
+                  })
+                  .filter((row): row is { name: string; value: number; hint: string } => row != null)
+                if (!rows.length) return null
+                return (
+                  <figure key={name}>
+                    <figcaption>{name} в товарном импорте, %.</figcaption>
+                    <Bars rows={rows} />
+                  </figure>
+                )
+              })}
+            </div>
             <Source>
               {baci}. Пять крупнейших поставщиков, {model.importPartners.year}. Доли топлива и продовольствия в
               товарном импорте за {importSpan} — {wdi}, по данным UN Comtrade.
@@ -275,7 +395,7 @@ export function ZmbDossier({
         ) : null}
 
         {tradeRows.length ? (
-          <section className="dossier__section dossier__break">
+          <section className="dossier__section">
             <h2>Товары и услуги рядом с ВВП</h2>
             <div className="dossier__charts">
               <figure>
@@ -304,7 +424,7 @@ export function ZmbDossier({
         ) : null}
 
         {model.growth && g2024 && gdpRows.length ? (
-          <section className="dossier__section dossier__break">
+          <section className="dossier__section">
             <h2>Реальный рост и ВВП в текущих долларах</h2>
             <p>Точное значение реального роста за {g2024.year} год — {fmtExact(g2024.value)}%.</p>
             <GrowthLine points={model.growth.points.map((item) => ({ year: item.year, value: item.value }))} />
@@ -312,7 +432,7 @@ export function ZmbDossier({
           </section>
         ) : null}
 
-        <section className="dossier__section dossier__break">
+        <section className="dossier__section">
           <h2>Выводы</h2>
           <ol className="dossier__conclusions">
             {model.conclusions.map((line) => (
