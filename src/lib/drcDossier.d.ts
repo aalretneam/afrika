@@ -111,6 +111,8 @@ export interface DossierModel {
   }
   concentration: DossierConcentration | null
   partners: DossierPartners | null
+  importPartners: DossierPartners | null
+  importShares: { year: number; fuel: number | null; food: number | null }[]
   growth: DossierGrowth | null
   statute: DossierStatute | null
   sample: { pages: DossierPage[] } | null
