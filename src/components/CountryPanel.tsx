@@ -17,7 +17,7 @@ import {
   readSeries,
 } from '../lib/observations'
 import type { MessageKey } from '../i18n/messages'
-import { LineChart, Sparkline } from './Charts'
+import { BarChart, LineChart, Sparkline } from './Charts'
 import { hasPaidDossier } from '../lib/paidDossier'
 import { DossierSample } from './DrcDossier'
 import { SourceVersions } from './SourceVersions'
@@ -182,7 +182,7 @@ export function CountryPanel({
                 className="btn btn--small"
                 onClick={() => onPrint(country)}
               >
-                {t('onePagerPdf')}
+                {zambia ? 'Краткая справка' : t('onePagerPdf')}
               </button>
             ) : null}
             {onPrintBrief ? (
@@ -191,7 +191,7 @@ export function CountryPanel({
                 className="btn btn--small btn--ghost"
                 onClick={() => onPrintBrief(country)}
               >
-                {t('detailedBriefPdf')}
+                {zambia ? 'Экономика и риски' : t('detailedBriefPdf')}
               </button>
             ) : null}
             {onOpenDossier && hasPaidDossier(country.iso3) ? (
@@ -200,7 +200,7 @@ export function CountryPanel({
                 className="btn btn--small btn--ghost"
                 onClick={() => onOpenDossier(country)}
               >
-                {t('dossierPdf')}
+                {zambia ? 'Медь и внешняя торговля' : t('dossierPdf')}
               </button>
             ) : null}
             {onOpenMarket && country.iso3 === 'ZMB' ? (
@@ -209,7 +209,7 @@ export function CountryPanel({
                 className="btn btn--small btn--ghost"
                 onClick={() => onOpenMarket(country)}
               >
-                Выход на рынок
+                Ввоз товаров
               </button>
             ) : null}
             {onAddCompare ? (
@@ -237,18 +237,18 @@ export function CountryPanel({
           <p className="muted small panel__doc-line">
             {onOpenDossier ? (
               <button type="button" onClick={() => onOpenDossier(country)}>
-                Досье, 7 декабря 2026
+                Медь и внешняя торговля, 14 декабря 2026
               </button>
             ) : (
-              <span>Досье, 7 декабря 2026</span>
+              <span>Медь и внешняя торговля, 14 декабря 2026</span>
             )}
             {' · '}
             {onOpenMarket ? (
               <button type="button" onClick={() => onOpenMarket(country)}>
-                Выход на рынок, 9 декабря 2026
+                Ввоз товаров, 14 декабря 2026
               </button>
             ) : (
-              <span>Выход на рынок, 9 декабря 2026</span>
+              <span>Ввоз товаров, 14 декабря 2026</span>
             )}
           </p>
         ) : null}
@@ -322,6 +322,7 @@ export function CountryPanel({
                 })}
               </dl>
             </section>
+            {zambia ? <ZambiaPovertyCharts country={country} /> : null}
             <section>
               <h3>{t('decisionMakersSocio')}</h3>
               <DecisionMakersList makers={socio?.decisionMakers} hideUnestablished={zambia} />
@@ -432,6 +433,17 @@ export function CountryPanel({
                       </strong>
                       {year ? ` · ${year}` : ''}
                     </p>
+                    {zambia ? (
+                      <BarChart
+                        title={row.role === 'export' ? 'Покупатели' : 'Поставщики'}
+                        bars={ranked
+                          .filter((s) => s.pct != null)
+                          .map((s) => ({ name: s.name, pct: s.pct as number }))}
+                        asOf={year || undefined}
+                        scale="share"
+                        cite="CEPII, BACI, 2024"
+                      />
+                    ) : (
                     <ol className="stack-list">
                       {ranked.map((s, i) => (
                         <li key={`${row.role}-${s.iso3 || s.name}`}>
@@ -449,6 +461,7 @@ export function CountryPanel({
                         </li>
                       ))}
                     </ol>
+                    )}
                   </div>
                 )
               })}
@@ -474,7 +487,9 @@ export function CountryPanel({
             {zambia ? <p className="eyebrow">Замбия · 2025</p> : null}
             {zambia ? (
               <p>
-                Китай, Россия и Израиль исторически поставляли авиацию и технику. Оценка дана с оговоркой.
+                В первоначальном плане 2026 года функция «Оборона» — 469,6 млн долларов, или 4,69% расходов. Программа
+                4170 с дополнениями — 15,22 млн долларов. Законы не выделяют в ней иностранного контрагента, поэтому
+                суммой военно-технического сотрудничества она не является.
               </p>
             ) : null}
             <section>
@@ -697,6 +712,7 @@ export function CountryPanel({
             <section>
               {zambia ? <p className="eyebrow">Замбия · 2024</p> : <h3>{t('overview')}</h3>}
               <p className="panel__summary">{energy.summary}</p>
+              {zambia ? <ZambiaEnergyBrief country={country} /> : null}
               <p className="muted small">
                 {t('energyConfidence')}: {conf(energy.confidence)}
                 {energy.note ? ` · ${energy.note}` : ''}
@@ -759,7 +775,7 @@ export function CountryPanel({
                 <h3>{t('keyFigures')}</h3>
                 <dl className="facts">
                   {energy.facts.map((e, i) =>
-                    showFact(e) ? (
+                    showFact(e) && !(zambia && /военн|eia\.gov/i.test(`${e.label} ${e.sourceUrl ?? ''}`)) ? (
                       <div key={i}>
                         <dt>
                           {e.label}
@@ -845,6 +861,7 @@ export function CountryPanel({
             <section>
               {zambia ? <p className="eyebrow">Замбия · 2024</p> : <h3>{t('overview')}</h3>}
               <p className="panel__summary">{agro?.summary ?? nd}</p>
+              {zambia ? <ZambiaSeriesCharts country={country} charts={ZAMBIA_AGRO_CHARTS} /> : null}
               {agro ? (
                 <p className="muted small">
                   {t('energyConfidence')}: {conf(agro.confidence)}
@@ -918,6 +935,7 @@ export function CountryPanel({
             <section>
               {zambia ? <p className="eyebrow">Замбия · 2024</p> : <h3>{t('overview')}</h3>}
               <p className="panel__summary">{logistics?.summary ?? nd}</p>
+              {zambia ? <ZambiaLogisticsBrief /> : null}
               {logistics ? (
                 <p className="muted small">
                   {t('energyConfidence')}: {conf(logistics.confidence)}
@@ -1144,5 +1162,172 @@ export function CountryPanel({
         )}
       </div>
     </aside>
+  )
+}
+
+const ZAMBIA_ENERGY_CHARTS = [
+  ['electricity', 'Доступ к электричеству, всё население'],
+  ['wdi:TM.VAL.FUEL.ZS.UN', 'Топливо в стоимости товарного импорта'],
+  ['wdi:TX.VAL.FUEL.ZS.UN', 'Топливо в стоимости товарного экспорта'],
+  ['wdi:EG.FEC.RNEW.ZS', 'ВИЭ в конечном энергопотреблении'],
+  ['wdi:NY.GDP.PETR.RT.ZS', 'Нефтяная рента в ВВП'],
+] as const
+
+const ZAMBIA_AGRO_CHARTS = [
+  ['wdi:NV.AGR.TOTL.ZS', 'Сельское хозяйство, лес и рыба, доля ВВП'],
+  ['wdi:AG.CON.FERT.ZS', 'Удобрения, кг на гектар пашни'],
+  ['wdi:TX.VAL.FOOD.ZS.UN', 'Продовольствие в товарном экспорте'],
+  ['wdi:TM.VAL.FOOD.ZS.UN', 'Продовольствие в товарном импорте'],
+  ['wdi:SN.ITK.DEFC.ZS', 'Недоедание'],
+] as const
+
+function ZambiaSeriesCharts({
+  country,
+  charts,
+}: {
+  country: CountryProfile
+  charts: readonly (readonly [string, string])[]
+}) {
+  return (
+    <div className="detailed-brief__charts">
+      {charts.map(([id, label]) => {
+        const series = readSeries(country, id)
+        if (!series || series.points.length < 2) return null
+        return (
+          <LineChart
+            key={id}
+            series={{ ...series, label }}
+            cite="Всемирный банк"
+          />
+        )
+      })}
+    </div>
+  )
+}
+
+function ZambiaEnergyBrief({ country }: { country: CountryProfile }) {
+  const rural = {
+    id: 'electricityRural',
+    label: 'Доступ к электричеству, село',
+    unit: '%',
+    points: [
+      { year: 2021, value: 14.5 },
+      { year: 2022, value: 15 },
+      { year: 2023, value: 17.6 },
+      { year: 2024, value: 31.3 },
+    ],
+    asOf: '2021–2024',
+    sourceUrl: 'https://data.worldbank.org/indicator/EG.ELC.ACCS.RU.ZS',
+  }
+  return (
+    <>
+      <p>
+        К июню 2026 года установленная мощность — 4 542,71 МВт. В 2025 году сетевые станции отпустили 14 560,23 ГВт·ч,
+        на 7,32% больше пересмотренного 2024 года. Добыча потребила 9 785,37 ГВт·ч, 63,3% потребления без потерь. Резкий
+        рост строки добычи требует проверки сопоставимости охвата и не говорит о темпе выпуска меди.
+      </p>
+      <table className="dossier__table">
+        <caption>Мощность на конец периода и потоки за год. Совет по регулированию энергетики, 2025.</caption>
+        <thead>
+          <tr>
+            <th>Показатель</th>
+            <th>2024</th>
+            <th>2025</th>
+            <th>Изменение</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Мощность всех установок, МВт</td>
+            <td>3 885,86</td>
+            <td>4 107,86</td>
+            <td>+5,72%</td>
+          </tr>
+          <tr>
+            <td>Отпуск в сеть, ГВт·ч</td>
+            <td>13 566,52</td>
+            <td>14 560,23</td>
+            <td>+7,32%</td>
+          </tr>
+          <tr>
+            <td>Импорт ZESCO, ГВт·ч</td>
+            <td>2 467,02</td>
+            <td>2 119,70</td>
+            <td>−14,08%</td>
+          </tr>
+          <tr>
+            <td>Экспорт ZESCO, ГВт·ч</td>
+            <td>2 555,24</td>
+            <td>1 690,98</td>
+            <td>−33,82%</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Полезный объём Карибы на 31 декабря вырос с 1,93% до 5,28%. Это общее водохранилище с Зимбабве. В 2025 году
+        ZESCO ввезла на 428,72 ГВт·ч больше, чем вывезла. За первое полугодие 2026 года она уже была нетто-экспортёром.
+        Доказанных запасов сырой нефти регулятор не приводит. INDENI описывается как импорт, хранение и сбыт, а не как
+        действующая переработка.
+      </p>
+      <p>
+        В 2024 году электричество было у 80,3% горожан и 31,3% сельских жителей. Разрыв — 49 п. п. Это охват населения,
+        а не длительность перерывов. У ZESCO за 2025 год средняя длительность перерывов на абонента — 184 часа при цели
+        до 27 часов, число перерывов — 11 при цели до 5. На конкретной линии цифры другие.
+      </p>
+      <p className="muted small">
+        Источник: Совет по регулированию энергетики, таблицы 3-5, 3-6 и 3-7, 2025, и отчёт за I полугодие 2026 года.
+        Zambezi River Authority, 31 декабря. ZESCO, отчёт 2025 года, страница 21. Всемирный банк, доступ к электричеству,
+        2024.
+      </p>
+      <ZambiaSeriesCharts country={country} charts={ZAMBIA_ENERGY_CHARTS} />
+      <LineChart series={rural} cite="Всемирный банк, 2024" />
+      <p>
+        Нефтяная рента в ВВП за 2018–2021 годы равна нулю с точностью до десятой. Это не заменяет геологические данные.
+      </p>
+    </>
+  )
+}
+
+function ZambiaPovertyCharts({ country }: { country: CountryProfile }) {
+  const day = readSeries(country, 'wdi:SI.POV.DDAY')
+  const national = readSeries(country, 'wdi:SI.POV.NAHC')
+  return (
+    <section>
+      <h3>Два обследования бедности</h3>
+      <p>Между 2015 и 2022 годами годовой точки нет.</p>
+      {day ? (
+        <BarChart
+          title="3,00 доллара в день"
+          bars={day.points.map((point) => ({ name: String(point.year), pct: point.value }))}
+          asOf="2015 и 2022"
+          scale="share"
+          cite="Всемирный банк, 2022"
+        />
+      ) : null}
+      {national ? (
+        <BarChart
+          title="Национальная линия"
+          bars={national.points.map((point) => ({ name: String(point.year), pct: point.value }))}
+          asOf="2015 и 2022"
+          scale="share"
+          cite="Всемирный банк, 2022"
+        />
+      ) : null}
+    </section>
+  )
+}
+
+function ZambiaLogisticsBrief() {
+  return (
+    <>
+      <p>
+        За январь–октябрь 2026 года на автомобильный транспорт пришлось 95,8% стоимости вывоза и 51,2% стоимости ввоза.
+        Железная дорога — 1,0% и 0,7%. Воздух — 2,1% и 4,1%. Прочий и смешанный транспорт — 1,1% вывоза и 44,0% ввоза по
+        стоимости. Доли по массе другие: у вывоза автомобиль — 80,3% массы, у ввоза прочий транспорт — 47,6% массы.
+        Тарифа и срока по конкретному маршруту в этих таблицах нет. Индекс логистики 2,53 относится к 2018 году и
+        остаётся исторической оценкой.
+      </p>
+      <p className="muted small">Источник: ZamStats, таблицы 8 и 9, ноябрь 2026. Всемирный банк, индекс логистики, 2018.</p>
+    </>
   )
 }

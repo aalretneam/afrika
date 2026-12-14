@@ -295,14 +295,14 @@ export default function App() {
                   className="btn btn--ghost"
                   onClick={() => openPrint(selected, 'onepager')}
                 >
-                  {t('onePagerPdf')}
+                  {selected.iso3 === 'ZMB' ? 'Краткая справка' : t('onePagerPdf')}
                 </button>
                 <button
                   type="button"
                   className="btn btn--ghost"
                   onClick={() => openPrint(selected, 'brief')}
                 >
-                  {t('detailedBriefPdf')}
+                  {selected.iso3 === 'ZMB' ? 'Экономика и риски' : t('detailedBriefPdf')}
                 </button>
                 {hasPaidDossier(selected.iso3) ? (
                   <button
@@ -310,7 +310,7 @@ export default function App() {
                     className="btn btn--ghost"
                     onClick={() => openPrint(selected, 'dossier')}
                   >
-                    {t('dossierPdf')}
+                    {selected.iso3 === 'ZMB' ? 'Медь и внешняя торговля' : t('dossierPdf')}
                   </button>
                 ) : null}
                 {selected.iso3 === 'ZMB' ? (
@@ -319,7 +319,7 @@ export default function App() {
                     className="btn btn--ghost"
                     onClick={() => openPrint(selected, 'market')}
                   >
-                    Выход на рынок
+                    Ввоз товаров
                   </button>
                 ) : null}
               </>

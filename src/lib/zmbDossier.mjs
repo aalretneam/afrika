@@ -248,9 +248,9 @@ export function buildZambiaDossier({ iso, observations, growthFile, registry }) 
 
   return {
     iso,
-    title: 'Замбия: структура экспорта, партнёры и торговля рядом с ВВП',
+    title: 'Медь и внешняя торговля',
     version: '1',
-    date: '2026-12-07',
+    date: '2026-12-14',
     forSale,
     usedSeries: used,
     metrics: {
