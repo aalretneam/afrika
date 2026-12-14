@@ -45,6 +45,11 @@ export const TEMPLATE_COUNTRIES = [
   'SSD',
   'STP',
   'SWZ',
+  'SYC',
+  'TCD',
+  'TGO',
+  'TUN',
+  'TZA',
 ] as const
 
 export const TEMPLATE_ISSUE_LABEL = '14 декабря 2026'
