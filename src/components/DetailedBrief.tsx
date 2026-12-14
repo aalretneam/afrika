@@ -31,6 +31,7 @@ import {
 } from '../lib/observations'
 import { BarChart, LineChart } from './Charts'
 import { SourceVersions } from './SourceVersions'
+import { DrcEconomyBrief } from './DrcEconomyBrief'
 import { ZmbEconomyBrief } from './ZmbEconomyBrief'
 import { DecisionMakersList } from './DecisionMakersList'
 
@@ -195,6 +196,29 @@ export function DetailedBrief({
 }: Props) {
   const { locale, t } = useLocale()
   if (!country) return null
+  if (country.iso3 === 'COD') {
+    return (
+      <div
+        className={`one-pager detailed-brief${preview ? ' one-pager--preview' : ''}`}
+        data-print-root
+      >
+        {preview ? (
+          <div className="one-pager__toolbar no-print">
+            <p className="muted small">ДР Конго. Печать или сохранение в PDF.</p>
+            <div className="one-pager__toolbar-actions">
+              <button type="button" className="btn" onClick={onPrint}>
+                {t('printPdf')}
+              </button>
+              <button type="button" className="btn btn--ghost" onClick={onClosePreview}>
+                {t('close')}
+              </button>
+            </div>
+          </div>
+        ) : null}
+        <DrcEconomyBrief country={country} />
+      </div>
+    )
+  }
   if (country.iso3 === 'ZMB') {
     return (
       <div

@@ -1,4 +1,5 @@
 import { useLocale } from '../i18n/LocaleContext'
+import { DRC_ISSUE_LABEL } from '../content/drcIssue'
 import { fmtExact, fmtNum } from '../lib/drcDossier.mjs'
 import { dossierFor, type DossierModel } from '../lib/drcDossier.ts'
 
@@ -105,29 +106,13 @@ function SamplePages({ model }: { model: DossierModel }) {
   )
 }
 
-export function DossierSample({ iso3 }: { iso3: string }) {
-  const { locale, t } = useLocale()
-  const model = dossierFor(iso3)
-  if (!model?.sample) return null
-  return (
-    <section className="dossier-card">
-      <h3>{model.title}</h3>
-      {locale === 'en' ? <p className="muted small">{t('dataRuNote')}</p> : null}
-      <p className="muted small">
-        Версия {model.version}, {model.date}. Две страницы образца: о чём справка, какое в ней одно расхождение и что есть в полном тексте.
-      </p>
-      <SamplePages model={model} />
-    </section>
-  )
-}
-
 export function DrcDossier({
   iso3,
   preview = false,
   onClosePreview,
   onPrint,
 }: PreviewProps) {
-  const { locale, t } = useLocale()
+  const { t } = useLocale()
   const model = dossierFor(iso3)
   if (!model) return null
   const statute = model.statute
@@ -154,19 +139,18 @@ export function DrcDossier({
         </div>
       ) : null}
 
-      <article className="dossier__sheet">
+      <article className="dossier__sheet drc-sheet">
         <header className="dossier__section">
-          <p className="eyebrow">Платный выпуск · версия {model.version} · {model.date}</p>
+          <p className="eyebrow">ДР Конго · {DRC_ISSUE_LABEL}</p>
           <h1>{model.title}</h1>
-          {locale === 'en' ? <p className="muted small">{t('dataRuNote')}</p> : null}
           <p>
-            Одна справка по ДР Конго. Текст на русском. Английский перевод карточки и этого досье не делался.
-            {model.forSale
-              ? ' Выпуск можно предлагать: каждый ряд внутри него классифицирован и допущен реестром в PDF.'
-              : ' Выпуск на продажу не выставляется: внутри есть ряд без классификации или без допуска в PDF.'}
+            В 2024 году руды и металлы составили {concentration ? `${fmtNum(concentration.parts[2].pct, 1)}%` : 'нет данных'} товарного экспорта. Крупнейший покупатель в BACI - {partners ? `${partners.rows[0].name}, ${fmtNum(partners.rows[0].pct, partners.rows[0].pct % 1 === 0 ? 0 : 1)}%` : 'нет данных'}.
           </p>
-          <p className="muted small">
-            Ряды выпуска: {model.usedSeries.join(', ')}. Кассовое исполнение и резервы в месяцах импорта не посчитаны: допущенного ряда для них нет.
+          <p>
+            Закон о финансах 2025 года - ассигнование, не касса. Реальный рост Всемирного банка за 2024 год и колонка закона «2024 Actualisé» расходятся. Оба числа оставлены ниже.
+          </p>
+          <p>
+            Кассовое исполнение и резервы в месяцах импорта в этот выпуск не входят. Состав покупателей, доли товаров и цитата закона - ниже.
           </p>
         </header>
 
@@ -188,8 +172,8 @@ export function DrcDossier({
             />
             <p>
               Сумма трёх групп {fmtNum(concentration.sum, 1)}%. Остаток {fmtNum(concentration.residual, 1)}% в ряде отдельной группой не опубликован.
-              Индекс считается как сумма квадратов долей. Нижняя граница {fmtNum(concentration.lower, 3)} — квадраты только трёх известных долей, остаток как будто распылён до нуля.
-              Верхняя граница {fmtNum(concentration.upper, 3)} — тот же остаток как одна корзина. Настоящий индекс по строкам HS между этими границами не лежит обязательно: остаток может состоять из нескольких крупных строк.
+              Индекс считается как сумма квадратов долей. Нижняя граница {fmtNum(concentration.lower, 3)} - квадраты только трёх известных долей, остаток как будто распылён до нуля.
+              Верхняя граница {fmtNum(concentration.upper, 3)} - тот же остаток как одна корзина. Настоящий индекс по строкам HS между этими границами не лежит обязательно: остаток может состоять из нескольких крупных строк.
               Граница оценки именно в этом: публикуется интервал, не одна точка, и не называется индексом HS.
             </p>
             <p>
@@ -203,7 +187,7 @@ export function DrcDossier({
           <section className="dossier__section">
             <h2>Партнёры экспорта, BACI {partners.year}</h2>
             <p>
-              Доли — запись наблюдения {partners.release}. В файле лежат пять мест, не весь список стран. Сумма пяти мест {fmtNum(partners.topSum, 1)}%, на остальные страны остаётся {fmtNum(partners.tail, 1)}%.
+              Доли - запись наблюдения {partners.release}. В файле лежат пять мест, не весь список стран. Сумма пяти мест {fmtNum(partners.topSum, 1)}%, на остальные страны остаётся {fmtNum(partners.tail, 1)}%.
               Индекс по партнёрам из этих пяти чисел не строится: хвост неизвестен построчно.
             </p>
             <Bars
@@ -214,8 +198,43 @@ export function DrcDossier({
               }))}
             />
             <p className="muted small">
-              Атрибуция: CEPII, BACI V202601, Etalab Open Licence 2.0. {partners.sourceUrl}
+              Источник: CEPII, BACI V202601, Etalab Open Licence 2.0. {partners.sourceUrl}
             </p>
+          </section>
+        ) : null}
+
+        {model.importPartners ? (
+          <section className="dossier__section">
+            <h2>Поставщики импорта, BACI {model.importPartners.year}</h2>
+            <p>
+              Сумма пяти мест {fmtNum(model.importPartners.topSum, 1)}%. На остальные страны остаётся {fmtNum(model.importPartners.tail, 1)}%.
+            </p>
+            <Bars
+              rows={model.importPartners.rows.map((row) => ({
+                name: row.name,
+                value: row.pct,
+                hint: `${fmtNum(row.pct, Number.isInteger(row.pct) ? 0 : 1)}%`,
+              }))}
+            />
+            <p className="muted small">
+              Источник: CEPII, BACI V202601. {model.importPartners.sourceUrl}
+            </p>
+          </section>
+        ) : null}
+
+        {model.importShares?.length ? (
+          <section className="dossier__section">
+            <h2>Топливо и продовольствие в товарном импорте</h2>
+            <Bars
+              rows={model.importShares
+                .filter((row) => row.year === 2024)
+                .flatMap((row) => [
+                  { name: 'Топливо', value: row.fuel ?? 0, hint: row.fuel == null ? 'нет данных' : `${fmtNum(row.fuel, 1)}%` },
+                  { name: 'Продовольствие', value: row.food ?? 0, hint: row.food == null ? 'нет данных' : `${fmtNum(row.food, 1)}%` },
+                ])}
+            />
+            <p>Доля руд и металлов в товарном импорте - нет данных. На графике только 2024 год, без повторного списка предыдущих лет.</p>
+            <p className="muted small">Источник: UN Comtrade, выдержка групповых долей.</p>
           </section>
         ) : null}
 
@@ -224,13 +243,13 @@ export function DrcDossier({
             <h2>Бюджет: закон на французском, не касса</h2>
             <p>
               Документ: {statute.document.title}, {statute.document.publisher}, {statute.document.place}, {statute.document.dated}.
-              Язык документа — французский. Адрес: {statute.document.url}.
+              Язык документа - французский. Адрес: {statute.document.url}.
             </p>
             <p>
               Таблица 4.1, печатная страница {statute.table.printedPage}, лист PDF {statute.table.pdfPage}.
               Подпись источника на странице: «{statute.table.sourceLine}».
               В прозе той же страницы закон 2025 собран при росте {fmtNum(statute.prose.growthPct, 1)}%, инфляции {fmtNum(statute.prose.inflationPct, 1)}% и курсе {fmtNum(statute.prose.fxFcPerUsd, 1)} FC за доллар.
-              Эти три числа — колонка проекции 2025, не наблюдение.
+              Эти три числа - колонка проекции 2025, не наблюдение.
             </p>
             <table className="dossier__table">
               <caption>Цитата таблицы 4.1, только четыре колонки, которые нужны выпуску</caption>
@@ -272,21 +291,21 @@ export function DrcDossier({
             </p>
             <p>
               Деление {fmtNum(statute.totals.law2025BillionFc, 1)} млрд FC на курс проекции {fmtNum(statute.prose.fxFcPerUsd, 1)} даёт {fmtNum(statute.usdFromProjection, 2)} млрд долларов.
-              В тексте написано {fmtNum(statute.totals.law2025BillionUsdStated, 1)}. Расхождение — округление эквивалента, не второй источник.
+              В тексте написано {fmtNum(statute.totals.law2025BillionUsdStated, 1)}. Расхождение - округление эквивалента, не второй источник.
               Для 2024 то же деление на курс колонки initial ({fmtNum(statute.columns.y2024Initial.fx, 1)}) даёт {fmtNum(statute.usdFromInitial, 2)} млрд против написанных {fmtNum(statute.totals.voted2024BillionUsdStated, 1)}.
               Деление на курс колонки actualisé ({fmtNum(statute.columns.y2024Actualise.fx, 1)}) даёт {fmtNum(statute.usdFromActualise, 2)}.
               Доллар в тексте закона ближе к колонке initial. Пересчитывать эквивалент этим выпуском нельзя: цитируется цифра страницы.
             </p>
             <h3>Исполнение бюджета</h3>
             <p>
-              Кассовый taux d’exécution в этом PDF не посчитан. На страницах {statute.table.printedPage}–{statute.expenditure.printedPage} лежат кадр и ассигнования, не кассовый отчёт.
+              Кассовый taux d’exécution в этом PDF не посчитан. На страницах {statute.table.printedPage}-{statute.expenditure.printedPage} лежат кадр и ассигнования, не кассовый отчёт.
               Бюллетень BCC определяет формулу «исполнено / предусмотрено», но коммерческое воспроизведение бюллетеня реестр не допускает, поэтому кассовый процент оттуда не берётся.
               Строки карточки «доходы без грантов» и «расходы, % ВВП» своего URL не имеют и в выпуск не входят.
             </p>
             <p>
               Что посчитано по допущенному тексту, страница {statute.expenditure.printedPage}, лист PDF {statute.expenditure.pdfPage}.
               Текущие расходы {fmtNum(statute.expenditure.currentBillionFc, 1)} млрд FC, инвестиции {fmtNum(statute.expenditure.investmentBillionFc, 1)}, исключительные {fmtNum(statute.expenditure.exceptionalBillionFc, 1)}.
-              Сумма трёх блоков {fmtNum(statute.blockSum, 1)} млрд FC. Общий бюджет в тексте — {fmtNum(statute.totals.budgetGeneral2025BillionFc, 1)}.
+              Сумма трёх блоков {fmtNum(statute.blockSum, 1)} млрд FC. Общий бюджет в тексте - {fmtNum(statute.totals.budgetGeneral2025BillionFc, 1)}.
               Доли от общего бюджета, посчитанные здесь: {statute.shares.map((share) => fmtNum(share, 1)).join('%, ')}%.
               На странице названы {statute.expenditure.statedSharesPct.map((share) => fmtNum(share, 1)).join('%, ')}%.
               Совпадение до одного знака проверяет арифметику ассигнований. Это не доля кассового исполнения.
@@ -297,9 +316,7 @@ export function DrcDossier({
         <section className="dossier__section dossier__keep">
           <h2>Резервы в месяцах импорта</h2>
           <p>
-            Показатель FI.RES.TOTL.MO в метаданных WDI идёт от IFS МВФ. Реестр не допускает ряд МВФ в PDF: коммерческое использование не установлено, письма на copyright@imf.org в сборке нет.
-            Месяцы импорта не считаются и не печатаются. Импорт товаров и услуг из национальных счетов в эту дробь не подставляется: без допущенного запаса резервов частного нет.
-            Наблюдаемый курс PA.NUS.FCRF в этот раздел тоже не входит. Рядом с реальным ростом ниже стоит курс из таблицы закона.
+            Месяцы импорта в этот выпуск не входят. Рядом с реальным ростом ниже стоит курс из таблицы закона, не курс МВФ.
           </p>
         </section>
 
@@ -307,9 +324,7 @@ export function DrcDossier({
           <section className="dossier__section">
             <h2>Реальный рост рядом с курсом закона</h2>
             <p>
-              Первый график — NY.GDP.MKTP.KD.ZG, только ДР Конго, ответ API с lastupdated {growth.lastupdated}, снят {growth.retrievedAt}.
-              Подписи точек округлены до одного знака, как поле decimal показателя. Точные значения всех лет — в таблице ниже.
-              Второй график — не этот ряд. Это две клетки среднего курса из таблицы закона: 2023 historique и 2024 actualisé. Линия между ними не проводится: это не непрерывный официальный курс и не IFS.
+              Первый график - реальный рост, только ДР Конго, ответ API с lastupdated {growth.lastupdated}. Подписи точек - один знак. Точное значение 2024 года названо в начале выпуска. Второй график - две клетки курса закона, 2023 и 2024. Линия между ними не проводится: это не непрерывный официальный курс.
             </p>
             <div className="dossier__charts">
               <figure>
@@ -327,27 +342,6 @@ export function DrcDossier({
                 />
               </figure>
             </div>
-            <table className="dossier__table">
-              <caption>
-                NY.GDP.MKTP.KD.ZG, только ДР Конго. Точное значение из ответа API; один знак — поле decimal показателя.
-              </caption>
-              <thead>
-                <tr>
-                  <th>Год</th>
-                  <th>Точное значение</th>
-                  <th>Один знак</th>
-                </tr>
-              </thead>
-              <tbody>
-                {growth.points.map((point) => (
-                  <tr key={point.year}>
-                    <td>{point.year}</td>
-                    <td>{fmtExact(point.value)}</td>
-                    <td>{fmtNum(point.value, point.displayDigits)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
             <table className="dossier__table">
               <caption>Годы, где есть и наблюдение WDI, и клетка курса в законе</caption>
               <thead>
@@ -379,20 +373,14 @@ export function DrcDossier({
         ) : null}
 
         <section className="dossier__section dossier__break">
-          <h2>Три вывода</h2>
-          <ol className="dossier__conclusions">
-            {model.conclusions.map((line) => (
-              <li key={line.slice(0, 40)}>{line}</li>
-            ))}
-          </ol>
           <h2>Границы оценки</h2>
           <ul>
-            <li>Индекс товарной концентрации — интервал по трём долям и остатку, не индекс HS и не оценка меди отдельно от кобальта.</li>
+            <li>Индекс товарной концентрации - интервал по трём долям и остатку, не индекс HS и не оценка меди отдельно от кобальта.</li>
             <li>Пять партнёров BACI не дают индекса по всем странам: хвост в записи наблюдения одной строкой не разложен.</li>
-            <li>Курс рядом с ростом — клетка закона о финансах, кадр июля 2024. Это не среднегодовой официальный курс.</li>
+            <li>Курс рядом с ростом - клетка закона о финансах, кадр июля 2024. Это не среднегодовой официальный курс.</li>
             <li>Долларовые эквиваленты бюджета цитируются со страницы. Деление франков на курс закона показано как проверка округления, не как новая оценка.</li>
             <li>Кассовое исполнение и резервы в месяцах импорта не опубликованы числом: ряда с допуском в PDF нет.</li>
-            <li>Расхождение роста 2024 года — разные винтажи, не опечатка одной клетки. Цифру закона и точку WDI выпуск не смешивает.</li>
+            <li>Расхождение роста 2024 года - разные винтажи, не опечатка одной клетки. Цифру закона и точку WDI выпуск не смешивает.</li>
           </ul>
           <h2>Версия и журнал исправлений</h2>
           <p>Версия {model.version}. Дата выпуска {model.date}.</p>
@@ -402,7 +390,7 @@ export function DrcDossier({
               Не вошли SIPRI, ряды IFS и GFS МВФ, FAO, ILO, население ООН, товарный итог ВТО, бюллетень BCC и строки карточки без собственного URL.
             </li>
             <li>
-              2026-12-07. Образец на открытой карточке переписан простым языком: страница 1 говорит, о чём выпуск и в чём одно расхождение роста 2024 года, страница 2 — что есть в полном тексте. Числа не менялись. Английский перевод карточки и досье не делался.
+              2026-12-07. Образец на открытой карточке переписан простым языком: страница 1 говорит, о чём выпуск и в чём одно расхождение роста 2024 года, страница 2 - что есть в полном тексте. Числа не менялись. Английский перевод карточки и досье не делался.
             </li>
           </ol>
         </section>

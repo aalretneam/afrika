@@ -1,6 +1,6 @@
 /**
  * Досье только по ДР Конго и только по рядам, которые реестр допускает в PDF.
- * Числа — из записей наблюдения, ответа API WDI и цитаты закона. Скрипт ничего не оценивает сам.
+ * Числа - из записей наблюдения, ответа API WDI и цитаты закона. Скрипт ничего не оценивает сам.
  */
 import { releaseForSale, seriesAllowed } from './rightsModel.mjs'
 
@@ -130,31 +130,9 @@ export function buildDossierModel({ iso, observations, growthFile, loi, registry
     }
   }
 
-  let partners = null
-  if (baci) {
-    const rows = (observations ?? []).filter(
-      (row) =>
-        row.territory === DOSSIER_ISO &&
-        row.direction === 'export' &&
-        row.indicator.startsWith('trade.partner.') &&
-        row.observation_year === 2024 &&
-        row.value != null,
-    )
-    const ranked = [...rows].sort((a, b) => b.value - a.value)
-    const topSum = ranked.reduce((acc, row) => acc + row.value, 0)
-    partners = {
-      year: 2024,
-      rows: ranked.map((row) => ({
-        name: row.label || row.partner_iso3,
-        iso3: row.partner_iso3,
-        pct: row.value,
-      })),
-      topSum,
-      tail: 100 - topSum,
-      release: ranked[0]?.source_release ?? '',
-      sourceUrl: ranked[0]?.source_url ?? '',
-    }
-  }
+  const partners = baci ? partnerBlock(observations, 'export') : null
+  const importPartners = baci ? partnerBlock(observations, 'import') : null
+  const importShares = comtrade ? importShareYears(observations) : []
 
   let growth = null
   if (accounts) {
@@ -253,11 +231,71 @@ export function buildDossierModel({ iso, observations, growthFile, loi, registry
     },
     concentration,
     partners,
+    importPartners,
+    importShares,
     growth,
     statute: statuteView,
     sample,
-    conclusions: conclusions({ concentration, partners, statuteView, beside, forSale }),
+    conclusions: conclusions({ concentration, partners, statuteView, beside }),
   }
+}
+
+function partnerBlock(observations, direction) {
+  const rows = (observations ?? []).filter(
+    (row) =>
+      row.territory === DOSSIER_ISO &&
+      row.direction === direction &&
+      row.indicator.startsWith('trade.partner.') &&
+      row.observation_year === 2024 &&
+      row.value != null,
+  )
+  const ranked = [...rows].sort((a, b) => b.value - a.value)
+  if (!ranked.length) return null
+  const topSum = ranked.reduce((acc, row) => acc + row.value, 0)
+  return {
+    year: 2024,
+    direction,
+    rows: ranked.map((row) => ({
+      name: row.label || row.partner_iso3,
+      iso3: row.partner_iso3,
+      pct: row.value,
+    })),
+    topSum,
+    tail: 100 - topSum,
+    release: ranked[0]?.source_release ?? '',
+    sourceUrl: ranked[0]?.source_url ?? '',
+  }
+}
+
+function importShareYears(observations) {
+  const groups = [
+    ['wdi:TM.VAL.FUEL.ZS.UN', 'fuel'],
+    ['wdi:TM.VAL.FOOD.ZS.UN', 'food'],
+  ]
+  const years = new Set()
+  const byKey = new Map()
+  for (const [indicator, key] of groups) {
+    for (const row of observations ?? []) {
+      if (
+        row.territory !== DOSSIER_ISO ||
+        row.indicator !== indicator ||
+        row.direction !== 'import' ||
+        row.value == null ||
+        row.status === 'gap'
+      ) {
+        continue
+      }
+      years.add(row.observation_year)
+      byKey.set(`${key}:${row.observation_year}`, row.value)
+    }
+  }
+  return [...years]
+    .sort((a, b) => a - b)
+    .map((year) => ({
+      year,
+      fuel: byKey.get(`fuel:${year}`) ?? null,
+      food: byKey.get(`food:${year}`) ?? null,
+    }))
 }
 
 function gapSample(beside, statuteView, growth) {
@@ -274,51 +312,51 @@ function gapSample(beside, statuteView, growth) {
     pages: [
       {
         id: 'sample-1',
-        kicker: 'Образец, страница 1',
+        kicker: 'ДР Конго · 14 декабря 2026',
         heading: 'О чём этот выпуск',
         paragraphs: [
-          'Это платная справка по Демократической Республике Конго. В ней три темы: из чего состоит товарный экспорт, что записано в законе о бюджете на 2025 год и как реальный рост экономики выглядит рядом с курсом из этого закона. Сколько денег прошло через кассу и на сколько месяцев импорта хватает резервов, справка не считает: ряда, который можно печатать в платном PDF, для этого нет.',
-          `Одно расхождение. В законе о финансах обновлённая колонка за 2024 год (в таблице она подписана «2024 Actualisé») называет реальный рост ${law}%. Национальные счета Всемирного банка за тот же год дают точное значение ${exact}%. Если оставить у банка один знак, получится ${one}%, а не ${law}%. Разница точного значения и цифры закона, округлённая до трёх знаков, — ${fmtNum(gap.gap, 3)} процентного пункта. Это не одна цифра, записанная с разной точностью.`,
+          'Выпуск по Демократической Республике Конго. В нём три темы: из чего состоит товарный экспорт, что записано в законе о бюджете на 2025 год и как реальный рост экономики выглядит рядом с курсом из этого закона. Кассовое исполнение и резервы в месяцах импорта здесь не посчитаны: для них нет ряда, который можно печатать в этом выпуске.',
+          `Одно расхождение. В законе о финансах обновлённая колонка за 2024 год (в таблице она подписана «2024 Actualisé») называет реальный рост ${law}%. Национальные счета Всемирного банка за тот же год дают точное значение ${exact}%. Если оставить у банка один знак, получится ${one}%, а не ${law}%. Разница точного значения и цифры закона, округлённая до трёх знаков, - ${fmtNum(gap.gap, 3)} процентного пункта. Это не одна цифра, записанная с разной точностью.`,
           `В той же таблице есть более ранняя колонка за 2024 год, «2024 Initial»: ${earlier}%. После неё закон снизил оценку до ${law}%, а более поздние национальные счета показывают ${one}%. Слово «обновлённая» не значит, что цифра закона окончательная.${
             pair2023
               ? ` За 2023 год те же два источника почти сходятся: закон ${fmtNum(pair2023.lawGrowth, 1)}%, точное значение банка ${fmtExact(pair2023.wdi)}%, разница до трёх знаков ${fmtNum(pair2023.gap, 3)} процентного пункта.`
               : ''
-          } В образец как главное расхождение берётся только 2024 год.`,
+          } Как главное расхождение оставлен только 2024 год.`,
         ],
       },
       {
         id: 'sample-2',
-        kicker: 'Образец, страница 2',
+        kicker: 'ДР Конго · 14 декабря 2026',
         heading: 'Что в полном выпуске',
         paragraphs: [
-          'Полный текст длиннее этих двух страниц и открывается отдельно. Сразу после них — доли товарного экспорта за 2024 год: топливо, продовольствие, руды и металлы. По этим трём долям посчитан интервал индекса. Это не индекс по отдельным товарам и не отдельная оценка меди или кобальта.',
+          'Полный текст длиннее этих двух страниц и открывается отдельно. Сразу после них - доли товарного экспорта за 2024 год: топливо, продовольствие, руды и металлы. По этим трём долям посчитан интервал индекса. Это не индекс по отдельным товарам и не отдельная оценка меди или кобальта.',
           'Дальше пять крупнейших покупателей за 2024 год. Их сумма не покрывает весь экспорт: остальные страны в записи не разложены, поэтому индекс по всем покупателям не строится.',
-          'Затем цитата закона о финансах: колонки роста и курса, три блока назначенных расходов и проверка, что их доли сходятся с текстом закона. Это рамка закона, не отчёт о кассе. Рядом с ростом банка стоят два курса из той же таблицы закона, за 2023 и 2024 годы. Курс Международного валютного фонда в выпуск не входит. В конце — три коротких вывода, границы этих оценок, версия и список источников.',
+          'Затем цитата закона о финансах: колонки роста и курса, три блока назначенных расходов и проверка, что их доли сходятся с текстом закона. Это рамка закона, не отчёт о кассе. Рядом с ростом банка стоят два курса из той же таблицы закона, за 2023 и 2024 годы. Курс Международного валютного фонда в выпуск не входит. В конце - границы этих оценок, версия и список источников.',
         ],
       },
     ],
   }
 }
 
-function conclusions({ concentration, partners, statuteView, beside, forSale }) {
+function conclusions({ concentration, partners, statuteView, beside }) {
   const lines = []
   if (concentration && partners) {
     const metals = concentration.parts.find((part) => part.name.startsWith('Руды'))
     const china = partners.rows[0]
     lines.push(
-      `Товарный экспорт ${concentration.year} года держится на рудах и металлах: ${fmtNum(metals.pct, 1)}% при сумме трёх опубликованных групп ${fmtNum(concentration.sum, 1)}%. Индекс по этим группам лежит между ${fmtNum(concentration.lower, 3)} и ${fmtNum(concentration.upper, 3)}: нижняя граница, если остаток ${fmtNum(concentration.residual, 1)}% распылён, верхняя — если остаток одна корзина. Это не индекс по строкам HS. Крупнейший партнёр BACI ${partners.year} — ${china.name}, ${fmtShare(china.pct)}% суммы партнёров. Это концентрация покупателя, не товара.`,
+      `Товарный экспорт ${concentration.year} года держится на рудах и металлах: ${fmtNum(metals.pct, 1)}% при сумме трёх опубликованных групп ${fmtNum(concentration.sum, 1)}%. Индекс по этим группам лежит между ${fmtNum(concentration.lower, 3)} и ${fmtNum(concentration.upper, 3)}: нижняя граница, если остаток ${fmtNum(concentration.residual, 1)}% распылён, верхняя - если остаток одна корзина. Это не индекс по строкам HS. Крупнейший партнёр BACI ${partners.year} - ${china.name}, ${fmtShare(china.pct)}% суммы партнёров. Это концентрация покупателя, не товара.`,
     )
   }
   if (statuteView) {
     lines.push(
-      `Закон о финансах 2025 свёрстан в равновесии: ${fmtNum(statuteView.totals.law2025BillionFc, 1)} млрд FC, в тексте эквивалент ${fmtNum(statuteView.totals.law2025BillionUsdStated, 1)} млрд долларов. Кассовое исполнение и резервы в месяцах импорта в выпуск не входят — допущенного ряда для них нет. Эквивалент в долларах остаётся цитатой министерства, а не пересчётом по курсу IFS.`,
+      `Закон о финансах 2025 свёрстан в равновесии: ${fmtNum(statuteView.totals.law2025BillionFc, 1)} млрд FC, в тексте эквивалент ${fmtNum(statuteView.totals.law2025BillionUsdStated, 1)} млрд долларов. Кассовое исполнение и резервы в месяцах импорта в выпуск не входят - допущенного ряда для них нет. Эквивалент в долларах остаётся цитатой министерства, а не пересчётом по курсу IFS.`,
     )
   }
   if (beside?.gap2024 && statuteView) {
     const y2023 = beside.pairs.find((pair) => pair.year === 2023)
     const y2024 = beside.gap2024
     lines.push(
-      `Реальный рост WDI: ${fmtNum(y2023.wdiOneDecimal, 1)}% в 2023 и ${fmtNum(y2024.wdiOneDecimal, 1)}% в 2024. Рядом курс закона, не курс IFS: ${fmtNum(y2023.lawFx, 1)} FC за доллар в колонке 2023 historique и ${fmtNum(y2024.lawFx, 1)} в колонке 2024 actualisé. Колонка закона по росту 2024 года (${fmtNum(y2024.lawGrowth, 1)}%) расходится с точным WDI на ${fmtNum(y2024.gap, 3)} процентного пункта при округлении разности до трёх знаков. ${forSale ? 'Выпуск можно предлагать: каждый ряд внутри него в реестре допущен в PDF.' : 'Выпуск на продажу не выставляется: внутри остался неклассифицированный или не допущенный ряд.'}`,
+      `Реальный рост WDI: ${fmtNum(y2023.wdiOneDecimal, 1)}% в 2023 и ${fmtNum(y2024.wdiOneDecimal, 1)}% в 2024. Рядом курс закона, не курс IFS: ${fmtNum(y2023.lawFx, 1)} FC за доллар в колонке 2023 historique и ${fmtNum(y2024.lawFx, 1)} в колонке 2024 actualisé. Колонка закона по росту 2024 года (${fmtNum(y2024.lawGrowth, 1)}%) расходится с точным WDI на ${fmtNum(y2024.gap, 3)} процентного пункта при округлении разности до трёх знаков.`,
     )
   }
   return lines
