@@ -1,5 +1,16 @@
 /** Страны, для которых включены пять поверхностей по образцу Замбии. Замбия и ДР Конго сюда не входят. */
-export const TEMPLATE_COUNTRIES = ['AGO', 'BDI', 'BEN', 'BFA', 'BWA'] as const
+export const TEMPLATE_COUNTRIES = [
+  'AGO',
+  'BDI',
+  'BEN',
+  'BFA',
+  'BWA',
+  'CAF',
+  'CIV',
+  'CMR',
+  'COG',
+  'COM',
+] as const
 
 export const TEMPLATE_ISSUE_LABEL = '14 декабря 2026'
 
