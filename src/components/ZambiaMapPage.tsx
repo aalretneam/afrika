@@ -9,10 +9,14 @@ import {
   ZAMBIA_SOURCES,
   zambiaCities,
   zambiaCorridors,
+  zambiaCover,
   zambiaInfrastructure,
+  zambiaLakes,
   zambiaLayerHasData,
+  zambiaPointLine,
   zambiaRelief,
   zambiaReserves,
+  zambiaRivers,
   type ZambiaLayerId,
 } from '../lib/zambiaMap'
 
@@ -21,6 +25,41 @@ interface Props {
 }
 
 type Topo = Topology<{ countries: GeometryCollection }>
+type PointKind = 'city' | 'plant' | 'reserve'
+
+interface MapPoint {
+  id: string
+  kind: PointKind
+  layer: ZambiaLayerId
+  line: string
+  short: string
+  detail: string
+  lon: number
+  lat: number
+  number: number
+}
+
+interface PlacedPoint extends MapPoint {
+  x: number
+  y: number
+}
+
+interface LabelBox {
+  left: number
+  right: number
+  top: number
+  bottom: number
+}
+
+interface PlacedLabel {
+  key: string
+  x: number
+  y: number
+  text: string
+  anchor: 'start' | 'end' | 'middle'
+  dx: number
+  dy: number
+}
 
 const INITIAL_LAYERS: Record<ZambiaLayerId, boolean> = {
   relief: zambiaLayerHasData('relief'),
@@ -30,12 +69,142 @@ const INITIAL_LAYERS: Record<ZambiaLayerId, boolean> = {
   infrastructure: zambiaLayerHasData('infrastructure'),
 }
 
+const WATER_COLOR = zambiaCover.classes.find((item) => item.code === 80)?.color ?? '#0064c8'
+
+const MAP_POINTS: MapPoint[] = [
+  ...zambiaCities.map((item) => pointFrom('city', 'cities', item)),
+  ...zambiaInfrastructure.map((item) => pointFrom('plant', 'infrastructure', item)),
+  ...zambiaReserves.map((item) => pointFrom('reserve', 'reserves', item)),
+].map((item, index) => ({ ...item, number: index + 1 }))
+
+function pointFrom(
+  kind: PointKind,
+  layer: ZambiaLayerId,
+  item: (typeof zambiaCities)[number] | (typeof zambiaInfrastructure)[number] | (typeof zambiaReserves)[number],
+): Omit<MapPoint, 'number'> {
+  return {
+    id: item.properties.id,
+    kind,
+    layer,
+    line: zambiaPointLine(item.properties),
+    short: item.properties.label,
+    detail: item.properties.detail,
+    lon: item.geometry.coordinates[0],
+    lat: item.geometry.coordinates[1],
+  }
+}
+
+function clusterPoints(points: PlacedPoint[], radius: number): PlacedPoint[][] {
+  const parent = points.map((_, index) => index)
+  const find = (index: number): number => {
+    let cursor = index
+    while (parent[cursor] !== cursor) cursor = parent[cursor]
+    return cursor
+  }
+  for (let left = 0; left < points.length; left += 1) {
+    for (let right = left + 1; right < points.length; right += 1) {
+      const dx = points[left].x - points[right].x
+      const dy = points[left].y - points[right].y
+      if (dx * dx + dy * dy > radius * radius) continue
+      const a = find(left)
+      const b = find(right)
+      if (a !== b) parent[b] = a
+    }
+  }
+  const groups = new Map<number, PlacedPoint[]>()
+  points.forEach((point, index) => {
+    const root = find(index)
+    const group = groups.get(root) ?? []
+    group.push(point)
+    groups.set(root, group)
+  })
+  return [...groups.values()]
+}
+
+function clusterKey(members: PlacedPoint[]): string {
+  return members
+    .map((item) => item.id)
+    .sort()
+    .join('+')
+}
+
+function textWidth(text: string): number {
+  return text.length * 8
+}
+
+function labelBox(
+  x: number,
+  y: number,
+  text: string,
+  anchor: PlacedLabel['anchor'],
+  dx: number,
+  dy: number,
+): LabelBox {
+  const width = textWidth(text)
+  const left =
+    anchor === 'end' ? x + dx - width : anchor === 'middle' ? x + dx - width / 2 : x + dx
+  const top = y + dy - 11
+  return { left, right: left + width, top, bottom: top + 14 }
+}
+
+function boxesHit(left: LabelBox, right: LabelBox): boolean {
+  return (
+    left.left < right.right &&
+    right.left < left.right &&
+    left.top < right.bottom &&
+    right.top < left.bottom
+  )
+}
+
+function boxInside(box: LabelBox, width: number, height: number): boolean {
+  return box.left >= 8 && box.right <= width - 8 && box.top >= 8 && box.bottom <= height - 8
+}
+
+function placeText(
+  x: number,
+  y: number,
+  texts: string[],
+  taken: LabelBox[],
+  size: { w: number; h: number },
+): { text: string; anchor: PlacedLabel['anchor']; dx: number; dy: number } | null {
+  const options: { anchor: PlacedLabel['anchor']; dx: number; dy: number }[] = [
+    { anchor: 'start', dx: 8, dy: -8 },
+    { anchor: 'end', dx: -8, dy: -8 },
+    { anchor: 'start', dx: 8, dy: 13 },
+    { anchor: 'end', dx: -8, dy: 13 },
+    { anchor: 'middle', dx: 0, dy: -14 },
+    { anchor: 'middle', dx: 0, dy: 16 },
+  ]
+  for (const text of texts) {
+    if (!text) continue
+    for (const option of options) {
+      const box = labelBox(x, y, text, option.anchor, option.dx, option.dy)
+      if (!boxInside(box, size.w, size.h)) continue
+      if (taken.some((item) => boxesHit(box, item))) continue
+      taken.push(box)
+      return { text, ...option }
+    }
+  }
+  return null
+}
+
+function namedFeatures(items: readonly { properties: { label: string } }[]): string[] {
+  return [...new Set(items.map((item) => item.properties.label).filter(Boolean))].sort((a, b) =>
+    a.localeCompare(b, 'ru'),
+  )
+}
+
+const LAKE_NAMES = namedFeatures(zambiaLakes)
+const RIVER_NAMES = namedFeatures(zambiaRivers)
+
 export function ZambiaMapPage({ onBack }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null)
   const [outline, setOutline] = useState<Feature<Geometry> | null>(null)
   const [failed, setFailed] = useState(false)
   const [size, setSize] = useState({ w: 960, h: 680 })
   const [layersOn, setLayersOn] = useState(INITIAL_LAYERS)
+  const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [openCluster, setOpenCluster] = useState<string | null>(null)
 
   useEffect(() => {
     let cancelled = false
@@ -51,8 +220,7 @@ export function ZambiaMapPage({ onBack }: Props) {
           raw.objects.countries,
         ) as unknown as FeatureCollection<Geometry>
         const match =
-          collection.features.find((item) => String(item.id ?? '') === ZAMBIA_NUMERIC_ID) ??
-          null
+          collection.features.find((item) => String(item.id ?? '') === ZAMBIA_NUMERIC_ID) ?? null
         if (!match) {
           setFailed(true)
           setOutline(null)
@@ -81,13 +249,18 @@ export function ZambiaMapPage({ onBack }: Props) {
     return () => observer.disconnect()
   }, [])
 
+  useEffect(() => {
+    if (!selectedId) return
+    document.getElementById(`zambia-item-${selectedId}`)?.scrollIntoView({ block: 'nearest' })
+  }, [selectedId])
+
   const fitted = useMemo(() => {
     if (!outline) return null
     const collection: FeatureCollection<Geometry> = {
       type: 'FeatureCollection',
       features: [outline],
     }
-    const pad = 36
+    const pad = size.w < 520 ? 30 : 46
     const projection = geoEquirectangular().fitExtent(
       [
         [pad, pad],
@@ -100,76 +273,96 @@ export function ZambiaMapPage({ onBack }: Props) {
 
   const outlineD = outline && fitted ? (fitted.path(outline as GeoPermissibleObjects) ?? '') : ''
   const reliefOn = layersOn.relief && zambiaLayerHasData('relief')
+
+  const coverBox = useMemo(() => {
+    if (!fitted) return null
+    return rasterBox(fitted.projection, zambiaCover.west, zambiaCover.south, zambiaCover.east, zambiaCover.north)
+  }, [fitted])
+
   const reliefBox = useMemo(() => {
     if (!fitted || !reliefOn) return null
-    const nw = fitted.projection([zambiaRelief.west, zambiaRelief.north])
-    const se = fitted.projection([zambiaRelief.east, zambiaRelief.south])
-    if (!nw || !se) return null
-    const x = Math.min(nw[0], se[0])
-    const y = Math.min(nw[1], se[1])
-    return { x, y, width: Math.abs(se[0] - nw[0]), height: Math.abs(se[1] - nw[1]) }
+    return rasterBox(
+      fitted.projection,
+      zambiaRelief.west,
+      zambiaRelief.south,
+      zambiaRelief.east,
+      zambiaRelief.north,
+    )
   }, [fitted, reliefOn])
 
-  const cityLabels = useMemo(() => {
-    if (!fitted || !layersOn.cities) return []
-    const placed: {
-      x: number
-      y: number
-      dx: number
-      dy: number
-      anchor: 'start' | 'end'
-      text: string
-    }[] = []
-    for (const item of zambiaCities) {
-      const xy = fitted.projection([item.geometry.coordinates[0], item.geometry.coordinates[1]])
-      if (!xy || !item.properties.label) continue
-      const anchor = xy[0] > size.w * 0.78 ? 'end' : 'start'
-      const dx = anchor === 'end' ? -8 : 8
-      placed.push({
-        x: xy[0],
-        y: xy[1],
-        dx,
-        dy: -9,
-        anchor,
-        text: item.properties.label,
-      })
+  const placed = useMemo(() => {
+    if (!fitted) return []
+    return MAP_POINTS.filter((item) => layersOn[item.layer]).flatMap((item) => {
+      const xy = fitted.projection([item.lon, item.lat])
+      if (!xy) return []
+      return [{ ...item, x: xy[0], y: xy[1] }]
+    })
+  }, [fitted, layersOn])
+
+  const cityGroups = useMemo(
+    () => clusterPoints(placed.filter((item) => item.kind === 'city'), 1),
+    [placed],
+  )
+  const otherGroups = useMemo(
+    () => clusterPoints(
+      placed.filter((item) => item.kind !== 'city'),
+      22,
+    ),
+    [placed],
+  )
+
+  const labels = useMemo(() => {
+    const taken: LabelBox[] = []
+    for (const group of otherGroups) {
+      if (group.length < 2) continue
+      const cx = group.reduce((sum, item) => sum + item.x, 0) / group.length
+      const cy = group.reduce((sum, item) => sum + item.y, 0) / group.length
+      taken.push({ left: cx - 14, right: cx + 14, top: cy - 14, bottom: cy + 14 })
     }
-    const charWidth = 7.6
-    const labelBox = (item: (typeof placed)[number]) => {
-      const width = item.text.length * charWidth
-      const left = item.anchor === 'end' ? item.x + item.dx - width : item.x + item.dx
-      const top = item.y + item.dy - 12
-      return { left, right: left + width, top, bottom: top + 16 }
+    const next: PlacedLabel[] = []
+    const singles = [
+      ...cityGroups.flat(),
+      ...otherGroups.filter((group) => group.length === 1).flat(),
+    ]
+    for (const point of singles) {
+      const medium = point.detail ? `${point.short} - ${point.detail}` : point.short
+      const texts = medium === point.short ? [point.short] : [medium, point.short]
+      const spot = placeText(point.x, point.y, texts, taken, size)
+      if (!spot) continue
+      next.push({ key: point.id, x: point.x, y: point.y, ...spot })
     }
-    const hit = (a: (typeof placed)[number], b: (typeof placed)[number]) => {
-      const left = labelBox(a)
-      const right = labelBox(b)
-      return (
-        left.left < right.right &&
-        right.left < left.right &&
-        left.top < right.bottom &&
-        right.top < left.bottom
-      )
-    }
-    for (let pass = 0; pass < 3; pass += 1) {
-      for (let i = 0; i < placed.length; i += 1) {
-        for (let j = 0; j < i; j += 1) {
-          if (!hit(placed[i], placed[j])) continue
-          const longer = placed[i].text.length >= placed[j].text.length ? placed[i] : placed[j]
-          if (longer.anchor === 'start' && longer.x - longer.text.length * charWidth > 12) {
-            longer.anchor = 'end'
-            longer.dx = -8
-            if (!hit(placed[i], placed[j])) continue
-          }
-          const lower = placed[i].y >= placed[j].y ? placed[i] : placed[j]
-          const upper = lower === placed[i] ? placed[j] : placed[i]
-          lower.dy += 16
-          if (hit(placed[i], placed[j])) upper.dy -= 14
-        }
+    if (fitted) {
+      for (const lake of zambiaLakes) {
+        if (!lake.properties.label) continue
+        const bounds = fitted.path.bounds(lake as unknown as GeoPermissibleObjects)
+        if (bounds[1][0] - bounds[0][0] < 34 || bounds[1][1] - bounds[0][1] < 16) continue
+        const center = fitted.path.centroid(lake as unknown as GeoPermissibleObjects)
+        if (!Number.isFinite(center[0]) || !Number.isFinite(center[1])) continue
+        const spot = placeText(center[0], center[1], [lake.properties.label], taken, size)
+        if (!spot) continue
+        next.push({ key: `lake-${lake.properties.label}`, x: center[0], y: center[1], ...spot })
       }
     }
-    return placed
-  }, [fitted, layersOn.cities, size.w])
+    return next
+  }, [cityGroups, fitted, otherGroups, size])
+
+  const labeledIds = useMemo(() => new Set(labels.map((item) => item.key)), [labels])
+  const openGroup =
+    otherGroups.find((group) => group.length > 1 && clusterKey(group) === openCluster) ?? null
+  const panel =
+    openGroup && openGroup.length
+      ? clusterPanel(
+          openGroup.reduce((sum, item) => sum + item.x, 0) / openGroup.length,
+          openGroup.reduce((sum, item) => sum + item.y, 0) / openGroup.length,
+          size,
+        )
+      : null
+
+  const selectPoint = (id: string) => {
+    setSelectedId(id)
+    const group = otherGroups.find((item) => item.some((point) => point.id === id) && item.length > 1)
+    setOpenCluster(group ? clusterKey(group) : null)
+  }
 
   return (
     <section className="zambia-page" aria-labelledby="zambia-map-title">
@@ -180,41 +373,108 @@ export function ZambiaMapPage({ onBack }: Props) {
         <h2 id="zambia-map-title">Замбия</h2>
       </div>
       <p className="zambia-page__lead">
-        Увеличенная карта. Слой без опубликованной геометрии подписан «нет данных» и не рисуется.
+        Увеличенная карта. Цвета - классы ESA WorldCover. Если подпись не помещается на точку, объект
+        назван в списке и в группе по клику.
       </p>
       <div className="zambia-page__layout">
-        <fieldset className="zambia-layers">
-          <legend>Слои</legend>
-          {ZAMBIA_LAYERS.map((layer) => {
-            const missing = !zambiaLayerHasData(layer.id)
-            return (
-              <label key={layer.id} className="zambia-layers__row">
-                <input
-                  type="checkbox"
-                  checked={layersOn[layer.id]}
-                  onChange={() =>
-                    setLayersOn((current) => ({
-                      ...current,
-                      [layer.id]: !current[layer.id],
-                    }))
-                  }
-                />
-                <span
-                  className={`zambia-layers__swatch zambia-layers__swatch--${layer.id}`}
-                  aria-hidden="true"
-                />
-                <span>{layer.label}</span>
-                {missing ? <span className="zambia-layers__gap">нет данных</span> : null}
-              </label>
-            )
-          })}
-        </fieldset>
+        <div className="zambia-page__side">
+          <fieldset className="zambia-layers">
+            <legend>Слои</legend>
+            {ZAMBIA_LAYERS.map((layer) => {
+              const missing = !zambiaLayerHasData(layer.id)
+              return (
+                <label key={layer.id} className="zambia-layers__row">
+                  <input
+                    type="checkbox"
+                    checked={layersOn[layer.id]}
+                    onChange={() =>
+                      setLayersOn((current) => ({
+                        ...current,
+                        [layer.id]: !current[layer.id],
+                      }))
+                    }
+                  />
+                  <span
+                    className={`zambia-layers__swatch zambia-layers__swatch--${layer.id}`}
+                    aria-hidden="true"
+                  />
+                  <span>{layer.label}</span>
+                  {missing ? <span className="zambia-layers__gap">нет данных</span> : null}
+                </label>
+              )
+            })}
+          </fieldset>
+          <div className="zambia-legend">
+            <h3>Условные обозначения</h3>
+            <ul>
+              {zambiaCover.classes.map((item) => (
+                <li key={item.code}>
+                  <span className="zambia-legend__swatch" style={{ background: item.color }} />
+                  {item.label}
+                </li>
+              ))}
+              <li>
+                <span className="zambia-legend__swatch" style={{ background: WATER_COLOR }} />
+                Озера
+              </li>
+              <li>
+                <span className="zambia-legend__line" style={{ background: WATER_COLOR }} />
+                Реки
+              </li>
+              <li>
+                <span className="zambia-legend__line zambia-legend__line--road" />
+                Дороги
+              </li>
+              <li>
+                <span className="zambia-legend__line zambia-legend__line--rail" />
+                Железные дороги
+              </li>
+              <li>
+                <span className="zambia-legend__dot zambia-legend__dot--city" />
+                Город
+              </li>
+              <li>
+                <span className="zambia-legend__dot zambia-legend__dot--plant" />
+                Электростанция
+              </li>
+              <li>
+                <span className="zambia-legend__dot zambia-legend__dot--reserve" />
+                Месторождение
+              </li>
+            </ul>
+            <p>
+              <span className="zambia-page__source-label">Озера.</span> {LAKE_NAMES.join(', ')}
+            </p>
+            <p>
+              <span className="zambia-page__source-label">Реки.</span> {RIVER_NAMES.join(', ')}
+            </p>
+          </div>
+          <ObjectList
+            title="Города"
+            points={MAP_POINTS.filter((item) => item.kind === 'city')}
+            selectedId={selectedId}
+            onSelect={selectPoint}
+          />
+          <ObjectList
+            title="Электростанции"
+            points={MAP_POINTS.filter((item) => item.kind === 'plant')}
+            selectedId={selectedId}
+            onSelect={selectPoint}
+          />
+          <ObjectList
+            title="Месторождения"
+            points={MAP_POINTS.filter((item) => item.kind === 'reserve')}
+            selectedId={selectedId}
+            onSelect={selectPoint}
+          />
+        </div>
         <div className="map-wrap zambia-map" ref={wrapRef}>
           <svg
             viewBox={`0 0 ${size.w} ${size.h}`}
             className="map-svg"
             role="group"
             aria-label="Увеличенная карта Замбии"
+            onClick={() => setOpenCluster(null)}
           >
             {outlineD ? (
               <defs>
@@ -222,6 +482,18 @@ export function ZambiaMapPage({ onBack }: Props) {
                   <path d={outlineD} />
                 </clipPath>
               </defs>
+            ) : null}
+            {coverBox && outlineD ? (
+              <image
+                href={zambiaCover.href}
+                x={coverBox.x}
+                y={coverBox.y}
+                width={coverBox.width}
+                height={coverBox.height}
+                preserveAspectRatio="none"
+                clipPath="url(#zambia-outline-clip)"
+                data-layer="cover"
+              />
             ) : null}
             {reliefBox && outlineD ? (
               <image
@@ -233,98 +505,140 @@ export function ZambiaMapPage({ onBack }: Props) {
                 preserveAspectRatio="none"
                 clipPath="url(#zambia-outline-clip)"
                 data-layer="relief"
+                style={{ mixBlendMode: 'multiply', opacity: 0.55 }}
               />
             ) : null}
-            {outlineD && !reliefOn ? (
-              <path className="zambia-map__shape" data-iso="ZMB" d={outlineD} />
-            ) : null}
+            {fitted && outlineD
+              ? zambiaLakes.map((lake, index) => {
+                  const d = fitted.path(lake as unknown as GeoPermissibleObjects)
+                  if (!d) return null
+                  return (
+                    <path
+                      key={`lake-${index}`}
+                      d={d}
+                      className="zambia-map__lake"
+                      fill={WATER_COLOR}
+                      clipPath="url(#zambia-outline-clip)"
+                      data-layer="lakes"
+                    >
+                      {lake.properties.label ? <title>{lake.properties.label}</title> : null}
+                    </path>
+                  )
+                })
+              : null}
+            {fitted && outlineD
+              ? zambiaRivers.map((river, index) => {
+                  const d = fitted.path(river as unknown as GeoPermissibleObjects)
+                  if (!d) return null
+                  return (
+                    <path
+                      key={`river-${index}`}
+                      d={d}
+                      className="zambia-map__river"
+                      stroke={WATER_COLOR}
+                      clipPath="url(#zambia-outline-clip)"
+                      data-layer="rivers"
+                    >
+                      {river.properties.label ? <title>{river.properties.label}</title> : null}
+                    </path>
+                  )
+                })
+              : null}
             {fitted && layersOn.corridors && zambiaCorridors.length > 0 ? (
               <g data-layer="corridors" clipPath="url(#zambia-outline-clip)">
                 {zambiaCorridors.map((item, index) => {
                   const d = fitted.path(item as unknown as GeoPermissibleObjects)
                   if (!d) return null
+                  const rail = item.properties.title.startsWith('Railroad')
                   return (
-                    <path key={`corridor-${index}`} className="zambia-map__corridor" d={d}>
+                    <path
+                      key={`corridor-${index}`}
+                      className={rail ? 'zambia-map__corridor zambia-map__corridor--rail' : 'zambia-map__corridor'}
+                      d={d}
+                    >
                       <title>{item.properties.title}</title>
                     </path>
                   )
                 })}
               </g>
             ) : null}
-            {outlineD && reliefOn ? (
+            {outlineD ? (
               <path
                 className="zambia-map__shape zambia-map__shape--over-relief"
                 data-iso="ZMB"
                 d={outlineD}
               />
             ) : null}
-            {fitted && layersOn.reserves
-              ? zambiaReserves.map((item, index) => {
-                  const xy = fitted.projection([
-                    item.geometry.coordinates[0],
-                    item.geometry.coordinates[1],
-                  ])
-                  if (!xy) return null
-                  return (
+            {[...cityGroups.flat(), ...otherGroups.flat()].map((point) => (
+              <circle
+                key={`dot-${point.id}`}
+                data-layer={point.layer}
+                data-point={point.id}
+                className={`zambia-map__mark zambia-map__mark--${point.kind}`}
+                cx={point.x}
+                cy={point.y}
+                r={point.kind === 'city' ? 4.6 : 3.6}
+              >
+                <title>{point.line}</title>
+              </circle>
+            ))}
+            {otherGroups
+              .filter((group) => group.length === 1)
+              .map((group) => {
+                const point = group[0]
+                const labeled = labeledIds.has(point.id)
+                return (
+                  <PointButton
+                    key={point.id}
+                    point={point}
+                    r={labeled ? 6 : 8}
+                    numbered={!labeled}
+                    onSelect={() => selectPoint(point.id)}
+                  />
+                )
+              })}
+            {cityGroups.flat().map((point) =>
+              labeledIds.has(point.id) ? (
+                <PointButton key={`hit-${point.id}`} point={point} r={7} onSelect={() => selectPoint(point.id)} />
+              ) : (
+                <PointButton
+                  key={`hit-${point.id}`}
+                  point={point}
+                  r={8}
+                  numbered
+                  onSelect={() => selectPoint(point.id)}
+                />
+              ),
+            )}
+            {otherGroups
+              .filter((group) => group.length > 1)
+              .map((group) => {
+                const key = clusterKey(group)
+                const cx = group.reduce((sum, item) => sum + item.x, 0) / group.length
+                const cy = group.reduce((sum, item) => sum + item.y, 0) / group.length
+                return (
+                  <g key={key} data-cluster={group.length}>
                     <circle
-                      key={`reserve-${index}`}
-                      data-layer="reserves"
-                      className="zambia-map__reserve"
-                      cx={xy[0]}
-                      cy={xy[1]}
-                      r={3.3}
+                      className="zambia-map__cluster"
+                      cx={cx}
+                      cy={cy}
+                      r={12}
+                      onClick={(event) => {
+                        event.stopPropagation()
+                        setOpenCluster((current) => (current === key ? null : key))
+                      }}
                     >
-                      <title>{item.properties.title}</title>
+                      <title>{`Группа, ${group.length}`}</title>
                     </circle>
-                  )
-                })
-              : null}
-            {fitted && layersOn.infrastructure
-              ? zambiaInfrastructure.map((item, index) => {
-                  const xy = fitted.projection([
-                    item.geometry.coordinates[0],
-                    item.geometry.coordinates[1],
-                  ])
-                  if (!xy) return null
-                  return (
-                    <rect
-                      key={`infra-${index}`}
-                      data-layer="infrastructure"
-                      className="zambia-map__infra"
-                      x={xy[0] - 3.6}
-                      y={xy[1] - 3.6}
-                      width={7.2}
-                      height={7.2}
-                    >
-                      <title>{item.properties.title}</title>
-                    </rect>
-                  )
-                })
-              : null}
-            {fitted && layersOn.cities
-              ? zambiaCities.map((item, index) => {
-                  const xy = fitted.projection([
-                    item.geometry.coordinates[0],
-                    item.geometry.coordinates[1],
-                  ])
-                  if (!xy) return null
-                  return (
-                    <circle
-                      key={`city-${index}`}
-                      data-layer="cities"
-                      className="zambia-map__city"
-                      cx={xy[0]}
-                      cy={xy[1]}
-                      r={4.2}
-                    >
-                      <title>{item.properties.title}</title>
-                    </circle>
-                  )
-                })
-              : null}
-            {cityLabels.map((item) => (
+                    <text className="zambia-map__num" x={cx} y={cy} dy="0.35em" textAnchor="middle">
+                      {group.length}
+                    </text>
+                  </g>
+                )
+              })}
+            {labels.map((item) => (
               <text
-                key={item.text}
+                key={item.key}
                 className="country-label zambia-map__label"
                 x={item.x}
                 y={item.y}
@@ -335,7 +649,37 @@ export function ZambiaMapPage({ onBack }: Props) {
                 {item.text}
               </text>
             ))}
+            {placed
+              .filter((point) => point.id === selectedId)
+              .map((point) => (
+                <circle
+                  key={`selected-${point.id}`}
+                  className="zambia-map__selected"
+                  cx={point.x}
+                  cy={point.y}
+                  r={13}
+                />
+              ))}
           </svg>
+          {openGroup && panel ? (
+            <div className="zambia-cluster" style={{ left: panel.x, top: panel.y }}>
+              <button type="button" className="zambia-cluster__close" onClick={() => setOpenCluster(null)}>
+                Закрыть
+              </button>
+              <ul>
+                {openGroup
+                  .slice()
+                  .sort((a, b) => a.number - b.number)
+                  .map((point) => (
+                    <li key={point.id}>
+                      <button type="button" onClick={() => setSelectedId(point.id)}>
+                        {point.number}. {point.line}
+                      </button>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          ) : null}
           {failed ? <p className="zambia-map__missing">нет данных</p> : null}
         </div>
       </div>
@@ -354,4 +698,97 @@ export function ZambiaMapPage({ onBack }: Props) {
       </ul>
     </section>
   )
+}
+
+function ObjectList({
+  title,
+  points,
+  selectedId,
+  onSelect,
+}: {
+  title: string
+  points: MapPoint[]
+  selectedId: string | null
+  onSelect: (id: string) => void
+}) {
+  return (
+    <div className="zambia-objects">
+      <h3>
+        {title} <span>{points.length}</span>
+      </h3>
+      <ul>
+        {points.map((point) => (
+          <li key={point.id}>
+            <button
+              type="button"
+              id={`zambia-item-${point.id}`}
+              className={point.id === selectedId ? 'is-selected' : undefined}
+              onClick={() => onSelect(point.id)}
+            >
+              {point.number}. {point.line}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+function PointButton({
+  point,
+  r,
+  numbered,
+  onSelect,
+}: {
+  point: PlacedPoint
+  r: number
+  numbered?: boolean
+  onSelect: () => void
+}) {
+  return (
+    <g data-point-hit={point.id}>
+      <circle
+        className={`zambia-map__hit zambia-map__mark--${point.kind}`}
+        cx={point.x}
+        cy={point.y}
+        r={r}
+        onClick={(event) => {
+          event.stopPropagation()
+          onSelect()
+        }}
+      >
+        <title>{point.line}</title>
+      </circle>
+      {numbered ? (
+        <text className="zambia-map__num" x={point.x} y={point.y} dy="0.35em" textAnchor="middle">
+          {point.number}
+        </text>
+      ) : null}
+    </g>
+  )
+}
+
+function rasterBox(
+  projection: (coord: [number, number]) => [number, number] | null,
+  west: number,
+  south: number,
+  east: number,
+  north: number,
+) {
+  const nw = projection([west, north])
+  const se = projection([east, south])
+  if (!nw || !se) return null
+  return {
+    x: Math.min(nw[0], se[0]),
+    y: Math.min(nw[1], se[1]),
+    width: Math.abs(se[0] - nw[0]),
+    height: Math.abs(se[1] - nw[1]),
+  }
+}
+
+function clusterPanel(x: number, y: number, size: { w: number; h: number }) {
+  const width = Math.min(240, size.w - 16)
+  const left = Math.min(Math.max(8, x + 16), Math.max(8, size.w - width - 8))
+  const top = y > size.h * 0.55 ? Math.max(8, y - 150) : Math.min(y, size.h - 120)
+  return { x: left, y: Math.max(8, top) }
 }

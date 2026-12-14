@@ -26,10 +26,22 @@ export const ZAMBIA_LAYERS: readonly { id: ZambiaLayerId; label: string }[] = [
 export const ZAMBIA_NUMERIC_ID = '894'
 
 export const zambiaRelief = mapFile.relief
+export const zambiaCover = mapFile.cover
+export const zambiaLakes = mapFile.lakes
+export const zambiaRivers = mapFile.rivers
 export const zambiaCorridors = mapFile.corridors
 export const zambiaReserves = mapFile.reserves
 export const zambiaCities = mapFile.cities
 export const zambiaInfrastructure = mapFile.infrastructure
+
+export function zambiaPointLine(props: {
+  label?: string
+  detail?: string
+  status?: string
+}): string {
+  const extra = [props.detail, props.status].filter(Boolean).join(', ')
+  return extra ? `${props.label ?? ''} - ${extra}` : (props.label ?? '')
+}
 
 export function zambiaLayerHasData(id: ZambiaLayerId): boolean {
   if (id === 'relief') return Boolean(zambiaRelief?.href)
@@ -49,9 +61,23 @@ export interface ZambiaSource {
 
 export const ZAMBIA_SOURCES: readonly ZambiaSource[] = [
   {
+    id: 'cover',
+    label: 'Покров',
+    text: 'ESA WorldCover 2021 v200. Класс и цвет каждого пикселя взяты из таблицы цветов Map.tif. Кадр 0.01 градуса, ближайший пиксель, обрезан по контуру Замбии. CC BY 4.0. Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.',
+    href: 'https://esa-worldcover.org/en',
+    link: 'esa-worldcover.org',
+  },
+  {
+    id: 'water',
+    label: 'Вода',
+    text: 'Natural Earth 1:10m lakes и rivers_lake_centerlines, пересечение с контуром Замбии. Подписи - поле name_ru. Общественное достояние.',
+    href: 'https://www.naturalearthdata.com/downloads/10m-physical-vectors/',
+    link: 'naturalearthdata.com',
+  },
+  {
     id: 'relief',
     label: 'Рельеф',
-    text: 'Natural Earth, растр GRAY_50M_SR_W (отмывка 1:50m). Кадр взят по мировому файлу вокруг контура. Общественное достояние.',
+    text: 'Natural Earth, растр GRAY_50M_SR_W (отмывка 1:50m), поверх цветов покрова. Кадр взят по мировому файлу вокруг контура. Общественное достояние.',
     href: 'https://naturalearth.s3.amazonaws.com/50m_raster/GRAY_50M_SR_W.zip',
     link: 'GRAY_50M_SR_W.zip',
   },

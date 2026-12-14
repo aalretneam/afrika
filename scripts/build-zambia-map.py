@@ -27,6 +27,8 @@ Filters:
     grayscale, brightness stretched to percentiles 2 and 98 of that crop
 
 The country outline is feature id 894 in public/countries-110m.json.
+Land cover, lakes, rivers, and the Russian point labels are added by
+scripts/build-zambia-cover.py, which updates this JSON after the geometry exists.
 Points stay even if the coarse outline leaves them just outside.
 Line vertices on the border are the computed intersection, rounded to 6 decimals.
 """
