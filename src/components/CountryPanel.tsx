@@ -18,6 +18,9 @@ import {
 } from '../lib/observations'
 import type { MessageKey } from '../i18n/messages'
 import { BarChart, LineChart, Sparkline } from './Charts'
+import { isTemplateCountry } from '../content/templateCountries'
+import { TEMPLATE_ISSUE_LABEL } from '../content/templateCountries'
+import { hyphenate } from '../lib/templateText'
 import { hasPaidDossier } from '../lib/paidDossier'
 import {
   DrcAgroCharts,
@@ -27,6 +30,13 @@ import {
   DrcTradeLead,
   DrcVtsLead,
 } from './DrcCardExtras'
+import {
+  TemplateAgroCharts,
+  TemplateEnergyExtra,
+  TemplateLogisticsExtra,
+  TemplateTradeLead,
+  TemplateVtsLead,
+} from './TemplateCardExtras'
 import { SourceVersions } from './SourceVersions'
 import { DecisionMakersList } from './DecisionMakersList'
 
@@ -68,18 +78,23 @@ function FactCite({
   e,
   sourceLabel,
   zambia = false,
+  hyphen = false,
 }: {
   e: EconomyFact
   sourceLabel: string
   zambia?: boolean
+  hyphen?: boolean
 }) {
   const { t } = useLocale()
-  const value = zambia && arrowDump(e.value) ? null : e.value
-  const note = zambia ? zambiaNote(e.note, e.sourceUrl) : e.note
+  const raw = zambia && arrowDump(e.value) ? null : e.value
+  const value = hyphen && raw ? hyphenate(raw) : raw
+  const noteRaw = zambia ? zambiaNote(e.note, e.sourceUrl) : e.note
+  const note = hyphen && noteRaw ? hyphenate(noteRaw) : noteRaw
+  const dash = hyphen ? ' - ' : ' — '
   return (
     <>
       {value}
-      {note ? <span className="muted"> — {note}</span> : null}
+      {note ? <span className="muted">{dash}{note}</span> : null}
       {e.sourceUrl ? (
         <>
           {' '}
@@ -151,7 +166,12 @@ export function CountryPanel({
   const defense = readDefense(country)
   const zambia = country.iso3 === 'ZMB'
   const drc = country.iso3 === 'COD'
-  const prose = zambia || drc
+  const template = isTemplateCountry(country.iso3)
+  const prose = zambia || drc || template
+  const copy = (value: string | null | undefined) => {
+    const text = value?.trim() ? value : nd
+    return template ? hyphenate(text) : text
+  }
   const pctText = (pct: number) => {
     const text = pct.toFixed(1)
     return prose ? text.replace('.', ',') : text
@@ -209,7 +229,7 @@ export function CountryPanel({
                 className="btn btn--small btn--ghost"
                 onClick={() => onOpenDossier(country)}
               >
-                {drc ? 'Сырье и внешняя торговля' : zambia ? 'Медь и внешняя торговля' : t('dossierPdf')}
+                {drc ? 'Сырье и внешняя торговля' : zambia ? 'Медь и внешняя торговля' : template ? 'Внешняя торговля' : t('dossierPdf')}
               </button>
             ) : null}
             {onOpenMarket && prose ? (
@@ -279,6 +299,25 @@ export function CountryPanel({
             )}
           </p>
         ) : null}
+        {template ? (
+          <p className="muted small panel__doc-line">
+            {onOpenDossier ? (
+              <button type="button" onClick={() => onOpenDossier(country)}>
+                Внешняя торговля, {TEMPLATE_ISSUE_LABEL}
+              </button>
+            ) : (
+              <span>Внешняя торговля, {TEMPLATE_ISSUE_LABEL}</span>
+            )}
+            {' · '}
+            {onOpenMarket ? (
+              <button type="button" onClick={() => onOpenMarket(country)}>
+                Ввоз товаров, {TEMPLATE_ISSUE_LABEL}
+              </button>
+            ) : (
+              <span>Ввоз товаров, {TEMPLATE_ISSUE_LABEL}</span>
+            )}
+          </p>
+        ) : null}
         {(country.interestingFacts?.length ?? 0) > 0 && (
           <section className="panel__facts-highlight">
             <h3>{t('facts')}</h3>
@@ -286,11 +325,11 @@ export function CountryPanel({
               {country.interestingFacts!.map((e, i) => (
                 <div key={i}>
                   <dt>
-                    {e.label}
-                    {factAsOf(e) ? ` (${factAsOf(e)})` : ''}
+                    {copy(e.label)}
+                    {factAsOf(e) ? ` (${copy(factAsOf(e))})` : ''}
                   </dt>
                   <dd>
-                    <FactCite e={e} sourceLabel={t('source')} zambia={prose} />
+                    <FactCite e={e} sourceLabel={t('source')} zambia={prose} hyphen={template} />
                   </dd>
                 </div>
               ))}
@@ -302,7 +341,7 @@ export function CountryPanel({
           <>
             <section>
               {zambia ? <p className="eyebrow">Замбия · 2024</p> : drc ? <p className="eyebrow">ДР Конго · 2024</p> : <h3>{t('socioSummary')}</h3>}
-              <p>{socio?.summary ?? nd}</p>
+              <p>{copy(socio?.summary)}</p>
               {drc ? <DrcPovertyNote /> : null}
               {socio?.note && !(prose && !zambiaNote(socio.note, socio.sourceUrl)) ? (
                 <p className="muted small">
@@ -343,7 +382,7 @@ export function CountryPanel({
                         ) : null}
                       </dt>
                       <dd>
-                        <FactCite e={e} sourceLabel={t('source')} zambia={prose} />
+                        <FactCite e={e} sourceLabel={t('source')} zambia={prose} hyphen={template} />
                       </dd>
                     </div>
                   )
@@ -367,7 +406,7 @@ export function CountryPanel({
         {tab === 'trade' && (
           <>
             <section>
-              {drc ? <DrcTradeLead /> : zambia ? <p className="eyebrow">Замбия · 2024</p> : <h3>{t('economy')}</h3>}
+              {drc ? <DrcTradeLead /> : zambia ? <p className="eyebrow">Замбия · 2024</p> : template ? <TemplateTradeLead country={country} /> : <h3>{t('economy')}</h3>}
               <dl className="facts">
                 {country.economy.map((e, i) =>
                   showFact(e) ? (
@@ -377,7 +416,7 @@ export function CountryPanel({
                         {factAsOf(e) ? ` (${factAsOf(e)})` : ''}
                       </dt>
                       <dd>
-                        <FactCite e={e} sourceLabel={t('source')} zambia={prose} />
+                        <FactCite e={e} sourceLabel={t('source')} zambia={prose} hyphen={template} />
                       </dd>
                     </div>
                   ) : null,
@@ -459,7 +498,7 @@ export function CountryPanel({
                       <strong>
                         {row.role === 'export' ? t('export') : t('import')}
                       </strong>
-                      {year ? ` · ${year}` : ''}
+                      {year ? ` · ${template ? hyphenate(year) : year}` : ''}
                     </p>
                     {prose ? (
                       <BarChart
@@ -467,7 +506,7 @@ export function CountryPanel({
                         bars={ranked
                           .filter((s) => s.pct != null)
                           .map((s) => ({ name: s.name, pct: s.pct as number }))}
-                        asOf={year || undefined}
+                        asOf={year ? (template ? hyphenate(year) : year) : undefined}
                         scale="share"
                         cite="CEPII, BACI, 2024"
                       />
@@ -512,7 +551,7 @@ export function CountryPanel({
 
         {tab === 'vts' && (
           <>
-            {drc ? <DrcVtsLead /> : zambia ? <p className="eyebrow">Замбия · 2025</p> : null}
+            {drc ? <DrcVtsLead /> : zambia ? <p className="eyebrow">Замбия · 2025</p> : template ? <TemplateVtsLead country={country} /> : null}
             {zambia ? (
               <p>
                 В первоначальном плане 2026 года функция «Оборона» — 469,6 млн долларов, или 4,69% расходов. Программа
@@ -580,7 +619,9 @@ export function CountryPanel({
               <ul className="stack-list">
                 {country.suppliers.map((s, i) => (
                   <li key={i}>
-                    <strong>{s.country}</strong> — {s.items}
+                    <strong>{copy(s.country)}</strong>
+                    {template ? ' - ' : ' — '}
+                    {copy(s.items)}
                     <span className="chip">{t('confShort')} {conf(s.confidence)}</span>
                     {s.note ? <span className="muted"> · {s.note}</span> : null}
                     {s.asOf ? <span className="muted"> · {s.asOf}</span> : null}
@@ -696,7 +737,9 @@ export function CountryPanel({
                 <ul className="stack-list">
                   {country.marketChannels!.map((ch, i) => (
                     <li key={i}>
-                      <strong>{ch.channel}</strong> — {ch.when}
+                      <strong>{copy(ch.channel)}</strong>
+                      {template ? ' - ' : ' — '}
+                      {copy(ch.when)}
                       {ch.note ? <span className="muted"> · {ch.note}</span> : null}
                     </li>
                   ))}
@@ -709,7 +752,7 @@ export function CountryPanel({
                 <h3>{t('redFlags')}</h3>
                 <ul className="stack-list">
                   {country.redFlags!.map((f, i) => (
-                    <li key={i}>{f}</li>
+                    <li key={i}>{copy(f)}</li>
                   ))}
                 </ul>
               </section>
@@ -745,9 +788,10 @@ export function CountryPanel({
               ) : (
                 <h3>{t('overview')}</h3>
               )}
-              <p className="panel__summary">{energy.summary}</p>
+              <p className="panel__summary">{copy(energy.summary)}</p>
               {zambia ? <ZambiaEnergyBrief country={country} /> : null}
               {drc ? <DrcEnergyExtra country={country} /> : null}
+              {template ? <TemplateEnergyExtra country={country} /> : null}
               <p className="muted small">
                 {t('energyConfidence')}: {conf(energy.confidence)}
                 {energy.note && !(drc && /не выдумывать|критична связка/i.test(energy.note)) ? ` · ${energy.note}` : ''}
@@ -759,20 +803,20 @@ export function CountryPanel({
               <dl className="facts">
                 <div>
                   <dt>{t('oilProduction')}</dt>
-                  <dd>{energy.oilProduction ?? nd}</dd>
+                  <dd>{copy(energy.oilProduction)}</dd>
                 </div>
                 <div>
                   <dt>{t('gasProduction')}</dt>
-                  <dd>{energy.gasProduction ?? nd}</dd>
+                  <dd>{copy(energy.gasProduction)}</dd>
                 </div>
                 <div>
                   <dt>{t('reserves')}</dt>
-                  <dd>{energy.reserves ?? nd}</dd>
+                  <dd>{copy(energy.reserves)}</dd>
                 </div>
                 <div>
                   <dt>{t('exploration')}</dt>
                   <dd>
-                    {energy.exploration ?? nd}
+                    {copy(energy.exploration)}
                     {energy.exploration &&
                     !prose &&
                     !/нет данных/i.test(energy.exploration) ? (
@@ -782,7 +826,7 @@ export function CountryPanel({
                 </div>
                 <div>
                   <dt>{t('exportShare')}</dt>
-                  <dd>{energy.exportShare ?? nd}</dd>
+                  <dd>{copy(energy.exportShare)}</dd>
                 </div>
               </dl>
             </section>
@@ -792,15 +836,15 @@ export function CountryPanel({
               <dl className="facts">
                 <div>
                   <dt>{t('minerals')}</dt>
-                  <dd>{energy.minerals ?? nd}</dd>
+                  <dd>{copy(energy.minerals)}</dd>
                 </div>
                 <div>
                   <dt>{t('electricity')}</dt>
-                  <dd>{energy.electricity ?? nd}</dd>
+                  <dd>{copy(energy.electricity)}</dd>
                 </div>
                 <div>
                   <dt>{t('infrastructure')}</dt>
-                  <dd>{energy.infrastructure ?? nd}</dd>
+                  <dd>{copy(energy.infrastructure)}</dd>
                 </div>
               </dl>
             </section>
@@ -817,7 +861,7 @@ export function CountryPanel({
                           {factAsOf(e) ? ` (${factAsOf(e)})` : ''}
                         </dt>
                         <dd>
-                          <FactCite e={e} sourceLabel={t('source')} zambia={prose} />
+                          <FactCite e={e} sourceLabel={t('source')} zambia={prose} hyphen={template} />
                         </dd>
                       </div>
                     ) : null,
@@ -831,11 +875,13 @@ export function CountryPanel({
               <ul className="stack-list">
                 {(energy.buyers ?? []).map((a, i) => (
                   <li key={i}>
-                    <strong>{a.name}</strong> — {a.role}
+                    <strong>{copy(a.name)}</strong>
+                    {template ? ' - ' : ' — '}
+                    {copy(a.role)}
                     {a.confidence ? (
                       <span className="chip">{t('confShort')} {conf(a.confidence)}</span>
                     ) : null}
-                    {a.note ? <span className="muted"> · {a.note}</span> : null}
+                    {a.note ? <span className="muted"> · {copy(a.note)}</span> : null}
                     {!prose && lacksCheckDate(a) ? (
                       <span className="muted"> · {t('notEstablished')}</span>
                     ) : null}
@@ -849,11 +895,13 @@ export function CountryPanel({
               <ul className="stack-list">
                 {(energy.suppliers ?? []).map((a, i) => (
                   <li key={i}>
-                    <strong>{a.name}</strong> — {a.role}
+                    <strong>{copy(a.name)}</strong>
+                    {template ? ' - ' : ' — '}
+                    {copy(a.role)}
                     {a.confidence ? (
                       <span className="chip">{t('confShort')} {conf(a.confidence)}</span>
                     ) : null}
-                    {a.note ? <span className="muted"> · {a.note}</span> : null}
+                    {a.note ? <span className="muted"> · {copy(a.note)}</span> : null}
                     {!prose && lacksCheckDate(a) ? (
                       <span className="muted"> · {t('notEstablished')}</span>
                     ) : null}
@@ -867,8 +915,10 @@ export function CountryPanel({
               <ul className="stack-list">
                 {(energy.keyProjects ?? []).map((pr, i) => (
                   <li key={i}>
-                    <strong>{pr.name}</strong> — {pr.status}
-                    {pr.note ? <span className="muted"> · {pr.note}</span> : null}
+                    <strong>{copy(pr.name)}</strong>
+                    {template ? ' - ' : ' — '}
+                    {copy(pr.status)}
+                    {pr.note ? <span className="muted"> · {copy(pr.note)}</span> : null}
                     {!prose && lacksCheckDate(pr) ? (
                       <span className="muted"> · {t('notEstablished')}</span>
                     ) : null}
@@ -901,9 +951,10 @@ export function CountryPanel({
               ) : (
                 <h3>{t('overview')}</h3>
               )}
-              <p className="panel__summary">{agro?.summary ?? nd}</p>
+              <p className="panel__summary">{copy(agro?.summary)}</p>
               {zambia ? <ZambiaSeriesCharts country={country} charts={ZAMBIA_AGRO_CHARTS} /> : null}
               {drc ? <DrcAgroCharts country={country} /> : null}
+              {template ? <TemplateAgroCharts country={country} /> : null}
               {agro ? (
                 <p className="muted small">
                   {t('energyConfidence')}: {conf(agro.confidence)}
@@ -951,7 +1002,7 @@ export function CountryPanel({
                           {factAsOf(e) ? ` (${factAsOf(e)})` : ''}
                         </dt>
                         <dd>
-                          <FactCite e={e} sourceLabel={t('source')} zambia={prose} />
+                          <FactCite e={e} sourceLabel={t('source')} zambia={prose} hyphen={template} />
                         </dd>
                       </div>
                     ) : null,
@@ -982,9 +1033,10 @@ export function CountryPanel({
               ) : (
                 <h3>{t('overview')}</h3>
               )}
-              <p className="panel__summary">{logistics?.summary ?? nd}</p>
+              <p className="panel__summary">{copy(logistics?.summary)}</p>
               {zambia ? <ZambiaLogisticsBrief /> : null}
               {drc ? <DrcLogisticsExtra country={country} /> : null}
+              {template ? <TemplateLogisticsExtra country={country} /> : null}
               {logistics ? (
                 <p className="muted small">
                   {t('energyConfidence')}: {conf(logistics.confidence)}
@@ -1004,7 +1056,7 @@ export function CountryPanel({
                 ).map((n, i) => (
                   <li key={i}>
                     <strong>{n.name}</strong>
-                    {n.note ? <span className="muted"> — {n.note}</span> : null}
+                    {n.note ? <span className="muted">{template ? ' - ' : ' — '}{copy(n.note)}</span> : null}
                     {n.sourceUrl ? (
                       <>
                         {' '}
@@ -1031,7 +1083,7 @@ export function CountryPanel({
                 ).map((n, i) => (
                   <li key={i}>
                     <strong>{n.name}</strong>
-                    {n.note ? <span className="muted"> — {n.note}</span> : null}
+                    {n.note ? <span className="muted">{template ? ' - ' : ' — '}{copy(n.note)}</span> : null}
                     {n.sourceUrl ? (
                       <>
                         {' '}
@@ -1058,7 +1110,7 @@ export function CountryPanel({
                 ).map((n, i) => (
                   <li key={i}>
                     <strong>{n.name}</strong>
-                    {n.note ? <span className="muted"> — {n.note}</span> : null}
+                    {n.note ? <span className="muted">{template ? ' - ' : ' — '}{copy(n.note)}</span> : null}
                   </li>
                 ))}
               </ul>
@@ -1090,7 +1142,7 @@ export function CountryPanel({
                           {factAsOf(e) ? ` (${factAsOf(e)})` : ''}
                         </dt>
                         <dd>
-                          <FactCite e={e} sourceLabel={t('source')} zambia={prose} />
+                          <FactCite e={e} sourceLabel={t('source')} zambia={prose} hyphen={template} />
                         </dd>
                       </div>
                     ) : null,
@@ -1121,7 +1173,7 @@ export function CountryPanel({
               ) : (
                 <h3>{t('currencySummary')}</h3>
               )}
-              <p className="panel__summary">{currency?.summary ?? nd}</p>
+              <p className="panel__summary">{copy(currency?.summary)}</p>
               {currency ? (
                 <p className="muted small">
                   {t('energyConfidence')}: {conf(currency.confidence)}
@@ -1136,7 +1188,18 @@ export function CountryPanel({
               {(currency?.series?.length ?? 0) > 0 ? (
                 <div className="detailed-brief__charts">
                   {currency!.series.map((s) => (
-                    <LineChart key={s.id} series={readSeries(country, s.id) ?? s} />
+                    <LineChart
+                      key={s.id}
+                      series={(() => {
+                        const shown = readSeries(country, s.id) ?? s
+                        if (!template) return shown
+                        return {
+                          ...shown,
+                          asOf: shown.asOf ? hyphenate(shown.asOf) : shown.asOf,
+                          note: shown.note ? hyphenate(shown.note) : shown.note,
+                        }
+                      })()}
+                    />
                   ))}
                 </div>
               ) : (
@@ -1160,7 +1223,7 @@ export function CountryPanel({
                           {factAsOf(e) ? ` (${factAsOf(e)})` : ''}
                         </dt>
                         <dd>
-                          <FactCite e={e} sourceLabel={t('source')} zambia={prose} />
+                          <FactCite e={e} sourceLabel={t('source')} zambia={prose} hyphen={template} />
                         </dd>
                       </div>
                     )
@@ -1177,9 +1240,9 @@ export function CountryPanel({
                     prose && (arrowDump(f.text) || /PA\.NUS/i.test(f.text)) ? null : (
                     <li key={i}>
                       <strong>{t(fxKindLabel[f.kind])}</strong>
-                      <span className="muted"> · {f.years}</span>
+                      <span className="muted"> · {copy(f.years)}</span>
                       <br />
-                      <span>{f.text}</span>
+                      <span>{copy(f.text)}</span>
                       {f.sourceUrl ? (
                         <>
                           {' '}
