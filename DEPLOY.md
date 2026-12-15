@@ -62,7 +62,16 @@ journalctl -u arm-visit-counter.service -n 20 --no-pager | grep telegram
 
 `TELEGRAM_SOCKS` опционален (`socks5h://` или `socks5://`). Без него счётчик ходит на `api.telegram.org` напрямую. `CHAT_ID` группы — целое число, часто с минусом (`-100...`). Пока файла нет или токен/chat пустые, форма показывает «Сервер не настроен» и не рисует успех.
 
-Nginx уже проксирует `POST /api/analytics-request` на `127.0.0.1:4317` (тот же `arm-visit-counter`). Отдельный процесс не нужен. `install.sh` перезапускает службу, только если изменились `deploy/counter/server.mjs` или unit-файл. После правки `telegram.env` рестарт обязателен: cron сам его не делает.
+Nginx проксирует `POST /api/brief-request` (и устаревший `/api/analytics-request`) на `127.0.0.1:4317` (тот же `arm-visit-counter`). Путь без слова `analytics`: иначе блокировщики рекламы часто рвут `fetch` в браузере («Не удалось связаться с сервером»). Отдельный процесс не нужен. `install.sh` перезапускает службу, только если изменились `deploy/counter/server.mjs` или unit-файл; vhost nginx обновляется при каждом install. После правки `telegram.env` рестарт обязателен: cron сам его не делает.
+
+Сообщения формы (клиент):
+
+| Текст | Когда |
+| --- | --- |
+| «Сервер не настроен…» | HTTP JSON `error=not_configured` |
+| «Не удалось отправить заявку…» | Ответ сервера есть, но не успех (`telegram_failed` и др.) |
+| «Не удалось связаться с сервером…» | `fetch` бросил исключение (сеть, adblock, SSL) |
+| «Сервер не ответил вовремя…» | `AbortSignal.timeout` (30 с) |
 
 ## 0. DNS (один раз)
 

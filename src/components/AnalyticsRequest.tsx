@@ -66,13 +66,16 @@ export function AnalyticsRequest() {
     setStatus('sending')
     setNotice('')
     try {
-      const resp = await fetch('/api/analytics-request', {
+      // Path avoids the substring "analytics" — uBlock/EasyList often block those URLs
+      // and fetch() then throws (UI: «Не удалось связаться с сервером»).
+      const resp = await fetch('/api/brief-request', {
         method: 'POST',
         headers: {
           Accept: 'application/json',
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(30000),
       })
       let data: ApiBody = {}
       try {
@@ -92,9 +95,15 @@ export function AnalyticsRequest() {
         )
         return
       }
+      // telegram_failed, rate_limited, invalid, …
       setNotice('Не удалось отправить заявку. Заявка не отправлена.')
-    } catch {
+    } catch (err) {
       setStatus('error')
+      // fetch throw / abort / adblock / offline — not an HTTP JSON body from the counter
+      if (err && typeof err === 'object' && 'name' in err && err.name === 'TimeoutError') {
+        setNotice('Сервер не ответил вовремя. Заявка не отправлена.')
+        return
+      }
       setNotice('Не удалось связаться с сервером. Заявка не отправлена.')
     }
   }
