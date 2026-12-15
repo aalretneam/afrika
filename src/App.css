@@ -2526,6 +2526,10 @@ a.btn {
   touch-action: none;
 }
 
+.zambia-map__cover {
+  image-rendering: pixelated;
+}
+
 .zambia-zoom {
   position: absolute;
   z-index: 4;

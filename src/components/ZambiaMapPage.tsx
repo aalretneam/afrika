@@ -713,6 +713,7 @@ export function ZambiaMapPage({ onBack }: Props) {
                 width={coverBox.width}
                 height={coverBox.height}
                 preserveAspectRatio="none"
+                className="zambia-map__cover"
                 data-layer="cover"
               />
             ) : null}
