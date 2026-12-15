@@ -8,6 +8,9 @@ import https from 'node:https'
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
+import dns from 'node:dns'
+import net from 'node:net'
+import tls from 'node:tls'
 import { URL } from 'node:url'
 
 const HOST = process.env.ARM_COUNTER_HOST || '127.0.0.1'
@@ -145,18 +148,183 @@ function telegramConfig() {
   return { token, chatId }
 }
 
+/** Optional SOCKS5(h) for Bot API only. Env TELEGRAM_SOCKS — never log credentials. */
+function parseSocksUrl(raw) {
+  const text = String(raw || '').trim()
+  if (!text) return null
+  let parsed
+  try {
+    parsed = new URL(text)
+  } catch {
+    return null
+  }
+  if (parsed.protocol !== 'socks5:' && parsed.protocol !== 'socks5h:') return null
+  const host = parsed.hostname
+  const port = Number(parsed.port || 1080)
+  if (!host || !Number.isFinite(port) || port < 1 || port > 65535) return null
+  return {
+    remoteDns: parsed.protocol === 'socks5h:',
+    host,
+    port,
+    user: decodeURIComponent(parsed.username || ''),
+    pass: decodeURIComponent(parsed.password || ''),
+  }
+}
+
+function telegramSocksConfig() {
+  return parseSocksUrl(process.env.TELEGRAM_SOCKS)
+}
+
 function logTelegramState() {
   const token = String(process.env.TELEGRAM_BOT_TOKEN || '').trim()
   const chatId = String(process.env.TELEGRAM_CHAT_ID || '').trim()
+  const socks = telegramSocksConfig()
+  const socksLabel = socks ? 'on' : process.env.TELEGRAM_SOCKS ? 'invalid' : 'off'
   if (!token || !chatId) {
-    console.log('telegram analytics: not configured')
+    console.log(`telegram analytics: not configured; socks=${socksLabel}`)
     return
   }
   if (!TELEGRAM_TOKEN_RE.test(token) || !TELEGRAM_CHAT_RE.test(chatId)) {
-    console.log('telegram analytics: env format rejected')
+    console.log(`telegram analytics: env format rejected; socks=${socksLabel}`)
     return
   }
-  console.log('telegram analytics: configured')
+  console.log(`telegram analytics: configured; socks=${socksLabel}`)
+}
+
+function readExact(socket, length) {
+  return new Promise((resolve, reject) => {
+    const chunks = []
+    let n = 0
+    const onData = (chunk) => {
+      chunks.push(chunk)
+      n += chunk.length
+      if (n < length) return
+      socket.off('data', onData)
+      socket.off('error', onError)
+      socket.off('close', onClose)
+      const buf = Buffer.concat(chunks)
+      if (buf.length > length) socket.unshift(buf.subarray(length))
+      resolve(buf.subarray(0, length))
+    }
+    const onError = (err) => {
+      socket.off('data', onData)
+      socket.off('close', onClose)
+      reject(err)
+    }
+    const onClose = () => {
+      socket.off('data', onData)
+      socket.off('error', onError)
+      reject(new Error('socks_closed'))
+    }
+    socket.on('data', onData)
+    socket.once('error', onError)
+    socket.once('close', onClose)
+  })
+}
+
+function socks5Connect(proxy, destHost, destPort, timeoutMs) {
+  return new Promise((resolve, reject) => {
+    const socket = net.connect({ host: proxy.host, port: proxy.port })
+    let settled = false
+    const fail = (err) => {
+      if (settled) return
+      settled = true
+      socket.destroy()
+      reject(err instanceof Error ? err : new Error(String(err)))
+    }
+    const ok = (value) => {
+      if (settled) return
+      settled = true
+      resolve(value)
+    }
+    socket.setTimeout(timeoutMs)
+    socket.once('timeout', () => fail(new Error('socks_timeout')))
+    socket.once('error', fail)
+    socket.once('connect', () => {
+      ;(async () => {
+        if (proxy.user) {
+          socket.write(Buffer.from([0x05, 0x02, 0x00, 0x02]))
+        } else {
+          socket.write(Buffer.from([0x05, 0x01, 0x00]))
+        }
+        const method = await readExact(socket, 2)
+        if (method[0] !== 0x05) throw new Error('socks_version')
+        if (method[1] === 0x02) {
+          const user = Buffer.from(proxy.user, 'utf8')
+          const pass = Buffer.from(proxy.pass, 'utf8')
+          if (user.length > 255 || pass.length > 255) throw new Error('socks_auth_len')
+          socket.write(
+            Buffer.concat([Buffer.from([0x01, user.length]), user, Buffer.from([pass.length]), pass]),
+          )
+          const auth = await readExact(socket, 2)
+          if (auth[1] !== 0x00) throw new Error('socks_auth')
+        } else if (method[1] !== 0x00) {
+          throw new Error('socks_method')
+        }
+
+        let addr
+        if (proxy.remoteDns) {
+          const hostBuf = Buffer.from(destHost, 'ascii')
+          if (hostBuf.length < 1 || hostBuf.length > 255) throw new Error('socks_host')
+          addr = Buffer.concat([Buffer.from([0x03, hostBuf.length]), hostBuf])
+        } else {
+          const looked = await dns.promises.lookup(destHost, { family: 4 })
+          const parts = looked.address.split('.').map((x) => Number(x))
+          if (parts.length !== 4 || parts.some((x) => !Number.isFinite(x))) throw new Error('socks_dns')
+          addr = Buffer.from([0x01, parts[0], parts[1], parts[2], parts[3]])
+        }
+        const portBuf = Buffer.alloc(2)
+        portBuf.writeUInt16BE(destPort)
+        socket.write(Buffer.concat([Buffer.from([0x05, 0x01, 0x00]), addr, portBuf]))
+        const head = await readExact(socket, 4)
+        if (head[0] !== 0x05 || head[1] !== 0x00) throw new Error('socks_connect')
+        if (head[3] === 0x01) await readExact(socket, 6)
+        else if (head[3] === 0x03) {
+          const len = (await readExact(socket, 1))[0]
+          await readExact(socket, len + 2)
+        } else if (head[3] === 0x04) await readExact(socket, 18)
+        else throw new Error('socks_bind_addr')
+
+        socket.setTimeout(0)
+        socket.removeAllListeners('timeout')
+        socket.removeAllListeners('error')
+        ok(socket)
+      })().catch(fail)
+    })
+  })
+}
+
+function createTelegramHttpsConnection(options, callback) {
+  const socks = telegramSocksConfig()
+  const hostname = options.servername || options.host || 'api.telegram.org'
+  const port = Number(options.port || 443)
+  if (!socks) {
+    const socket = tls.connect(
+      {
+        host: hostname,
+        port,
+        servername: hostname,
+        timeout: options.timeout,
+      },
+      () => callback(null, socket),
+    )
+    socket.once('error', callback)
+    return socket
+  }
+  socks5Connect(socks, hostname, port, 10000)
+    .then((plain) => {
+      const socket = tls.connect(
+        {
+          socket: plain,
+          servername: hostname,
+          ALPNProtocols: ['http/1.1'],
+        },
+        () => callback(null, socket),
+      )
+      socket.once('error', callback)
+    })
+    .catch(callback)
+  return undefined
 }
 
 function cleanField(value, max, multiline) {
@@ -258,6 +426,8 @@ function sendTelegram(token, chatId, text) {
           'Content-Length': Buffer.byteLength(payload),
         },
         timeout: 12000,
+        servername: 'api.telegram.org',
+        createConnection: createTelegramHttpsConnection,
       },
       (resp) => {
         const chunks = []

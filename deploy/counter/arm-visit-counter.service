@@ -12,6 +12,7 @@ Environment=ARM_COUNTER_PORT=4317
 Environment=ARM_COUNTER_DATA=/var/lib/arm-visit-counter
 Environment=ARM_COUNTER_TOKEN_FILE=/etc/arm-visit-counter/token
 # Telegram: /etc/arm-visit-counter/telegram.env (файла нет в репозитории).
+# Опционально TELEGRAM_SOCKS=socks5h://127.0.0.1:1080 — только для sendMessage.
 EnvironmentFile=-/etc/arm-visit-counter/telegram.env
 Restart=on-failure
 RestartSec=3

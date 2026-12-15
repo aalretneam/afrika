@@ -27,11 +27,12 @@ ssh root@161.104.29.220 'cat /etc/arm-visit-counter/token'
 
 Кнопка «Заявка на аналитику» шлёт текст формы в группу через Bot API. Токен и chat id только в env процесса `arm-visit-counter`. В репозиторий, в клиентский бандл и в лог их не писать.
 
-Файл на VPS, две строки, без кавычек и без `export`:
+Файл на VPS, без кавычек и без `export`. Токен и chat id обязательны. На этом VPS исходящий Bot API часто недоступен напрямую — добавьте SOCKS-туннель (локальный SSH `-D`), как для проверки `curl -x socks5h://127.0.0.1:1080`:
 
 ```
 TELEGRAM_BOT_TOKEN=ВСТАВЬТЕ_ТОКЕН
 TELEGRAM_CHAT_ID=ВСТАВЬТЕ_CHAT_ID
+TELEGRAM_SOCKS=socks5h://127.0.0.1:1080
 ```
 
 ```sh
@@ -40,6 +41,7 @@ umask 077
 printf '%s\n' \
   'TELEGRAM_BOT_TOKEN=ВСТАВЬТЕ_ТОКЕН' \
   'TELEGRAM_CHAT_ID=ВСТАВЬТЕ_CHAT_ID' \
+  'TELEGRAM_SOCKS=socks5h://127.0.0.1:1080' \
   > /etc/arm-visit-counter/telegram.env
 chmod 600 /etc/arm-visit-counter/telegram.env
 chown root:root /etc/arm-visit-counter/telegram.env
@@ -47,7 +49,18 @@ systemctl daemon-reload
 systemctl restart arm-visit-counter.service
 ```
 
-`CHAT_ID` группы - целое число, часто с минусом (`-100...`). Пока файла нет или строки пустые, форма показывает ошибку «Сервер не настроен» и не рисует успех.
+Если `telegram.env` уже есть — только дописать SOCKS и перезапустить (токен в чат не копировать):
+
+```sh
+grep -q '^TELEGRAM_SOCKS=' /etc/arm-visit-counter/telegram.env \
+  || printf '%s\n' 'TELEGRAM_SOCKS=socks5h://127.0.0.1:1080' >> /etc/arm-visit-counter/telegram.env
+chmod 600 /etc/arm-visit-counter/telegram.env
+systemctl restart arm-visit-counter.service
+journalctl -u arm-visit-counter.service -n 20 --no-pager | grep telegram
+# ожидайте: telegram analytics: configured; socks=on
+```
+
+`TELEGRAM_SOCKS` опционален (`socks5h://` или `socks5://`). Без него счётчик ходит на `api.telegram.org` напрямую. `CHAT_ID` группы — целое число, часто с минусом (`-100...`). Пока файла нет или токен/chat пустые, форма показывает «Сервер не настроен» и не рисует успех.
 
 Nginx уже проксирует `POST /api/analytics-request` на `127.0.0.1:4317` (тот же `arm-visit-counter`). Отдельный процесс не нужен. `install.sh` перезапускает службу, только если изменились `deploy/counter/server.mjs` или unit-файл. После правки `telegram.env` рестарт обязателен: cron сам его не делает.
 
