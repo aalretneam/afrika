@@ -18665,56 +18665,56 @@
         "name": "Tree cover",
         "label": "Древесный покров",
         "color": "#006400",
-        "pixels": 487048
+        "pixels": 508226
       },
       {
         "code": 20,
         "name": "Shrubland",
         "label": "Кустарник",
         "color": "#ffbb22",
-        "pixels": 228477
+        "pixels": 224362
       },
       {
         "code": 30,
         "name": "Grassland",
         "label": "Травяной покров",
         "color": "#ffff4c",
-        "pixels": 200502
+        "pixels": 184631
       },
       {
         "code": 40,
         "name": "Cropland",
         "label": "Пашня",
         "color": "#f096ff",
-        "pixels": 81602
+        "pixels": 82351
       },
       {
         "code": 50,
         "name": "Built-up",
         "label": "Застройка",
         "color": "#fa0000",
-        "pixels": 1998
+        "pixels": 1893
       },
       {
         "code": 60,
         "name": "Bare / sparse vegetation",
         "label": "Редкая растительность",
         "color": "#b4b4b4",
-        "pixels": 414
+        "pixels": 326
       },
       {
         "code": 80,
         "name": "Permanent water bodies",
         "label": "Постоянные водоемы",
         "color": "#0064c8",
-        "pixels": 30410
+        "pixels": 30034
       },
       {
         "code": 90,
         "name": "Herbaceous wetland",
         "label": "Травяное болото",
         "color": "#0096a0",
-        "pixels": 36685
+        "pixels": 35313
       }
     ]
   },

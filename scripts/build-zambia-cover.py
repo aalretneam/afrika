@@ -150,12 +150,16 @@ def build_cover(country: BaseGeometry) -> dict:
                 col1 = int(round((right - west) / RES))
                 row0 = int(round((north - top) / RES))
                 row1 = int(round((north - bottom) / RES))
+                # One 10 m sample per 0.01 degree cell looks speckled, and the
+                # map then smooth-scales that speckle into a smeared repeat.
+                # Mode is the class that actually covers most of the cell.
                 data = src.read(
                     1,
                     window=window,
                     out_shape=(max(1, row1 - row0), max(1, col1 - col0)),
-                    resampling=Resampling.nearest,
+                    resampling=Resampling.mode,
                 )
+                data = np.asarray(data, dtype=np.uint8)
                 row1 = min(height, row0 + data.shape[0])
                 col1 = min(width, col0 + data.shape[1])
                 mosaic[row0:row1, col0:col1] = data[: row1 - row0, : col1 - col0]
