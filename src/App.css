@@ -2486,9 +2486,10 @@ a.btn {
 .zambia-map__corridor {
   fill: none;
   stroke: var(--text);
-  stroke-width: 1.6;
+  stroke-width: 1.35;
   stroke-linejoin: round;
   stroke-linecap: round;
+  opacity: 0.85;
 }
 
 .zambia-map__corridor--rail {
@@ -2514,9 +2515,21 @@ a.btn {
   stroke-width: 1;
 }
 
+.zambia-map__neighbor {
+  fill: color-mix(in srgb, var(--surface) 86%, var(--mint));
+  stroke: color-mix(in srgb, var(--text) 40%, transparent);
+  stroke-width: 0.8;
+  pointer-events: none;
+}
+
 .zambia-map__label {
-  font-size: 11px;
-  stroke-width: 2px;
+  font-size: 12px;
+  stroke-width: 3px;
+}
+
+.zambia-map__label--country {
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .zambia-map__missing {
@@ -2741,7 +2754,7 @@ a.btn {
 .zambia-cluster {
   position: absolute;
   z-index: 3;
-  width: min(240px, calc(100% - 16px));
+  width: min(320px, calc(100% - 16px));
   max-height: 46%;
   overflow: auto;
   padding: 0.4rem 0.45rem 0.5rem;

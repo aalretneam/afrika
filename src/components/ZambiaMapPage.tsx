@@ -3,16 +3,20 @@ import { geoEquirectangular, geoPath, type GeoPermissibleObjects } from 'd3-geo'
 import { feature } from 'topojson-client'
 import type { Feature, FeatureCollection, Geometry } from 'geojson'
 import type { Topology, GeometryCollection } from 'topojson-specification'
+import { AFRICA_ISO } from '../data/africaIso'
 import {
   ZAMBIA_LAYERS,
   ZAMBIA_NUMERIC_ID,
   ZAMBIA_SOURCES,
+  zambiaBufferDegrees,
   zambiaCities,
   zambiaCorridors,
   zambiaCover,
+  zambiaFrame,
   zambiaInfrastructure,
   zambiaLakes,
   zambiaLayerHasData,
+  zambiaNeighbors,
   zambiaPointLine,
   zambiaRelief,
   zambiaReserves,
@@ -59,6 +63,7 @@ interface PlacedLabel {
   anchor: 'start' | 'end' | 'middle'
   dx: number
   dy: number
+  kind: 'country' | 'city'
 }
 
 const INITIAL_LAYERS: Record<ZambiaLayerId, boolean> = {
@@ -128,8 +133,38 @@ function clusterKey(members: PlacedPoint[]): string {
     .join('+')
 }
 
-function textWidth(text: string): number {
-  return text.length * 8
+function outwardLabel(
+  x: number,
+  y: number,
+  cx: number,
+  cy: number,
+): { anchor: PlacedLabel['anchor']; dx: number; dy: number }[] {
+  const dx = x - cx
+  const dy = y - cy
+  if (Math.abs(dx) >= Math.abs(dy)) {
+    return dx < 0
+      ? [
+          { anchor: 'end', dx: -8, dy: 0 },
+          { anchor: 'end', dx: -8, dy: -14 },
+          { anchor: 'end', dx: -8, dy: 14 },
+        ]
+      : [
+          { anchor: 'start', dx: 8, dy: 0 },
+          { anchor: 'start', dx: 8, dy: -14 },
+          { anchor: 'start', dx: 8, dy: 14 },
+        ]
+  }
+  return dy < 0
+    ? [
+        { anchor: 'middle', dx: 0, dy: -16 },
+        { anchor: 'start', dx: 8, dy: -12 },
+        { anchor: 'end', dx: -8, dy: -12 },
+      ]
+    : [
+        { anchor: 'middle', dx: 0, dy: 16 },
+        { anchor: 'start', dx: 8, dy: 14 },
+        { anchor: 'end', dx: -8, dy: 14 },
+      ]
 }
 
 function labelBox(
@@ -139,12 +174,13 @@ function labelBox(
   anchor: PlacedLabel['anchor'],
   dx: number,
   dy: number,
+  charWidth: number,
 ): LabelBox {
-  const width = textWidth(text)
+  const width = text.length * charWidth
   const left =
     anchor === 'end' ? x + dx - width : anchor === 'middle' ? x + dx - width / 2 : x + dx
-  const top = y + dy - 11
-  return { left, right: left + width, top, bottom: top + 14 }
+  const top = y + dy - charWidth
+  return { left: left - 4, right: left + width + 4, top: top - 2, bottom: top + charWidth + 6 }
 }
 
 function boxesHit(left: LabelBox, right: LabelBox): boolean {
@@ -166,19 +202,30 @@ function placeText(
   texts: string[],
   taken: LabelBox[],
   size: { w: number; h: number },
+  charWidth: number,
+  first: { anchor: PlacedLabel['anchor']; dx: number; dy: number }[] = [],
 ): { text: string; anchor: PlacedLabel['anchor']; dx: number; dy: number } | null {
   const options: { anchor: PlacedLabel['anchor']; dx: number; dy: number }[] = [
+    ...first,
     { anchor: 'start', dx: 8, dy: -8 },
     { anchor: 'end', dx: -8, dy: -8 },
-    { anchor: 'start', dx: 8, dy: 13 },
-    { anchor: 'end', dx: -8, dy: 13 },
-    { anchor: 'middle', dx: 0, dy: -14 },
-    { anchor: 'middle', dx: 0, dy: 16 },
+    { anchor: 'start', dx: 8, dy: 14 },
+    { anchor: 'end', dx: -8, dy: 14 },
+    { anchor: 'middle', dx: 0, dy: -16 },
+    { anchor: 'middle', dx: 0, dy: 18 },
+    { anchor: 'start', dx: 12, dy: 3 },
+    { anchor: 'end', dx: -12, dy: 3 },
+    { anchor: 'start', dx: 10, dy: -18 },
+    { anchor: 'end', dx: -10, dy: -18 },
+    { anchor: 'middle', dx: 0, dy: -28 },
+    { anchor: 'middle', dx: 0, dy: 30 },
+    { anchor: 'start', dx: 16, dy: -24 },
+    { anchor: 'end', dx: -16, dy: -24 },
   ]
   for (const text of texts) {
     if (!text) continue
     for (const option of options) {
-      const box = labelBox(x, y, text, option.anchor, option.dx, option.dy)
+      const box = labelBox(x, y, text, option.anchor, option.dx, option.dy, charWidth)
       if (!boxInside(box, size.w, size.h)) continue
       if (taken.some((item) => boxesHit(box, item))) continue
       taken.push(box)
@@ -199,6 +246,7 @@ const RIVER_NAMES = namedFeatures(zambiaRivers)
 
 export function ZambiaMapPage({ onBack }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null)
+  const [countries, setCountries] = useState<Feature<Geometry>[]>([])
   const [outline, setOutline] = useState<Feature<Geometry> | null>(null)
   const [failed, setFailed] = useState(false)
   const [size, setSize] = useState({ w: 960, h: 680 })
@@ -223,9 +271,11 @@ export function ZambiaMapPage({ onBack }: Props) {
           collection.features.find((item) => String(item.id ?? '') === ZAMBIA_NUMERIC_ID) ?? null
         if (!match) {
           setFailed(true)
+          setCountries([])
           setOutline(null)
           return
         }
+        setCountries(collection.features)
         setOutline(match)
       })
       .catch(() => {
@@ -256,20 +306,26 @@ export function ZambiaMapPage({ onBack }: Props) {
 
   const fitted = useMemo(() => {
     if (!outline) return null
-    const collection: FeatureCollection<Geometry> = {
-      type: 'FeatureCollection',
-      features: [outline],
+    const frame: Feature<Geometry> = {
+      type: 'Feature',
+      properties: {},
+      geometry: zambiaFrame as Geometry,
     }
-    const pad = size.w < 520 ? 30 : 46
+    const pad = size.w < 520 ? 36 : 28
     const projection = geoEquirectangular().fitExtent(
       [
         [pad, pad],
         [size.w - pad, size.h - pad],
       ],
-      collection,
+      frame,
     )
     return { projection, path: geoPath(projection) }
   }, [outline, size])
+
+  const neighborFeatures = useMemo(() => {
+    const ids = new Set(zambiaNeighbors.map((item) => item.id))
+    return countries.filter((item) => ids.has(String(item.id ?? '')))
+  }, [countries])
 
   const outlineD = outline && fitted ? (fitted.path(outline as GeoPermissibleObjects) ?? '') : ''
   const reliefOn = layersOn.relief && zambiaLayerHasData('relief')
@@ -306,7 +362,7 @@ export function ZambiaMapPage({ onBack }: Props) {
   const otherGroups = useMemo(
     () => clusterPoints(
       placed.filter((item) => item.kind !== 'city'),
-      22,
+      28,
     ),
     [placed],
   )
@@ -320,33 +376,35 @@ export function ZambiaMapPage({ onBack }: Props) {
       taken.push({ left: cx - 14, right: cx + 14, top: cy - 14, bottom: cy + 14 })
     }
     const next: PlacedLabel[] = []
-    const singles = [
-      ...cityGroups.flat(),
-      ...otherGroups.filter((group) => group.length === 1).flat(),
-    ]
-    for (const point of singles) {
-      const medium = point.detail ? `${point.short} - ${point.detail}` : point.short
-      const texts = medium === point.short ? [point.short] : [medium, point.short]
-      const spot = placeText(point.x, point.y, texts, taken, size)
-      if (!spot) continue
-      next.push({ key: point.id, x: point.x, y: point.y, ...spot })
-    }
+    const countryCenter = outline && fitted ? fitted.path.centroid(outline as GeoPermissibleObjects) : null
     if (fitted) {
-      for (const lake of zambiaLakes) {
-        if (!lake.properties.label) continue
-        const bounds = fitted.path.bounds(lake as unknown as GeoPermissibleObjects)
-        if (bounds[1][0] - bounds[0][0] < 34 || bounds[1][1] - bounds[0][1] < 16) continue
-        const center = fitted.path.centroid(lake as unknown as GeoPermissibleObjects)
-        if (!Number.isFinite(center[0]) || !Number.isFinite(center[1])) continue
-        const spot = placeText(center[0], center[1], [lake.properties.label], taken, size)
+      for (const neighbor of zambiaNeighbors) {
+        const name = AFRICA_ISO[neighbor.id]?.nameRu
+        if (!name) continue
+        const xy = fitted.projection([neighbor.lon, neighbor.lat])
+        if (!xy) continue
+        const first =
+          countryCenter && Number.isFinite(countryCenter[0])
+            ? outwardLabel(xy[0], xy[1], countryCenter[0], countryCenter[1])
+            : []
+        const spot = placeText(xy[0], xy[1], [name], taken, size, 9.4, first)
         if (!spot) continue
-        next.push({ key: `lake-${lake.properties.label}`, x: center[0], y: center[1], ...spot })
+        next.push({ key: `country-${neighbor.id}`, x: xy[0], y: xy[1], kind: 'country', ...spot })
       }
     }
+    const rankedCities = cityGroups.flat().slice().sort((left, right) => {
+      const leftPop = Number(left.detail.match(/(\d+)/)?.[1] ?? 0)
+      const rightPop = Number(right.detail.match(/(\d+)/)?.[1] ?? 0)
+      return rightPop - leftPop
+    })
+    for (const point of rankedCities) {
+      const spot = placeText(point.x, point.y, [point.short], taken, size, 8)
+      if (!spot) continue
+      next.push({ key: point.id, x: point.x, y: point.y, kind: 'city', ...spot })
+    }
     return next
-  }, [cityGroups, fitted, otherGroups, size])
+  }, [cityGroups, fitted, otherGroups, outline, size])
 
-  const labeledIds = useMemo(() => new Set(labels.map((item) => item.key)), [labels])
   const openGroup =
     otherGroups.find((group) => group.length > 1 && clusterKey(group) === openCluster) ?? null
   const panel =
@@ -373,8 +431,9 @@ export function ZambiaMapPage({ onBack }: Props) {
         <h2 id="zambia-map-title">Замбия</h2>
       </div>
       <p className="zambia-page__lead">
-        Увеличенная карта. Цвета - классы ESA WorldCover. Если подпись не помещается на точку, объект
-        назван в списке и в группе по клику.
+        Кадр расширен на {zambiaBufferDegrees} градус вокруг Замбии: видны соседи, дороги и
+        месторождения у границы. Цвета покрова - только внутри Замбии. Население, мощность и объём -
+        в перечне.
       </p>
       <div className="zambia-page__layout">
         <div className="zambia-page__side">
@@ -442,6 +501,7 @@ export function ZambiaMapPage({ onBack }: Props) {
                 Месторождение
               </li>
             </ul>
+            <p>Цвета покрова и вода - внутри контура Замбии. Соседи подписаны, без покрова.</p>
             <p>
               <span className="zambia-page__source-label">Озера.</span> {LAKE_NAMES.join(', ')}
             </p>
@@ -483,6 +543,14 @@ export function ZambiaMapPage({ onBack }: Props) {
                 </clipPath>
               </defs>
             ) : null}
+            {fitted
+              ? neighborFeatures.map((item) => {
+                  const d = fitted.path(item as GeoPermissibleObjects)
+                  const id = String(item.id ?? '')
+                  if (!d || !id) return null
+                  return <path key={`neighbor-${id}`} className="zambia-map__neighbor" d={d} />
+                })
+              : null}
             {coverBox && outlineD ? (
               <image
                 href={zambiaCover.href}
@@ -545,7 +613,7 @@ export function ZambiaMapPage({ onBack }: Props) {
                 })
               : null}
             {fitted && layersOn.corridors && zambiaCorridors.length > 0 ? (
-              <g data-layer="corridors" clipPath="url(#zambia-outline-clip)">
+              <g data-layer="corridors">
                 {zambiaCorridors.map((item, index) => {
                   const d = fitted.path(item as unknown as GeoPermissibleObjects)
                   if (!d) return null
@@ -569,47 +637,19 @@ export function ZambiaMapPage({ onBack }: Props) {
                 d={outlineD}
               />
             ) : null}
-            {[...cityGroups.flat(), ...otherGroups.flat()].map((point) => (
-              <circle
-                key={`dot-${point.id}`}
-                data-layer={point.layer}
-                data-point={point.id}
-                className={`zambia-map__mark zambia-map__mark--${point.kind}`}
-                cx={point.x}
-                cy={point.y}
-                r={point.kind === 'city' ? 4.6 : 3.6}
-              >
-                <title>{point.line}</title>
-              </circle>
+            {cityGroups.flat().map((point) => (
+              <PointButton key={`hit-${point.id}`} point={point} r={5.5} onSelect={() => selectPoint(point.id)} />
             ))}
             {otherGroups
               .filter((group) => group.length === 1)
-              .map((group) => {
-                const point = group[0]
-                const labeled = labeledIds.has(point.id)
-                return (
-                  <PointButton
-                    key={point.id}
-                    point={point}
-                    r={labeled ? 6 : 8}
-                    numbered={!labeled}
-                    onSelect={() => selectPoint(point.id)}
-                  />
-                )
-              })}
-            {cityGroups.flat().map((point) =>
-              labeledIds.has(point.id) ? (
-                <PointButton key={`hit-${point.id}`} point={point} r={7} onSelect={() => selectPoint(point.id)} />
-              ) : (
+              .map((group) => (
                 <PointButton
-                  key={`hit-${point.id}`}
-                  point={point}
-                  r={8}
-                  numbered
-                  onSelect={() => selectPoint(point.id)}
+                  key={group[0].id}
+                  point={group[0]}
+                  r={4.4}
+                  onSelect={() => selectPoint(group[0].id)}
                 />
-              ),
-            )}
+              ))}
             {otherGroups
               .filter((group) => group.length > 1)
               .map((group) => {
@@ -639,7 +679,11 @@ export function ZambiaMapPage({ onBack }: Props) {
             {labels.map((item) => (
               <text
                 key={item.key}
-                className="country-label zambia-map__label"
+                className={
+                  item.kind === 'country'
+                    ? 'country-label zambia-map__label zambia-map__label--country'
+                    : 'country-label zambia-map__label'
+                }
                 x={item.x}
                 y={item.y}
                 dx={item.dx}
@@ -787,7 +831,7 @@ function rasterBox(
 }
 
 function clusterPanel(x: number, y: number, size: { w: number; h: number }) {
-  const width = Math.min(240, size.w - 16)
+  const width = Math.min(320, size.w - 16)
   const left = Math.min(Math.max(8, x + 16), Math.max(8, size.w - width - 8))
   const top = y > size.h * 0.55 ? Math.max(8, y - 150) : Math.min(y, size.h - 120)
   return { x: left, y: Math.max(8, top) }
