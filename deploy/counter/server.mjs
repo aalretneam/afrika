@@ -294,42 +294,169 @@ function socks5Connect(proxy, destHost, destPort, timeoutMs) {
   })
 }
 
-function createTelegramHttpsConnection(options, callback) {
-  const socks = telegramSocksConfig()
-  const hostname = options.servername || options.host || 'api.telegram.org'
-  const port = Number(options.port || 443)
-  let settled = false
-  const done = (err, socket) => {
-    if (settled) return
-    settled = true
-    callback(err, socket)
-  }
-  if (!socks) {
-    const socket = tls.connect(
-      {
-        host: hostname,
-        port,
-        servername: hostname,
-      },
-      () => done(null, socket),
-    )
-    socket.once('error', (err) => done(err))
-    return socket
-  }
-  socks5Connect(socks, hostname, port, 10000)
-    .then((plain) => {
-      const socket = tls.connect(
-        {
-          socket: plain,
-          servername: hostname,
-          ALPNProtocols: ['http/1.1'],
-        },
-        () => done(null, socket),
+const TELEGRAM_API_HOST = 'api.telegram.org'
+const TELEGRAM_API_PORT = 443
+
+function tlsConnectViaSocks(socks, hostname, port, timeoutMs) {
+  return socks5Connect(socks, hostname, port, timeoutMs).then(
+    (plain) =>
+      new Promise((resolve, reject) => {
+        const socket = tls.connect(
+          {
+            socket: plain,
+            servername: hostname,
+            ALPNProtocols: ['http/1.1'],
+          },
+          () => resolve(socket),
+        )
+        socket.once('error', reject)
+      }),
+  )
+}
+
+/** Read one HTTP/1.1 response (headers + body) from a TLS socket. */
+function readHttpResponse(socket, timeoutMs) {
+  return new Promise((resolve, reject) => {
+    const chunks = []
+    let total = 0
+    const timer = setTimeout(() => {
+      cleanup()
+      reject(new Error('http_timeout'))
+    }, timeoutMs)
+    const cleanup = () => {
+      clearTimeout(timer)
+      socket.off('data', onData)
+      socket.off('error', onError)
+      socket.off('end', onEnd)
+    }
+    const tryParse = () => {
+      const buf = Buffer.concat(chunks)
+      const sep = buf.indexOf('\r\n\r\n')
+      if (sep < 0) return null
+      const head = buf.subarray(0, sep).toString('latin1')
+      const match = /^HTTP\/1\.[01] (\d{3})/.exec(head)
+      if (!match) {
+        cleanup()
+        reject(new Error('http_bad_status'))
+        return true
+      }
+      const statusCode = Number(match[1])
+      const headers = head.split('\r\n').slice(1)
+      let contentLength = null
+      for (const line of headers) {
+        const i = line.indexOf(':')
+        if (i < 0) continue
+        if (line.slice(0, i).trim().toLowerCase() === 'content-length') {
+          contentLength = Number(line.slice(i + 1).trim())
+        }
+      }
+      const bodyStart = sep + 4
+      if (contentLength != null) {
+        if (buf.length < bodyStart + contentLength) return null
+        cleanup()
+        resolve({
+          statusCode,
+          body: buf.subarray(bodyStart, bodyStart + contentLength).toString('utf8'),
+        })
+        return true
+      }
+      // No Content-Length: wait for end (Connection: close)
+      return null
+    }
+    const onData = (chunk) => {
+      total += chunk.length
+      if (total > 65536) {
+        cleanup()
+        reject(new Error('http_too_large'))
+        return
+      }
+      chunks.push(chunk)
+      tryParse()
+    }
+    const onError = (err) => {
+      cleanup()
+      reject(err)
+    }
+    const onEnd = () => {
+      const buf = Buffer.concat(chunks)
+      const sep = buf.indexOf('\r\n\r\n')
+      if (sep < 0) {
+        cleanup()
+        reject(new Error('http_truncated'))
+        return
+      }
+      const head = buf.subarray(0, sep).toString('latin1')
+      const match = /^HTTP\/1\.[01] (\d{3})/.exec(head)
+      cleanup()
+      if (!match) {
+        reject(new Error('http_bad_status'))
+        return
+      }
+      resolve({
+        statusCode: Number(match[1]),
+        body: buf.subarray(sep + 4).toString('utf8'),
+      })
+    }
+    socket.on('data', onData)
+    socket.once('error', onError)
+    socket.once('end', onEnd)
+  })
+}
+
+function sendTelegramViaSocks(token, chatId, text, socks) {
+  const payload = JSON.stringify({
+    chat_id: chatId,
+    text,
+    disable_web_page_preview: true,
+  })
+  return new Promise((resolve) => {
+    const fail = (reason) => {
+      console.log(`telegram send: fail ${reason}`)
+      resolve({ ok: false, error: 'telegram_failed' })
+    }
+    ;(async () => {
+      // Always CONNECT to :443. Custom https.createConnection often gets port 80
+      // from Node's http defaults — that breaks TLS-over-SOCKS.
+      const socket = await tlsConnectViaSocks(
+        socks,
+        TELEGRAM_API_HOST,
+        TELEGRAM_API_PORT,
+        10000,
       )
-      socket.once('error', (err) => done(err))
+      const path = `/bot${token}/sendMessage`
+      const req =
+        `POST ${path} HTTP/1.1\r\n` +
+        `Host: ${TELEGRAM_API_HOST}\r\n` +
+        'Content-Type: application/json\r\n' +
+        `Content-Length: ${Buffer.byteLength(payload)}\r\n` +
+        'Connection: close\r\n' +
+        '\r\n' +
+        payload
+      socket.write(req)
+      const resp = await readHttpResponse(socket, 15000)
+      socket.destroy()
+      if (resp.statusCode !== 200) {
+        fail(`http_${resp.statusCode}`)
+        return
+      }
+      try {
+        const data = JSON.parse(resp.body)
+        if (data && data.ok === true) {
+          resolve({ ok: true })
+          return
+        }
+        fail('api_ok_false')
+      } catch {
+        fail('bad_json')
+      }
+    })().catch((err) => {
+      const reason =
+        err && err.message
+          ? String(err.message).replace(/[^a-z0-9_]/gi, '_').slice(0, 40)
+          : 'socks_error'
+      fail(reason)
     })
-    .catch((err) => done(err))
-  return undefined
+  })
 }
 
 function cleanField(value, max, multiline) {
@@ -415,15 +542,23 @@ function allowAnalytics(ip) {
 }
 
 function sendTelegram(token, chatId, text) {
+  const socks = telegramSocksConfig()
+  if (socks) {
+    return sendTelegramViaSocks(token, chatId, text, socks)
+  }
+
   const payload = JSON.stringify({
     chat_id: chatId,
     text,
     disable_web_page_preview: true,
   })
   return new Promise((resolve) => {
+    // Direct path: must set port 443 explicitly (https default is fine here
+    // without a custom createConnection).
     const req = https.request(
       {
-        hostname: 'api.telegram.org',
+        hostname: TELEGRAM_API_HOST,
+        port: TELEGRAM_API_PORT,
         method: 'POST',
         path: `/bot${token}/sendMessage`,
         headers: {
@@ -431,8 +566,7 @@ function sendTelegram(token, chatId, text) {
           'Content-Length': Buffer.byteLength(payload),
         },
         timeout: 12000,
-        servername: 'api.telegram.org',
-        createConnection: createTelegramHttpsConnection,
+        servername: TELEGRAM_API_HOST,
       },
       (resp) => {
         const chunks = []
@@ -441,6 +575,7 @@ function sendTelegram(token, chatId, text) {
         })
         resp.on('end', () => {
           if (resp.statusCode !== 200) {
+            console.log(`telegram send: fail http_${resp.statusCode}`)
             resolve({ ok: false, error: 'telegram_failed' })
             return
           }
@@ -459,9 +594,12 @@ function sendTelegram(token, chatId, text) {
     )
     req.on('timeout', () => {
       req.destroy()
+      console.log('telegram send: fail timeout')
       resolve({ ok: false, error: 'telegram_failed' })
     })
-    req.on('error', () => {
+    req.on('error', (err) => {
+      const code = err && err.code ? String(err.code) : 'error'
+      console.log(`telegram send: fail ${code}`)
       resolve({ ok: false, error: 'telegram_failed' })
     })
     req.end(payload)
