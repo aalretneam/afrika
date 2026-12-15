@@ -18655,66 +18655,66 @@
   ],
   "cover": {
     "href": "/data/zambia-cover.png",
-    "west": 21.87,
-    "south": -17.98,
-    "east": 33.5,
-    "north": -8.22,
+    "west": 20.87,
+    "south": -18.98,
+    "east": 34.5,
+    "north": -7.22,
     "classes": [
       {
         "code": 10,
         "name": "Tree cover",
         "label": "Древесный покров",
         "color": "#006400",
-        "pixels": 312560
+        "pixels": 487048
       },
       {
         "code": 20,
         "name": "Shrubland",
         "label": "Кустарник",
         "color": "#ffbb22",
-        "pixels": 112690
+        "pixels": 228477
       },
       {
         "code": 30,
         "name": "Grassland",
         "label": "Травяной покров",
         "color": "#ffff4c",
-        "pixels": 128084
+        "pixels": 200502
       },
       {
         "code": 40,
         "name": "Cropland",
         "label": "Пашня",
         "color": "#f096ff",
-        "pixels": 37726
+        "pixels": 81602
       },
       {
         "code": 50,
         "name": "Built-up",
         "label": "Застройка",
         "color": "#fa0000",
-        "pixels": 1089
+        "pixels": 1998
       },
       {
         "code": 60,
         "name": "Bare / sparse vegetation",
         "label": "Редкая растительность",
         "color": "#b4b4b4",
-        "pixels": 199
+        "pixels": 414
       },
       {
         "code": 80,
         "name": "Permanent water bodies",
         "label": "Постоянные водоемы",
         "color": "#0064c8",
-        "pixels": 11471
+        "pixels": 30410
       },
       {
         "code": 90,
         "name": "Herbaceous wetland",
         "label": "Травяное болото",
         "color": "#0096a0",
-        "pixels": 26861
+        "pixels": 36685
       }
     ]
   },
