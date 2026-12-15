@@ -60,7 +60,9 @@ journalctl -u arm-visit-counter.service -n 20 --no-pager | grep telegram
 # ожидайте: telegram analytics: configured; socks=on
 ```
 
-`TELEGRAM_SOCKS` опционален (`socks5h://` или `socks5://`). Без него счётчик ходит на `api.telegram.org` напрямую. С SOCKS счётчик сам делает CONNECT на `api.telegram.org:443` (не через `https.request` `createConnection` — у Node без явного `port` туда попадало `:80` и TLS ломался). `CHAT_ID` группы — целое число, часто с минусом (`-100...`). Пока файла нет или токен/chat пустые, форма показывает «Сервер не настроен» и не рисует успех.
+`TELEGRAM_SOCKS` опционален (`socks5h://` или `socks5://`). Без него счётчик ходит на `api.telegram.org` напрямую через Node `https`. **С SOCKS** отправка идёт тем же путём, что рабочий `curl -x …` на VPS (`send=curl-socks` в journal при старте). Нужен бинарник `curl` у `www-data`. `CHAT_ID` группы — целое число, часто с минусом (`-100...`). Пока файла нет или токен/chat пустые, форма показывает «Сервер не настроен» и не рисует успех.
+
+После `git pull` / auto-deploy обязательно убедиться, что крутится новый `server.mjs` (в journal: `send=curl-socks`), иначе один `systemctl restart` без pull оставляет старый код.
 
 Nginx проксирует `POST /api/brief-request` (и устаревший `/api/analytics-request`) на `127.0.0.1:4317` (тот же `arm-visit-counter`). Путь без слова `analytics`: иначе блокировщики рекламы часто рвут `fetch` в браузере («Не удалось связаться с сервером»). Отдельный процесс не нужен. `install.sh` перезапускает службу, только если изменились `deploy/counter/server.mjs` или unit-файл; vhost nginx обновляется при каждом install. После правки `telegram.env` рестарт обязателен: cron сам его не делает.
 
