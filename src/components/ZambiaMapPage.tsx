@@ -305,6 +305,7 @@ export function ZambiaMapPage({ onBack }: Props) {
   const [failed, setFailed] = useState(false)
   const [layersOn, setLayersOn] = useState(INITIAL_LAYERS)
   const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [focusTick, setFocusTick] = useState(0)
   const [openCluster, setOpenCluster] = useState<string | null>(null)
 
   useEffect(() => {
@@ -345,7 +346,11 @@ export function ZambiaMapPage({ onBack }: Props) {
     const observer = new ResizeObserver((entries) => {
       const width = entries[0]?.contentRect.width ?? 0
       const w = Math.max(280, width)
-      const h = w < 520 ? Math.max(460, w * 1.15) : Math.min(760, Math.max(520, w * 0.78))
+      // Keep the sticky map short enough on a phone so the list still fits below.
+      const h =
+        w < 520
+          ? Math.min(360, Math.max(280, w * 0.92))
+          : Math.min(760, Math.max(520, w * 0.78))
       const prev = sizeRef.current
       if (Math.abs(prev.w - w) < 1 && Math.abs(prev.h - h) < 1) return
       setSize({ w, h })
@@ -357,7 +362,10 @@ export function ZambiaMapPage({ onBack }: Props) {
 
   useEffect(() => {
     if (!selectedId) return
-    document.getElementById(`zambia-item-${selectedId}`)?.scrollIntoView({ block: 'nearest' })
+    document.getElementById(`zambia-item-${selectedId}`)?.scrollIntoView({
+      block: 'nearest',
+      inline: 'nearest',
+    })
   }, [selectedId])
 
   useEffect(() => {
@@ -507,14 +515,39 @@ export function ZambiaMapPage({ onBack }: Props) {
         )
       : null
 
-  const selectPoint = (id: string) => {
+  const focusPointOnMap = (id: string) => {
+    const point = MAP_POINTS.find((item) => item.id === id)
+    if (!point || !fitted) return
+    const xy = fitted.projection([point.lon, point.lat])
+    if (!xy) return
+    const box = sizeRef.current
+    const targetK = Math.min(MAX_ZOOM, Math.max(2.25, viewRef.current.k))
+    setView(
+      clampView(
+        {
+          k: targetK,
+          x: box.w / 2 - xy[0] * targetK,
+          y: box.h / 2 - xy[1] * targetK,
+        },
+        box,
+      ),
+    )
+    setFocusTick((value) => value + 1)
+  }
+
+  const selectPoint = (id: string, options?: { focus?: boolean }) => {
     if (ignoreClick.current) {
       ignoreClick.current = false
       return
     }
+    const point = MAP_POINTS.find((item) => item.id === id)
+    if (point && !layersOn[point.layer]) {
+      setLayersOn((current) => ({ ...current, [point.layer]: true }))
+    }
     setSelectedId(id)
-    const group = otherGroups.find((item) => item.some((point) => point.id === id) && item.length > 1)
+    const group = otherGroups.find((item) => item.some((entry) => entry.id === id) && item.length > 1)
     setOpenCluster(group ? clusterKey(group) : null)
+    if (options?.focus) focusPointOnMap(id)
   }
 
   const pointFromEvent = (event: { clientX: number; clientY: number }) => {
@@ -701,21 +734,24 @@ export function ZambiaMapPage({ onBack }: Props) {
             title="Города"
             points={MAP_POINTS.filter((item) => item.kind === 'city')}
             selectedId={selectedId}
-            onSelect={selectPoint}
+            defaultOpen
+            onSelect={(id) => selectPoint(id, { focus: true })}
           />
           <ObjectList
             title="Электростанции"
             points={MAP_POINTS.filter((item) => item.kind === 'plant')}
             selectedId={selectedId}
-            onSelect={selectPoint}
+            defaultOpen
+            onSelect={(id) => selectPoint(id, { focus: true })}
           />
           <ObjectList
             title="Месторождения"
             points={MAP_POINTS.filter((item) => item.kind === 'reserve')}
             selectedId={selectedId}
-            onSelect={selectPoint}
+            onSelect={(id) => selectPoint(id, { focus: true })}
           />
         </div>
+        <div className="zambia-page__map">
         <div className="map-wrap zambia-map" ref={wrapRef}>
           <svg
             ref={svgRef}
@@ -924,13 +960,10 @@ export function ZambiaMapPage({ onBack }: Props) {
             {placed
               .filter((point) => point.id === selectedId)
               .map((point) => (
-                <circle
-                  key={`selected-${point.id}`}
-                  className="zambia-map__selected"
-                  cx={point.x}
-                  cy={point.y}
-                  r={13}
-                />
+                <g key={`selected-${point.id}-${focusTick}`} className="zambia-map__focus">
+                  <circle className="zambia-map__selected zambia-map__selected--ring" cx={point.x} cy={point.y} r={18} />
+                  <circle className="zambia-map__selected" cx={point.x} cy={point.y} r={11} />
+                </g>
               ))}
           </svg>
           <div className="zambia-zoom">
@@ -962,7 +995,11 @@ export function ZambiaMapPage({ onBack }: Props) {
                   .sort((a, b) => a.number - b.number)
                   .map((point) => (
                     <li key={point.id}>
-                      <button type="button" onClick={() => setSelectedId(point.id)}>
+                      <button
+                        type="button"
+                        className={point.id === selectedId ? 'is-selected' : undefined}
+                        onClick={() => selectPoint(point.id, { focus: true })}
+                      >
                         {point.number}. {point.line}
                       </button>
                     </li>
@@ -971,6 +1008,7 @@ export function ZambiaMapPage({ onBack }: Props) {
             </div>
           ) : null}
           {failed ? <p className="zambia-map__missing">нет данных</p> : null}
+        </div>
         </div>
       </div>
       <ul className="zambia-page__sources">
@@ -995,17 +1033,32 @@ function ObjectList({
   points,
   selectedId,
   onSelect,
+  defaultOpen = false,
 }: {
   title: string
   points: MapPoint[]
   selectedId: string | null
   onSelect: (id: string) => void
+  defaultOpen?: boolean
 }) {
+  const detailsRef = useRef<HTMLDetailsElement>(null)
+  const hasSelected = points.some((point) => point.id === selectedId)
+
+  useEffect(() => {
+    if (detailsRef.current && defaultOpen) detailsRef.current.open = true
+  }, [defaultOpen])
+
+  useEffect(() => {
+    if (!hasSelected || !detailsRef.current) return
+    detailsRef.current.open = true
+  }, [hasSelected, selectedId])
+
   return (
-    <div className="zambia-objects">
-      <h3>
-        {title} <span>{points.length}</span>
-      </h3>
+    <details className="zambia-objects" ref={detailsRef}>
+      <summary>
+        <span className="zambia-objects__title">{title}</span>
+        <span className="zambia-objects__count">{points.length}</span>
+      </summary>
       <ul>
         {points.map((point) => (
           <li key={point.id}>
@@ -1020,7 +1073,7 @@ function ObjectList({
           </li>
         ))}
       </ul>
-    </div>
+    </details>
   )
 }
 
