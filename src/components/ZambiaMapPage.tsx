@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
 import { geoEquirectangular, geoPath, type GeoPermissibleObjects } from 'd3-geo'
 import { feature } from 'topojson-client'
 import type { Feature, FeatureCollection, Geometry } from 'geojson'
@@ -244,12 +244,62 @@ function namedFeatures(items: readonly { properties: { label: string } }[]): str
 const LAKE_NAMES = namedFeatures(zambiaLakes)
 const RIVER_NAMES = namedFeatures(zambiaRivers)
 
+/** 1 shows the whole frame. Above 4 the same screen-size labels crowd the view. */
+const MIN_ZOOM = 1
+const MAX_ZOOM = 4
+
+interface MapView {
+  k: number
+  x: number
+  y: number
+}
+
+function clampView(next: MapView, size: { w: number; h: number }): MapView {
+  const k = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, next.k))
+  const minX = size.w * (1 - k)
+  const minY = size.h * (1 - k)
+  return {
+    k,
+    x: Math.min(0, Math.max(minX, next.x)),
+    y: Math.min(0, Math.max(minY, next.y)),
+  }
+}
+
+function zoomAt(
+  current: MapView,
+  cx: number,
+  cy: number,
+  nextK: number,
+  size: { w: number; h: number },
+): MapView {
+  const k = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, nextK))
+  const ratio = k / current.k
+  return clampView(
+    {
+      k,
+      x: cx * (1 - ratio) + current.x * ratio,
+      y: cy * (1 - ratio) + current.y * ratio,
+    },
+    size,
+  )
+}
+
 export function ZambiaMapPage({ onBack }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null)
+  const svgRef = useRef<SVGSVGElement>(null)
+  const [view, setView] = useState<MapView>({ k: 1, x: 0, y: 0 })
+  const [size, setSize] = useState({ w: 960, h: 680 })
+  const viewRef = useRef(view)
+  viewRef.current = view
+  const sizeRef = useRef(size)
+  sizeRef.current = size
+  const ignoreClick = useRef(false)
+  const pointers = useRef(new Map<number, { x: number; y: number }>())
+  const drag = useRef<{ id: number; x: number; y: number; vx: number; vy: number } | null>(null)
+  const pinch = useRef<{ dist: number; view: MapView; mx: number; my: number } | null>(null)
   const [countries, setCountries] = useState<Feature<Geometry>[]>([])
   const [outline, setOutline] = useState<Feature<Geometry> | null>(null)
   const [failed, setFailed] = useState(false)
-  const [size, setSize] = useState({ w: 960, h: 680 })
   const [layersOn, setLayersOn] = useState(INITIAL_LAYERS)
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [openCluster, setOpenCluster] = useState<string | null>(null)
@@ -293,7 +343,10 @@ export function ZambiaMapPage({ onBack }: Props) {
       const width = entries[0]?.contentRect.width ?? 0
       const w = Math.max(280, width)
       const h = w < 520 ? Math.max(460, w * 1.15) : Math.min(760, Math.max(520, w * 0.78))
+      const prev = sizeRef.current
+      if (Math.abs(prev.w - w) < 1 && Math.abs(prev.h - h) < 1) return
       setSize({ w, h })
+      setView({ k: 1, x: 0, y: 0 })
     })
     observer.observe(el)
     return () => observer.disconnect()
@@ -303,6 +356,23 @@ export function ZambiaMapPage({ onBack }: Props) {
     if (!selectedId) return
     document.getElementById(`zambia-item-${selectedId}`)?.scrollIntoView({ block: 'nearest' })
   }, [selectedId])
+
+  useEffect(() => {
+    const el = svgRef.current
+    if (!el) return
+    const onWheel = (event: WheelEvent) => {
+      event.preventDefault()
+      const rect = el.getBoundingClientRect()
+      const box = sizeRef.current
+      const x = ((event.clientX - rect.left) / rect.width) * box.w
+      const y = ((event.clientY - rect.top) / rect.height) * box.h
+      const delta = Math.max(-100, Math.min(100, event.deltaY))
+      const factor = Math.exp(-delta / 400)
+      setView((current) => zoomAt(current, x, y, current.k * factor, box))
+    }
+    el.addEventListener('wheel', onWheel, { passive: false })
+    return () => el.removeEventListener('wheel', onWheel)
+  }, [])
 
   const fitted = useMemo(() => {
     if (!outline) return null
@@ -351,9 +421,9 @@ export function ZambiaMapPage({ onBack }: Props) {
     return MAP_POINTS.filter((item) => layersOn[item.layer]).flatMap((item) => {
       const xy = fitted.projection([item.lon, item.lat])
       if (!xy) return []
-      return [{ ...item, x: xy[0], y: xy[1] }]
+      return [{ ...item, x: view.x + xy[0] * view.k, y: view.y + xy[1] * view.k }]
     })
-  }, [fitted, layersOn])
+  }, [fitted, layersOn, view])
 
   const cityGroups = useMemo(
     () => clusterPoints(placed.filter((item) => item.kind === 'city'), 1),
@@ -381,12 +451,14 @@ export function ZambiaMapPage({ onBack }: Props) {
       for (const neighbor of zambiaNeighbors) {
         const name = AFRICA_ISO[neighbor.id]?.nameRu
         if (!name) continue
-        const xy = fitted.projection([neighbor.lon, neighbor.lat])
-        if (!xy) continue
-        const first =
+        const raw = fitted.projection([neighbor.lon, neighbor.lat])
+        if (!raw) continue
+        const xy = [view.x + raw[0] * view.k, view.y + raw[1] * view.k]
+        const center =
           countryCenter && Number.isFinite(countryCenter[0])
-            ? outwardLabel(xy[0], xy[1], countryCenter[0], countryCenter[1])
-            : []
+            ? [view.x + countryCenter[0] * view.k, view.y + countryCenter[1] * view.k]
+            : null
+        const first = center ? outwardLabel(xy[0], xy[1], center[0], center[1]) : []
         const spot = placeText(xy[0], xy[1], [name], taken, size, 9.4, first)
         if (!spot) continue
         next.push({ key: `country-${neighbor.id}`, x: xy[0], y: xy[1], kind: 'country', ...spot })
@@ -403,7 +475,7 @@ export function ZambiaMapPage({ onBack }: Props) {
       next.push({ key: point.id, x: point.x, y: point.y, kind: 'city', ...spot })
     }
     return next
-  }, [cityGroups, fitted, otherGroups, outline, size])
+  }, [cityGroups, fitted, otherGroups, outline, size, view])
 
   const openGroup =
     otherGroups.find((group) => group.length > 1 && clusterKey(group) === openCluster) ?? null
@@ -417,9 +489,87 @@ export function ZambiaMapPage({ onBack }: Props) {
       : null
 
   const selectPoint = (id: string) => {
+    if (ignoreClick.current) {
+      ignoreClick.current = false
+      return
+    }
     setSelectedId(id)
     const group = otherGroups.find((item) => item.some((point) => point.id === id) && item.length > 1)
     setOpenCluster(group ? clusterKey(group) : null)
+  }
+
+  const pointFromEvent = (event: { clientX: number; clientY: number }) => {
+    const svg = svgRef.current
+    const box = sizeRef.current
+    if (!svg) return { x: 0, y: 0 }
+    const rect = svg.getBoundingClientRect()
+    return {
+      x: ((event.clientX - rect.left) / rect.width) * box.w,
+      y: ((event.clientY - rect.top) / rect.height) * box.h,
+    }
+  }
+
+  const onPointerDown = (event: PointerEvent<SVGSVGElement>) => {
+    try {
+      svgRef.current?.setPointerCapture(event.pointerId)
+    } catch {
+      // A pointer that is already released does not capture.
+    }
+    const point = pointFromEvent(event)
+    pointers.current.set(event.pointerId, point)
+    if (pointers.current.size >= 2) {
+      const [a, b] = [...pointers.current.values()]
+      pinch.current = {
+        dist: Math.hypot(a.x - b.x, a.y - b.y),
+        view: viewRef.current,
+        mx: (a.x + b.x) / 2,
+        my: (a.y + b.y) / 2,
+      }
+      drag.current = null
+      return
+    }
+    drag.current = {
+      id: event.pointerId,
+      x: point.x,
+      y: point.y,
+      vx: viewRef.current.x,
+      vy: viewRef.current.y,
+    }
+  }
+
+  const onPointerMove = (event: PointerEvent<SVGSVGElement>) => {
+    if (!pointers.current.has(event.pointerId)) return
+    const point = pointFromEvent(event)
+    pointers.current.set(event.pointerId, point)
+    const box = sizeRef.current
+    if (pointers.current.size >= 2 && pinch.current && pinch.current.dist > 1) {
+      const [a, b] = [...pointers.current.values()]
+      const dist = Math.hypot(a.x - b.x, a.y - b.y)
+      const ratio = dist / pinch.current.dist
+      if (!Number.isFinite(ratio) || ratio < 0.25 || ratio > 4) return
+      const midX = (a.x + b.x) / 2
+      const midY = (a.y + b.y) / 2
+      const zoomed = zoomAt(pinch.current.view, pinch.current.mx, pinch.current.my, pinch.current.view.k * (dist / pinch.current.dist), box)
+      setView(clampView({ k: zoomed.k, x: zoomed.x + midX - pinch.current.mx, y: zoomed.y + midY - pinch.current.my }, box))
+      ignoreClick.current = true
+      return
+    }
+    const active = drag.current
+    if (!active || active.id !== event.pointerId) return
+    const dx = point.x - active.x
+    const dy = point.y - active.y
+    if (dx * dx + dy * dy > 16) ignoreClick.current = true
+    setView(clampView({ k: viewRef.current.k, x: active.vx + dx, y: active.vy + dy }, box))
+  }
+
+  const onPointerUp = (event: PointerEvent<SVGSVGElement>) => {
+    pointers.current.delete(event.pointerId)
+    pinch.current = null
+    drag.current = null
+    if (pointers.current.size === 1) {
+      const [id, point] = [...pointers.current.entries()][0]
+      drag.current = { id, x: point.x, y: point.y, vx: viewRef.current.x, vy: viewRef.current.y }
+    }
   }
 
   return (
@@ -432,8 +582,8 @@ export function ZambiaMapPage({ onBack }: Props) {
       </div>
       <p className="zambia-page__lead">
         Кадр расширен на {zambiaBufferDegrees} градус вокруг Замбии: видны соседи, дороги и
-        месторождения у границы. Цвета покрова - только внутри Замбии. Население, мощность и объём -
-        в перечне.
+        месторождения у границы. Цвета покрова - тот же WorldCover и в этом буфере. Масштаб -
+        колесо, жест и кнопки + и -. Население, мощность и объём - в перечне.
       </p>
       <div className="zambia-page__layout">
         <div className="zambia-page__side">
@@ -501,7 +651,7 @@ export function ZambiaMapPage({ onBack }: Props) {
                 Месторождение
               </li>
             </ul>
-            <p>Цвета покрова и вода - внутри контура Замбии. Соседи подписаны, без покрова.</p>
+            <p>Цвета покрова - в буфере, включая соседей. Вода - внутри контура Замбии.</p>
             <p>
               <span className="zambia-page__source-label">Озера.</span> {LAKE_NAMES.join(', ')}
             </p>
@@ -530,12 +680,24 @@ export function ZambiaMapPage({ onBack }: Props) {
         </div>
         <div className="map-wrap zambia-map" ref={wrapRef}>
           <svg
+            ref={svgRef}
             viewBox={`0 0 ${size.w} ${size.h}`}
             className="map-svg"
             role="group"
             aria-label="Увеличенная карта Замбии"
-            onClick={() => setOpenCluster(null)}
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={onPointerUp}
+            onPointerCancel={onPointerUp}
+            onClick={() => {
+              if (ignoreClick.current) {
+                ignoreClick.current = false
+                return
+              }
+              setOpenCluster(null)
+            }}
           >
+            <g transform={`translate(${view.x} ${view.y}) scale(${view.k})`}>
             {outlineD ? (
               <defs>
                 <clipPath id="zambia-outline-clip">
@@ -543,15 +705,7 @@ export function ZambiaMapPage({ onBack }: Props) {
                 </clipPath>
               </defs>
             ) : null}
-            {fitted
-              ? neighborFeatures.map((item) => {
-                  const d = fitted.path(item as GeoPermissibleObjects)
-                  const id = String(item.id ?? '')
-                  if (!d || !id) return null
-                  return <path key={`neighbor-${id}`} className="zambia-map__neighbor" d={d} />
-                })
-              : null}
-            {coverBox && outlineD ? (
+            {coverBox ? (
               <image
                 href={zambiaCover.href}
                 x={coverBox.x}
@@ -559,7 +713,6 @@ export function ZambiaMapPage({ onBack }: Props) {
                 width={coverBox.width}
                 height={coverBox.height}
                 preserveAspectRatio="none"
-                clipPath="url(#zambia-outline-clip)"
                 data-layer="cover"
               />
             ) : null}
@@ -630,6 +783,14 @@ export function ZambiaMapPage({ onBack }: Props) {
                 })}
               </g>
             ) : null}
+            {fitted
+              ? neighborFeatures.map((item) => {
+                  const d = fitted.path(item as GeoPermissibleObjects)
+                  const id = String(item.id ?? '')
+                  if (!d || !id) return null
+                  return <path key={`neighbor-${id}`} className="zambia-map__neighbor" d={d} />
+                })
+              : null}
             {outlineD ? (
               <path
                 className="zambia-map__shape zambia-map__shape--over-relief"
@@ -637,6 +798,7 @@ export function ZambiaMapPage({ onBack }: Props) {
                 d={outlineD}
               />
             ) : null}
+            </g>
             {cityGroups.flat().map((point) => (
               <PointButton key={`hit-${point.id}`} point={point} r={5.5} onSelect={() => selectPoint(point.id)} />
             ))}
@@ -665,6 +827,10 @@ export function ZambiaMapPage({ onBack }: Props) {
                       r={12}
                       onClick={(event) => {
                         event.stopPropagation()
+                        if (ignoreClick.current) {
+                          ignoreClick.current = false
+                          return
+                        }
                         setOpenCluster((current) => (current === key ? null : key))
                       }}
                     >
@@ -705,6 +871,24 @@ export function ZambiaMapPage({ onBack }: Props) {
                 />
               ))}
           </svg>
+          <div className="zambia-zoom">
+            <button
+              type="button"
+              aria-label="Приблизить"
+              disabled={view.k >= MAX_ZOOM - 0.001}
+              onClick={() => setView((current) => zoomAt(current, size.w / 2, size.h / 2, current.k * 1.25, size))}
+            >
+              +
+            </button>
+            <button
+              type="button"
+              aria-label="Отдалить"
+              disabled={view.k <= MIN_ZOOM + 0.001}
+              onClick={() => setView((current) => zoomAt(current, size.w / 2, size.h / 2, current.k / 1.25, size))}
+            >
+              -
+            </button>
+          </div>
           {openGroup && panel ? (
             <div className="zambia-cluster" style={{ left: panel.x, top: panel.y }}>
               <button type="button" className="zambia-cluster__close" onClick={() => setOpenCluster(null)}>

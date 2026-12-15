@@ -126,9 +126,11 @@ def build_cover(country: BaseGeometry) -> dict:
     mosaic = np.zeros((height, width), dtype=np.uint8)
     colormap: dict[int, tuple[int, int, int, int]] = {}
 
-    lon = 21
+    # WorldCover tiles are 3 by 3 degrees, named by the southwest corner.
+    lon = int(np.floor(minx / 3.0) * 3)
+    lat0 = int(np.floor(miny / 3.0) * 3)
     while lon < maxx:
-        lat = -18
+        lat = lat0
         while lat < maxy:
             if lon + 3 < minx or lat + 3 < miny:
                 lat += 3

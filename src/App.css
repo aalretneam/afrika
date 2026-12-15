@@ -2516,10 +2516,47 @@ a.btn {
 }
 
 .zambia-map__neighbor {
-  fill: color-mix(in srgb, var(--surface) 86%, var(--mint));
-  stroke: color-mix(in srgb, var(--text) 40%, transparent);
-  stroke-width: 0.8;
+  fill: none;
+  stroke: color-mix(in srgb, var(--text) 62%, transparent);
+  stroke-width: 1.1;
   pointer-events: none;
+}
+
+.zambia-map .map-svg {
+  touch-action: none;
+}
+
+.zambia-zoom {
+  position: absolute;
+  z-index: 4;
+  top: 0.55rem;
+  right: 0.55rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.zambia-zoom button {
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1px solid var(--stroke);
+  background: var(--surface-strong);
+  color: var(--text);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.zambia-zoom button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.zambia-map__corridor,
+.zambia-map__river,
+.zambia-map__lake,
+.zambia-map__shape,
+.zambia-map__neighbor {
+  vector-effect: non-scaling-stroke;
 }
 
 .zambia-map__label {

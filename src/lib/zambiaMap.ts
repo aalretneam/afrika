@@ -68,7 +68,7 @@ export const ZAMBIA_SOURCES: readonly ZambiaSource[] = [
   {
     id: 'cover',
     label: 'Покров',
-    text: 'ESA WorldCover 2021 v200. Класс и цвет каждого пикселя взяты из таблицы цветов Map.tif. Кадр 0.01 градуса, ближайший пиксель, обрезан по контуру Замбии. CC BY 4.0. Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.',
+    text: 'ESA WorldCover 2021 v200. Класс и цвет каждого пикселя взяты из таблицы цветов Map.tif. Кадр 0.01 градуса, ближайший пиксель, обрезан по буферу 1 градус вокруг контура Замбии, поэтому соседи в этом кадре окрашены теми же классами. CC BY 4.0. Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.',
     href: 'https://esa-worldcover.org/en',
     link: 'esa-worldcover.org',
   },
