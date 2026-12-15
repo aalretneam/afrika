@@ -2354,6 +2354,20 @@ a.btn {
   resize: vertical;
 }
 
+.request-form__hint {
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.request-form__hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 .request-form__error,
 .request-form__ok {
   margin: 0;

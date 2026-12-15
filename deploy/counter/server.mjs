@@ -10,6 +10,10 @@ import path from 'node:path'
 import crypto from 'node:crypto'
 import { spawn } from 'node:child_process'
 import { URL } from 'node:url'
+import {
+  BRIEF_LIMITS,
+  parseReachableContacts,
+} from './briefContact.mjs'
 
 const HOST = process.env.ARM_COUNTER_HOST || '127.0.0.1'
 const PORT = Number(process.env.ARM_COUNTER_PORT || 4317)
@@ -135,8 +139,18 @@ function json(res, code, obj, extraHeaders = {}) {
 // Токен и chat id только из env процесса. Не писать их в лог, ответ или файл.
 const TELEGRAM_TOKEN_RE = /^[0-9]{6,15}:[A-Za-z0-9_-]{20,}$/
 const TELEGRAM_CHAT_RE = /^-?[0-9]{1,20}$/
-const ANALYTICS_LIMITS = { name: 80, contact: 160, country: 80, need: 2000 }
+const ANALYTICS_LIMITS = BRIEF_LIMITS
 const analyticsHits = new Map()
+const ticketNonces = new Map()
+const TICKET_MIN_MS = 2500
+const TICKET_MAX_MS = 30 * 60 * 1000
+const ALLOWED_BRIEF_ORIGINS = new Set([
+  'https://arm.gorelikov.ae',
+  'http://127.0.0.1:5173',
+  'http://localhost:5173',
+  'http://127.0.0.1:4173',
+  'http://localhost:4173',
+])
 
 function telegramConfig() {
   const token = String(process.env.TELEGRAM_BOT_TOKEN || '').trim()
@@ -370,6 +384,89 @@ function allowAnalytics(ip) {
   return true
 }
 
+/** Origin present → must match site/dev. Missing Origin allowed (curl, some same-origin). */
+function briefOriginOk(req) {
+  const origin = String(req.headers.origin || '').trim().replace(/\/$/, '')
+  if (!origin) return true
+  if (ALLOWED_BRIEF_ORIGINS.has(origin)) return true
+  try {
+    const host = new URL(origin).hostname.toLowerCase()
+    return host === 'arm.gorelikov.ae' || host === '127.0.0.1' || host === 'localhost'
+  } catch {
+    return false
+  }
+}
+
+function ticketSecret() {
+  return TOKEN || 'arm-brief-ticket'
+}
+
+function issueBriefTicket() {
+  const issued = Date.now().toString(36)
+  const nonce = crypto.randomBytes(8).toString('hex')
+  const payload = `${issued}.${nonce}`
+  const sig = crypto.createHmac('sha256', ticketSecret()).update(payload).digest('base64url')
+  return `${payload}.${sig}`
+}
+
+function consumeBriefTicket(raw) {
+  const ticket = String(raw || '').trim()
+  if (!ticket || ticket.length > ANALYTICS_LIMITS.ticket) return false
+  const parts = ticket.split('.')
+  if (parts.length !== 3) return false
+  const [issued36, nonce, sig] = parts
+  if (!/^[0-9a-z]+$/i.test(issued36) || !/^[0-9a-f]{16}$/i.test(nonce)) return false
+  if (!/^[A-Za-z0-9_-]+$/.test(sig)) return false
+  const payload = `${issued36}.${nonce}`
+  const expect = crypto.createHmac('sha256', ticketSecret()).update(payload).digest('base64url')
+  const sigBuf = Buffer.from(sig)
+  const expBuf = Buffer.from(expect)
+  if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) return false
+  const issued = Number.parseInt(issued36, 36)
+  if (!Number.isFinite(issued)) return false
+  const age = Date.now() - issued
+  if (age < TICKET_MIN_MS || age > TICKET_MAX_MS) return false
+  pruneTicketNonces()
+  if (ticketNonces.has(nonce)) return false
+  ticketNonces.set(nonce, Date.now())
+  return true
+}
+
+function pruneTicketNonces() {
+  const now = Date.now()
+  if (ticketNonces.size < 2000) {
+    for (const [nonce, at] of ticketNonces) {
+      if (now - at > TICKET_MAX_MS) ticketNonces.delete(nonce)
+    }
+    return
+  }
+  for (const [nonce, at] of ticketNonces) {
+    if (now - at > TICKET_MAX_MS) ticketNonces.delete(nonce)
+  }
+}
+
+function handleBriefTicket(req, res) {
+  if (req.method === 'OPTIONS') {
+    res.writeHead(204, { Allow: 'GET' })
+    res.end()
+    return
+  }
+  if (req.method !== 'GET') {
+    res.setHeader('Allow', 'GET')
+    json(res, 405, { ok: false, error: 'method' })
+    return
+  }
+  if (!briefOriginOk(req)) {
+    json(res, 403, { ok: false, error: 'origin' })
+    return
+  }
+  if (!allowAnalytics(clientIp(req) + ':ticket')) {
+    json(res, 429, { ok: false, error: 'rate_limited' })
+    return
+  }
+  json(res, 200, { ok: true, ticket: issueBriefTicket() })
+}
+
 function sendTelegram(token, chatId, text) {
   const socks = telegramSocksConfig()
   if (socks) {
@@ -446,9 +543,9 @@ async function handleAnalyticsRequest(req, res) {
     json(res, 405, { ok: false, error: 'method' })
     return
   }
-  if (!telegramConfig()) {
+  if (!briefOriginOk(req)) {
     req.resume()
-    json(res, 503, { ok: false, error: 'not_configured' })
+    json(res, 403, { ok: false, error: 'origin' })
     return
   }
   const ctype = String(req.headers['content-type'] || '')
@@ -478,12 +575,31 @@ async function handleAnalyticsRequest(req, res) {
     return
   }
 
+  // Honeypot: bots fill hidden "website". Fake success, no Telegram.
+  const honey = typeof body.website === 'string' ? body.website.trim() : ''
+  if (honey) {
+    json(res, 200, { ok: true })
+    return
+  }
+
+  if (!consumeBriefTicket(body.ticket)) {
+    json(res, 400, { ok: false, error: 'ticket' })
+    return
+  }
+
   const name = cleanField(body.name, ANALYTICS_LIMITS.name, false)
-  const contact = cleanField(body.contact, ANALYTICS_LIMITS.contact, false)
+  const contactRaw = cleanField(body.contact, ANALYTICS_LIMITS.contact, false) || ''
+  const emailRaw = cleanField(body.email, ANALYTICS_LIMITS.email, false) || ''
   const country = cleanField(body.country, ANALYTICS_LIMITS.country, false)
   const need = cleanField(body.need, ANALYTICS_LIMITS.need, true)
-  if (!name || !contact || !country || !need) {
+  if (!name || !country || !need) {
     json(res, 400, { ok: false, error: 'invalid' })
+    return
+  }
+
+  const contacts = parseReachableContacts(contactRaw, emailRaw)
+  if (!contacts.ok) {
+    json(res, 400, { ok: false, error: 'contact' })
     return
   }
 
@@ -492,14 +608,12 @@ async function handleAnalyticsRequest(req, res) {
     json(res, 503, { ok: false, error: 'not_configured' })
     return
   }
-  const text = [
-    'Заявка на аналитику',
-    `Имя: ${name}`,
-    `Контакт: ${contact}`,
-    `Страна: ${country}`,
-    `Что нужно: ${need}`,
-  ].join('\n')
-  const sent = await sendTelegram(cfg.token, cfg.chatId, text)
+  const lines = ['Заявка на аналитику', `Имя: ${name}`]
+  if (contacts.phone) lines.push(`Телефон: ${contacts.phone}`)
+  if (contacts.telegram) lines.push(`Telegram: @${contacts.telegram}`)
+  if (contacts.email) lines.push(`Email: ${contacts.email}`)
+  lines.push(`Страна: ${country}`, `Что нужно: ${need}`)
+  const sent = await sendTelegram(cfg.token, cfg.chatId, lines.join('\n'))
   if (!sent.ok) {
     json(res, 502, { ok: false, error: 'telegram_failed' })
     return
@@ -583,6 +697,16 @@ let store = loadStore()
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`)
   const pathname = url.pathname.replace(/\/+$/, '') || '/'
+
+  // Ticket for brief form (HMAC + min fill time). No secrets in the response.
+  if (pathname === '/api/brief-ticket') {
+    try {
+      handleBriefTicket(req, res)
+    } catch {
+      if (!res.headersSent) json(res, 500, { ok: false, error: 'invalid' })
+    }
+    return
+  }
 
   // /api/brief-request is canonical; /api/analytics-request kept as alias (old clients /
   // bookmarks). Prefer brief-request in the UI — "analytics" in the path is often blocked.
