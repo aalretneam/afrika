@@ -298,17 +298,22 @@ function createTelegramHttpsConnection(options, callback) {
   const socks = telegramSocksConfig()
   const hostname = options.servername || options.host || 'api.telegram.org'
   const port = Number(options.port || 443)
+  let settled = false
+  const done = (err, socket) => {
+    if (settled) return
+    settled = true
+    callback(err, socket)
+  }
   if (!socks) {
     const socket = tls.connect(
       {
         host: hostname,
         port,
         servername: hostname,
-        timeout: options.timeout,
       },
-      () => callback(null, socket),
+      () => done(null, socket),
     )
-    socket.once('error', callback)
+    socket.once('error', (err) => done(err))
     return socket
   }
   socks5Connect(socks, hostname, port, 10000)
@@ -319,11 +324,11 @@ function createTelegramHttpsConnection(options, callback) {
           servername: hostname,
           ALPNProtocols: ['http/1.1'],
         },
-        () => callback(null, socket),
+        () => done(null, socket),
       )
-      socket.once('error', callback)
+      socket.once('error', (err) => done(err))
     })
-    .catch(callback)
+    .catch((err) => done(err))
   return undefined
 }
 
@@ -612,7 +617,9 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`)
   const pathname = url.pathname.replace(/\/+$/, '') || '/'
 
-  if (pathname === '/api/analytics-request') {
+  // /api/brief-request is canonical; /api/analytics-request kept as alias (old clients /
+  // bookmarks). Prefer brief-request in the UI — "analytics" in the path is often blocked.
+  if (pathname === '/api/brief-request' || pathname === '/api/analytics-request') {
     try {
       await handleAnalyticsRequest(req, res)
     } catch {

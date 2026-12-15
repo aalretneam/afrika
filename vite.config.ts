@@ -2,6 +2,10 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
 const analyticsProxy = {
+  '/api/brief-request': {
+    target: 'http://127.0.0.1:4317',
+  },
+  // legacy alias (ad blockers often block URLs containing "analytics")
   '/api/analytics-request': {
     target: 'http://127.0.0.1:4317',
   },
