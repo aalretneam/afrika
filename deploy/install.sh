@@ -90,13 +90,14 @@ install_counter() {
     /etc/systemd/system/arm-visit-counter.service
   systemctl daemon-reload
   systemctl enable --now arm-visit-counter.service
-  # Перезапуск только если сменился server.mjs или unit. Cron каждые 5 минут
+  # Перезапуск только если сменился server.mjs / briefContact.mjs или unit. Cron каждые 5 минут
   # иначе не роняет счётчик. telegram.env в хеш не входит: после записи файла
   # нужен systemctl restart arm-visit-counter.service
   local stamp="/var/lib/arm-visit-counter/release.sha"
   local next prev=""
   next="$(sha256sum \
     "$APP_DIR/deploy/counter/server.mjs" \
+    "$APP_DIR/deploy/counter/briefContact.mjs" \
     "$APP_DIR/deploy/counter/arm-visit-counter.service" \
     | sha256sum | awk 'NR==1{print $1}')"
   if [[ -f "$stamp" ]]; then

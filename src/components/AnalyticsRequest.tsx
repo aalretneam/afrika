@@ -1,32 +1,32 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { createPortal } from 'react-dom'
+import {
+  BRIEF_LIMITS,
+  contactHintRu,
+  parseReachableContacts,
+  trimField,
+} from '../lib/briefContact'
 
 type Status = 'idle' | 'sending' | 'success' | 'error'
 
 type ApiBody = {
   ok?: boolean
   error?: string
-}
-
-const LIMITS = {
-  name: 80,
-  contact: 160,
-  country: 80,
-  need: 2000,
-} as const
-
-function trimField(value: string, max: number): string {
-  return value.trim().slice(0, max)
+  ticket?: string
 }
 
 export function AnalyticsRequest() {
   const titleId = useId()
   const dialogRef = useRef<HTMLDialogElement>(null)
+  const openedAtRef = useRef(0)
   const [open, setOpen] = useState(false)
   const [name, setName] = useState('')
   const [contact, setContact] = useState('')
+  const [email, setEmail] = useState('')
   const [country, setCountry] = useState('')
   const [need, setNeed] = useState('')
+  const [website, setWebsite] = useState('') // honeypot
+  const [ticket, setTicket] = useState('')
   const [status, setStatus] = useState<Status>('idle')
   const [notice, setNotice] = useState('')
 
@@ -37,14 +37,37 @@ export function AnalyticsRequest() {
     if (!open && el.open) el.close()
   }, [open])
 
-  function openForm() {
+  async function fetchTicket(): Promise<string | null> {
+    try {
+      const resp = await fetch('/api/brief-ticket', {
+        method: 'GET',
+        headers: { Accept: 'application/json' },
+        signal: AbortSignal.timeout(10000),
+      })
+      const data = (await resp.json()) as ApiBody
+      if (resp.ok && data.ok === true && typeof data.ticket === 'string' && data.ticket) {
+        return data.ticket
+      }
+    } catch {
+      /* handled by caller */
+    }
+    return null
+  }
+
+  async function openForm() {
     setName('')
     setContact('')
+    setEmail('')
     setCountry('')
     setNeed('')
+    setWebsite('')
+    setTicket('')
     setStatus('idle')
     setNotice('')
+    openedAtRef.current = Date.now()
     setOpen(true)
+    const issued = await fetchTicket()
+    if (issued) setTicket(issued)
   }
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -52,14 +75,44 @@ export function AnalyticsRequest() {
     if (status === 'sending' || status === 'success') return
 
     const payload = {
-      name: trimField(name, LIMITS.name),
-      contact: trimField(contact, LIMITS.contact),
-      country: trimField(country, LIMITS.country),
-      need: trimField(need, LIMITS.need),
+      name: trimField(name, BRIEF_LIMITS.name),
+      contact: trimField(contact, BRIEF_LIMITS.contact),
+      email: trimField(email, BRIEF_LIMITS.email),
+      country: trimField(country, BRIEF_LIMITS.country),
+      need: trimField(need, BRIEF_LIMITS.need),
+      website: trimField(website, BRIEF_LIMITS.website),
+      ticket: trimField(ticket, BRIEF_LIMITS.ticket),
     }
-    if (!payload.name || !payload.contact || !payload.country || !payload.need) {
+    if (!payload.name || !payload.country || !payload.need) {
       setStatus('error')
-      setNotice('Заполните имя, контакт, страну и что нужно. Заявка не отправлена.')
+      setNotice('Заполните имя, страну и что нужно. Заявка не отправлена.')
+      return
+    }
+    const contacts = parseReachableContacts(payload.contact, payload.email)
+    if (!contacts.ok) {
+      setStatus('error')
+      setNotice(
+        'Укажите телефон, Telegram (@username) или email - нужен хотя бы один рабочий контакт. Заявка не отправлена.',
+      )
+      return
+    }
+
+    let activeTicket = payload.ticket
+    if (!activeTicket) {
+      const issued = await fetchTicket()
+      if (issued) {
+        activeTicket = issued
+        setTicket(issued)
+        openedAtRef.current = Date.now()
+      }
+    }
+    const waited = Date.now() - openedAtRef.current
+    if (waited < 2500) {
+      await new Promise((resolve) => setTimeout(resolve, 2500 - waited))
+    }
+    if (!activeTicket) {
+      setStatus('error')
+      setNotice('Не удалось подготовить отправку. Обновите страницу и попробуйте ещё раз.')
       return
     }
 
@@ -74,7 +127,7 @@ export function AnalyticsRequest() {
           Accept: 'application/json',
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ ...payload, ticket: activeTicket }),
         signal: AbortSignal.timeout(30000),
       })
       let data: ApiBody = {}
@@ -86,16 +139,37 @@ export function AnalyticsRequest() {
       if (resp.ok && data.ok === true) {
         setStatus('success')
         setNotice('Заявка отправлена.')
+        setTicket('')
         return
       }
       setStatus('error')
+      // Refresh ticket after failed attempt (single-use / expired)
+      const next = await fetchTicket()
+      if (next) {
+        setTicket(next)
+        openedAtRef.current = Date.now()
+      }
       if (data.error === 'not_configured') {
         setNotice(
           'Сервер не настроен: проверьте TELEGRAM_BOT_TOKEN и TELEGRAM_CHAT_ID. Заявка не отправлена.',
         )
         return
       }
-      // telegram_failed, rate_limited, invalid, …
+      if (data.error === 'contact' || data.error === 'invalid') {
+        setNotice(
+          'Проверьте контакт: телефон, Telegram или email. Заявка не отправлена.',
+        )
+        return
+      }
+      if (data.error === 'ticket') {
+        setNotice('Сессия формы устарела. Закройте окно, откройте снова и отправьте ещё раз.')
+        return
+      }
+      if (data.error === 'rate_limited') {
+        setNotice('Слишком много заявок с этого адреса. Попробуйте позже.')
+        return
+      }
+      // telegram_failed, origin, …
       setNotice('Не удалось отправить заявку. Заявка не отправлена.')
     } catch (err) {
       setStatus('error')
@@ -110,7 +184,7 @@ export function AnalyticsRequest() {
 
   return (
     <>
-      <button type="button" className="btn" onClick={openForm}>
+      <button type="button" className="btn" onClick={() => void openForm()}>
         Заявка на аналитику
       </button>
       {createPortal(
@@ -126,7 +200,7 @@ export function AnalyticsRequest() {
             if (event.target === dialogRef.current) setOpen(false)
           }}
         >
-          <form className="request-form" onSubmit={onSubmit}>
+          <form className="request-form" onSubmit={(event) => void onSubmit(event)} autoComplete="on">
             <div className="request-dialog__head">
               <h2 id={titleId}>Заявка на аналитику</h2>
               <button
@@ -142,21 +216,46 @@ export function AnalyticsRequest() {
               <input
                 name="name"
                 autoComplete="name"
-                maxLength={LIMITS.name}
+                maxLength={BRIEF_LIMITS.name}
                 value={name}
                 onChange={(event) => setName(event.target.value)}
                 required
               />
             </label>
             <label>
-              Контакт
+              Телефон или Telegram
               <input
                 name="contact"
-                autoComplete="on"
-                maxLength={LIMITS.contact}
+                autoComplete="tel"
+                maxLength={BRIEF_LIMITS.contact}
                 value={contact}
                 onChange={(event) => setContact(event.target.value)}
-                required
+                placeholder="+7… или @username"
+              />
+              <span className="request-form__hint">{contactHintRu()}</span>
+            </label>
+            <label>
+              Email
+              <input
+                name="email"
+                type="email"
+                autoComplete="email"
+                maxLength={BRIEF_LIMITS.email}
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                placeholder="name@example.com"
+              />
+            </label>
+            {/* Honeypot: leave empty. Not a secret - just traps autofill bots. */}
+            <label className="request-form__hp" aria-hidden="true">
+              Сайт компании
+              <input
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                maxLength={BRIEF_LIMITS.website}
+                value={website}
+                onChange={(event) => setWebsite(event.target.value)}
               />
             </label>
             <label>
@@ -164,7 +263,7 @@ export function AnalyticsRequest() {
               <input
                 name="country"
                 autoComplete="country-name"
-                maxLength={LIMITS.country}
+                maxLength={BRIEF_LIMITS.country}
                 value={country}
                 onChange={(event) => setCountry(event.target.value)}
                 required
@@ -174,7 +273,7 @@ export function AnalyticsRequest() {
               Что нужно
               <textarea
                 name="need"
-                maxLength={LIMITS.need}
+                maxLength={BRIEF_LIMITS.need}
                 rows={5}
                 value={need}
                 onChange={(event) => setNeed(event.target.value)}

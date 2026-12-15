@@ -64,13 +64,33 @@ journalctl -u arm-visit-counter.service -n 20 --no-pager | grep telegram
 
 После `git pull` / auto-deploy обязательно убедиться, что крутится новый `server.mjs` (в journal: `send=curl-socks`), иначе один `systemctl restart` без pull оставляет старый код.
 
-Nginx проксирует `POST /api/brief-request` (и устаревший `/api/analytics-request`) на `127.0.0.1:4317` (тот же `arm-visit-counter`). Путь без слова `analytics`: иначе блокировщики рекламы часто рвут `fetch` в браузере («Не удалось связаться с сервером»). Отдельный процесс не нужен. `install.sh` перезапускает службу, только если изменились `deploy/counter/server.mjs` или unit-файл; vhost nginx обновляется при каждом install. После правки `telegram.env` рестарт обязателен: cron сам его не делает.
+Nginx проксирует `GET /api/brief-ticket` и `POST /api/brief-request` (и устаревший `/api/analytics-request`) на `127.0.0.1:4317` (тот же `arm-visit-counter`). Путь без слова `analytics`: иначе блокировщики рекламы часто рвут `fetch` в браузере («Не удалось связаться с сервером»). Отдельный процесс не нужен. `install.sh` перезапускает службу, если изменились `deploy/counter/server.mjs`, `briefContact.mjs` или unit-файл; vhost nginx (включая `brief-ticket`) обновляется при каждом install. После правки `telegram.env` рестарт обязателен: cron сам его не делает.
+
+**Контакт:** нужен хотя бы один рабочий канал - телефон (10-15 цифр), Telegram (`@username` / `t.me/…`) или email. Поле email отдельное; email в «Телефон или Telegram» тоже принимается. Мусор и пустые поля сервер отклоняет (`error=contact` / `invalid`).
+
+**Антибот (без капчи и без секретов в клиенте):** honeypot `website` (скрытое поле; при заполнении ответ `ok` без Telegram), одноразовый ticket с HMAC и мин. временем заполнения (~2.5 с, `GET /api/brief-ticket`), лимит 8 заявок / 10 мин с IP, проверка `Origin` если заголовок есть (разрешены `https://arm.gorelikov.ae` и локальный Vite). Токены Telegram по-прежнему только в `telegram.env`.
+
+После деплоя формы/антибота:
+
+```sh
+# nginx должен знать brief-ticket (install.sh копирует vhost)
+curl -sS -o /dev/null -w '%{http_code}\n' https://arm.gorelikov.ae/api/brief-ticket
+# ожидайте 200 и JSON { ok:true, ticket:"…" }
+
+# заявка без ticket → 400 error=ticket (не шлёт в Telegram)
+curl -sS -X POST https://arm.gorelikov.ae/api/brief-request \
+  -H 'Content-Type: application/json' \
+  -d '{"name":"T","contact":"+79991234567","country":"T","need":"test no ticket"}'
+```
 
 Сообщения формы (клиент):
 
 | Текст | Когда |
 | --- | --- |
 | «Сервер не настроен…» | HTTP JSON `error=not_configured` |
+| «Укажите телефон, Telegram…» / «Проверьте контакт…» | Нет валидного канала связи (`contact` / `invalid`) |
+| «Сессия формы устарела…» | `error=ticket` (нет/просрочен/повтор) |
+| «Слишком много заявок…» | `error=rate_limited` |
 | «Не удалось отправить заявку…» | Ответ сервера есть, но не успех (`telegram_failed` и др.) |
 | «Не удалось связаться с сервером…» | `fetch` бросил исключение (сеть, adblock, SSL) |
 | «Сервер не ответил вовремя…» | `AbortSignal.timeout` (30 с) |
