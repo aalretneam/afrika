@@ -33,13 +33,18 @@ export const zambiaCorridors = mapFile.corridors
 export const zambiaReserves = mapFile.reserves
 export const zambiaCities = mapFile.cities
 export const zambiaInfrastructure = mapFile.infrastructure
+export const zambiaBufferDegrees = mapFile.bufferDegrees
+export const zambiaFrame = mapFile.frame
+export const zambiaNeighbors = mapFile.neighbors
 
 export function zambiaPointLine(props: {
   label?: string
   detail?: string
   status?: string
+  country?: string
+  volume?: string
 }): string {
-  const extra = [props.detail, props.status].filter(Boolean).join(', ')
+  const extra = [props.detail, props.status, props.country, props.volume].filter(Boolean).join(', ')
   return extra ? `${props.label ?? ''} - ${extra}` : (props.label ?? '')
 }
 
@@ -84,35 +89,35 @@ export const ZAMBIA_SOURCES: readonly ZambiaSource[] = [
   {
     id: 'corridors',
     label: 'Транспортные коридоры',
-    text: 'Natural Earth 1:10m: дороги с min_zoom 3.0 и железные дороги с disp_scale 1:80m. На карте их пересечение с контуром Замбии. Общественное достояние.',
+    text: 'Natural Earth 1:10m: дороги с min_zoom 3.0 и железные дороги с disp_scale 1:80m. На карте их пересечение с буфером 1 градус вокруг контура Замбии. Общественное достояние.',
     href: 'https://www.naturalearthdata.com/downloads/10m-cultural-vectors/',
     link: 'naturalearthdata.com',
   },
   {
     id: 'reserves',
     label: 'Разведанные запасы',
-    text: 'USGS Mineral Resources Data System, country Zambia, dev_stat Producer или Past Producer. Ограничений доступа нет.',
+    text: 'USGS MRDS, dev_stat Producer или Past Producer, точки внутри буфера 1 градус вокруг контура Замбии, включая соседние страны. Тип сырья - commod1, commod2, commod3. Объём - карточка show-mrds.php: строка ресурса с наибольшим Estimate year (1850-2026) среди Total endowment, Total resources, Reserves, Measured, Demonstrated, Indicated, Inferred и строка Ore mined с наибольшим Year. Единицы скопированы из карточки. Год вне этого диапазона не берётся. Если такой строки нет, в перечне нет данных. В плоском CSV тоннажа нет.',
     href: 'https://mrdata.usgs.gov/mrds/',
     link: 'mrdata.usgs.gov',
   },
   {
     id: 'cities',
     label: 'Главные города',
-    text: 'Natural Earth 1:50m populated places, ADM0_A3 ZMB, v5.1.2. Подписи - поле NAME_RU того же файла. Общественное достояние.',
+    text: 'Natural Earth populated places, ADM0_A3 ZMB: все пункты 1:50m и пункты 1:10m с MIN_ZOOM не больше 6. Население в перечне - поле POP_MAX. Если поля нет, в строке нет данных. Подписи - NAME_RU. Общественное достояние.',
     href: 'https://www.naturalearthdata.com/downloads/50m-cultural-vectors/',
     link: 'naturalearthdata.com',
   },
   {
     id: 'infrastructure',
     label: 'Государственная инфраструктура',
-    text: 'Global Power Plant Database v1.3.0, country ZMB, owner ZESCO. Global Energy Observatory, Google, KTH, Enipedia, World Resources Institute, 2021. CC BY 4.0.',
+    text: 'Global Power Plant Database v1.3.0, country ZMB, owner ZESCO. Мощность в перечне - поле capacity_mw, если оно заполнено. Global Energy Observatory, Google, KTH, Enipedia, World Resources Institute, 2021. CC BY 4.0.',
     href: 'https://datasets.wri.org/datasets/global-power-plant-database',
     link: 'datasets.wri.org',
   },
   {
     id: 'outline',
     label: 'Контур',
-    text: 'countries-110m.json, id 894 (world-atlas).',
+    text: 'countries-110m.json, id 894. Кадр - этот контур с буфером 1 градус. Подписи соседей - русские названия тех же id, что на общей карте. Страна, чей полигон накрывает саму Замбию, на кадр не берётся.',
     href: 'https://github.com/topojson/world-atlas',
     link: 'world-atlas',
   },
