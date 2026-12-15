@@ -2446,6 +2446,14 @@ a.btn {
   align-self: center;
 }
 
+.zambia-layers__swatch--satellite {
+  background: linear-gradient(135deg, #2f4a32, #8a6a3a 45%, #c4b48a);
+}
+
+.zambia-layers__swatch--cover {
+  background: linear-gradient(90deg, #006400, #ffbb22 35%, #ffff4c 65%, #f096ff);
+}
+
 .zambia-layers__swatch--relief {
   background: linear-gradient(135deg, #ececec, #6a6a6a);
 }
@@ -2479,17 +2487,18 @@ a.btn {
 
 .zambia-map__shape--over-relief {
   fill: none;
-  stroke: var(--text);
+  stroke: color-mix(in srgb, #fff 88%, var(--text));
   stroke-width: 1.5;
 }
 
 .zambia-map__corridor {
   fill: none;
-  stroke: var(--text);
-  stroke-width: 1.35;
+  stroke: #f4f1e8;
+  stroke-width: 1.45;
   stroke-linejoin: round;
   stroke-linecap: round;
-  opacity: 0.85;
+  opacity: 0.92;
+  paint-order: stroke;
 }
 
 .zambia-map__corridor--rail {
@@ -2517,8 +2526,8 @@ a.btn {
 
 .zambia-map__neighbor {
   fill: none;
-  stroke: color-mix(in srgb, var(--text) 62%, transparent);
-  stroke-width: 1.1;
+  stroke: color-mix(in srgb, #fff 72%, var(--text));
+  stroke-width: 1.15;
   pointer-events: none;
 }
 
@@ -2565,7 +2574,10 @@ a.btn {
 
 .zambia-map__label {
   font-size: 12px;
-  stroke-width: 3px;
+  fill: #f7f4ef;
+  stroke: rgba(12, 18, 14, 0.78);
+  stroke-width: 3.4px;
+  paint-order: stroke fill;
 }
 
 .zambia-map__label--country {

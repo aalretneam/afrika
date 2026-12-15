@@ -21,6 +21,7 @@ import {
   zambiaRelief,
   zambiaReserves,
   zambiaRivers,
+  zambiaSatellite,
   type ZambiaLayerId,
 } from '../lib/zambiaMap'
 
@@ -67,7 +68,9 @@ interface PlacedLabel {
 }
 
 const INITIAL_LAYERS: Record<ZambiaLayerId, boolean> = {
-  relief: zambiaLayerHasData('relief'),
+  satellite: zambiaLayerHasData('satellite'),
+  cover: false,
+  relief: false,
   corridors: zambiaLayerHasData('corridors'),
   reserves: zambiaLayerHasData('reserves'),
   cities: zambiaLayerHasData('cities'),
@@ -398,12 +401,28 @@ export function ZambiaMapPage({ onBack }: Props) {
   }, [countries])
 
   const outlineD = outline && fitted ? (fitted.path(outline as GeoPermissibleObjects) ?? '') : ''
+  const frameD = fitted
+    ? (fitted.path({ type: 'Feature', properties: {}, geometry: zambiaFrame as Geometry } as GeoPermissibleObjects) ?? '')
+    : ''
+  const satelliteOn = layersOn.satellite && zambiaLayerHasData('satellite')
+  const coverOn = layersOn.cover && zambiaLayerHasData('cover')
   const reliefOn = layersOn.relief && zambiaLayerHasData('relief')
 
+  const satelliteBox = useMemo(() => {
+    if (!fitted || !satelliteOn) return null
+    return rasterBox(
+      fitted.projection,
+      zambiaSatellite.west,
+      zambiaSatellite.south,
+      zambiaSatellite.east,
+      zambiaSatellite.north,
+    )
+  }, [fitted, satelliteOn])
+
   const coverBox = useMemo(() => {
-    if (!fitted) return null
+    if (!fitted || !coverOn) return null
     return rasterBox(fitted.projection, zambiaCover.west, zambiaCover.south, zambiaCover.east, zambiaCover.north)
-  }, [fitted])
+  }, [fitted, coverOn])
 
   const reliefBox = useMemo(() => {
     if (!fitted || !reliefOn) return null
@@ -582,8 +601,9 @@ export function ZambiaMapPage({ onBack }: Props) {
       </div>
       <p className="zambia-page__lead">
         Кадр расширен на {zambiaBufferDegrees} градус вокруг Замбии: видны соседи, дороги и
-        месторождения у границы. Цвета покрова - тот же WorldCover и в этом буфере. Масштаб -
-        колесо, жест и кнопки + и -. Население, мощность и объём - в перечне.
+        месторождения у границы. Подложка - Esri World Imagery. Покров WorldCover и рельеф -
+        отдельные слои. Масштаб - колесо, жест и кнопки + и -. Население, мощность и объём - в
+        перечне.
       </p>
       <div className="zambia-page__layout">
         <div className="zambia-page__side">
@@ -616,20 +636,26 @@ export function ZambiaMapPage({ onBack }: Props) {
           <div className="zambia-legend">
             <h3>Условные обозначения</h3>
             <ul>
-              {zambiaCover.classes.map((item) => (
-                <li key={item.code}>
-                  <span className="zambia-legend__swatch" style={{ background: item.color }} />
-                  {item.label}
+              {coverOn
+                ? zambiaCover.classes.map((item) => (
+                    <li key={item.code}>
+                      <span className="zambia-legend__swatch" style={{ background: item.color }} />
+                      {item.label}
+                    </li>
+                  ))
+                : null}
+              {coverOn ? (
+                <li>
+                  <span className="zambia-legend__swatch" style={{ background: WATER_COLOR }} />
+                  Озера
                 </li>
-              ))}
-              <li>
-                <span className="zambia-legend__swatch" style={{ background: WATER_COLOR }} />
-                Озера
-              </li>
-              <li>
-                <span className="zambia-legend__line" style={{ background: WATER_COLOR }} />
-                Реки
-              </li>
+              ) : null}
+              {coverOn ? (
+                <li>
+                  <span className="zambia-legend__line" style={{ background: WATER_COLOR }} />
+                  Реки
+                </li>
+              ) : null}
               <li>
                 <span className="zambia-legend__line zambia-legend__line--road" />
                 Дороги
@@ -651,13 +677,25 @@ export function ZambiaMapPage({ onBack }: Props) {
                 Месторождение
               </li>
             </ul>
-            <p>Цвета покрова - в буфере, включая соседей. Вода - внутри контура Замбии.</p>
-            <p>
-              <span className="zambia-page__source-label">Озера.</span> {LAKE_NAMES.join(', ')}
-            </p>
-            <p>
-              <span className="zambia-page__source-label">Реки.</span> {RIVER_NAMES.join(', ')}
-            </p>
+            {satelliteOn ? (
+              <p>
+                <span className="zambia-page__source-label">Спутник.</span>{' '}
+                {zambiaSatellite.attribution}
+              </p>
+            ) : null}
+            {coverOn ? (
+              <p>Цвета покрова - в буфере, включая соседей. Вода - внутри контура Замбии.</p>
+            ) : null}
+            {coverOn ? (
+              <p>
+                <span className="zambia-page__source-label">Озера.</span> {LAKE_NAMES.join(', ')}
+              </p>
+            ) : null}
+            {coverOn ? (
+              <p>
+                <span className="zambia-page__source-label">Реки.</span> {RIVER_NAMES.join(', ')}
+              </p>
+            ) : null}
           </div>
           <ObjectList
             title="Города"
@@ -698,12 +736,29 @@ export function ZambiaMapPage({ onBack }: Props) {
             }}
           >
             <g transform={`translate(${view.x} ${view.y}) scale(${view.k})`}>
-            {outlineD ? (
-              <defs>
+            <defs>
+              {outlineD ? (
                 <clipPath id="zambia-outline-clip">
                   <path d={outlineD} />
                 </clipPath>
-              </defs>
+              ) : null}
+              {frameD ? (
+                <clipPath id="zambia-frame-clip">
+                  <path d={frameD} />
+                </clipPath>
+              ) : null}
+            </defs>
+            {satelliteBox ? (
+              <image
+                href={zambiaSatellite.href}
+                x={satelliteBox.x}
+                y={satelliteBox.y}
+                width={satelliteBox.width}
+                height={satelliteBox.height}
+                preserveAspectRatio="none"
+                clipPath={frameD ? 'url(#zambia-frame-clip)' : undefined}
+                data-layer="satellite"
+              />
             ) : null}
             {coverBox ? (
               <image
@@ -714,7 +769,9 @@ export function ZambiaMapPage({ onBack }: Props) {
                 height={coverBox.height}
                 preserveAspectRatio="none"
                 className="zambia-map__cover"
+                clipPath={frameD ? 'url(#zambia-frame-clip)' : undefined}
                 data-layer="cover"
+                opacity={satelliteOn ? 0.55 : 1}
               />
             ) : null}
             {reliefBox && outlineD ? (
@@ -730,7 +787,7 @@ export function ZambiaMapPage({ onBack }: Props) {
                 style={{ mixBlendMode: 'multiply', opacity: 0.55 }}
               />
             ) : null}
-            {fitted && outlineD
+            {coverOn && fitted && outlineD
               ? zambiaLakes.map((lake, index) => {
                   const d = fitted.path(lake as unknown as GeoPermissibleObjects)
                   if (!d) return null
@@ -748,7 +805,7 @@ export function ZambiaMapPage({ onBack }: Props) {
                   )
                 })
               : null}
-            {fitted && outlineD
+            {coverOn && fitted && outlineD
               ? zambiaRivers.map((river, index) => {
                   const d = fitted.path(river as unknown as GeoPermissibleObjects)
                   if (!d) return null
@@ -794,7 +851,11 @@ export function ZambiaMapPage({ onBack }: Props) {
               : null}
             {outlineD ? (
               <path
-                className="zambia-map__shape zambia-map__shape--over-relief"
+                className={
+                  satelliteOn || coverOn || reliefOn
+                    ? 'zambia-map__shape zambia-map__shape--over-relief'
+                    : 'zambia-map__shape'
+                }
                 data-iso="ZMB"
                 d={outlineD}
               />

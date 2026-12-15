@@ -8,6 +8,8 @@ export function isZambiaMapPath(pathname: string): boolean {
 }
 
 export type ZambiaLayerId =
+  | 'satellite'
+  | 'cover'
   | 'relief'
   | 'corridors'
   | 'reserves'
@@ -15,6 +17,8 @@ export type ZambiaLayerId =
   | 'infrastructure'
 
 export const ZAMBIA_LAYERS: readonly { id: ZambiaLayerId; label: string }[] = [
+  { id: 'satellite', label: 'Спутник' },
+  { id: 'cover', label: 'Покров WorldCover' },
   { id: 'relief', label: 'Рельеф' },
   { id: 'corridors', label: 'Транспортные коридоры' },
   { id: 'reserves', label: 'Разведанные запасы' },
@@ -26,6 +30,7 @@ export const ZAMBIA_LAYERS: readonly { id: ZambiaLayerId; label: string }[] = [
 export const ZAMBIA_NUMERIC_ID = '894'
 
 export const zambiaRelief = mapFile.relief
+export const zambiaSatellite = mapFile.satellite
 export const zambiaCover = mapFile.cover
 export const zambiaLakes = mapFile.lakes
 export const zambiaRivers = mapFile.rivers
@@ -49,6 +54,8 @@ export function zambiaPointLine(props: {
 }
 
 export function zambiaLayerHasData(id: ZambiaLayerId): boolean {
+  if (id === 'satellite') return Boolean(zambiaSatellite?.href)
+  if (id === 'cover') return Boolean(zambiaCover?.href)
   if (id === 'relief') return Boolean(zambiaRelief?.href)
   if (id === 'corridors') return zambiaCorridors.length > 0
   if (id === 'reserves') return zambiaReserves.length > 0
@@ -66,23 +73,30 @@ export interface ZambiaSource {
 
 export const ZAMBIA_SOURCES: readonly ZambiaSource[] = [
   {
+    id: 'satellite',
+    label: 'Спутник',
+    text: 'Esri World Imagery, экспорт кадра буфера через ArcGIS REST MapServer. Атрибуция сервиса: Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community. Бесплатный базовый слой Esri для публичных карт при указании источника. Условия и атрибуции данных Esri.',
+    href: 'https://www.esri.com/en-us/legal/terms/data-attributions',
+    link: 'esri.com/legal/terms/data-attributions',
+  },
+  {
     id: 'cover',
     label: 'Покров',
-    text: 'ESA WorldCover 2021 v200. Цвет каждого класса взят из таблицы цветов Map.tif. Кадр 0.01 градуса: в ячейке класс, который занимает большую часть этой ячейки в тайле. Обрезано по буферу 1 градус вокруг контура Замбии, соседи в этом кадре окрашены теми же классами. CC BY 4.0. Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.',
+    text: 'ESA WorldCover 2021 v200. Цвет каждого класса взят из таблицы цветов Map.tif. Кадр 0.01 градуса: в ячейке класс, который занимает большую часть этой ячейки в тайле. Обрезано по буферу 1 градус вокруг контура Замбии. На карте слой включается отдельно. CC BY 4.0. Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.',
     href: 'https://esa-worldcover.org/en',
     link: 'esa-worldcover.org',
   },
   {
     id: 'water',
     label: 'Вода',
-    text: 'Natural Earth 1:10m lakes и rivers_lake_centerlines, пересечение с контуром Замбии. Подписи - поле name_ru. Общественное достояние.',
+    text: 'Natural Earth 1:10m lakes и rivers_lake_centerlines, пересечение с контуром Замбии. Подписи - поле name_ru. На карте вместе со слоем покрова. Общественное достояние.',
     href: 'https://www.naturalearthdata.com/downloads/10m-physical-vectors/',
     link: 'naturalearthdata.com',
   },
   {
     id: 'relief',
     label: 'Рельеф',
-    text: 'Natural Earth, растр GRAY_50M_SR_W (отмывка 1:50m), поверх цветов покрова. Кадр взят по мировому файлу вокруг контура. Общественное достояние.',
+    text: 'Natural Earth, растр GRAY_50M_SR_W (отмывка 1:50m). Кадр взят по мировому файлу вокруг контура. На карте слой включается отдельно. Общественное достояние.',
     href: 'https://naturalearth.s3.amazonaws.com/50m_raster/GRAY_50M_SR_W.zip',
     link: 'GRAY_50M_SR_W.zip',
   },
