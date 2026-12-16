@@ -650,6 +650,7 @@ export function ZambiaMapPage({
           К карте Африки
         </button>
         <h2 id="zambia-map-title">Замбия</h2>
+        <a href="/business?country=ZMB" className="btn">Бизнес-возможности ↗</a>
         <ZambiaCountryMenu
           tab={tab}
           watchBadge={watchBadge}

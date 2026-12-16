@@ -14,6 +14,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
+    "check:business": "node scripts/check-business.mjs",
+    "test:access": "node --test deploy/counter/*.test.mjs",
     "check:rights": "node scripts/check-rights.mjs",
     "check:dossier": "node scripts/check-drc-dossier.mjs && node scripts/check-zmb-dossier.mjs",
     "preview": "vite preview",

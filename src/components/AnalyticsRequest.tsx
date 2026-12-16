@@ -15,7 +15,11 @@ type ApiBody = {
   ticket?: string
 }
 
-export function AnalyticsRequest() {
+export function AnalyticsRequest({ prefillCountry = '', prefillNeed = '', label = 'Заявка на аналитику' }: {
+  prefillCountry?: string
+  prefillNeed?: string
+  label?: string
+} = {}) {
   const titleId = useId()
   const dialogRef = useRef<HTMLDialogElement>(null)
   const openedAtRef = useRef(0)
@@ -58,8 +62,8 @@ export function AnalyticsRequest() {
     setName('')
     setContact('')
     setEmail('')
-    setCountry('')
-    setNeed('')
+    setCountry(prefillCountry)
+    setNeed(prefillNeed)
     setWebsite('')
     setTicket('')
     setStatus('idle')
@@ -185,7 +189,7 @@ export function AnalyticsRequest() {
   return (
     <>
       <button type="button" className="btn" onClick={() => void openForm()}>
-        Заявка на аналитику
+        {label}
       </button>
       {createPortal(
         <dialog
@@ -202,7 +206,7 @@ export function AnalyticsRequest() {
         >
           <form className="request-form" onSubmit={(event) => void onSubmit(event)} autoComplete="on">
             <div className="request-dialog__head">
-              <h2 id={titleId}>Заявка на аналитику</h2>
+              <h2 id={titleId}>{label}</h2>
               <button
                 type="button"
                 className="btn btn--ghost btn--small"

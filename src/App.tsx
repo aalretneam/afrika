@@ -35,7 +35,6 @@ import {
   selectionFor,
 } from './lib/indicatorMap'
 import type { CountryProfile, MapTab } from './types'
-import './App.css'
 
 type Theme = 'light' | 'dark'
 type PrintMode = 'onepager' | 'brief' | 'dossier' | 'market' | 'people'
@@ -55,7 +54,7 @@ const initialLink = parseCountryLink(
 )
 
 export default function App() {
-  const { t } = useLocale()
+  const { t, locale } = useLocale()
   const zambiaCountry = byIso3.get('ZMB') ?? null
   const [zambiaMap, setZambiaMap] = useState(
     () => typeof window !== 'undefined' && isZambiaMapPath(window.location.pathname),
@@ -288,6 +287,9 @@ export default function App() {
             <CountrySearch onSelect={openCountry} />
           </div>
           <div className="hero__meta">
+            <a className="btn" href="/business?country=ZMB">
+              {locale === 'en' ? 'Business opportunities · RU' : 'Бизнес-возможности'} ↗
+            </a>
             <LanguageToggle />
             <ThemeToggle theme={theme} onChange={onTheme} />
           </div>

@@ -79,6 +79,9 @@ install_counter() {
   chown -R www-data:www-data /var/lib/arm-visit-counter /etc/arm-visit-counter
   chmod 755 /var/lib/arm-visit-counter
   chmod 700 /etc/arm-visit-counter
+  # Private country packs and licences survive every release. Only the operator
+  # writes here. Files created by the CLI inherit the counter's group.
+  install -d -o root -g www-data -m 2750 /var/lib/arm-business{,/packs,/licenses}
   if [[ ! -f /etc/arm-visit-counter/token ]]; then
     # токен только на сервере; смотреть: cat /etc/arm-visit-counter/token
     openssl rand -base64 24 | tr -d '/+=' | head -c 28 > /etc/arm-visit-counter/token
@@ -90,7 +93,7 @@ install_counter() {
     /etc/systemd/system/arm-visit-counter.service
   systemctl daemon-reload
   systemctl enable --now arm-visit-counter.service
-  # Перезапуск только если сменился server.mjs / briefContact.mjs или unit. Cron каждые 5 минут
+  # Перезапуск только если сменился код сервера или unit. Cron каждые 5 минут
   # иначе не роняет счётчик. telegram.env в хеш не входит: после записи файла
   # нужен systemctl restart arm-visit-counter.service
   local stamp="/var/lib/arm-visit-counter/release.sha"
@@ -98,6 +101,7 @@ install_counter() {
   next="$(sha256sum \
     "$APP_DIR/deploy/counter/server.mjs" \
     "$APP_DIR/deploy/counter/briefContact.mjs" \
+    "$APP_DIR/deploy/counter/businessAccess.mjs" \
     "$APP_DIR/deploy/counter/arm-visit-counter.service" \
     | sha256sum | awk 'NR==1{print $1}')"
   if [[ -f "$stamp" ]]; then
@@ -200,8 +204,5 @@ if [[ ! -f "$CERT" || ! -f "$KEY" ]]; then
 fi
 
 echo "Карта ВТС: https://${DOMAIN}/"
-if [[ -f /etc/arm-visit-counter/token ]]; then
-  TOK="$(tr -d '\n' < /etc/arm-visit-counter/token)"
-  echo "Статистика: https://${DOMAIN}/stats/?token=${TOK}"
-fi
+echo "Секрет для доступа к статистике остаётся в /etc/arm-visit-counter/token"
 curl -sI "https://${DOMAIN}/" | head -5 || curl -sI "http://${DOMAIN}/" | head -5 || true

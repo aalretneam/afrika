@@ -10,6 +10,7 @@ import path from 'node:path'
 import crypto from 'node:crypto'
 import { spawn } from 'node:child_process'
 import { URL } from 'node:url'
+import { retryAfter, unlock } from './businessAccess.mjs'
 import {
   BRIEF_LIMITS,
   parseReachableContacts,
@@ -698,6 +699,39 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`)
   const pathname = url.pathname.replace(/\/+$/, '') || '/'
 
+  // Keep country keys out of visit stats, URLs, Telegram and wildcard CORS.
+  if (pathname === '/api/business-access') {
+    const retry = retryAfter(clientIp(req))
+    if (retry) {
+      json(res, 429, { ok: false, error: 'rate_limited' }, { 'Retry-After': String(retry) })
+      return
+    }
+    const origin = req.headers.origin
+    if ((origin && !ALLOWED_BRIEF_ORIGINS.has(origin))
+      || (req.headers['x-forwarded-proto'] && req.headers['x-forwarded-proto'] !== 'https')) {
+      json(res, 403, { ok: false, error: 'access_denied' })
+      return
+    }
+    if (req.method !== 'POST' || url.search
+      || !/^application\/json(?:;|$)/i.test(req.headers['content-type'] || '')) {
+      json(res, 400, { ok: false, error: 'invalid_request' })
+      return
+    }
+    const body = await readJsonLimited(req, 2048).catch(() => null)
+    if (!body || typeof body.key !== 'string' || typeof body.country !== 'string') {
+      json(res, 400, { ok: false, error: 'invalid_request' })
+      return
+    }
+    try {
+      const result = await unlock(body.country, body.key)
+      if (result) json(res, 200, { ok: true, ...result })
+      else json(res, 403, { ok: false, error: 'access_denied' })
+    } catch {
+      json(res, 503, { ok: false, error: 'unavailable' })
+    }
+    return
+  }
+
   // Ticket for brief form (HMAC + min fill time). No secrets in the response.
   if (pathname === '/api/brief-ticket') {
     try {
@@ -867,7 +901,7 @@ const server = http.createServer(async (req, res) => {
 })
 
 server.listen(PORT, HOST, () => {
-  console.log(`arm-visit-counter on http://${HOST}:${PORT}`)
+  console.log(`arm-visit-counter on http://${HOST}:${server.address().port}`)
   console.log(`stats token file: ${TOKEN_FILE}`)
   logTelegramState()
 })
