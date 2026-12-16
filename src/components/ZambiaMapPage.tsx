@@ -33,7 +33,7 @@ interface Props {
   alertsOpen: boolean
   compareOpen: boolean
   onOpenTab: (tab: MapTab) => void
-  onPrint: (mode: 'onepager' | 'brief' | 'dossier' | 'market') => void
+  onPrint: (mode: 'onepager' | 'brief' | 'dossier' | 'market' | 'people') => void
   onToggleAlerts: () => void
   onToggleCompare: () => void
 }

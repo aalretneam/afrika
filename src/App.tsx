@@ -10,6 +10,7 @@ import { DrcDossier } from './components/DrcDossier'
 import { DrcMarketEntry } from './components/DrcMarketEntry'
 import { ZmbDossier } from './components/ZmbDossier'
 import { ZmbMarketEntry } from './components/ZmbMarketEntry'
+import { ZmbPeopleCustoms } from './components/ZmbPeopleCustoms'
 import { isTemplateCountry } from './content/templateCountries'
 import { TemplateDossier } from './components/TemplateDossier'
 import { TemplateMarketEntry } from './components/TemplateMarketEntry'
@@ -37,7 +38,7 @@ import type { CountryProfile, MapTab } from './types'
 import './App.css'
 
 type Theme = 'light' | 'dark'
-type PrintMode = 'onepager' | 'brief' | 'dossier' | 'market'
+type PrintMode = 'onepager' | 'brief' | 'dossier' | 'market' | 'people'
 
 function readTheme(): Theme {
   try {
@@ -527,6 +528,14 @@ export default function App() {
       ) : null}
       {printCountry && printMode === 'market' && printCountry.iso3 === 'COD' ? (
         <DrcMarketEntry
+          iso3={printCountry.iso3}
+          preview
+          onClosePreview={() => setPrintCountry(null)}
+          onPrint={runPrint}
+        />
+      ) : null}
+      {printCountry && printMode === 'people' && printCountry.iso3 === 'ZMB' ? (
+        <ZmbPeopleCustoms
           iso3={printCountry.iso3}
           preview
           onClosePreview={() => setPrintCountry(null)}
