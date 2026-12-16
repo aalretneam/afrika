@@ -43,6 +43,7 @@ import { DecisionMakersList } from './DecisionMakersList'
 interface Props {
   country: CountryProfile | null
   tab: MapTab
+  onTabChange?: (tab: MapTab) => void
   onClose: () => void
   onPrint?: (country: CountryProfile) => void
   onPrintBrief?: (country: CountryProfile) => void
@@ -53,6 +54,16 @@ interface Props {
   watched?: boolean
   onToggleWatch?: (country: CountryProfile) => void
 }
+
+const PANEL_TABS: { id: MapTab; label: MessageKey; hint: MessageKey }[] = [
+  { id: 'socio', label: 'tabSocio', hint: 'tabSocioHint' },
+  { id: 'trade', label: 'tabTrade', hint: 'tabTradeHint' },
+  { id: 'vts', label: 'tabVts', hint: 'tabVtsHint' },
+  { id: 'energy', label: 'tabEnergy', hint: 'tabEnergyHint' },
+  { id: 'agro', label: 'tabAgro', hint: 'tabAgroHint' },
+  { id: 'logistics', label: 'tabLogistics', hint: 'tabLogisticsHint' },
+  { id: 'currency', label: 'tabCurrency', hint: 'tabCurrencyHint' },
+]
 
 function factAsOf(e: EconomyFact): string | undefined {
   return e.asOf || e.year
@@ -130,6 +141,7 @@ export function CountryPanel({
   compareMode = false,
   watched = false,
   onToggleWatch,
+  onTabChange,
 }: Props) {
   const { locale, t } = useLocale()
   if (!country) return null
@@ -259,6 +271,24 @@ export function CountryPanel({
           ×
         </button>
       </header>
+
+      {onTabChange ? (
+        <div className="panel__tabs" role="tablist" aria-label={t('tablistAria')}>
+          {PANEL_TABS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={tab === item.id}
+              title={t(item.hint)}
+              className={`panel__tab${tab === item.id ? ' is-active' : ''}`}
+              onClick={() => onTabChange(item.id)}
+            >
+              {t(item.label)}
+            </button>
+          ))}
+        </div>
+      ) : null}
 
       <div className="panel__body">
         {zambia ? (

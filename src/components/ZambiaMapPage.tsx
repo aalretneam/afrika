@@ -8,7 +8,6 @@ import {
   ZAMBIA_LAYERS,
   ZAMBIA_NUMERIC_ID,
   ZAMBIA_SOURCES,
-  zambiaBufferDegrees,
   zambiaCities,
   zambiaCorridors,
   zambiaCover,
@@ -24,9 +23,19 @@ import {
   zambiaSatellite,
   type ZambiaLayerId,
 } from '../lib/zambiaMap'
+import { ZambiaCountryMenu } from './ZambiaCountryMenu'
+import type { MapTab } from '../types'
 
 interface Props {
   onBack: () => void
+  tab: MapTab
+  watchBadge: string
+  alertsOpen: boolean
+  compareOpen: boolean
+  onOpenTab: (tab: MapTab) => void
+  onPrint: (mode: 'onepager' | 'brief' | 'dossier' | 'market') => void
+  onToggleAlerts: () => void
+  onToggleCompare: () => void
 }
 
 type Topo = Topology<{ countries: GeometryCollection }>
@@ -287,7 +296,17 @@ function zoomAt(
   )
 }
 
-export function ZambiaMapPage({ onBack }: Props) {
+export function ZambiaMapPage({
+  onBack,
+  tab,
+  watchBadge,
+  alertsOpen,
+  compareOpen,
+  onOpenTab,
+  onPrint,
+  onToggleAlerts,
+  onToggleCompare,
+}: Props) {
   const wrapRef = useRef<HTMLDivElement>(null)
   const svgRef = useRef<SVGSVGElement>(null)
   const [view, setView] = useState<MapView>({ k: 1, x: 0, y: 0 })
@@ -628,15 +647,23 @@ export function ZambiaMapPage({ onBack }: Props) {
     <section className="zambia-page" aria-labelledby="zambia-map-title">
       <div className="zambia-page__bar">
         <button type="button" className="btn btn--ghost" onClick={onBack}>
-          К карте
+          К карте Африки
         </button>
         <h2 id="zambia-map-title">Замбия</h2>
+        <ZambiaCountryMenu
+          tab={tab}
+          watchBadge={watchBadge}
+          alertsOpen={alertsOpen}
+          compareOpen={compareOpen}
+          onOpenTab={onOpenTab}
+          onPrint={onPrint}
+          onToggleAlerts={onToggleAlerts}
+          onToggleCompare={onToggleCompare}
+        />
       </div>
       <p className="zambia-page__lead">
-        Кадр расширен на {zambiaBufferDegrees} градус вокруг Замбии: видны соседи, дороги и
-        месторождения у границы. Подложка - Esri World Imagery. Покров WorldCover и рельеф -
-        отдельные слои. Масштаб - колесо, жест и кнопки + и -. Население, мощность и объём - в
-        перечне.
+        Карта страны: соседи, дороги и месторождения у границы. Подложка - Esri World Imagery.
+        Слои и перечень слева. Справки, карточка и заявка - в меню.
       </p>
       <div className="zambia-page__layout">
         <div className="zambia-page__side">
