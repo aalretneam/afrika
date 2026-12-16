@@ -81,7 +81,7 @@ install_counter() {
   chmod 700 /etc/arm-visit-counter
   # Private country packs and licences survive every release. Only the operator
   # writes here. Files created by the CLI inherit the counter's group.
-  install -d -o root -g www-data -m 2750 /var/lib/arm-business{,/packs,/licenses}
+  install -d -o root -g www-data -m 2750 /var/lib/arm-business{,/packs,/licenses,/accounts}
   if [[ ! -f /etc/arm-visit-counter/token ]]; then
     # токен только на сервере; смотреть: cat /etc/arm-visit-counter/token
     openssl rand -base64 24 | tr -d '/+=' | head -c 28 > /etc/arm-visit-counter/token
@@ -101,6 +101,7 @@ install_counter() {
   next="$(sha256sum \
     "$APP_DIR/deploy/counter/server.mjs" \
     "$APP_DIR/deploy/counter/briefContact.mjs" \
+    "$APP_DIR/deploy/counter/businessAuth.mjs" \
     "$APP_DIR/deploy/counter/businessAccess.mjs" \
     "$APP_DIR/deploy/counter/arm-visit-counter.service" \
     | sha256sum | awk 'NR==1{print $1}')"

@@ -25,7 +25,10 @@
     "enrich:dms": "python3 scripts/enrich_decision_makers.py --apply"
   },
   "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource-variable/source-serif-4": "^5.3.2",
     "d3-geo": "^3.1.2",
+    "lucide-react": "^1.93.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "topojson-client": "^3.1.0"

@@ -86,23 +86,36 @@ export async function readPack(file, country) {
   return pack
 }
 
-export async function unlock(country, key) {
-  if (typeof key !== 'string' || !paidCountry(country)) return null
-  const match = keyPattern.exec(key)
-  if (!match) return null
-  let record
+export async function readCredential(group, id) {
   try {
-    record = JSON.parse(await readFile(await privateFile('licenses', match[1]), 'utf8'))
+    const raw = await readFile(await privateFile(group, id), 'utf8')
+    return { data: JSON.parse(raw), ref: { group, id, version: digest(raw) } }
   } catch (error) {
     if (error.code === 'ENOENT') return null
     throw error
   }
+}
+
+export async function keyGrant(key) {
+  const match = typeof key === 'string' && keyPattern.exec(key)
+  if (!match) return null
+  const credential = await readCredential('licenses', match[1])
+  const record = credential?.data
   if (typeof record?.hash !== 'string' || !/^[a-f0-9]{64}$/.test(record.hash)
     || !timingSafeEqual(Buffer.from(record.hash, 'hex'), Buffer.from(digest(key), 'hex'))
-    || record.country !== country || typeof record.expiresAt !== 'string'
+    || !paidCountry(record.country) || typeof record.expiresAt !== 'string'
     || !(Date.parse(record.expiresAt) > Date.now())) return null
+  return {
+    ref: credential.ref, email: null, countries: [record.country],
+    licenseUntil: new Date(record.expiresAt).toISOString(),
+  }
+}
+
+export async function unlock(country, key) {
+  const grant = await keyGrant(key)
+  if (!grant || !grant.countries.includes(country)) return null
   const pack = await readPack(await privateFile('packs', country), country)
-  return { pack, expiresAt: record.expiresAt }
+  return { pack, expiresAt: grant.licenseUntil }
 }
 
 // Per-process rate limit for the single counter instance behind nginx.

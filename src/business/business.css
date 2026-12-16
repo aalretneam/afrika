@@ -312,7 +312,7 @@
   text-align: right;
 }
 .bi-legend {
-  margin: 3px 0 0 !important;
+  margin-top: 3px;
   padding-block: 8px;
   font-size: 12px;
   color: var(--muted);

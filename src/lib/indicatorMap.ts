@@ -279,10 +279,10 @@ export function formatObserved(value: number): string {
  */
 export function fillFromIndicator(t: number, theme: 'light' | 'dark' = 'light'): string {
   const clamped = Math.max(0, Math.min(1, t))
-  const h = 28
+  const h = 34
   if (theme === 'light') {
-    const s = 38 + clamped * 42
-    const l = 86 - clamped * 44
+    const s = 34 + clamped * 20
+    const l = 91 - clamped * 50
     return `hsl(${h} ${s}% ${l}%)`
   }
   const s = 26 + clamped * 40

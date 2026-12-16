@@ -1,3 +1,6 @@
+import { ArrowLeft, Bookmark, ChevronRight, ListFilter, Search, TrendingUp } from 'lucide-react'
+import { Spark, Trend } from './Trend'
+import { countryPath } from '../account/Access'
 import { useState, useEffect } from 'react'
 import type { CivilMarket } from '../content/zmbMarkets'
 import type { CivilProject } from '../content/zmbProjects'
@@ -24,7 +27,8 @@ function Actions({ props, item }: { props: Props; item: Item }) {
         {props.mode === 'invest' ? 'Рассчитать окупаемость' : 'Рассчитать поставку'} ↗
       </button>
       <button type="button" className="btn" onClick={() => props.track(item)}>
-        {seen ? '✓ В наблюдении' : '＋ Наблюдать'}
+        <Bookmark size={16} fill={seen ? 'currentColor' : 'none'} />
+        {seen ? 'В наблюдении' : 'Наблюдать'}
       </button>
       <AnalyticsRequest
         label="Заказать анализ"
@@ -44,34 +48,37 @@ function Actions({ props, item }: { props: Props; item: Item }) {
 
 function MarketDetail({ m, props }: { m: CivilMarket; props: Props }) {
   const { last, growth, previous, mass, unit, cagr, base, unusualWeight } = stats(m)
-  const peak = Math.max(1, ...m.series.map((v) => v.usd))
+
   const peers = Object.values(free)
     .map((p) => ({ c: p.country, m: p.markets.find((x) => x.hs === m.hs) }))
     .filter((x) => x.c !== props.pack.country && x.m && stats(x.m).last.year === last.year)
   const related = props.pack.projects.filter((pr) => contextFor(m.hs).includes(pr.sector))
   return (
     <article className="bi-paper bi-detail" id="bi-detail">
+      <BackToList />
       <div className="bi-overline">
-        HS {m.hs} · {m.sector}
+        <span className="hs-tag">HS {m.hs}</span> {m.sector}
       </div>
       <h2>{m.name}</h2>
       <div className="bi-metrics">
         <div>
-          <span>Ввоз · {last.year}</span>
+          <span>Импорт · {last.year}</span>
           <strong>{amount(last.usd)}</strong>
         </div>
         <div>
-          <span>За год, USD</span>
-          <strong>{pct(growth)}</strong>
+          <span>Рост в USD</span>
+          <strong className={tone(growth)}>{pct(growth)}</strong>
         </div>
         <div>
           <span>Масса за год</span>
-          <strong>
+          <strong className={tone(mass)}>
             {pct(mass)}
             {unusualWeight ? ' *' : ''}
           </strong>
         </div>
       </div>
+      <Trend series={m.series} />
+      <Actions props={props} item={m} />
       {unusualWeight && (
         <p className="bi-label">
           * Стоимость килограмма изменилась минимум втрое. До оценки спроса проверьте вес и состав
@@ -79,20 +86,13 @@ function MarketDetail({ m, props }: { m: CivilMarket; props: Props }) {
         </p>
       )}
       <div className="bi-thesis">
-        <b>{props.mode === 'invest' ? 'Инвестиционная гипотеза' : 'Что проверить до сделки'}</b>
+        <b>
+          <TrendingUp size={17} />
+          {props.mode === 'invest' ? 'Инвестиционная гипотеза' : 'Что проверить до сделки'}
+        </b>
         <p>{props.mode === 'invest' ? investmentUse(m.hs) : m.check}</p>
       </div>
-      <Actions props={props} item={m} />
-      <h3>Импорт в текущих долларах</h3>
-      {m.series.map((v) => (
-        <div className="bi-bar" key={v.year}>
-          <span>{v.year}</span>
-          <div>
-            <i style={{ width: (v.usd / peak) * 100 + '%' }} />
-          </div>
-          <b>{amount(v.usd)}</b>
-        </div>
-      ))}
+      <h3>Состав товарной группы</h3>
       <p className="bi-small">{m.note}</p>
       <dl className="bi-breakdown">
         <div>
@@ -148,7 +148,7 @@ function MarketDetail({ m, props }: { m: CivilMarket; props: Props }) {
             <a
               key={c}
               className="bi-linked"
-              href={'/business?country=' + c + '&item=hs-' + m.hs + '&mode=' + props.mode}
+              href={countryPath(c) + '&item=hs-' + m.hs + '&mode=' + props.mode}
             >
               <span>
                 {countryName(c)} · {last.year}
@@ -206,6 +206,25 @@ function useSelection<T extends Item>(items: T[], { focus, open }: Props) {
   return selected
 }
 
+function tone(n: number | null) {
+  return n === null || n === 0 ? '' : n > 0 ? 'trend-up' : 'trend-down'
+}
+function BackToList() {
+  return (
+    <button
+      type="button"
+      className="bi-quiet back-to-list bi-noprint"
+      onClick={() => {
+        const active = document.querySelector<HTMLButtonElement>('.bi-list button[aria-pressed=true]')
+        active?.focus({ preventScroll: true })
+        active?.scrollIntoView({ block: 'center' })
+      }}
+    >
+      <ArrowLeft size={16} />К списку
+    </button>
+  )
+}
+
 export function Markets(props: Props) {
   const [query, setQuery] = useState('')
   const [sector, setSector] = useState('')
@@ -224,20 +243,26 @@ export function Markets(props: Props) {
   return (
     <div className="bi-layout">
       <section className="bi-paper bi-list">
-        <h2>Поиск товарных ниш</h2>
-        <div className="bi-fields">
+        <div className="market-heading">
+          <h2>Импорт товаров</h2>
+          <span>
+            {rows.length} из {props.pack.markets.length}
+          </span>
+        </div>
+        <div className="market-lookup">
           <label>
-            Товар или код HS
+            <Search size={17} />
             <input
+              aria-label="Товар или код HS"
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Название или код"
+              placeholder="Товар или код HS"
             />
           </label>
           <label>
-            Отрасль
-            <select value={sector} onChange={(e) => setSector(e.target.value)}>
+            <ListFilter size={17} />
+            <select aria-label="Отрасль" value={sector} onChange={(e) => setSector(e.target.value)}>
               <option value="">Все отрасли</option>
               {sectors.map((s) => (
                 <option key={s}>{s}</option>
@@ -245,25 +270,23 @@ export function Markets(props: Props) {
             </select>
           </label>
         </div>
-        <div className="bi-sort">
-          <label>
-            Сортировка
-            <select value={sort} onChange={(e) => setSort(e.target.value)}>
-              <option value="size">Объём ввоза</option>
-              <option value="growth">Рост в долларах</option>
-              <option value="mass">Рост массы</option>
-              <option value="hhi">Низкая концентрация</option>
-            </select>
-          </label>
+        <div className="market-controls">
           <label className="bi-check">
-            <input type="checkbox" checked={more} onChange={(e) => setMore(e.target.checked)} /> Растут и
-            сумма, и масса
+            <input type="checkbox" checked={more} onChange={(e) => setMore(e.target.checked)} />
+            Растут сумма и масса
+          </label>
+          <label>
+            <select aria-label="Сортировка" value={sort} onChange={(e) => setSort(e.target.value)}>
+              <option value="size">По объёму ввоза</option>
+              <option value="growth">По росту в USD</option>
+              <option value="mass">По росту массы</option>
+              <option value="hhi">По концентрации</option>
+            </select>
           </label>
         </div>
         <div className="bi-legend">
-          <span>
-            Найдено {rows.length} из {props.pack.markets.length}
-          </span>
+          <span>Товар</span>
+          <span className="legend-trend">Тренд</span>
           <span>Импорт</span>
           <span>За год</span>
         </div>
@@ -283,8 +306,12 @@ export function Markets(props: Props) {
                   {props.watched.includes(itemId(m)) ? '★ ' : ''}HS {m.hs} · {r.last.year}
                 </small>
               </span>
+              <span className={tone(r.growth) + ' spark-spot'}>
+                <Spark series={m.series} />
+              </span>
               <b>{amount(r.last.usd)}</b>
-              <b className={(r.growth ?? 0) > 0 ? 'bi-positive' : ''}>{pct(r.growth)}</b>
+              <b className={tone(r.growth)}>{pct(r.growth)}</b>
+              <ChevronRight size={14} className="market-arrow" />
             </button>
           )
         })}
@@ -402,6 +429,7 @@ export function Projects(props: Props) {
 function ProjectDetail({ item: p, props }: { item: CivilProject; props: Props }) {
   return (
     <article className="bi-paper bi-detail" id="bi-project">
+      <BackToList />
       <div className="bi-overline">{p.location}</div>
       <h2>{p.name}</h2>
       <div className="bi-label">

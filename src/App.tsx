@@ -4,7 +4,8 @@ import { AlertsPanel } from './components/AlertsPanel'
 import { ComparePanel } from './components/ComparePanel'
 import { CountryPanel } from './components/CountryPanel'
 import { CountrySearch } from './components/CountrySearch'
-import { LanguageToggle } from './components/LanguageToggle'
+import { MapIndex } from './components/MapIndex'
+import { Search } from 'lucide-react'
 import { DetailedBrief } from './components/DetailedBrief'
 import { DrcDossier } from './components/DrcDossier'
 import { DrcMarketEntry } from './components/DrcMarketEntry'
@@ -15,7 +16,7 @@ import { isTemplateCountry } from './content/templateCountries'
 import { TemplateDossier } from './components/TemplateDossier'
 import { TemplateMarketEntry } from './components/TemplateMarketEntry'
 import { OnePager } from './components/OnePager'
-import { ThemeToggle } from './components/ThemeToggle'
+import { AtlasHeader } from './components/AtlasHeader'
 import { VisitBeacon } from './components/VisitBeacon'
 import { ZambiaMapPage } from './components/ZambiaMapPage'
 import { byIso3, countries } from './data'
@@ -276,22 +277,16 @@ export default function App() {
     >
       <div className="atmosphere no-print" aria-hidden="true" />
 
-      {zambiaMap ? null : (
-        <header className="hero hero--home no-print">
-          <div className="hero__brand">
-            <p className="eyebrow">{t('eyebrow')}</p>
-            <h1>{t('title')}</h1>
-            <p className="hero__guide">
-              Выберите страну на карте или в поиске. Замбия открывает карту страны, меню и справки.
-            </p>
-            <CountrySearch onSelect={openCountry} />
-          </div>
-          <div className="hero__meta">
-            <a className="btn" href="/business?country=ZMB">
-              {locale === 'en' ? 'Business opportunities · RU' : 'Бизнес-возможности'} ↗
-            </a>
-            <LanguageToggle />
-            <ThemeToggle theme={theme} onChange={onTheme} />
+      <AtlasHeader theme={theme} onTheme={onTheme} iso={selected?.iso3??'ZMB'} />
+      {!zambiaMap && (
+        <header className="atlas-intro no-print">
+          <div className="atlas-bound">
+            <div>
+              <p className="atlas-kicker">{locale==='en'?'Country intelligence':'Страновой обзор'}</p>
+              <h1>{locale==='en'?'Africa by country':'Карта Африки'}</h1>
+              <p>{locale==='en'?'Select a country to explore its indicators and reports.':'Выберите страну на карте или в поиске, чтобы открыть показатели и справки.'}</p>
+            </div>
+            <div className="atlas-search"><Search size={19}/><CountrySearch onSelect={openCountry}/></div>
           </div>
         </header>
       )}
@@ -325,7 +320,8 @@ export default function App() {
             }}
           />
         ) : (
-          <>
+          <div className="map-workspace">
+         <div className="map-main">
         <div className="map-toolbar">
           <div className="map-layer" role="group" aria-label={t('mapLayerAria')}>
             <button
@@ -407,15 +403,35 @@ export default function App() {
                   </span>
                 )}
               </label>
-              <span className="map-note">
-                <span
-                  className="swatch swatch--none"
-                  style={{ background: noObservationFill(theme) }}
-                />
-                {t('legendNoObservation')}
-              </span>
             </>
           ) : null}
+        </div>
+        <div className="map-key" id="legend">
+        {mapLayer === 'richness' ? (
+          <div className="legend">
+            <span className="swatch swatch--rich-low" /> {t('legendLow')}
+            <span className="swatch swatch--rich-mid" /> {t('legendMid')}
+            <span className="swatch swatch--rich-high" /> {t('legendHigh')}
+          </div>
+        ) : (
+          <div className="legend" data-layer="indicator">
+            <span
+              className="swatch swatch--none"
+              style={{ background: noObservationFill(theme) }}
+            />{' '}
+            {t('legendNoObservation')}
+            {mapScale && (
+              <span className="index-range">
+                {formatObserved(mapScale.min)}
+                {mapScale.max !== mapScale.min && <>
+                  <span className="index-gradient" style={{background:'linear-gradient(90deg, '+[0,.25,.5,.75,1].map(n=>fillFromIndicator(n,theme)).join(', ')+')'}}/>
+                  {formatObserved(mapScale.max)}
+                </>}
+                {' '}{mapUnit}
+              </span>
+            )}
+          </div>
+        )}
         </div>
         <AfricaMap
           selectedIso={selected?.isoNumeric ?? null}
@@ -429,7 +445,9 @@ export default function App() {
           indicatorYear={mapYear}
           indicatorUnit={mapUnit}
         />
-          </>
+         </div>
+         <MapIndex values={[...mapCells.values()]} onSelect={onSelect} title={mapLayer==='indicator'?mapChoice?.label:undefined} unit={mapUnit} year={mapYear}/>
+        </div>
         )}
         {!compareOpen ? (
           <CountryPanel
@@ -545,43 +563,7 @@ export default function App() {
         />
       ) : null}
 
-      <footer id="legend" className="footer no-print">
-        {zambiaMap ? null : mapLayer === 'richness' ? (
-          <div className="legend">
-            <span className="swatch swatch--rich-low" /> {t('legendLow')}
-            <span className="swatch swatch--rich-mid" /> {t('legendMid')}
-            <span className="swatch swatch--rich-high" /> {t('legendHigh')}
-          </div>
-        ) : (
-          <div className="legend" data-layer="indicator">
-            <span
-              className="swatch swatch--none"
-              style={{ background: noObservationFill(theme) }}
-            />{' '}
-            {t('legendNoObservation')}
-            {mapScale ? (
-              <>
-                <span
-                  className="swatch"
-                  style={{ background: fillFromIndicator(0, theme) }}
-                />
-                {formatObserved(mapScale.min)}
-                {mapScale.max !== mapScale.min ? (
-                  <>
-                    <span
-                      className="swatch"
-                      style={{ background: fillFromIndicator(1, theme) }}
-                    />
-                    {formatObserved(mapScale.max)}
-                  </>
-                ) : null}
-                <span>
-                  {mapChoice?.label} · {mapYear} · {mapUnit}
-                </span>
-              </>
-            ) : null}
-          </div>
-        )}
+      <footer className="map-footer no-print">
         <VisitBeacon countryIso={selected?.iso3 ?? null} />
       </footer>
     </div>
