@@ -1,9 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap');
 
 :root,
 [data-theme='light'] {
-  --font-display: 'Syne', sans-serif;
-  --font-body: 'Manrope', sans-serif;
+  --font-display: 'Manrope Variable', Arial, sans-serif;
+  --font-body: 'Manrope Variable', Arial, sans-serif;
   --bg: #f3efe6;
   --bg-deep: #e7e1d4;
   --text: #1a2420;

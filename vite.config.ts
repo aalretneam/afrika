@@ -1,16 +1,20 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
+const target = 'http://127.0.0.1:' + (process.env.ARM_COUNTER_PORT || '4317')
 const analyticsProxy = {
+  '/api/business': {
+    target,
+  },
   '/api/brief-ticket': {
-    target: 'http://127.0.0.1:4317',
+    target,
   },
   '/api/brief-request': {
-    target: 'http://127.0.0.1:4317',
+    target,
   },
   // legacy alias (ad blockers often block URLs containing "analytics")
   '/api/analytics-request': {
-    target: 'http://127.0.0.1:4317',
+    target,
   },
 }
 

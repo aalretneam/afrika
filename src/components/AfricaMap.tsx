@@ -101,11 +101,26 @@ export function AfricaMap({
 
   const pathGen = useMemo(() => {
     if (!topo) return null
-    const projection = geoMercator().fitSize([size.w, size.h], topo)
+    const projection = geoMercator().fitExtent([[12, 16], [size.w - 12, size.h - 16]], topo)
     return geoPath(projection)
   }, [topo, size])
 
   const features: Feature<Geometry>[] = topo?.features ?? []
+
+  // At narrow widths, show the ISO code when two full labels would overlap.
+  // Country paths keep their full accessible names at every zoom level.
+  const occupied: {x:number;y:number;w:number;h:number}[]=[]
+  const placeLabel=(label:string,iso:string,x:number,y:number,font:number)=>{
+    for (const text of [label,iso]) {
+      if(!text)continue
+      const w=text.length*font*.32+2
+      const h=font*.55+1
+      if(x<w||x+w>size.w||occupied.some(p=>Math.abs(p.x-x)<w+p.w&&Math.abs(p.y-y)<h+p.h))continue
+      occupied.push({x,y,w,h})
+      return text
+    }
+    return null
+  }
 
   return (
     <div className="map-wrap">
@@ -113,7 +128,7 @@ export function AfricaMap({
         ref={svgRef}
         viewBox={`0 0 ${size.w} ${size.h}`}
         className="map-svg"
-        role="img"
+        role="group"
         aria-label={
           layer === 'indicator'
             ? `${t('mapAria')}: ${indicatorLabel}, ${indicatorYear ?? ''}, ${indicatorUnit}`
@@ -164,6 +179,16 @@ export function AfricaMap({
               <path
                 key={id}
                 d={d}
+                role="button"
+                aria-label={label}
+                tabIndex={0}
+                onKeyDown={(e)=>{
+                  if(e.key==='Enter'||e.key===' '){
+                    e.preventDefault()
+                    const c=resolveCountry(id)
+                    if(c)onSelect(c)
+                  }
+                }}
                 data-iso={iso3}
                 data-layer={layer}
                 data-observation={layer === 'indicator' && cell ? String(cell.value) : undefined}
@@ -209,7 +234,9 @@ export function AfricaMap({
             if (area < 90) return null
             const [x, y] = pathGen.centroid(f as GeoPermissibleObjects)
             if (!Number.isFinite(x) || !Number.isFinite(y)) return null
-            const fontSize = Math.min(13, Math.max(7.5, Math.sqrt(area) * 0.28))
+            const fontSize = Math.min(13, Math.max(9, Math.sqrt(area) * 0.28))
+            const display=placeLabel(label,meta?.iso3??'',x,y,fontSize)
+            if(!display)return null
             return (
               <text
                 key={`label-${id}`}
@@ -220,7 +247,7 @@ export function AfricaMap({
                 dominantBaseline="middle"
                 fontSize={fontSize}
               >
-                {label}
+                {display}
               </text>
             )
           })}

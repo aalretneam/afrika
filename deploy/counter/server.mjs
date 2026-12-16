@@ -10,6 +10,7 @@ import path from 'node:path'
 import crypto from 'node:crypto'
 import { spawn } from 'node:child_process'
 import { URL } from 'node:url'
+import { businessRequest } from './businessAuth.mjs'
 import {
   BRIEF_LIMITS,
   parseReachableContacts,
@@ -698,6 +699,20 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`)
   const pathname = url.pathname.replace(/\/+$/, '') || '/'
 
+  // Business requests never enter visit stats, Telegram, logs or the wildcard CORS branch.
+  if (pathname === '/api/business-access' || pathname.startsWith('/api/business/')) {
+    res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')
+    res.setHeader('X-Content-Type-Options', 'nosniff')
+    try {
+      await businessRequest(req, url, clientIp(req), readJsonLimited, (...args) => json(res, ...args))
+    } catch {
+      if (!res.headersSent) json(res, 503, { ok: false, error: 'unavailable' })
+    } finally {
+      req.resume()
+    }
+    return
+  }
+
   // Ticket for brief form (HMAC + min fill time). No secrets in the response.
   if (pathname === '/api/brief-ticket') {
     try {
@@ -867,7 +882,7 @@ const server = http.createServer(async (req, res) => {
 })
 
 server.listen(PORT, HOST, () => {
-  console.log(`arm-visit-counter on http://${HOST}:${PORT}`)
+  console.log(`arm-visit-counter on http://${HOST}:${server.address().port}`)
   console.log(`stats token file: ${TOKEN_FILE}`)
   logTelegramState()
 })

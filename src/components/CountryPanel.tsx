@@ -206,6 +206,9 @@ export function CountryPanel({
             <p className="muted small">{t('dataRuNote')}</p>
           ) : null}
           <div className="panel__tools">
+            <a className="btn btn--small" href={`/business?country=${country.iso3}`}>
+              {locale === 'en' ? 'Business opportunities · RU' : 'Бизнес-возможности'} ↗
+            </a>
             {onToggleWatch ? (
               <button
                 type="button"

@@ -662,8 +662,7 @@ export function ZambiaMapPage({
         />
       </div>
       <p className="zambia-page__lead">
-        Карта страны: соседи, дороги и месторождения у границы. Подложка - Esri World Imagery.
-        Слои и перечень слева. Справки, карточка и заявка - в меню.
+        Выберите слои карты или откройте меню страны для перехода к справкам. Спутниковая подложка предоставлена Esri World Imagery.
       </p>
       <div className="zambia-page__layout">
         <div className="zambia-page__side">
