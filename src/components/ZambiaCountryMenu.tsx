@@ -3,7 +3,7 @@ import { AnalyticsRequest } from './AnalyticsRequest'
 import { useLocale } from '../i18n/LocaleContext'
 import type { MapTab } from '../types'
 
-type PrintMode = 'onepager' | 'brief' | 'dossier' | 'market'
+type PrintMode = 'onepager' | 'brief' | 'dossier' | 'market' | 'people'
 
 type Props = {
   tab: MapTab
@@ -145,6 +145,23 @@ export function ZambiaCountryMenu({
                 onClick={onToggleCompare}
               >
                 {compareOpen ? t('compareOn') : t('compareOff')}
+              </button>
+            </div>
+          </section>
+
+          <section className="zambia-menu__section" aria-labelledby={`${panelId}-people`}>
+            <h3 id={`${panelId}-people`}>Народ и обычаи</h3>
+            <p className="zambia-menu__note">Люди, языки, религия и нормы для туристов и деловых партнёров</p>
+            <div className="zambia-menu__actions">
+              <button
+                type="button"
+                className="btn btn--small"
+                onClick={() => {
+                  setOpen(false)
+                  onPrint('people')
+                }}
+              >
+                Народ и обычаи
               </button>
             </div>
           </section>
