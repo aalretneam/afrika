@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { AfricaMap, type MapLayer } from './components/AfricaMap'
-import { AnalyticsRequest } from './components/AnalyticsRequest'
 import { AlertsPanel } from './components/AlertsPanel'
 import { ComparePanel } from './components/ComparePanel'
 import { CountryPanel } from './components/CountryPanel'
@@ -14,7 +13,6 @@ import { ZmbMarketEntry } from './components/ZmbMarketEntry'
 import { isTemplateCountry } from './content/templateCountries'
 import { TemplateDossier } from './components/TemplateDossier'
 import { TemplateMarketEntry } from './components/TemplateMarketEntry'
-import { hasPaidDossier } from './lib/paidDossier'
 import { OnePager } from './components/OnePager'
 import { ThemeToggle } from './components/ThemeToggle'
 import { VisitBeacon } from './components/VisitBeacon'
@@ -57,7 +55,7 @@ const initialLink = parseCountryLink(
 
 export default function App() {
   const { t } = useLocale()
-  const focus = byIso3.get('COD') ?? null
+  const zambiaCountry = byIso3.get('ZMB') ?? null
   const [zambiaMap, setZambiaMap] = useState(
     () => typeof window !== 'undefined' && isZambiaMapPath(window.location.pathname),
   )
@@ -82,36 +80,6 @@ export default function App() {
   const { watchlist, isWatched, toggle: toggleWatch, clear: clearWatch } =
     useWatchlist()
 
-  const tabs = useMemo(
-    () =>
-      [
-        {
-          id: 'socio' as const,
-          label: t('tabSocio'),
-          hint: t('tabSocioHint'),
-        },
-        { id: 'trade' as const, label: t('tabTrade'), hint: t('tabTradeHint') },
-        { id: 'vts' as const, label: t('tabVts'), hint: t('tabVtsHint') },
-        {
-          id: 'energy' as const,
-          label: t('tabEnergy'),
-          hint: t('tabEnergyHint'),
-        },
-        { id: 'agro' as const, label: t('tabAgro'), hint: t('tabAgroHint') },
-        {
-          id: 'logistics' as const,
-          label: t('tabLogistics'),
-          hint: t('tabLogisticsHint'),
-        },
-        {
-          id: 'currency' as const,
-          label: t('tabCurrency'),
-          hint: t('tabCurrencyHint'),
-        },
-      ] as const,
-    [t],
-  )
-
   const toggleCompareCountry = useCallback((c: CountryProfile) => {
     setCompareList((prev) => {
       const exists = prev.some((x) => x.iso3 === c.iso3)
@@ -122,6 +90,14 @@ export default function App() {
     setCompareOpen(true)
   }, [])
 
+  const openZambiaMap = useCallback(() => {
+    window.history.pushState(null, '', ZAMBIA_MAP_PATH)
+    setZambiaMap(true)
+    setSelected(null)
+    setAlertsOpen(false)
+    setCompareOpen(false)
+  }, [])
+
   const onSelect = useCallback(
     (c: CountryProfile) => {
       if (compareOpen) {
@@ -129,15 +105,12 @@ export default function App() {
         return
       }
       if (c.iso3 === 'ZMB') {
-        window.history.pushState(null, '', ZAMBIA_MAP_PATH)
-        setZambiaMap(true)
-        setSelected(null)
-        setAlertsOpen(false)
+        openZambiaMap()
         return
       }
       setSelected(c)
     },
-    [compareOpen, toggleCompareCountry],
+    [compareOpen, openZambiaMap, toggleCompareCountry],
   )
 
   const closeZambiaMap = useCallback(() => {
@@ -147,18 +120,6 @@ export default function App() {
     window.history.pushState(null, '', `/?${params.toString()}`)
     setZambiaMap(false)
   }, [selected, tab])
-
-  const openTab = useCallback(
-    (id: MapTab) => {
-      if (isZambiaMapPath(window.location.pathname)) {
-        window.history.replaceState(null, '', '/')
-      }
-      setZambiaMap(false)
-      setTab(id)
-      setSelected((cur) => cur ?? focus)
-    },
-    [focus],
-  )
 
   const onTheme = useCallback((next: Theme) => {
     setTheme(next)
@@ -193,26 +154,36 @@ export default function App() {
           setAlertsOpen(false)
           return
         }
+        if (selected) {
+          setSelected(null)
+          return
+        }
         if (zambiaMap) {
           closeZambiaMap()
           return
         }
-        setSelected(null)
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [printCountry, alertsOpen, zambiaMap, closeZambiaMap])
+  }, [printCountry, alertsOpen, selected, zambiaMap, closeZambiaMap])
 
-  const openCountry = useCallback((country: CountryProfile) => {
-    if (isZambiaMapPath(window.location.pathname)) {
-      window.history.replaceState(null, '', '/')
-    }
-    setZambiaMap(false)
-    setAlertsOpen(false)
-    setCompareOpen(false)
-    setSelected(country)
-  }, [])
+  const openCountry = useCallback(
+    (country: CountryProfile) => {
+      if (country.iso3 === 'ZMB') {
+        openZambiaMap()
+        return
+      }
+      if (isZambiaMapPath(window.location.pathname)) {
+        window.history.replaceState(null, '', '/')
+      }
+      setZambiaMap(false)
+      setAlertsOpen(false)
+      setCompareOpen(false)
+      setSelected(country)
+    },
+    [openZambiaMap],
+  )
 
   useEffect(() => {
     if (zambiaMap || isZambiaMapPath(window.location.pathname)) return
@@ -268,16 +239,33 @@ export default function App() {
     (iso3: string) => {
       const c = byIso3.get(iso3)
       if (!c) return
+      setAlertsOpen(false)
+      setCompareOpen(false)
+      if (c.iso3 === 'ZMB') {
+        openZambiaMap()
+        return
+      }
       if (isZambiaMapPath(window.location.pathname)) {
         window.history.replaceState(null, '', '/')
       }
       setZambiaMap(false)
-      setAlertsOpen(false)
-      setCompareOpen(false)
       setSelected(c)
     },
-    [],
+    [openZambiaMap],
   )
+
+  const openZambiaTab = useCallback((id: MapTab) => {
+    setTab(id)
+    setSelected(zambiaCountry)
+    setAlertsOpen(false)
+    setCompareOpen(false)
+  }, [zambiaCountry])
+
+  const openZambiaPrint = useCallback((mode: PrintMode) => {
+    if (!zambiaCountry) return
+    setPrintMode(mode)
+    setPrintCountry(zambiaCountry)
+  }, [zambiaCountry])
 
   const compareIsos = compareList.map((c) => c.isoNumeric)
   const watchBadge = watchlist.length > 0 ? ` · ${watchlist.length}` : ''
@@ -288,107 +276,51 @@ export default function App() {
     >
       <div className="atmosphere no-print" aria-hidden="true" />
 
-      <header className="hero no-print">
-        <div className="hero__brand">
-          <p className="eyebrow">{t('eyebrow')}</p>
-          <h1>{t('title')}</h1>
-          <div className="tabs" role="tablist" aria-label={t('tablistAria')}>
-            {tabs.map((tabItem) => (
-              <button
-                key={tabItem.id}
-                type="button"
-                role="tab"
-                aria-selected={tab === tabItem.id}
-                className={`tabs__btn${tab === tabItem.id ? ' is-active' : ''}`}
-                onClick={() => openTab(tabItem.id)}
-              >
-                <span className="tabs__label">{tabItem.label}</span>
-                <span className="tabs__hint">{tabItem.hint}</span>
-              </button>
-            ))}
+      {zambiaMap ? null : (
+        <header className="hero hero--home no-print">
+          <div className="hero__brand">
+            <p className="eyebrow">{t('eyebrow')}</p>
+            <h1>{t('title')}</h1>
+            <p className="hero__guide">
+              Выберите страну на карте или в поиске. Замбия открывает карту страны, меню и справки.
+            </p>
+            <CountrySearch onSelect={openCountry} />
           </div>
-          <CountrySearch onSelect={openCountry} />
-          <div className="hero__tools">
-            <AnalyticsRequest />
-            <button
-              type="button"
-              className={`btn${alertsOpen ? ' is-active' : ''}`}
-              aria-pressed={alertsOpen}
-              onClick={() => {
-                setAlertsOpen((v) => !v)
-                if (!alertsOpen) {
-                  setCompareOpen(false)
-                }
-              }}
-            >
-              {t('alertsOpen')}
-              {watchBadge}
-            </button>
-            <button
-              type="button"
-              className={`btn${compareOpen ? ' is-active' : ''}`}
-              aria-pressed={compareOpen}
-              onClick={() => {
-                setCompareOpen((v) => !v)
-                if (!compareOpen) {
-                  setSelected(null)
-                  setAlertsOpen(false)
-                }
-              }}
-            >
-              {compareOpen ? t('compareOn') : t('compareOff')}
-            </button>
-            {selected ? (
-              <>
-                <button
-                  type="button"
-                  className="btn btn--ghost"
-                  onClick={() => openPrint(selected, 'onepager')}
-                >
-                  {selected.iso3 === 'ZMB' || selected.iso3 === 'COD' || isTemplateCountry(selected.iso3) ? 'Краткая справка' : t('onePagerPdf')}
-                </button>
-                <button
-                  type="button"
-                  className="btn btn--ghost"
-                  onClick={() => openPrint(selected, 'brief')}
-                >
-                  {selected.iso3 === 'ZMB' || selected.iso3 === 'COD' || isTemplateCountry(selected.iso3) ? 'Экономика и риски' : t('detailedBriefPdf')}
-                </button>
-                {hasPaidDossier(selected.iso3) ? (
-                  <button
-                    type="button"
-                    className="btn btn--ghost"
-                    onClick={() => openPrint(selected, 'dossier')}
-                  >
-                    {selected.iso3 === 'COD'
-                      ? 'Сырье и внешняя торговля'
-                      : selected.iso3 === 'ZMB'
-                        ? 'Медь и внешняя торговля'
-                        : 'Внешняя торговля'}
-                  </button>
-                ) : null}
-                {selected.iso3 === 'ZMB' || selected.iso3 === 'COD' || isTemplateCountry(selected.iso3) ? (
-                  <button
-                    type="button"
-                    className="btn btn--ghost"
-                    onClick={() => openPrint(selected, 'market')}
-                  >
-                    Ввоз товаров
-                  </button>
-                ) : null}
-              </>
-            ) : null}
+          <div className="hero__meta">
+            <LanguageToggle />
+            <ThemeToggle theme={theme} onChange={onTheme} />
           </div>
-        </div>
-        <div className="hero__meta">
-          <LanguageToggle />
-          <ThemeToggle theme={theme} onChange={onTheme} />
-        </div>
-      </header>
+        </header>
+      )}
 
       <main className="stage no-print">
         {zambiaMap ? (
-          <ZambiaMapPage onBack={closeZambiaMap} />
+          <ZambiaMapPage
+            onBack={closeZambiaMap}
+            tab={tab}
+            watchBadge={watchBadge}
+            alertsOpen={alertsOpen}
+            compareOpen={compareOpen}
+            onOpenTab={openZambiaTab}
+            onPrint={openZambiaPrint}
+            onToggleAlerts={() => {
+              setAlertsOpen((value) => !value)
+              if (!alertsOpen) setCompareOpen(false)
+            }}
+            onToggleCompare={() => {
+              if (!compareOpen) {
+                const params = new URLSearchParams()
+                params.set('tab', tab)
+                window.history.pushState(null, '', `/?${params.toString()}`)
+                setZambiaMap(false)
+                setSelected(null)
+                setAlertsOpen(false)
+                setCompareOpen(true)
+                return
+              }
+              setCompareOpen(false)
+            }}
+          />
         ) : (
           <>
         <div className="map-toolbar">
@@ -494,10 +426,13 @@ export default function App() {
           indicatorYear={mapYear}
           indicatorUnit={mapUnit}
         />
+          </>
+        )}
         {!compareOpen ? (
           <CountryPanel
             country={selected}
             tab={tab}
+            onTabChange={setTab}
             onClose={() => setSelected(null)}
             onPrint={(c) => openPrint(c, 'onepager')}
             onPrintBrief={(c) => openPrint(c, 'brief')}
@@ -509,8 +444,6 @@ export default function App() {
             onToggleWatch={(c) => toggleWatch(c.iso3)}
           />
         ) : null}
-          </>
-        )}
       </main>
 
       <AlertsPanel
