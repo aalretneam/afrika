@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { lazy, useCallback, useEffect, useMemo, useState } from 'react'
 import { AfricaMap, type MapLayer } from './components/AfricaMap'
 import { AlertsPanel } from './components/AlertsPanel'
 import { ComparePanel } from './components/ComparePanel'
@@ -18,12 +18,11 @@ import { TemplateMarketEntry } from './components/TemplateMarketEntry'
 import { OnePager } from './components/OnePager'
 import { AtlasHeader } from './components/AtlasHeader'
 import { VisitBeacon } from './components/VisitBeacon'
-import { ZambiaMapPage } from './components/ZambiaMapPage'
 import { byIso3, countries } from './data'
 import { useWatchlist } from './hooks/useWatchlist'
 import { useLocale } from './i18n/LocaleContext'
 import { parseCountryLink } from './lib/countryLink'
-import { isZambiaMapPath, ZAMBIA_MAP_PATH } from './lib/zambiaMap'
+import { isZambiaMapPath, ZAMBIA_MAP_PATH } from './lib/zambiaRoute'
 import {
   cellsFor,
   choiceByKey,
@@ -36,6 +35,8 @@ import {
   selectionFor,
 } from './lib/indicatorMap'
 import type { CountryProfile, MapTab } from './types'
+
+const ZambiaMapPage = lazy(() => import('./components/ZambiaMapPage'))
 
 type Theme = 'light' | 'dark'
 type PrintMode = 'onepager' | 'brief' | 'dossier' | 'market' | 'people'
@@ -206,6 +207,8 @@ export default function App() {
       const link = parseCountryLink(window.location.search)
       if (link.tab) setTab(link.tab)
       if (onZambia) {
+        setCompareOpen(false)
+        setAlertsOpen(false)
         setSelected(null)
         return
       }
@@ -295,7 +298,6 @@ export default function App() {
         {zambiaMap ? (
           <ZambiaMapPage
             onBack={closeZambiaMap}
-            tab={tab}
             watchBadge={watchBadge}
             alertsOpen={alertsOpen}
             compareOpen={compareOpen}
@@ -313,6 +315,13 @@ export default function App() {
                 setZambiaMap(false)
                 setSelected(null)
                 setAlertsOpen(false)
+                if (zambiaCountry) {
+                  setCompareList((current) =>
+                    current.some((item) => item.iso3 === 'ZMB') || current.length >= 4
+                      ? current
+                      : [zambiaCountry, ...current],
+                  )
+                }
                 setCompareOpen(true)
                 return
               }
