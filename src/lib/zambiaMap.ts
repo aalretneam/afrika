@@ -1,138 +1,188 @@
-import mapFile from '../data/zambia-map.json'
+import data from '../data/zambia-map.json'
 
-/** Страница увеличенной карты. Другие страны этот путь не используют. */
-export const ZAMBIA_MAP_PATH = '/zambia'
+export type Base = 'terrain' | 'satellite' | 'cover'
+export const DEFAULT_LAYERS = {
+  cities: true,
+  roads: true,
+  rail: true,
+  provinces: true,
+  water: true,
+  plants: false,
+  mines: false,
+  foreign: false,
+}
+export type Layer = keyof typeof DEFAULT_LAYERS
+export type PointLayer = 'cities' | 'plants' | 'mines' | 'foreign'
 
-export function isZambiaMapPath(pathname: string): boolean {
-  return pathname === ZAMBIA_MAP_PATH || pathname === `${ZAMBIA_MAP_PATH}/`
+export type Geography = {
+  outline: string
+  neighbors: string
+  provinces: { name: string; d: string; lon: number; lat: number }[]
+  lakes: string
+  rivers: string
+  roads: string
+  minor: string
+  rail: string
 }
 
-export type ZambiaLayerId =
-  | 'satellite'
-  | 'cover'
-  | 'relief'
-  | 'corridors'
-  | 'reserves'
-  | 'cities'
-  | 'infrastructure'
+export const TERRAIN = '/geo/zambia-shade.webp'
+export const { satellite, cover } = data
 
-export const ZAMBIA_LAYERS: readonly { id: ZambiaLayerId; label: string }[] = [
-  { id: 'satellite', label: 'Спутник' },
-  { id: 'cover', label: 'Покров WorldCover' },
-  { id: 'relief', label: 'Рельеф' },
-  { id: 'corridors', label: 'Транспортные коридоры' },
-  { id: 'reserves', label: 'Разведанные запасы' },
-  { id: 'cities', label: 'Главные города' },
-  { id: 'infrastructure', label: 'Государственная инфраструктура' },
+const elements: Record<string, string> = {
+  бериллий: 'beryllium',
+  железо: 'iron',
+  медь: 'copper',
+  кобальт: 'cobalt',
+  ванадий: 'vanadium',
+  свинец: 'lead',
+  цинк: 'zinc',
+  кадмий: 'cadmium',
+  серебро: 'silver',
+  золото: 'gold',
+  марганец: 'manganese',
+  рафинирование: 'refining',
+  плавка: 'smelting',
+  сера: 'sulfur',
+  'серная кислота': 'sulfuric acid',
+  'серный колчедан': 'pyrite',
+  тальк: 'talc',
+  уран: 'uranium',
+  германий: 'germanium',
+  молибден: 'molybdenum',
+  галлий: 'gallium',
+  рений: 'rhenium',
+  палладий: 'palladium',
+  платина: 'platinum',
+  олово: 'tin',
+  графит: 'graphite',
+}
+
+export function countryName(country: string, en: boolean) {
+  if (!en) return country || 'Замбия'
+  return country === 'ДР Конго' ? 'DR Congo' : country === 'Зимбабве' ? 'Zimbabwe' : 'Zambia'
+}
+
+function toPoint(
+  layer: PointLayer,
+  item: (typeof data.cities)[number] | (typeof data.reserves)[number] | (typeof data.infrastructure)[number],
+) {
+  const p = item.properties
+  const [lon, lat] = item.geometry.coordinates
+  const country = ('country' in p && p.country) || ''
+  const volume = 'volume' in p && p.volume !== 'нет данных' ? p.volume : ''
+  const population = layer === 'cities' ? Number(p.detail.match(/\d+/)?.[0]) || null : null
+  const detail = p.detail.replace(/\.0 МВт/g, ' МВт')
+  const detailEn =
+    layer === 'plants'
+      ? detail.replace('гидро', 'Hydro').replace('жидкое топливо', 'Oil').replace('МВт', 'MW')
+      : layer === 'cities'
+        ? detail.replace('население', 'Population')
+        : detail
+            .split(', ')
+            .map((key) => elements[key] ?? key)
+            .join(', ')
+  return {
+    id: p.id,
+    lon,
+    lat,
+    layer,
+    country,
+    volume,
+    population,
+    detail,
+    detailEn,
+    name: p.label,
+    nameEn: layer === 'cities' ? p.title : p.label,
+    capital: p.id === 'city-Lusaka',
+    search: [p.label, p.title, detail, detailEn, countryName(country, false), countryName(country, true)]
+      .join(' ')
+      .toLowerCase(),
+  }
+}
+export const points = [
+  ...data.cities.map((i) => toPoint('cities', i)),
+  ...data.infrastructure.map((i) => toPoint('plants', i)),
+  ...data.reserves.map((i) => toPoint(i.properties.country ? 'foreign' : 'mines', i)),
 ]
+export type MapPoint = (typeof points)[number]
+export const pointCount = (layer: Layer) => points.filter((p) => p.layer === layer).length
 
-/** ISO 3166-1 numeric в countries-110m.json (world-atlas id). */
-export const ZAMBIA_NUMERIC_ID = '894'
-
-export const zambiaRelief = mapFile.relief
-export const zambiaSatellite = mapFile.satellite
-export const zambiaCover = mapFile.cover
-export const zambiaLakes = mapFile.lakes
-export const zambiaRivers = mapFile.rivers
-export const zambiaCorridors = mapFile.corridors
-export const zambiaReserves = mapFile.reserves
-export const zambiaCities = mapFile.cities
-export const zambiaInfrastructure = mapFile.infrastructure
-export const zambiaBufferDegrees = mapFile.bufferDegrees
-export const zambiaFrame = mapFile.frame
-export const zambiaNeighbors = mapFile.neighbors
-
-export function zambiaPointLine(props: {
-  label?: string
-  detail?: string
-  status?: string
-  country?: string
-  volume?: string
-}): string {
-  const extra = [props.detail, props.status, props.country, props.volume].filter(Boolean).join(', ')
-  return extra ? `${props.label ?? ''} - ${extra}` : (props.label ?? '')
+export const provincesEn: Record<string, string> = {
+  Мучинга: 'Muchinga',
+  Восточная: 'Eastern',
+  Северная: 'Northern',
+  Лусака: 'Lusaka',
+  Южная: 'Southern',
+  Западная: 'Western',
+  'Северо-Западная': 'North-Western',
+  Луапула: 'Luapula',
+  Коппербелт: 'Copperbelt',
+  Центральная: 'Central',
 }
 
-export function zambiaLayerHasData(id: ZambiaLayerId): boolean {
-  if (id === 'satellite') return Boolean(zambiaSatellite?.href)
-  if (id === 'cover') return Boolean(zambiaCover?.href)
-  if (id === 'relief') return Boolean(zambiaRelief?.href)
-  if (id === 'corridors') return zambiaCorridors.length > 0
-  if (id === 'reserves') return zambiaReserves.length > 0
-  if (id === 'cities') return zambiaCities.length > 0
-  return zambiaInfrastructure.length > 0
-}
-
-export interface ZambiaSource {
-  id: string
-  label: string
-  text: string
-  href: string
-  link: string
-}
-
-export const ZAMBIA_SOURCES: readonly ZambiaSource[] = [
-  {
-    id: 'satellite',
-    label: 'Спутник',
-    text: 'Esri World Imagery, экспорт кадра буфера через ArcGIS REST MapServer. Атрибуция сервиса: Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community. Бесплатный базовый слой Esri для публичных карт при указании источника. Условия и атрибуции данных Esri.',
-    href: 'https://www.esri.com/en-us/legal/terms/data-attributions',
-    link: 'esri.com/legal/terms/data-attributions',
-  },
-  {
-    id: 'cover',
-    label: 'Покров',
-    text: 'ESA WorldCover 2021 v200. Цвет каждого класса взят из таблицы цветов Map.tif. Кадр 0.01 градуса: в ячейке класс, который занимает большую часть этой ячейки в тайле. Обрезано по буферу 1 градус вокруг контура Замбии. На карте слой включается отдельно. CC BY 4.0. Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.',
-    href: 'https://esa-worldcover.org/en',
-    link: 'esa-worldcover.org',
-  },
-  {
-    id: 'water',
-    label: 'Вода',
-    text: 'Natural Earth 1:10m lakes и rivers_lake_centerlines, пересечение с контуром Замбии. Подписи - поле name_ru. На карте вместе со слоем покрова. Общественное достояние.',
-    href: 'https://www.naturalearthdata.com/downloads/10m-physical-vectors/',
-    link: 'naturalearthdata.com',
-  },
-  {
-    id: 'relief',
-    label: 'Рельеф',
-    text: 'Natural Earth, растр GRAY_50M_SR_W (отмывка 1:50m). Кадр взят по мировому файлу вокруг контура. На карте слой включается отдельно. Общественное достояние.',
-    href: 'https://naturalearth.s3.amazonaws.com/50m_raster/GRAY_50M_SR_W.zip',
-    link: 'GRAY_50M_SR_W.zip',
-  },
-  {
-    id: 'corridors',
-    label: 'Транспортные коридоры',
-    text: 'Natural Earth 1:10m: дороги с min_zoom 3.0 и железные дороги с disp_scale 1:80m. На карте их пересечение с буфером 1 градус вокруг контура Замбии. Общественное достояние.',
-    href: 'https://www.naturalearthdata.com/downloads/10m-cultural-vectors/',
-    link: 'naturalearthdata.com',
-  },
-  {
-    id: 'reserves',
-    label: 'Разведанные запасы',
-    text: 'USGS MRDS, dev_stat Producer или Past Producer, точки внутри буфера 1 градус вокруг контура Замбии, включая соседние страны. Тип сырья - commod1, commod2, commod3. Объём - карточка show-mrds.php: строка ресурса с наибольшим Estimate year (1850-2026) среди Total endowment, Total resources, Reserves, Measured, Demonstrated, Indicated, Inferred и строка Ore mined с наибольшим Year. Единицы скопированы из карточки. Год вне этого диапазона не берётся. Если такой строки нет, в перечне нет данных. В плоском CSV тоннажа нет.',
-    href: 'https://mrdata.usgs.gov/mrds/',
-    link: 'mrdata.usgs.gov',
-  },
-  {
-    id: 'cities',
-    label: 'Главные города',
-    text: 'Natural Earth populated places, ADM0_A3 ZMB: все пункты 1:50m и пункты 1:10m с MIN_ZOOM не больше 6. Население в перечне - поле POP_MAX. Если поля нет, в строке нет данных. Подписи - NAME_RU. Общественное достояние.',
-    href: 'https://www.naturalearthdata.com/downloads/50m-cultural-vectors/',
-    link: 'naturalearthdata.com',
-  },
-  {
-    id: 'infrastructure',
-    label: 'Государственная инфраструктура',
-    text: 'Global Power Plant Database v1.3.0, country ZMB, owner ZESCO. Мощность в перечне - поле capacity_mw, если оно заполнено. Global Energy Observatory, Google, KTH, Enipedia, World Resources Institute, 2021. CC BY 4.0.',
-    href: 'https://datasets.wri.org/datasets/global-power-plant-database',
-    link: 'datasets.wri.org',
-  },
-  {
-    id: 'outline',
-    label: 'Контур',
-    text: 'countries-110m.json, id 894. Кадр - этот контур с буфером 1 градус. Подписи соседей - русские названия тех же id, что на общей карте. Страна, чей полигон накрывает саму Замбию, на кадр не берётся.',
-    href: 'https://github.com/topojson/world-atlas',
-    link: 'world-atlas',
-  },
-]
+export const sources = [
+  [
+    'Границы и города',
+    'Boundaries and cities',
+    'Natural Earth • Admin 0 & 1, Populated Places',
+    'Границы страны и десяти провинций показаны в масштабе исходных данных 1∶10 млн. Подборка городов из наборов 1∶50 млн и 1∶10 млн. Поле POP_MAX не имеет единого года наблюдения.',
+    'National and provincial boundaries at 1∶10m. Selected places at 1∶50m and 1∶10m. POP_MAX has no common reference year.',
+    'https://www.naturalearthdata.com/downloads/10m-cultural-vectors/',
+  ],
+  [
+    'Рельеф',
+    'Terrain',
+    'Mapzen Terrain Tiles • AWS',
+    'Модель высот Terrarium, уровень 8. Цвет отражает высоту, светотень рассчитана по уклону. Пространственное разрешение около 600 м.',
+    'Terrarium heights at zoom 8. Elevation tints with derived shaded relief at approximately 600 m resolution.',
+    'https://github.com/tilezen/joerd/blob/master/docs/attribution.md',
+  ],
+  [
+    'Реки и озёра',
+    'Rivers and lakes',
+    'Natural Earth • Physical Vectors',
+    'Крупные озёра и речная сеть. Исходный масштаб 1∶10 млн. Мелкие водотоки не показаны.',
+    'Selected rivers and lakes at 1∶10m. Small tributaries are omitted.',
+    'https://www.naturalearthdata.com/downloads/10m-physical-vectors/',
+  ],
+  [
+    'Автодороги и железные дороги',
+    'Roads and rail',
+    'Natural Earth • Roads, Railroads',
+    'Выборка дорог в пределах страны. Толщина линии зависит от масштаба исходной карты. Текущее состояние дорог и доступность участков нужно уточнять у операторов.',
+    'Selected links inside Zambia. They do not indicate current condition or service availability.',
+    'https://www.naturalearthdata.com/downloads/10m-cultural-vectors/',
+  ],
+  [
+    'Электростанции',
+    'Power plants',
+    'WRI • Global Power Plant Database v1.3.0',
+    'Выборка ZESCO за 2021 год. Указана установленная мощность. Данные не охватывают все станции страны.',
+    'ZESCO sites in the 2021 release. Nameplate capacity only. This is a subset of national generation assets.',
+    'https://datasets.wri.org/datasets/global-power-plant-database',
+  ],
+  [
+    'Горные объекты',
+    'Mining sites',
+    'USGS • Mineral Resources Data System',
+    'Архивные записи о добыче и переработке. Показаны последняя доступная оценка и добыча, если они есть в карточке. Статус и запасы на сегодня требуют проверки. Записи по соседним странам выделены отдельно.',
+    'Historical production and processing records. Resource estimates and output, when available, reflect individual reporting years. Present status requires verification. Sites outside Zambia are separate.',
+    'https://mrdata.usgs.gov/mrds/',
+  ],
+  [
+    'Спутниковые снимки',
+    'Satellite imagery',
+    'Esri • World Imagery',
+    'Мозаика снимков разных дат. Кадр обрезан по границе страны. ' + data.satellite.attribution + '.',
+    'Mosaic of imagery from different dates, clipped to Zambia. ' + data.satellite.attribution + '.',
+    data.satellite.terms,
+  ],
+  [
+    'Наземный покров',
+    'Land cover',
+    'ESA • WorldCover 2021 v200',
+    'Показан преобладающий класс покрова в ячейке 0,01°. CC BY 4.0.',
+    'Dominant land cover per 0.01° cell. CC BY 4.0.',
+    'https://esa-worldcover.org/en',
+  ],
+] as const

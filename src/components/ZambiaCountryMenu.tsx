@@ -1,172 +1,234 @@
-import { useId, useState } from 'react'
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  ArrowRight,
+  Bell,
+  BookOpen,
+  ChartColumn,
+  Files,
+  Map,
+  Scale,
+  Users,
+  Wheat,
+  Banknote,
+  Truck,
+  ShieldCheck,
+  Globe2,
+  Zap,
+  ExternalLink,
+  FileText,
+} from 'lucide-react'
+import { countryPath } from '../account/Access'
 import { AnalyticsRequest } from './AnalyticsRequest'
 import { useLocale } from '../i18n/LocaleContext'
+import { sources } from '../lib/zambiaMap'
 import type { MapTab } from '../types'
 
-type PrintMode = 'onepager' | 'brief' | 'dossier' | 'market' | 'people'
+const topics = [
+  ['socio', 'tabSocio', Users, 'Население, ВВП, занятость', 'Population, GDP, employment'],
+  ['trade', 'tabTrade', Globe2, 'Партнёры, экспорт и импорт', 'Partners, exports and imports'],
+  ['energy', 'tabEnergy', Zap, 'Ресурсы, мощности и проекты', 'Resources, capacity and projects'],
+  ['logistics', 'tabLogistics', Truck, 'Дороги, железнодорожные линии и порты', 'Roads, railways and ports'],
+  ['agro', 'tabAgro', Wheat, 'Культуры, продовольствие и удобрения', 'Crops, food and fertilizers'],
+  [
+    'currency',
+    'tabCurrency',
+    Banknote,
+    'Курс квачи и факторы его изменения',
+    'Kwacha exchange rate and drivers',
+  ],
+  ['vts', 'tabVts', ShieldCheck, 'Оборонный бюджет и поставщики', 'Defence budget and suppliers'],
+] as const
+const documents = [
+  [
+    'onepager',
+    'Краткая справка',
+    'Country snapshot',
+    'Главные показатели страны на одной странице',
+    'Core indicators on one page',
+  ],
+  [
+    'brief',
+    'Экономика и риски',
+    'Economy and risks',
+    'Экономический профиль и ключевые риски',
+    'Economic profile and key risks',
+  ],
+  [
+    'dossier',
+    'Медь и внешняя торговля',
+    'Copper and foreign trade',
+    'Структура экспорта и зависимость от меди',
+    'Export structure and reliance on copper',
+  ],
+  [
+    'market',
+    'Ввоз товаров',
+    'Importing goods',
+    'Условия ввоза и подготовка поставки',
+    'Import requirements and shipment planning',
+  ],
+  [
+    'people',
+    'Народ и обычаи',
+    'People and customs',
+    'Языки, традиции и деловой этикет',
+    'Languages, traditions and business etiquette',
+  ],
+] as const
+const sections = [
+  ['map', Map, 'Карта', 'Map'],
+  ['topics', ChartColumn, 'Показатели', 'Indicators'],
+  ['reports', Files, 'Справки', 'Reports'],
+  ['sources', BookOpen, 'Источники', 'Sources'],
+] as const
+export type Section = (typeof sections)[number][0]
 
-type Props = {
-  tab: MapTab
+export interface CountryProps {
+  onBack: () => void
   watchBadge: string
   alertsOpen: boolean
   compareOpen: boolean
   onOpenTab: (tab: MapTab) => void
-  onPrint: (mode: PrintMode) => void
+  onPrint: (mode: (typeof documents)[number][0]) => void
   onToggleAlerts: () => void
   onToggleCompare: () => void
 }
 
-const TAB_ITEMS: { id: MapTab; labelKey: 'tabSocio' | 'tabTrade' | 'tabVts' | 'tabEnergy' | 'tabAgro' | 'tabLogistics' | 'tabCurrency' }[] = [
-  { id: 'socio', labelKey: 'tabSocio' },
-  { id: 'trade', labelKey: 'tabTrade' },
-  { id: 'vts', labelKey: 'tabVts' },
-  { id: 'energy', labelKey: 'tabEnergy' },
-  { id: 'agro', labelKey: 'tabAgro' },
-  { id: 'logistics', labelKey: 'tabLogistics' },
-  { id: 'currency', labelKey: 'tabCurrency' },
-]
-
 export function ZambiaCountryMenu({
-  tab,
-  watchBadge,
-  alertsOpen,
-  compareOpen,
-  onOpenTab,
-  onPrint,
-  onToggleAlerts,
-  onToggleCompare,
-}: Props) {
-  const { t } = useLocale()
-  const panelId = useId()
-  const [open, setOpen] = useState(false)
-
+  section,
+  onSection,
+  ...props
+}: CountryProps & { section: Section; onSection: (s: Section) => void }) {
+  const { t, locale } = useLocale()
+  const en = locale === 'en'
+  const back = en ? 'Back to Africa' : 'К карте Африки'
   return (
-    <div className={`zambia-menu${open ? ' is-open' : ''}`}>
-      <button
-        type="button"
-        className={`btn zambia-menu__toggle${open ? ' is-active' : ''}`}
-        aria-expanded={open}
-        aria-controls={panelId}
-        onClick={() => setOpen((value) => !value)}
-      >
-        {open ? 'Скрыть меню' : 'Меню страны'}
-      </button>
-      {open ? (
-        <div id={panelId} className="zambia-menu__panel" role="region" aria-label="Меню Замбии">
-          <p className="zambia-menu__hint">
-            Карта уже открыта. Ниже - карточка, справки, заявка и сравнение.
-          </p>
-
-          <section className="zambia-menu__section" aria-labelledby={`${panelId}-card`}>
-            <h3 id={`${panelId}-card`}>Карточка страны</h3>
-            <p className="zambia-menu__note">Срез данных в боковой панели</p>
-            <div className="zambia-menu__chips" role="tablist" aria-label={t('tablistAria')}>
-              {TAB_ITEMS.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={tab === item.id}
-                  className={`btn btn--small${tab === item.id ? ' is-active' : ' btn--ghost'}`}
-                  onClick={() => {
-                    setOpen(false)
-                    onOpenTab(item.id)
-                  }}
-                >
-                  {t(item.labelKey)}
-                </button>
-              ))}
-            </div>
-          </section>
-
-          <section className="zambia-menu__section" aria-labelledby={`${panelId}-briefs`}>
-            <h3 id={`${panelId}-briefs`}>Справки</h3>
-            <div className="zambia-menu__actions">
-              <button
-                type="button"
-                className="btn btn--small"
-                onClick={() => {
-                  setOpen(false)
-                  onPrint('onepager')
-                }}
-              >
-                Краткая справка
-              </button>
-              <button
-                type="button"
-                className="btn btn--small btn--ghost"
-                onClick={() => {
-                  setOpen(false)
-                  onPrint('brief')
-                }}
-              >
-                Экономика и риски
-              </button>
-              <button
-                type="button"
-                className="btn btn--small btn--ghost"
-                onClick={() => {
-                  setOpen(false)
-                  onPrint('dossier')
-                }}
-              >
-                Медь и внешняя торговля
-              </button>
-              <button
-                type="button"
-                className="btn btn--small btn--ghost"
-                onClick={() => {
-                  setOpen(false)
-                  onPrint('market')
-                }}
-              >
-                Ввоз товаров
-              </button>
-            </div>
-          </section>
-
-          <section className="zambia-menu__section" aria-labelledby={`${panelId}-tools`}>
-            <h3 id={`${panelId}-tools`}>Заявка и лента</h3>
-            <div className="zambia-menu__actions">
-              <AnalyticsRequest />
-              <button
-                type="button"
-                className={`btn${alertsOpen ? ' is-active' : ''}`}
-                aria-pressed={alertsOpen}
-                onClick={onToggleAlerts}
-              >
-                {t('alertsOpen')}
-                {watchBadge}
-              </button>
-              <button
-                type="button"
-                className={`btn${compareOpen ? ' is-active' : ''}`}
-                aria-pressed={compareOpen}
-                onClick={onToggleCompare}
-              >
-                {compareOpen ? t('compareOn') : t('compareOff')}
-              </button>
-            </div>
-          </section>
-
-          <section className="zambia-menu__section" aria-labelledby={`${panelId}-people`}>
-            <h3 id={`${panelId}-people`}>Народ и обычаи</h3>
-            <p className="zambia-menu__note">Люди, языки, религия и нормы для туристов и деловых партнёров</p>
-            <div className="zambia-menu__actions">
-              <button
-                type="button"
-                className="btn btn--small"
-                onClick={() => {
-                  setOpen(false)
-                  onPrint('people')
-                }}
-              >
-                Народ и обычаи
-              </button>
-            </div>
-          </section>
+    <>
+      <div className="zm-heading">
+        <button className="zm-return" aria-label={back} title={back} onClick={props.onBack}>
+          <ArrowLeft size={19} />
+        </button>
+        <div className="zm-name">
+          <h1>{en ? 'Zambia' : 'Замбия'}</h1>
+          <span>ZMB</span>
         </div>
-      ) : null}
-    </div>
+        <div className="zm-meta">
+          {en ? 'Southern Africa' : 'Юг Африки'}
+          <i />
+          {en ? 'Capital — Lusaka' : 'Столица — Лусака'}
+        </div>
+        <div className="zm-actions">
+          <button
+            aria-pressed={props.alertsOpen}
+            onClick={props.onToggleAlerts}
+            aria-label={t('alertsOpen')}
+            title={t('alertsOpen')}
+          >
+            <Bell size={17} />
+            <span>
+              {t('alertsOpen')}
+              {props.watchBadge}
+            </span>
+          </button>
+          <button
+            aria-pressed={props.compareOpen}
+            onClick={props.onToggleCompare}
+            aria-label={t('compareOff')}
+            title={t('compareOff')}
+          >
+            <Scale size={17} />
+            <span>{en ? 'Compare' : 'Сравнить'}</span>
+          </button>
+          <a className="atlas-primary" href={countryPath('ZMB')}>
+            {en ? 'Market opportunities' : 'Товарные ниши'} <ArrowUpRight size={17} />
+          </a>
+        </div>
+      </div>
+      <nav className="zm-tabs" aria-label={en ? 'Country sections' : 'Разделы страны'}>
+        {sections.map(([key, Icon, ru, eng]) => (
+          <button
+            key={key}
+            aria-current={key === section ? 'page' : undefined}
+            onClick={() => onSection(key)}
+          >
+            <Icon size={17} />
+            {en ? eng : ru}
+            {key === 'reports' && <small>{documents.length}</small>}
+          </button>
+        ))}
+      </nav>
+      {section === 'topics' && (
+        <div className="zm-grid">
+          {topics.map(([id, label, Icon, ru, eng]) => (
+            <button key={id} onClick={() => props.onOpenTab(id)}>
+              <Icon />
+              <strong>{t(label)}</strong>
+              <span>{en ? eng : ru}</span>
+              <ArrowRight size={18} />
+            </button>
+          ))}
+        </div>
+      )}
+      {section === 'reports' && (
+        <>
+          <div className="zm-grid">
+            {documents.map(([mode, ru, eng, summary, description]) => (
+              <button key={mode} onClick={() => props.onPrint(mode)}>
+                <FileText />
+                <strong>{en ? eng : ru}</strong>
+                <span>{en ? description : summary}</span>
+                <ArrowRight size={18} />
+              </button>
+            ))}
+            <div className="zm-order">
+              <strong>{en ? 'Custom research' : 'Под вашу задачу'}</strong>
+              <p>
+                {en
+                  ? 'Request a market, industry or product review.'
+                  : 'Запросите анализ отрасли, товара или рынка Замбии.'}
+              </p>
+              <AnalyticsRequest
+                prefillCountry={en ? 'Zambia' : 'Замбия'}
+                label={en ? 'Request analysis' : 'Заказать аналитику'}
+              />
+            </div>
+          </div>
+          <p className="zm-print-note">
+            {en
+              ? 'Reports are in Russian. Open a report to print it or save it as a PDF.'
+              : 'Откройте справку, чтобы распечатать её или сохранить в PDF.'}
+          </p>
+        </>
+      )}
+      {section === 'sources' && (
+        <section className="zm-sources">
+          <h2>{en ? 'Map data and limitations' : 'Данные карты и ограничения'}</h2>
+          <p className="zm-precision">
+            {en
+              ? 'Country assignments follow each source. Some border locations fall up to 1 km from the corresponding side of the generalized boundary.'
+              : 'Страна объекта указана по реестру. Из-за масштаба карты отдельные пограничные объекты отображаются до 1 км по другую сторону границы.'}
+          </p>
+          {sources.map(([ru, eng, ref, summary, description, url]) => (
+            <article key={url + ru}>
+              <h3>{en ? eng : ru}</h3>
+              <div>
+                <a href={url} target="_blank" rel="noreferrer">
+                  {ref}
+                  <ExternalLink size={14} />
+                </a>
+                <p>{en ? description : summary}</p>
+              </div>
+            </article>
+          ))}
+          <p>
+            Global terrain data · GMTED2010, SRTM — U.S. Geological Survey. ETOPO1 — U.S. National Oceanic and
+            Atmospheric Administration. Global Energy Observatory, Google, KTH, Enipedia, World Resources
+            Institute, 2021 · CC BY 4.0. Contains modified Copernicus Sentinel data (2021) processed by ESA
+            WorldCover consortium.
+          </p>
+        </section>
+      )}
+    </>
   )
 }
