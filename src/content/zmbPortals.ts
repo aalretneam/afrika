@@ -24,7 +24,7 @@ export const zmbPortals: ZmbPortal[] = [
     name: "RDA — тендеры",
     url: "https://rda.org.zm/services?type=Construction",
     detail:
-      "Серендже - Мпика (RFB RDA/CE/LB/001). Addendum No. 3: приём до 30.12.2026, 10:30. На сайте RDA у части карточек указано Closing 29 Dec - сверяйте пакет.",,
+      'Серендже - Мпика (RFB RDA/CE/LB/001). Addendum No. 3: приём до 30.12.2026, 10:30. На сайте RDA у части карточек указано Closing 29 Dec - сверяйте пакет.',
   },
   {
     id: "portal-4",
