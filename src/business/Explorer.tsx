@@ -4,11 +4,14 @@ import { countryPath } from '../account/Access'
 import { useState, useEffect } from 'react'
 import type { CivilMarket } from '../content/zmbMarkets'
 import type { CivilProject } from '../content/zmbProjects'
+import { orgsForHs, orgsForProject } from '../content/zmbOrgs'
+import { zmbPortals } from '../content/zmbPortals'
 import { AnalyticsRequest } from '../components/AnalyticsRequest'
 import { amount, dateRu, dollars, number, pct, stats, type Mode, type Pack } from './model'
 import { chooseMarkets, contextFor, countryName, free, itemId, itemLabel, type Item } from './catalog'
 import { investmentUse } from './research'
 import { Evidence } from './Evidence'
+import { OrgsBlock } from './OrgsBlock'
 
 type Props = {
   pack: Pack
@@ -94,6 +97,19 @@ function MarketDetail({ m, props }: { m: CivilMarket; props: Props }) {
       </div>
       <h3>Состав товарной группы</h3>
       <p className="bi-small">{m.note}</p>
+      {m.buyers ? (
+        <>
+          <h3>Покупатели и дистрибьюторы</h3>
+          <p className="bi-small">{m.buyers}</p>
+        </>
+      ) : null}
+      {props.pack.country === 'ZMB' && (
+        <OrgsBlock
+          title="Организации по нише"
+          orgs={orgsForHs(m.hs)}
+          empty="Для этой ниши в открытом справочнике пока нет отдельных организаций."
+        />
+      )}
       <dl className="bi-breakdown">
         <div>
           <dt>Масса нетто · {last.year}</dt>
@@ -427,6 +443,20 @@ export function Projects(props: Props) {
   )
 }
 function ProjectDetail({ item: p, props }: { item: CivilProject; props: Props }) {
+  const relatedOrgs = props.pack.country === 'ZMB' ? orgsForProject(p.id) : []
+  const relatedPortals =
+    props.pack.country === 'ZMB'
+      ? zmbPortals.filter((portal) => {
+          const hay = (portal.name + ' ' + portal.detail).toLowerCase()
+          if (p.id === 'zmb-serenje-mpika') return /rda|tracer|серендже|serenje/.test(hay)
+          if (p.id === 'zmb-cfip' || p.id === 'zmb-malawi-interconnector')
+            return /zesco|retrade|солнеч|solar|cfip/.test(hay)
+          if (p.id === 'zmb-isat' || p.id === 'zmb-growth-centres-water')
+            return /isat|world bank|всемирный|e-gp|zppa|water|вода/.test(hay)
+          if (p.id === 'zmb-medical-city') return /медицин|health|dihad/.test(hay)
+          return false
+        })
+      : []
   return (
     <article className="bi-paper bi-detail" id="bi-project">
       <BackToList />
@@ -454,6 +484,20 @@ function ProjectDetail({ item: p, props }: { item: CivilProject; props: Props })
         <b>До решения. </b>
         {p.check}
       </p>
+      {relatedOrgs.length > 0 && (
+        <OrgsBlock title="Связанные организации" orgs={relatedOrgs} />
+      )}
+      {relatedPortals.length > 0 && (
+        <>
+          <h3>Площадки закупок</h3>
+          {relatedPortals.map((portal) => (
+            <a key={portal.id} className="bi-linked" href={portal.url} target="_blank" rel="noreferrer">
+              <span>{portal.name}</span>
+              <b>открыть ↗</b>
+            </a>
+          ))}
+        </>
+      )}
       <div className="bi-links">
         <a href={p.url} target="_blank" rel="noreferrer">
           {p.source} ↗

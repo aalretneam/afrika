@@ -11,6 +11,8 @@ export type CivilMarket = {
   hhi: number | null
   note: string
   check: string
+  /** Открытые покупатели / дистрибьюторы по нише (досье B2B). */
+  buyers?: string
   url: string
   partnerUrl: string
   seriesUrl?: string
@@ -65,6 +67,7 @@ export const zmbMarkets: CivilMarket[] = [
     "hhi": 8952,
     "note": "Код объединяет несколько видов средств для стирки, мытья и чистки в розничной упаковке.",
     "check": "Сравните цену одной дозы с местными марками и запросите у сети продажи по видам упаковки.",
+    "buyers": "Trade Kings Group",
     "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2025&reporterCode=894&flowCode=M&partnerCode=0&partner2Code=0&cmdCode=340250&customsCode=C00&motCode=0&maxRecords=500",
     "partnerUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2025&reporterCode=894&flowCode=M&partner2Code=0&cmdCode=340250&customsCode=C00&motCode=0&maxRecords=500",
     "seriesUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2024&reporterCode=894&flowCode=M&partnerCode=0&partner2Code=0&cmdCode=340250&customsCode=C00&motCode=0&maxRecords=500"
@@ -117,6 +120,7 @@ export const zmbMarkets: CivilMarket[] = [
     "hhi": 4916,
     "note": "Торговое оборудование со встроенным охлаждением или заморозкой. Холодильные склады учитываются отдельно.",
     "check": "Сопоставьте энергопотребление витрин и стоимость сервиса с оборотом охлаждённой продукции в магазине.",
+    "buyers": "Zambeef Products Plc; Lactalis Zambia; Zambian Breweries; Kaylite Zambia",
     "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2025&reporterCode=894&flowCode=M&partnerCode=0&partner2Code=0&cmdCode=841850&customsCode=C00&motCode=0&maxRecords=500",
     "partnerUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2025&reporterCode=894&flowCode=M&partner2Code=0&cmdCode=841850&customsCode=C00&motCode=0&maxRecords=500",
     "seriesUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2024&reporterCode=894&flowCode=M&partnerCode=0&partner2Code=0&cmdCode=841850&customsCode=C00&motCode=0&maxRecords=500"
@@ -169,6 +173,7 @@ export const zmbMarkets: CivilMarket[] = [
     "hhi": 1829,
     "note": "В один код попадают насосы разной производительности для нескольких отраслей. В 2025 году заявленная масса выросла почти в 10 раз при снижении стоимости. Проверьте единицы до оценки цены.",
     "check": "Уточните требуемые расход и напор, наличие местного сервиса и годовые затраты на электроэнергию.",
+    "buyers": "First Quantum Minerals; Barrick Lumwana Mining Company; Mopani Copper Mines Plc; Konkola Copper Mines; Davis & Shirtliff Zambia; Lusaka Water Supply and Sanitation Company; Kafubu Water and Sanitation Company; Zambian Irritech Ltd; Zambia Sugar Plc",
     "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2025&reporterCode=894&flowCode=M&partnerCode=0&partner2Code=0&cmdCode=841370&customsCode=C00&motCode=0&maxRecords=500",
     "partnerUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2025&reporterCode=894&flowCode=M&partner2Code=0&cmdCode=841370&customsCode=C00&motCode=0&maxRecords=500",
     "seriesUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2024&reporterCode=894&flowCode=M&partnerCode=0&partner2Code=0&cmdCode=841370&customsCode=C00&motCode=0&maxRecords=500"
@@ -221,6 +226,7 @@ export const zmbMarkets: CivilMarket[] = [
     "hhi": 2823,
     "note": "Включены бытовые и промышленные установки разной производительности.",
     "check": "Запросите анализ исходной воды, расход в кубометрах и цену замены фильтрующих материалов.",
+    "buyers": "First Quantum Minerals; Barrick Lumwana Mining Company; Konkola Copper Mines; Davis & Shirtliff Zambia; Lusaka Water Supply and Sanitation Company; Kafubu Water and Sanitation Company",
     "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2025&reporterCode=894&flowCode=M&partnerCode=0&partner2Code=0&cmdCode=842121&customsCode=C00&motCode=0&maxRecords=500",
     "partnerUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2025&reporterCode=894&flowCode=M&partner2Code=0&cmdCode=842121&customsCode=C00&motCode=0&maxRecords=500",
     "seriesUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2024&reporterCode=894&flowCode=M&partnerCode=0&partner2Code=0&cmdCode=842121&customsCode=C00&motCode=0&maxRecords=500"
@@ -273,6 +279,7 @@ export const zmbMarkets: CivilMarket[] = [
     "hhi": 2280,
     "note": "Категория охватывает сельскохозяйственные и садоводческие устройства разного назначения.",
     "check": "Сверьте площадь полива, сезонную доступность воды и затраты на подачу воды на гектар.",
+    "buyers": "Davis & Shirtliff Zambia; AFGRI Equipment Zambia; Zambian Irritech Ltd; Zambia Sugar Plc",
     "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2025&reporterCode=894&flowCode=M&partnerCode=0&partner2Code=0&cmdCode=842482&customsCode=C00&motCode=0&maxRecords=500",
     "partnerUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2025&reporterCode=894&flowCode=M&partner2Code=0&cmdCode=842482&customsCode=C00&motCode=0&maxRecords=500",
     "seriesUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2024&reporterCode=894&flowCode=M&partnerCode=0&partner2Code=0&cmdCode=842482&customsCode=C00&motCode=0&maxRecords=500"
@@ -325,6 +332,7 @@ export const zmbMarkets: CivilMarket[] = [
     "hhi": 3052,
     "note": "Даже несколько крупных закупок меняют годовой итог. Масса техники не отражает число машин.",
     "check": "Подтвердите площадь под уборку по договорам, сроки сезона и стоимость простоя перед расчётом аренды.",
+    "buyers": "AFGRI Equipment Zambia",
     "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2025&reporterCode=894&flowCode=M&partnerCode=0&partner2Code=0&cmdCode=843351&customsCode=C00&motCode=0&maxRecords=500",
     "partnerUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2025&reporterCode=894&flowCode=M&partner2Code=0&cmdCode=843351&customsCode=C00&motCode=0&maxRecords=500",
     "seriesUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2024&reporterCode=894&flowCode=M&partnerCode=0&partner2Code=0&cmdCode=843351&customsCode=C00&motCode=0&maxRecords=500"
@@ -377,6 +385,7 @@ export const zmbMarkets: CivilMarket[] = [
     "hhi": 3038,
     "note": "Включены машины для очистки, сортировки и калибровки семян, зерна и сухих бобовых.",
     "check": "Сверьте загрузку сортировочной линии по месяцам и премию за качество в договорах с покупателями.",
+    "buyers": "Food Reserve Agency; Seed Co Zambia; National Milling Corporation; Mount Meru Millers",
     "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2025&reporterCode=894&flowCode=M&partnerCode=0&partner2Code=0&cmdCode=843710&customsCode=C00&motCode=0&maxRecords=500",
     "partnerUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2025&reporterCode=894&flowCode=M&partner2Code=0&cmdCode=843710&customsCode=C00&motCode=0&maxRecords=500",
     "seriesUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2024&reporterCode=894&flowCode=M&partnerCode=0&partner2Code=0&cmdCode=843710&customsCode=C00&motCode=0&maxRecords=500"
@@ -429,6 +438,7 @@ export const zmbMarkets: CivilMarket[] = [
     "hhi": 2812,
     "note": "Код охватывает оборудование для помола и обработки зерна и сухих бобовых. Крупная установка может изменить итог года.",
     "check": "Уточните фактическую загрузку мельниц, доступность зерна и объём законтрактованного сбыта муки.",
+    "buyers": "Zambeef Products Plc; National Milling Corporation",
     "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2025&reporterCode=894&flowCode=M&partnerCode=0&partner2Code=0&cmdCode=843780&customsCode=C00&motCode=0&maxRecords=500",
     "partnerUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2025&reporterCode=894&flowCode=M&partner2Code=0&cmdCode=843780&customsCode=C00&motCode=0&maxRecords=500",
     "seriesUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2024&reporterCode=894&flowCode=M&partnerCode=0&partner2Code=0&cmdCode=843780&customsCode=C00&motCode=0&maxRecords=500"
@@ -481,6 +491,7 @@ export const zmbMarkets: CivilMarket[] = [
     "hhi": 4229,
     "note": "Код охватывает фотоэлементы, собранные в панели или модули. Мощность в ваттах по массе определить нельзя.",
     "check": "Сравните предложения по цене за ватт, гарантии, стоимости монтажа и ожидаемой выработке на площадке.",
+    "buyers": "First Quantum Minerals; Barrick Lumwana Mining Company; Copperbelt Energy Corporation; Kalungwishi Power Corporation; MBHE Zambia Limited; Solar Saver Zambia; Muhanya Solar Limited; Empower New Energy; Star Green Energy Limited; Solar Century Africa",
     "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2025&reporterCode=894&flowCode=M&partnerCode=0&partner2Code=0&cmdCode=854143&customsCode=C00&motCode=0&maxRecords=500",
     "partnerUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2025&reporterCode=894&flowCode=M&partner2Code=0&cmdCode=854143&customsCode=C00&motCode=0&maxRecords=500",
     "seriesUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2024&reporterCode=894&flowCode=M&partnerCode=0&partner2Code=0&cmdCode=854143&customsCode=C00&motCode=0&maxRecords=500"
@@ -533,6 +544,7 @@ export const zmbMarkets: CivilMarket[] = [
     "hhi": 2049,
     "note": "Упаковочные мешки из полос полиэтилена или полипропилена. Изменение плотности ткани влияет на массу партии.",
     "check": "Сравните цену на тысячу мешков одинаковой вместимости, плотности и прочности с предложениями местных фабрик.",
+    "buyers": "Food Reserve Agency; National Milling Corporation; Mount Meru Millers; Polythene Products Zambia",
     "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2025&reporterCode=894&flowCode=M&partnerCode=0&partner2Code=0&cmdCode=630533&customsCode=C00&motCode=0&maxRecords=500",
     "partnerUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2025&reporterCode=894&flowCode=M&partner2Code=0&cmdCode=630533&customsCode=C00&motCode=0&maxRecords=500",
     "seriesUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2024&reporterCode=894&flowCode=M&partnerCode=0&partner2Code=0&cmdCode=630533&customsCode=C00&motCode=0&maxRecords=500"
@@ -585,6 +597,7 @@ export const zmbMarkets: CivilMarket[] = [
     "hhi": 3569,
     "note": "Учтены новые пневматические шины для легковых автомобилей. Стоимость зависит от типоразмера и марки.",
     "check": "Сверьте продажи дилеров по типоразмерам, сезонность, гарантийные расходы и скорость оборота запасов.",
+    "buyers": "Tradebrands Zambia",
     "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2025&reporterCode=894&flowCode=M&partnerCode=0&partner2Code=0&cmdCode=401110&customsCode=C00&motCode=0&maxRecords=500",
     "partnerUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2025&reporterCode=894&flowCode=M&partner2Code=0&cmdCode=401110&customsCode=C00&motCode=0&maxRecords=500",
     "seriesUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2024&reporterCode=894&flowCode=M&partnerCode=0&partner2Code=0&cmdCode=401110&customsCode=C00&motCode=0&maxRecords=500"
@@ -637,6 +650,7 @@ export const zmbMarkets: CivilMarket[] = [
     "hhi": 8066,
     "note": "Учтены машины для переработки молока. Доильные установки входят в другой код.",
     "check": "Подтвердите суточный объём поставок молока, затраты на охлаждение и загрузку линии в низкий сезон.",
+    "buyers": "Zambeef Products Plc; Lactalis Zambia",
     "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2025&reporterCode=894&flowCode=M&partnerCode=0&partner2Code=0&cmdCode=843420&customsCode=C00&motCode=0&maxRecords=500",
     "partnerUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2025&reporterCode=894&flowCode=M&partner2Code=0&cmdCode=843420&customsCode=C00&motCode=0&maxRecords=500",
     "seriesUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2024&reporterCode=894&flowCode=M&partnerCode=0&partner2Code=0&cmdCode=843420&customsCode=C00&motCode=0&maxRecords=500"

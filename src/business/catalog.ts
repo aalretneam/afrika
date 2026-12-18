@@ -12,7 +12,7 @@ export const free: Record<string, Pack> = Object.fromEntries(
     country,
     {
       country,
-      asOf: '2026-12-16',
+      asOf: '2026-12-17',
       markets: country === 'ZMB' ? zmbMarkets : demoMarkets[country],
       projects: country === 'ZMB' ? zmbProjects : demoProjects[country],
     },
