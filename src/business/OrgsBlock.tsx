@@ -1,4 +1,16 @@
-import type { ZmbOrg } from '../content/zmbOrgs'
+type OrgCard = {
+  id: string
+  type: string
+  name: string
+  head: string
+  web: string
+  email: string
+  phone: string
+  addr: string
+  role: string
+  sources: string[]
+  reliability: string
+}
 
 export function OrgsBlock({
   title,
@@ -6,7 +18,7 @@ export function OrgsBlock({
   empty,
 }: {
   title: string
-  orgs: ZmbOrg[]
+  orgs: OrgCard[]
   empty?: string
 }) {
   if (!orgs.length) {

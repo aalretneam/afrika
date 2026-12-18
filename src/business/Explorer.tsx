@@ -5,7 +5,9 @@ import { useState, useEffect } from 'react'
 import type { CivilMarket } from '../content/zmbMarkets'
 import type { CivilProject } from '../content/zmbProjects'
 import { orgsForHs, orgsForProject } from '../content/zmbOrgs'
+import { orgsForHs as drcOrgsForHs, orgsForProject as drcOrgsForProject } from '../content/drcOrgs'
 import { zmbPortals } from '../content/zmbPortals'
+import { drcPortals } from '../content/drcPortals'
 import { AnalyticsRequest } from '../components/AnalyticsRequest'
 import { amount, dateRu, dollars, number, pct, stats, type Mode, type Pack } from './model'
 import { chooseMarkets, contextFor, countryName, free, itemId, itemLabel, type Item } from './catalog'
@@ -103,10 +105,10 @@ function MarketDetail({ m, props }: { m: CivilMarket; props: Props }) {
           <p className="bi-small">{m.buyers}</p>
         </>
       ) : null}
-      {props.pack.country === 'ZMB' && (
+      {(props.pack.country === 'ZMB' || props.pack.country === 'COD') && (
         <OrgsBlock
           title="Организации по нише"
-          orgs={orgsForHs(m.hs)}
+          orgs={props.pack.country === 'COD' ? drcOrgsForHs(m.hs) : orgsForHs(m.hs)}
           empty="Для этой ниши в открытом справочнике пока нет отдельных организаций."
         />
       )}
@@ -443,7 +445,12 @@ export function Projects(props: Props) {
   )
 }
 function ProjectDetail({ item: p, props }: { item: CivilProject; props: Props }) {
-  const relatedOrgs = props.pack.country === 'ZMB' ? orgsForProject(p.id) : []
+  const relatedOrgs =
+    props.pack.country === 'ZMB'
+      ? orgsForProject(p.id)
+      : props.pack.country === 'COD'
+        ? drcOrgsForProject(p.id)
+        : []
   const relatedPortals =
     props.pack.country === 'ZMB'
       ? zmbPortals.filter((portal) => {
@@ -456,7 +463,16 @@ function ProjectDetail({ item: p, props }: { item: CivilProject; props: Props })
           if (p.id === 'zmb-medical-city') return /медицин|health|dihad/.test(hay)
           return false
         })
-      : []
+      : props.pack.country === 'COD'
+        ? drcPortals.filter((portal) => {
+            const hay = (portal.name + ' ' + portal.detail).toLowerCase()
+            if (p.id === 'cod-kinshasa-water') return /cep-o|paaepa|op00482140|водозабор|киншас/.test(hay)
+            if (p.id === 'cod-inga-preparation') return /adpi|инга|p506438/.test(hay)
+            if (p.id === 'cod-banana-port') return /banana|банан|матади|matadi/.test(hay)
+            if (p.id === 'cod-lobito-corridor') return /lobito|лобит/.test(hay)
+            return false
+          })
+        : []
   return (
     <article className="bi-paper bi-detail" id="bi-project">
       <BackToList />

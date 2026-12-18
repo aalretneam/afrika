@@ -38,6 +38,7 @@ import { Evidence } from './Evidence'
 import { Tenders } from './Tenders'
 import { EntryGuide } from './EntryGuide'
 import { RussiaZambia } from './RussiaZambia'
+import { RussiaDrc } from './RussiaDrc'
 import './business.css'
 import './edition.css'
 
@@ -62,7 +63,8 @@ const icons = {
   watch: Bookmark,
   research: BookOpenText,
 }
-const zmbOnly: View[] = ['tenders', 'entry', 'russia']
+const packViews: View[] = ['tenders', 'entry', 'russia']
+const hasPackViews = (iso: string) => iso === 'ZMB' || iso === 'COD'
 function Workspace({ pack, licensed }: { pack: Pack; licensed: boolean }) {
   const iso = pack.country
   const params = new URLSearchParams(location.search)
@@ -70,7 +72,7 @@ function Workspace({ pack, licensed }: { pack: Pack; licensed: boolean }) {
   const [view, setView] = useState<View>(() =>
     Object.hasOwn(views, req) &&
     (req !== 'research' || iso === 'ZMB') &&
-    (!zmbOnly.includes(req as View) || iso === 'ZMB')
+    (!packViews.includes(req as View) || hasPackViews(iso))
       ? (req as View)
       : 'markets',
   )
@@ -132,7 +134,7 @@ function Workspace({ pack, licensed }: { pack: Pack; licensed: boolean }) {
       if (
         Object.hasOwn(views, next) &&
         (next !== 'research' || iso === 'ZMB') &&
-        (!zmbOnly.includes(next as View) || iso === 'ZMB')
+        (!packViews.includes(next as View) || hasPackViews(iso))
       )
         setView(next as View)
       setMode(query.get('mode') === 'invest' ? 'invest' : 'trade')
@@ -177,7 +179,7 @@ function Workspace({ pack, licensed }: { pack: Pack; licensed: boolean }) {
         <div className="atlas-bound">
           <nav className="bi-tabs" aria-label="Разделы возможностей">
             {(Object.keys(views) as View[])
-              .filter((v) => (v !== 'research' || iso === 'ZMB') && (!zmbOnly.includes(v) || iso === 'ZMB'))
+              .filter((v) => (v !== 'research' || iso === 'ZMB') && (!packViews.includes(v) || hasPackViews(iso)))
               .map((v) => {
                 const Icon = icons[v]
                 const n =
@@ -197,7 +199,13 @@ function Workspace({ pack, licensed }: { pack: Pack; licensed: boolean }) {
                   >
                     <Icon size={17} />
                     <span>
-                      {v === 'finance' ? (invest ? 'Окупаемость' : 'Расчёт сделки') : views[v]}
+                      {v === 'finance'
+                        ? invest
+                          ? 'Окупаемость'
+                          : 'Расчёт сделки'
+                        : v === 'russia' && iso === 'COD'
+                          ? 'РФ-ДРК'
+                          : views[v]}
                     </span>
                     {n > 0 && <small>{n}</small>}
                     {v === 'watch' && alerts.length > 0 && (
@@ -225,9 +233,10 @@ function Workspace({ pack, licensed }: { pack: Pack; licensed: boolean }) {
         )}
         {view === 'markets' && <Markets {...explorer} />}
         {view === 'projects' && <Projects {...explorer} />}
-        {view === 'tenders' && iso === 'ZMB' && <Tenders />}
-        {view === 'entry' && iso === 'ZMB' && <EntryGuide />}
+        {view === 'tenders' && hasPackViews(iso) && <Tenders country={iso} />}
+        {view === 'entry' && hasPackViews(iso) && <EntryGuide country={iso} />}
         {view === 'russia' && iso === 'ZMB' && <RussiaZambia />}
+        {view === 'russia' && iso === 'COD' && <RussiaDrc />}
         {view === 'finance' && (
           <Finance
             mode={mode}

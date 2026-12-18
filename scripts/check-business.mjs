@@ -26,7 +26,7 @@ try {
     assert.ok(isFree(country) && !paidCountry(country))
     assert.ok(validPack(pack, country), country)
     assert.equal(pack.markets.length, country === 'ZMB' ? 12 : 5)
-    assert.equal(pack.projects.length, country === 'ZMB' ? 6 : 2)
+    assert.equal(pack.projects.length, country === 'ZMB' ? 6 : country === 'COD' ? 4 : 2)
     for (const m of pack.markets) {
       const s = stats(m)
       assert.equal(s.last.year, 2025)
@@ -129,7 +129,7 @@ try {
       m,
     ),
   )
-  console.log('OK · 3 страны, 22 рынка, 10 проектов, 5 выводов ОЭСР, расчёты и оповещения.')
+  console.log('OK · 3 страны, 22 рынка, 12 проектов, 5 выводов ОЭСР, расчёты и оповещения.')
   console.log('Рост стоимости и массы по Замбии:', rising.map((x) => x.hs + ' ' + x.name).join(', '))
 } finally {
   await server.close()

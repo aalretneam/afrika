@@ -1,6 +1,12 @@
 import type { ReactNode } from 'react'
 import { useLocale } from '../i18n/LocaleContext'
 import { DRC_ISSUE_ISO } from '../content/drcIssue'
+import {
+  drcCorridors,
+  drcEntryLead,
+  drcEntrySources,
+  drcEntrySteps,
+} from '../content/drcEntry'
 
 const ISSUE_DATE = DRC_ISSUE_ISO
 
@@ -331,6 +337,46 @@ export function DrcMarketEntry({
           </p>
           <Source>
             Минобороны и Минфин ДРК. OFAC, 2 марта 2026. Barometer of Peace Agreements in Africa, ноябрь 2026.
+          </Source>
+        </section>
+
+        <section className="dossier__section">
+          <h2>Гражданский ввоз товаров</h2>
+          <p>{drcEntryLead}</p>
+          <p>
+            Этот раздел дополняет справку. Шаги ВТС выше не заменяются: оружие и военная техника идут
+            отдельным контуром.
+          </p>
+          {drcEntrySteps.map((step) => (
+            <div key={step.title}>
+              <h3>{step.title}</h3>
+              <p>{step.detail}</p>
+            </div>
+          ))}
+          <h3>Коридоры доставки</h3>
+          <table className="dossier__table">
+            <thead>
+              <tr>
+                <th>Коридор</th>
+                <th>Порт</th>
+                <th>Погранпереход</th>
+                <th>Комментарий</th>
+              </tr>
+            </thead>
+            <tbody>
+              {drcCorridors.map((row) => (
+                <tr key={row.corridor}>
+                  <td>{row.corridor}</td>
+                  <td>{row.port}</td>
+                  <td>{row.border}</td>
+                  <td>{row.note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <Source>
+            {drcEntrySources.map((s) => s.label).join('. ')}. Ставки фрахта и сроки на границе
+            запрашивайте у экспедитора.
           </Source>
         </section>
       </article>

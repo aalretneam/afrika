@@ -5,18 +5,31 @@ import {
   zmbEntrySources,
   zmbEntrySteps,
 } from '../content/zmbEntry'
+import {
+  drcCorridors,
+  drcEntryAsOf,
+  drcEntryLead,
+  drcEntrySources,
+  drcEntrySteps,
+} from '../content/drcEntry'
 import { dateRu } from './model'
 
-export function EntryGuide() {
+export function EntryGuide({ country = 'ZMB' }: { country?: string }) {
+  const drc = country === 'COD'
+  const asOf = drc ? drcEntryAsOf : zmbEntryAsOf
+  const lead = drc ? drcEntryLead : zmbEntryLead
+  const steps = drc ? drcEntrySteps : zmbEntrySteps
+  const corridors = drc ? drcCorridors : zmbCorridors
+  const sources = drc ? drcEntrySources : zmbEntrySources
   return (
     <section className="bi-paper">
       <div className="bi-strip">
         <h2>Механика ввоза</h2>
-        <span className="bi-label">Срез {dateRu(zmbEntryAsOf)}</span>
+        <span className="bi-label">Срез {dateRu(asOf)}</span>
       </div>
-      <p>{zmbEntryLead}</p>
+      <p>{lead}</p>
       <div className="bi-entry-steps">
-        {zmbEntrySteps.map((step) => (
+        {steps.map((step) => (
           <article key={step.title}>
             <h3>{step.title}</h3>
             <p>{step.detail}</p>
@@ -39,7 +52,7 @@ export function EntryGuide() {
             </tr>
           </thead>
           <tbody>
-            {zmbCorridors.map((row) => (
+            {corridors.map((row) => (
               <tr key={row.corridor}>
                 <td>{row.corridor}</td>
                 <td>{row.port}</td>
@@ -51,7 +64,7 @@ export function EntryGuide() {
         </table>
       </div>
       <div className="bi-links">
-        {zmbEntrySources.map((s) => (
+        {sources.map((s) => (
           <a key={s.url} href={s.url} target="_blank" rel="noreferrer">
             {s.label} ↗
           </a>

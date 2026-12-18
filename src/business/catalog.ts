@@ -1,7 +1,9 @@
 import { AFRICA_ISO } from '../data/africaIso'
 import { zmbMarkets, type CivilMarket } from '../content/zmbMarkets'
 import { demoMarkets } from '../content/demoMarkets'
+import { drcMarkets } from '../content/drcMarkets'
 import { zmbProjects, demoProjects, type CivilProject } from '../content/zmbProjects'
+import { drcProjects } from '../content/drcProjects'
 import { fingerprint, stats, type Mode, type Pack } from './model'
 import { evaluate, type Values } from './scenarios'
 
@@ -12,9 +14,9 @@ export const free: Record<string, Pack> = Object.fromEntries(
     country,
     {
       country,
-      asOf: '2026-12-17',
-      markets: country === 'ZMB' ? zmbMarkets : demoMarkets[country],
-      projects: country === 'ZMB' ? zmbProjects : demoProjects[country],
+      asOf: country === 'COD' ? '2026-12-18' : '2026-12-17',
+      markets: country === 'ZMB' ? zmbMarkets : country === 'COD' ? drcMarkets : demoMarkets[country],
+      projects: country === 'ZMB' ? zmbProjects : country === 'COD' ? drcProjects : demoProjects[country],
     },
   ]),
 )
