@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 const repo = fileURLToPath(new URL('../../', import.meta.url))
 const base = process.env.ARM_BUSINESS_DIR || '/var/lib/arm-business'
 const keyPattern = /^([a-f0-9]{24})\.[\w-]{43}$/
-const freeCountries = new Set(['ZMB', 'COD', 'TZA'])
+const freeCountries = new Set(['ZMB', 'COD', 'NAM'])
 export const paidCountry = code => typeof code === 'string' && /^[A-Z]{3}$/.test(code)
   && !freeCountries.has(code)
 export const digest = key => createHash('sha256').update(key).digest('hex')

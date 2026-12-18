@@ -20,13 +20,14 @@ try {
   )
   const { evidence } = await server.ssrLoadModule('/src/business/research.ts')
   assert.equal(Object.keys(evidence).length, 5)
-  assert.deepEqual(Object.keys(free), ['ZMB', 'COD', 'TZA'])
+  assert.deepEqual(Object.keys(free), ['ZMB', 'COD', 'NAM'])
   assert.ok(!isFree('KEN') && paidCountry('KEN'))
+  assert.ok(!isFree('TZA') && paidCountry('TZA'))
   for (const [country, pack] of Object.entries(free)) {
     assert.ok(isFree(country) && !paidCountry(country))
     assert.ok(validPack(pack, country), country)
     assert.equal(pack.markets.length, country === 'ZMB' ? 12 : 5)
-    assert.equal(pack.projects.length, country === 'ZMB' ? 6 : country === 'COD' ? 4 : 2)
+    assert.equal(pack.projects.length, country === 'ZMB' ? 6 : 4)
     for (const m of pack.markets) {
       const s = stats(m)
       assert.equal(s.last.year, 2025)
@@ -129,7 +130,7 @@ try {
       m,
     ),
   )
-  console.log('OK · 3 страны, 22 рынка, 12 проектов, 5 выводов ОЭСР, расчёты и оповещения.')
+  console.log('OK · 3 страны, 22 рынка, 14 проектов, 5 выводов ОЭСР, расчёты и оповещения.')
   console.log('Рост стоимости и массы по Замбии:', rising.map((x) => x.hs + ' ' + x.name).join(', '))
 } finally {
   await server.close()

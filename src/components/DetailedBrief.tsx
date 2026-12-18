@@ -33,6 +33,7 @@ import { BarChart, LineChart } from './Charts'
 import { SourceVersions } from './SourceVersions'
 import { isTemplateCountry } from '../content/templateCountries'
 import { DrcEconomyBrief } from './DrcEconomyBrief'
+import { NamEconomyBrief } from './NamEconomyBrief'
 import { TemplateEconomyBrief } from './TemplateEconomyBrief'
 import { ZmbEconomyBrief } from './ZmbEconomyBrief'
 import { DecisionMakersList } from './DecisionMakersList'
@@ -218,6 +219,29 @@ export function DetailedBrief({
           </div>
         ) : null}
         <DrcEconomyBrief country={country} />
+      </div>
+    )
+  }
+  if (country.iso3 === 'NAM') {
+    return (
+      <div
+        className={`one-pager detailed-brief${preview ? ' one-pager--preview' : ''}`}
+        data-print-root
+      >
+        {preview ? (
+          <div className="one-pager__toolbar no-print">
+            <p className="muted small">Намибия. Печать или сохранение в PDF.</p>
+            <div className="one-pager__toolbar-actions">
+              <button type="button" className="btn" onClick={onPrint}>
+                {t('printPdf')}
+              </button>
+              <button type="button" className="btn btn--ghost" onClick={onClosePreview}>
+                {t('close')}
+              </button>
+            </div>
+          </div>
+        ) : null}
+        <NamEconomyBrief country={country} />
       </div>
     )
   }

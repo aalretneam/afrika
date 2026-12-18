@@ -87,7 +87,7 @@ async function fixture(t) {
 
 test('CLI, private data and local HTTP server', { timeout: 15000 }, async t => {
   const { dir, file, cli, base, logs } = await fixture(t)
-  for (const country of ['ZMB', 'COD', 'TZA']) {
+  for (const country of ['ZMB', 'COD', 'NAM']) {
     writeFileSync(path.join(dir, 'packs', country + '.json'), JSON.stringify({ ...sample, country }))
     assert.notEqual(cli('issue', country, '2099-01-01').status, 0)
   }

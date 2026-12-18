@@ -6,8 +6,10 @@ import type { CivilMarket } from '../content/zmbMarkets'
 import type { CivilProject } from '../content/zmbProjects'
 import { orgsForHs, orgsForProject } from '../content/zmbOrgs'
 import { orgsForHs as drcOrgsForHs, orgsForProject as drcOrgsForProject } from '../content/drcOrgs'
+import { orgsForHs as namOrgsForHs, orgsForProject as namOrgsForProject } from '../content/namOrgs'
 import { zmbPortals } from '../content/zmbPortals'
 import { drcPortals } from '../content/drcPortals'
+import { namPortals } from '../content/namPortals'
 import { AnalyticsRequest } from '../components/AnalyticsRequest'
 import { amount, dateRu, dollars, number, pct, stats, type Mode, type Pack } from './model'
 import { chooseMarkets, contextFor, countryName, free, itemId, itemLabel, type Item } from './catalog'
@@ -105,10 +107,16 @@ function MarketDetail({ m, props }: { m: CivilMarket; props: Props }) {
           <p className="bi-small">{m.buyers}</p>
         </>
       ) : null}
-      {(props.pack.country === 'ZMB' || props.pack.country === 'COD') && (
+      {(props.pack.country === 'ZMB' || props.pack.country === 'COD' || props.pack.country === 'NAM') && (
         <OrgsBlock
           title="Организации по нише"
-          orgs={props.pack.country === 'COD' ? drcOrgsForHs(m.hs) : orgsForHs(m.hs)}
+          orgs={
+            props.pack.country === 'COD'
+              ? drcOrgsForHs(m.hs)
+              : props.pack.country === 'NAM'
+                ? namOrgsForHs(m.hs)
+                : orgsForHs(m.hs)
+          }
           empty="Для этой ниши в открытом справочнике пока нет отдельных организаций."
         />
       )}
@@ -450,7 +458,9 @@ function ProjectDetail({ item: p, props }: { item: CivilProject; props: Props })
       ? orgsForProject(p.id)
       : props.pack.country === 'COD'
         ? drcOrgsForProject(p.id)
-        : []
+        : props.pack.country === 'NAM'
+          ? namOrgsForProject(p.id)
+          : []
   const relatedPortals =
     props.pack.country === 'ZMB'
       ? zmbPortals.filter((portal) => {
@@ -472,7 +482,16 @@ function ProjectDetail({ item: p, props }: { item: CivilProject; props: Props })
             if (p.id === 'cod-lobito-corridor') return /lobito|лобит/.test(hay)
             return false
           })
-        : []
+        : props.pack.country === 'NAM'
+          ? namPortals.filter((portal) => {
+              const hay = (portal.name + ' ' + portal.detail).toLowerCase()
+              if (p.id === 'nam-walvis-berth9') return /namport|уолфиш|walvis|людериц/.test(hay)
+              if (p.id === 'nam-sores-gaib') return /nampower|солнеч|энерг/.test(hay)
+              if (p.id === 'nam-venus') return /nipdb|bipa|президент|petroleum/.test(hay)
+              if (p.id === 'nam-wings-uranium') return /nippdb|mines|индустр/.test(hay)
+              return false
+            })
+          : []
   return (
     <article className="bi-paper bi-detail" id="bi-project">
       <BackToList />

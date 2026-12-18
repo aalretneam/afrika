@@ -9,6 +9,8 @@ import { Search } from 'lucide-react'
 import { DetailedBrief } from './components/DetailedBrief'
 import { DrcDossier } from './components/DrcDossier'
 import { DrcMarketEntry } from './components/DrcMarketEntry'
+import { NamDossier } from './components/NamDossier'
+import { NamMarketEntry } from './components/NamMarketEntry'
 import { ZmbDossier } from './components/ZmbDossier'
 import { ZmbMarketEntry } from './components/ZmbMarketEntry'
 import { ZmbPeopleCustoms } from './components/ZmbPeopleCustoms'
@@ -24,6 +26,7 @@ import { useLocale } from './i18n/LocaleContext'
 import { parseCountryLink } from './lib/countryLink'
 import { isZambiaMapPath, ZAMBIA_MAP_PATH } from './lib/zambiaRoute'
 import { isDrcMapPath, DRC_MAP_PATH } from './lib/drcRoute'
+import { isNamibiaMapPath, NAMIBIA_MAP_PATH } from './lib/namibiaRoute'
 import {
   cellsFor,
   choiceByKey,
@@ -39,6 +42,7 @@ import type { CountryProfile, MapTab } from './types'
 
 const ZambiaMapPage = lazy(() => import('./components/ZambiaMapPage'))
 const DrcMapPage = lazy(() => import('./components/DrcMapPage'))
+const NamibiaMapPage = lazy(() => import('./components/NamibiaMapPage'))
 
 type Theme = 'light' | 'dark'
 type PrintMode = 'onepager' | 'brief' | 'dossier' | 'market' | 'people'
@@ -61,17 +65,23 @@ export default function App() {
   const { t, locale } = useLocale()
   const zambiaCountry = byIso3.get('ZMB') ?? null
   const drcCountry = byIso3.get('COD') ?? null
+  const namibiaCountry = byIso3.get('NAM') ?? null
   const [zambiaMap, setZambiaMap] = useState(
     () => typeof window !== 'undefined' && isZambiaMapPath(window.location.pathname),
   )
   const [drcMap, setDrcMap] = useState(
     () => typeof window !== 'undefined' && isDrcMapPath(window.location.pathname),
   )
-  const countryAtlas = zambiaMap || drcMap
+  const [namibiaMap, setNamibiaMap] = useState(
+    () => typeof window !== 'undefined' && isNamibiaMapPath(window.location.pathname),
+  )
+  const countryAtlas = zambiaMap || drcMap || namibiaMap
   const [selected, setSelected] = useState<CountryProfile | null>(() => {
     if (
       typeof window !== 'undefined' &&
-      (isZambiaMapPath(window.location.pathname) || isDrcMapPath(window.location.pathname))
+      (isZambiaMapPath(window.location.pathname) ||
+        isDrcMapPath(window.location.pathname) ||
+        isNamibiaMapPath(window.location.pathname))
     )
       return null
     if (!initialLink.iso3) return null
@@ -107,6 +117,7 @@ export default function App() {
     window.history.pushState(null, '', ZAMBIA_MAP_PATH)
     setZambiaMap(true)
     setDrcMap(false)
+    setNamibiaMap(false)
     setSelected(null)
     setAlertsOpen(false)
     setCompareOpen(false)
@@ -116,6 +127,17 @@ export default function App() {
     window.history.pushState(null, '', DRC_MAP_PATH)
     setDrcMap(true)
     setZambiaMap(false)
+    setNamibiaMap(false)
+    setSelected(null)
+    setAlertsOpen(false)
+    setCompareOpen(false)
+  }, [])
+
+  const openNamibiaMap = useCallback(() => {
+    window.history.pushState(null, '', NAMIBIA_MAP_PATH)
+    setNamibiaMap(true)
+    setZambiaMap(false)
+    setDrcMap(false)
     setSelected(null)
     setAlertsOpen(false)
     setCompareOpen(false)
@@ -135,9 +157,13 @@ export default function App() {
         openDrcMap()
         return
       }
+      if (c.iso3 === 'NAM') {
+        openNamibiaMap()
+        return
+      }
       setSelected(c)
     },
-    [compareOpen, openDrcMap, openZambiaMap, toggleCompareCountry],
+    [compareOpen, openDrcMap, openNamibiaMap, openZambiaMap, toggleCompareCountry],
   )
 
   const closeCountryMap = useCallback(() => {
@@ -147,6 +173,7 @@ export default function App() {
     window.history.pushState(null, '', `/?${params.toString()}`)
     setZambiaMap(false)
     setDrcMap(false)
+    setNamibiaMap(false)
   }, [selected, tab])
 
   const onTheme = useCallback((next: Theme) => {
@@ -186,7 +213,7 @@ export default function App() {
           setSelected(null)
           return
         }
-        if (zambiaMap || drcMap) {
+        if (zambiaMap || drcMap || namibiaMap) {
           closeCountryMap()
           return
         }
@@ -194,7 +221,7 @@ export default function App() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [printCountry, alertsOpen, selected, zambiaMap, drcMap, closeCountryMap])
+  }, [printCountry, alertsOpen, selected, zambiaMap, drcMap, namibiaMap, closeCountryMap])
 
   const openCountry = useCallback(
     (country: CountryProfile) => {
@@ -206,24 +233,35 @@ export default function App() {
         openDrcMap()
         return
       }
-      if (isZambiaMapPath(window.location.pathname) || isDrcMapPath(window.location.pathname)) {
+      if (country.iso3 === 'NAM') {
+        openNamibiaMap()
+        return
+      }
+      if (
+        isZambiaMapPath(window.location.pathname) ||
+        isDrcMapPath(window.location.pathname) ||
+        isNamibiaMapPath(window.location.pathname)
+      ) {
         window.history.replaceState(null, '', '/')
       }
       setZambiaMap(false)
       setDrcMap(false)
+      setNamibiaMap(false)
       setAlertsOpen(false)
       setCompareOpen(false)
       setSelected(country)
     },
-    [openDrcMap, openZambiaMap],
+    [openDrcMap, openNamibiaMap, openZambiaMap],
   )
 
   useEffect(() => {
     if (
       zambiaMap ||
       drcMap ||
+      namibiaMap ||
       isZambiaMapPath(window.location.pathname) ||
-      isDrcMapPath(window.location.pathname)
+      isDrcMapPath(window.location.pathname) ||
+      isNamibiaMapPath(window.location.pathname)
     )
       return
     const params = new URLSearchParams(window.location.search)
@@ -235,17 +273,19 @@ export default function App() {
     if (next !== current) {
       window.history.replaceState(null, '', next ? `?${next}` : '/')
     }
-  }, [selected, tab, zambiaMap, drcMap])
+  }, [selected, tab, zambiaMap, drcMap, namibiaMap])
 
   useEffect(() => {
     const onPop = () => {
       const onZambia = isZambiaMapPath(window.location.pathname)
       const onDrc = isDrcMapPath(window.location.pathname)
+      const onNamibia = isNamibiaMapPath(window.location.pathname)
       setZambiaMap(onZambia)
       setDrcMap(onDrc)
+      setNamibiaMap(onNamibia)
       const link = parseCountryLink(window.location.search)
       if (link.tab) setTab(link.tab)
-      if (onZambia || onDrc) {
+      if (onZambia || onDrc || onNamibia) {
         setCompareOpen(false)
         setAlertsOpen(false)
         setSelected(null)
@@ -292,14 +332,23 @@ export default function App() {
         openDrcMap()
         return
       }
-      if (isZambiaMapPath(window.location.pathname) || isDrcMapPath(window.location.pathname)) {
+      if (c.iso3 === 'NAM') {
+        openNamibiaMap()
+        return
+      }
+      if (
+        isZambiaMapPath(window.location.pathname) ||
+        isDrcMapPath(window.location.pathname) ||
+        isNamibiaMapPath(window.location.pathname)
+      ) {
         window.history.replaceState(null, '', '/')
       }
       setZambiaMap(false)
       setDrcMap(false)
+      setNamibiaMap(false)
       setSelected(c)
     },
-    [openDrcMap, openZambiaMap],
+    [openDrcMap, openNamibiaMap, openZambiaMap],
   )
 
   const openZambiaTab = useCallback((id: MapTab) => {
@@ -328,6 +377,19 @@ export default function App() {
     setPrintCountry(drcCountry)
   }, [drcCountry])
 
+  const openNamibiaTab = useCallback((id: MapTab) => {
+    setTab(id)
+    setSelected(namibiaCountry)
+    setAlertsOpen(false)
+    setCompareOpen(false)
+  }, [namibiaCountry])
+
+  const openNamibiaPrint = useCallback((mode: PrintMode) => {
+    if (!namibiaCountry) return
+    setPrintMode(mode)
+    setPrintCountry(namibiaCountry)
+  }, [namibiaCountry])
+
   const compareIsos = compareList.map((c) => c.isoNumeric)
   const watchBadge = watchlist.length > 0 ? ` · ${watchlist.length}` : ''
 
@@ -337,7 +399,11 @@ export default function App() {
     >
       <div className="atmosphere no-print" aria-hidden="true" />
 
-      <AtlasHeader theme={theme} onTheme={onTheme} iso={selected?.iso3 ?? (drcMap ? 'COD' : 'ZMB')} />
+      <AtlasHeader
+        theme={theme}
+        onTheme={onTheme}
+        iso={selected?.iso3 ?? (namibiaMap ? 'NAM' : drcMap ? 'COD' : 'ZMB')}
+      />
       {!countryAtlas && (
         <header className="atlas-intro no-print">
           <div className="atlas-bound">
@@ -371,6 +437,7 @@ export default function App() {
                 window.history.pushState(null, '', `/?${params.toString()}`)
                 setZambiaMap(false)
                 setDrcMap(false)
+                setNamibiaMap(false)
                 setSelected(null)
                 setAlertsOpen(false)
                 if (zambiaCountry) {
@@ -405,6 +472,7 @@ export default function App() {
                 window.history.pushState(null, '', `/?${params.toString()}`)
                 setZambiaMap(false)
                 setDrcMap(false)
+                setNamibiaMap(false)
                 setSelected(null)
                 setAlertsOpen(false)
                 if (drcCountry) {
@@ -412,6 +480,41 @@ export default function App() {
                     current.some((item) => item.iso3 === 'COD') || current.length >= 4
                       ? current
                       : [drcCountry, ...current],
+                  )
+                }
+                setCompareOpen(true)
+                return
+              }
+              setCompareOpen(false)
+            }}
+          />
+        ) : namibiaMap ? (
+          <NamibiaMapPage
+            onBack={closeCountryMap}
+            watchBadge={watchBadge}
+            alertsOpen={alertsOpen}
+            compareOpen={compareOpen}
+            onOpenTab={openNamibiaTab}
+            onPrint={openNamibiaPrint}
+            onToggleAlerts={() => {
+              setAlertsOpen((value) => !value)
+              if (!alertsOpen) setCompareOpen(false)
+            }}
+            onToggleCompare={() => {
+              if (!compareOpen) {
+                const params = new URLSearchParams()
+                params.set('tab', tab)
+                window.history.pushState(null, '', `/?${params.toString()}`)
+                setZambiaMap(false)
+                setDrcMap(false)
+                setNamibiaMap(false)
+                setSelected(null)
+                setAlertsOpen(false)
+                if (namibiaCountry) {
+                  setCompareList((current) =>
+                    current.some((item) => item.iso3 === 'NAM') || current.length >= 4
+                      ? current
+                      : [namibiaCountry, ...current],
                   )
                 }
                 setCompareOpen(true)
@@ -615,6 +718,14 @@ export default function App() {
           onPrint={runPrint}
         />
       ) : null}
+      {printCountry && printMode === 'dossier' && printCountry.iso3 === 'NAM' ? (
+        <NamDossier
+          iso3={printCountry.iso3}
+          preview
+          onClosePreview={() => setPrintCountry(null)}
+          onPrint={runPrint}
+        />
+      ) : null}
       {printCountry && printMode === 'dossier' && printCountry.iso3 === 'ZMB' ? (
         <ZmbDossier
           iso3={printCountry.iso3}
@@ -649,6 +760,14 @@ export default function App() {
       ) : null}
       {printCountry && printMode === 'market' && printCountry.iso3 === 'COD' ? (
         <DrcMarketEntry
+          iso3={printCountry.iso3}
+          preview
+          onClosePreview={() => setPrintCountry(null)}
+          onPrint={runPrint}
+        />
+      ) : null}
+      {printCountry && printMode === 'market' && printCountry.iso3 === 'NAM' ? (
+        <NamMarketEntry
           iso3={printCountry.iso3}
           preview
           onClosePreview={() => setPrintCountry(null)}

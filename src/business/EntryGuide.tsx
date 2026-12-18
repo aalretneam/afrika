@@ -12,15 +12,23 @@ import {
   drcEntrySources,
   drcEntrySteps,
 } from '../content/drcEntry'
+import {
+  namCorridors,
+  namEntryAsOf,
+  namEntryLead,
+  namEntrySources,
+  namEntrySteps,
+} from '../content/namEntry'
 import { dateRu } from './model'
 
 export function EntryGuide({ country = 'ZMB' }: { country?: string }) {
   const drc = country === 'COD'
-  const asOf = drc ? drcEntryAsOf : zmbEntryAsOf
-  const lead = drc ? drcEntryLead : zmbEntryLead
-  const steps = drc ? drcEntrySteps : zmbEntrySteps
-  const corridors = drc ? drcCorridors : zmbCorridors
-  const sources = drc ? drcEntrySources : zmbEntrySources
+  const nam = country === 'NAM'
+  const asOf = nam ? namEntryAsOf : drc ? drcEntryAsOf : zmbEntryAsOf
+  const lead = nam ? namEntryLead : drc ? drcEntryLead : zmbEntryLead
+  const steps = nam ? namEntrySteps : drc ? drcEntrySteps : zmbEntrySteps
+  const corridors = nam ? namCorridors : drc ? drcCorridors : zmbCorridors
+  const sources = nam ? namEntrySources : drc ? drcEntrySources : zmbEntrySources
   return (
     <section className="bi-paper">
       <div className="bi-strip">
