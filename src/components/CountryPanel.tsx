@@ -31,6 +31,14 @@ import {
   DrcVtsLead,
 } from './DrcCardExtras'
 import {
+  NamAgroCharts,
+  NamEnergyExtra,
+  NamLogisticsExtra,
+  NamPovertyNote,
+  NamTradeLead,
+  NamVtsLead,
+} from './NamCardExtras'
+import {
   TemplateAgroCharts,
   TemplateEnergyExtra,
   TemplateLogisticsExtra,
@@ -178,8 +186,9 @@ export function CountryPanel({
   const defense = readDefense(country)
   const zambia = country.iso3 === 'ZMB'
   const drc = country.iso3 === 'COD'
+  const nam = country.iso3 === 'NAM'
   const template = isTemplateCountry(country.iso3)
-  const prose = zambia || drc || template
+  const prose = zambia || drc || nam || template
   const copy = (value: string | null | undefined) => {
     const text = value?.trim() ? value : nd
     return template ? hyphenate(text) : text
@@ -244,7 +253,7 @@ export function CountryPanel({
                 className="btn btn--small btn--ghost"
                 onClick={() => onOpenDossier(country)}
               >
-                {drc ? 'Сырье и внешняя торговля' : zambia ? 'Медь и внешняя торговля' : template ? 'Внешняя торговля' : t('dossierPdf')}
+                {drc || nam ? 'Сырье и внешняя торговля' : zambia ? 'Медь и внешняя торговля' : template ? 'Внешняя торговля' : t('dossierPdf')}
               </button>
             ) : null}
             {onOpenMarket && prose ? (
@@ -313,22 +322,22 @@ export function CountryPanel({
             )}
           </p>
         ) : null}
-        {drc ? (
+        {drc || nam ? (
           <p className="muted small panel__doc-line">
             {onOpenDossier ? (
               <button type="button" onClick={() => onOpenDossier(country)}>
-                Сырье и внешняя торговля, 14 декабря 2026
+                {nam ? 'Сырье и внешняя торговля, 18 декабря 2026' : 'Сырье и внешняя торговля, 14 декабря 2026'}
               </button>
             ) : (
-              <span>Сырье и внешняя торговля, 14 декабря 2026</span>
+              <span>{nam ? 'Сырье и внешняя торговля, 18 декабря 2026' : 'Сырье и внешняя торговля, 14 декабря 2026'}</span>
             )}
             {' · '}
             {onOpenMarket ? (
               <button type="button" onClick={() => onOpenMarket(country)}>
-                Ввоз товаров, 14 декабря 2026
+                {nam ? 'Ввоз товаров, 18 декабря 2026' : 'Ввоз товаров, 14 декабря 2026'}
               </button>
             ) : (
-              <span>Ввоз товаров, 14 декабря 2026</span>
+              <span>{nam ? 'Ввоз товаров, 18 декабря 2026' : 'Ввоз товаров, 14 декабря 2026'}</span>
             )}
           </p>
         ) : null}
@@ -373,9 +382,10 @@ export function CountryPanel({
         {tab === 'socio' && (
           <>
             <section>
-              {zambia ? <p className="eyebrow">Замбия · 2024</p> : drc ? <p className="eyebrow">ДР Конго · 2024</p> : <h3>{t('socioSummary')}</h3>}
+              {zambia ? <p className="eyebrow">Замбия · 2024</p> : drc ? <p className="eyebrow">ДР Конго · 2024</p> : nam ? <p className="eyebrow">Намибия · 2024</p> : <h3>{t('socioSummary')}</h3>}
               <p>{copy(socio?.summary)}</p>
               {drc ? <DrcPovertyNote /> : null}
+              {nam ? <NamPovertyNote /> : null}
               {socio?.note && !(prose && !zambiaNote(socio.note, socio.sourceUrl)) ? (
                 <p className="muted small">
                   {t('caveat')}: {prose ? zambiaNote(socio.note, socio.sourceUrl) : socio.note}
@@ -439,7 +449,7 @@ export function CountryPanel({
         {tab === 'trade' && (
           <>
             <section>
-              {drc ? <DrcTradeLead /> : zambia ? <p className="eyebrow">Замбия · 2024</p> : template ? <TemplateTradeLead country={country} /> : <h3>{t('economy')}</h3>}
+              {drc ? <DrcTradeLead /> : nam ? <NamTradeLead /> : zambia ? <p className="eyebrow">Замбия · 2024</p> : template ? <TemplateTradeLead country={country} /> : <h3>{t('economy')}</h3>}
               <dl className="facts">
                 {country.economy.map((e, i) =>
                   showFact(e) ? (
@@ -584,7 +594,7 @@ export function CountryPanel({
 
         {tab === 'vts' && (
           <>
-            {drc ? <DrcVtsLead /> : zambia ? <p className="eyebrow">Замбия · 2025</p> : template ? <TemplateVtsLead country={country} /> : null}
+            {drc ? <DrcVtsLead /> : nam ? <NamVtsLead /> : zambia ? <p className="eyebrow">Замбия · 2025</p> : template ? <TemplateVtsLead country={country} /> : null}
             {zambia ? (
               <p>
                 В первоначальном плане 2026 года функция «Оборона» — 469,6 млн долларов, или 4,69% расходов. Программа
@@ -818,12 +828,15 @@ export function CountryPanel({
                 <p className="eyebrow">Замбия · 2024</p>
               ) : drc ? (
                 <p className="eyebrow">ДР Конго · 2024</p>
+              ) : nam ? (
+                <p className="eyebrow">Намибия · 2024</p>
               ) : (
                 <h3>{t('overview')}</h3>
               )}
               <p className="panel__summary">{copy(energy.summary)}</p>
               {zambia ? <ZambiaEnergyBrief country={country} /> : null}
               {drc ? <DrcEnergyExtra country={country} /> : null}
+              {nam ? <NamEnergyExtra country={country} /> : null}
               {template ? <TemplateEnergyExtra country={country} /> : null}
               <p className="muted small">
                 {t('energyConfidence')}: {conf(energy.confidence)}
@@ -981,12 +994,15 @@ export function CountryPanel({
                 <p className="eyebrow">Замбия · 2024</p>
               ) : drc ? (
                 <p className="eyebrow">ДР Конго · 2024</p>
+              ) : nam ? (
+                <p className="eyebrow">Намибия · 2024</p>
               ) : (
                 <h3>{t('overview')}</h3>
               )}
               <p className="panel__summary">{copy(agro?.summary)}</p>
               {zambia ? <ZambiaSeriesCharts country={country} charts={ZAMBIA_AGRO_CHARTS} /> : null}
               {drc ? <DrcAgroCharts country={country} /> : null}
+              {nam ? <NamAgroCharts country={country} /> : null}
               {template ? <TemplateAgroCharts country={country} /> : null}
               {agro ? (
                 <p className="muted small">
@@ -1063,12 +1079,15 @@ export function CountryPanel({
                 <p className="eyebrow">Замбия · 2024</p>
               ) : drc ? (
                 <p className="eyebrow">ДР Конго · 2024</p>
+              ) : nam ? (
+                <p className="eyebrow">Намибия · 2024</p>
               ) : (
                 <h3>{t('overview')}</h3>
               )}
               <p className="panel__summary">{copy(logistics?.summary)}</p>
               {zambia ? <ZambiaLogisticsBrief /> : null}
               {drc ? <DrcLogisticsExtra country={country} /> : null}
+              {nam ? <NamLogisticsExtra country={country} /> : null}
               {template ? <TemplateLogisticsExtra country={country} /> : null}
               {logistics ? (
                 <p className="muted small">
@@ -1203,6 +1222,8 @@ export function CountryPanel({
                 <p className="eyebrow">Замбия · 2025</p>
               ) : drc ? (
                 <p className="eyebrow">ДР Конго · 2025</p>
+              ) : nam ? (
+                <p className="eyebrow">Намибия · 2025</p>
               ) : (
                 <h3>{t('currencySummary')}</h3>
               )}

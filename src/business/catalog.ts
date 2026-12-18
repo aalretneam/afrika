@@ -1,22 +1,23 @@
 import { AFRICA_ISO } from '../data/africaIso'
 import { zmbMarkets, type CivilMarket } from '../content/zmbMarkets'
-import { demoMarkets } from '../content/demoMarkets'
 import { drcMarkets } from '../content/drcMarkets'
-import { zmbProjects, demoProjects, type CivilProject } from '../content/zmbProjects'
+import { namMarkets } from '../content/namMarkets'
+import { zmbProjects, type CivilProject } from '../content/zmbProjects'
 import { drcProjects } from '../content/drcProjects'
+import { namProjects } from '../content/namProjects'
 import { fingerprint, stats, type Mode, type Pack } from './model'
 import { evaluate, type Values } from './scenarios'
 
 export const africa = Object.values(AFRICA_ISO).sort((a, b) => a.nameRu.localeCompare(b.nameRu, 'ru'))
 export const countryName = (iso: string) => africa.find((c) => c.iso3 === iso)?.nameRu ?? iso
 export const free: Record<string, Pack> = Object.fromEntries(
-  ['ZMB', 'COD', 'TZA'].map((country) => [
+  ['ZMB', 'COD', 'NAM'].map((country) => [
     country,
     {
       country,
-      asOf: country === 'COD' ? '2026-12-18' : '2026-12-17',
-      markets: country === 'ZMB' ? zmbMarkets : country === 'COD' ? drcMarkets : demoMarkets[country],
-      projects: country === 'ZMB' ? zmbProjects : country === 'COD' ? drcProjects : demoProjects[country],
+      asOf: country === 'ZMB' ? '2026-12-17' : '2026-12-18',
+      markets: country === 'ZMB' ? zmbMarkets : country === 'COD' ? drcMarkets : namMarkets,
+      projects: country === 'ZMB' ? zmbProjects : country === 'COD' ? drcProjects : namProjects,
     },
   ]),
 )

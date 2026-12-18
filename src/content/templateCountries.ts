@@ -34,7 +34,6 @@ export const TEMPLATE_COUNTRIES = [
   'MRT',
   'MUS',
   'MWI',
-  'NAM',
   'NER',
   'NGA',
   'RWA',

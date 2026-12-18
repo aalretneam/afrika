@@ -15,6 +15,7 @@ import type { CountryProfile } from '../types'
 import { SourceVersions } from './SourceVersions'
 import { isTemplateCountry } from '../content/templateCountries'
 import { DrcPassport } from './DrcPassport'
+import { NamPassport } from './NamPassport'
 import { TemplatePassport } from './TemplatePassport'
 import { ZmbPassport } from './ZmbPassport'
 
@@ -50,6 +51,26 @@ export function OnePager({
           </div>
         ) : null}
         <DrcPassport />
+      </div>
+    )
+  }
+  if (country.iso3 === 'NAM') {
+    return (
+      <div className={`one-pager${preview ? ' one-pager--preview' : ''}`} data-print-root>
+        {preview ? (
+          <div className="one-pager__toolbar no-print">
+            <p className="muted small">Намибия. Печать или сохранение в PDF.</p>
+            <div className="one-pager__toolbar-actions">
+              <button type="button" className="btn" onClick={onPrint}>
+                {t('printPdf')}
+              </button>
+              <button type="button" className="btn btn--ghost" onClick={onClosePreview}>
+                {t('close')}
+              </button>
+            </div>
+          </div>
+        ) : null}
+        <NamPassport />
       </div>
     )
   }

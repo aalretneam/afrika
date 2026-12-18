@@ -39,6 +39,7 @@ import { Tenders } from './Tenders'
 import { EntryGuide } from './EntryGuide'
 import { RussiaZambia } from './RussiaZambia'
 import { RussiaDrc } from './RussiaDrc'
+import { RussiaNamibia } from './RussiaNamibia'
 import './business.css'
 import './edition.css'
 
@@ -64,7 +65,7 @@ const icons = {
   research: BookOpenText,
 }
 const packViews: View[] = ['tenders', 'entry', 'russia']
-const hasPackViews = (iso: string) => iso === 'ZMB' || iso === 'COD'
+const hasPackViews = (iso: string) => iso === 'ZMB' || iso === 'COD' || iso === 'NAM'
 function Workspace({ pack, licensed }: { pack: Pack; licensed: boolean }) {
   const iso = pack.country
   const params = new URLSearchParams(location.search)
@@ -205,7 +206,9 @@ function Workspace({ pack, licensed }: { pack: Pack; licensed: boolean }) {
                           : 'Расчёт сделки'
                         : v === 'russia' && iso === 'COD'
                           ? 'РФ-ДРК'
-                          : views[v]}
+                          : v === 'russia' && iso === 'NAM'
+                            ? 'РФ-Намибия'
+                            : views[v]}
                     </span>
                     {n > 0 && <small>{n}</small>}
                     {v === 'watch' && alerts.length > 0 && (
@@ -237,6 +240,7 @@ function Workspace({ pack, licensed }: { pack: Pack; licensed: boolean }) {
         {view === 'entry' && hasPackViews(iso) && <EntryGuide country={iso} />}
         {view === 'russia' && iso === 'ZMB' && <RussiaZambia />}
         {view === 'russia' && iso === 'COD' && <RussiaDrc />}
+        {view === 'russia' && iso === 'NAM' && <RussiaNamibia />}
         {view === 'finance' && (
           <Finance
             mode={mode}
