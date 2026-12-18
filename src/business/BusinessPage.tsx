@@ -11,6 +11,9 @@ import {
   BookOpenText,
   Bookmark,
   PackageSearch,
+  Landmark,
+  Ship,
+  Gavel,
 } from 'lucide-react'
 import { VisitBeacon } from '../components/VisitBeacon'
 import {
@@ -32,12 +35,18 @@ import { evaluate, initialValues, stringifyFields, targets, readFields, type Val
 import { Markets, Projects } from './Explorer'
 import { Finance, Inputs } from './Finance'
 import { Evidence } from './Evidence'
+import { Tenders } from './Tenders'
+import { EntryGuide } from './EntryGuide'
+import { RussiaZambia } from './RussiaZambia'
 import './business.css'
 import './edition.css'
 
 const views = {
   markets: 'Товарные ниши',
   projects: 'Проекты',
+  tenders: 'Тендеры',
+  entry: 'Механика ввоза',
+  russia: 'РФ-Замбия',
   finance: 'Расчёт',
   watch: 'Наблюдение',
   research: 'Обзоры ОЭСР',
@@ -46,16 +55,24 @@ type View = keyof typeof views
 const icons = {
   markets: PackageSearch,
   projects: Building2,
+  tenders: Gavel,
+  entry: Ship,
+  russia: Landmark,
   finance: Calculator,
   watch: Bookmark,
   research: BookOpenText,
 }
+const zmbOnly: View[] = ['tenders', 'entry', 'russia']
 function Workspace({ pack, licensed }: { pack: Pack; licensed: boolean }) {
   const iso = pack.country
   const params = new URLSearchParams(location.search)
   const req = params.get('view') ?? ''
   const [view, setView] = useState<View>(() =>
-    Object.hasOwn(views, req) && (req !== 'research' || iso === 'ZMB') ? (req as View) : 'markets',
+    Object.hasOwn(views, req) &&
+    (req !== 'research' || iso === 'ZMB') &&
+    (!zmbOnly.includes(req as View) || iso === 'ZMB')
+      ? (req as View)
+      : 'markets',
   )
   const [mode, setMode] = useState<Mode>(params.get('mode') === 'invest' ? 'invest' : 'trade')
   const items: Item[] = [...pack.markets, ...pack.projects]
@@ -112,7 +129,12 @@ function Workspace({ pack, licensed }: { pack: Pack; licensed: boolean }) {
     function restore() {
       const query = new URLSearchParams(location.search)
       const next = query.get('view') ?? ''
-      if (Object.hasOwn(views, next) && (next !== 'research' || iso === 'ZMB')) setView(next as View)
+      if (
+        Object.hasOwn(views, next) &&
+        (next !== 'research' || iso === 'ZMB') &&
+        (!zmbOnly.includes(next as View) || iso === 'ZMB')
+      )
+        setView(next as View)
       setMode(query.get('mode') === 'invest' ? 'invest' : 'trade')
       if (!licensed) setFocus(query.get('item') ?? '')
     }
@@ -155,7 +177,7 @@ function Workspace({ pack, licensed }: { pack: Pack; licensed: boolean }) {
         <div className="atlas-bound">
           <nav className="bi-tabs" aria-label="Разделы возможностей">
             {(Object.keys(views) as View[])
-              .filter((v) => v !== 'research' || iso === 'ZMB')
+              .filter((v) => (v !== 'research' || iso === 'ZMB') && (!zmbOnly.includes(v) || iso === 'ZMB'))
               .map((v) => {
                 const Icon = icons[v]
                 const n =
@@ -203,6 +225,9 @@ function Workspace({ pack, licensed }: { pack: Pack; licensed: boolean }) {
         )}
         {view === 'markets' && <Markets {...explorer} />}
         {view === 'projects' && <Projects {...explorer} />}
+        {view === 'tenders' && iso === 'ZMB' && <Tenders />}
+        {view === 'entry' && iso === 'ZMB' && <EntryGuide />}
+        {view === 'russia' && iso === 'ZMB' && <RussiaZambia />}
         {view === 'finance' && (
           <Finance
             mode={mode}

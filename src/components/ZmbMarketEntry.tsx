@@ -1,6 +1,12 @@
 import type { ReactNode } from 'react'
 import { useLocale } from '../i18n/LocaleContext'
 import { ZMB_ISSUE_ISO } from '../content/zmbIssue'
+import {
+  zmbCorridors,
+  zmbEntryLead,
+  zmbEntrySources,
+  zmbEntrySteps,
+} from '../content/zmbEntry'
 
 const ISSUE_DATE = ZMB_ISSUE_ISO
 
@@ -87,6 +93,42 @@ export function ZmbMarketEntry({
             <p key={paragraph.slice(0, 40)}>{paragraph}</p>
           ))}
         </header>
+
+        <section className="dossier__section">
+          <h2>Общая механика ввоза</h2>
+          <p>{zmbEntryLead}</p>
+          {zmbEntrySteps.map((step) => (
+            <div key={step.title}>
+              <h3>{step.title}</h3>
+              <p>{step.detail}</p>
+            </div>
+          ))}
+          <h3>Коридоры доставки</h3>
+          <table className="dossier__table">
+            <thead>
+              <tr>
+                <th>Коридор</th>
+                <th>Порт</th>
+                <th>Погранпереход</th>
+                <th>Комментарий</th>
+              </tr>
+            </thead>
+            <tbody>
+              {zmbCorridors.map((row) => (
+                <tr key={row.corridor}>
+                  <td>{row.corridor}</td>
+                  <td>{row.port}</td>
+                  <td>{row.border}</td>
+                  <td>{row.note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <Source>
+            {zmbEntrySources.map((s) => s.label).join('. ')}. Ставки фрахта и сроки на границе
+            запрашивайте у экспедитора.
+          </Source>
+        </section>
 
         <section className="dossier__section">
           <h2>Карточка сделки до запроса цены</h2>

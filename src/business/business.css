@@ -601,3 +601,59 @@
     font-size: 9pt;
   }
 }
+
+.bi-orgs,
+.bi-tenders,
+.bi-entry-steps {
+  display: grid;
+  gap: 12px;
+  margin-top: 10px;
+}
+.bi-org,
+.bi-tender,
+.bi-russia-fact {
+  border: 1px solid var(--stroke);
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: color-mix(in srgb, var(--bi-tint) 55%, var(--surface-strong));
+}
+.bi-org-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.bi-org p,
+.bi-tender p,
+.bi-russia-fact p {
+  margin: 6px 0;
+}
+.bi-table-wrap {
+  overflow-x: auto;
+  margin: 10px 0 14px;
+}
+.bi-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.bi-table th,
+.bi-table td {
+  border-bottom: 1px solid var(--stroke);
+  text-align: left;
+  padding: 8px 10px;
+  vertical-align: top;
+}
+.bi-table th {
+  font-weight: 600;
+  color: var(--muted);
+}
+.bi-notes {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+.bi-notes li {
+  margin: 6px 0;
+}
