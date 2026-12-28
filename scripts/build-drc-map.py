@@ -402,10 +402,10 @@ def main():
         "satellite": sat,
         "shade": {
             "href": "/geo/drc-shade.webp",
-            "west": bounds[0],
-            "south": bounds[1],
-            "east": bounds[2],
-            "north": bounds[3],
+            "west": 0.0,
+            "south": -32.0,
+            "east": 44.0,
+            "north": 22.0,
         },
         "frame": {
             "lon0": 21.7,

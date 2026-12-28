@@ -51,7 +51,7 @@ const Basemap = memo(function Basemap({ geo, base, layers }: MapProps) {
         height={shade.north - shade.south}
         preserveAspectRatio="none"
       />
-      <path d={'M0 0H60V40H0Z' + geo.outline} fillRule="evenodd" className="zm-paper" />
+      <path d={'M-40 -30H100V80H-40Z' + geo.outline} fillRule="evenodd" className="zm-paper" />
       <path d={grid} stroke="#405c68" opacity=".14" strokeWidth=".6" />
       <path d={geo.neighbors} stroke="#77847f" opacity=".7" strokeWidth="1.1" />
       <path d={geo.outline} stroke="#213f38" opacity=".12" strokeWidth="7" />
