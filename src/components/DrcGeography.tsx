@@ -29,6 +29,10 @@ interface MapProps {
   layers: typeof DEFAULT_LAYERS
 }
 
+const grid =
+  Array.from({ length: 11 }, (_, i) => 'M' + (12 + i * 2) + ' -6V14').join('') +
+  Array.from({ length: 11 }, (_, i) => 'M12 ' + (-6 + i * 2) + 'H32').join('')
+
 const Basemap = memo(function Basemap({ geo, base, layers }: MapProps) {
   const raster = base === 'cover' ? cover : satellite
   const alt = base !== 'terrain'
@@ -48,6 +52,7 @@ const Basemap = memo(function Basemap({ geo, base, layers }: MapProps) {
         preserveAspectRatio="none"
       />
       <path d={'M0 0H60V40H0Z' + geo.outline} fillRule="evenodd" className="zm-paper" />
+      <path d={grid} stroke="#405c68" opacity=".14" strokeWidth=".6" />
       <path d={geo.neighbors} stroke="#77847f" opacity=".7" strokeWidth="1.1" />
       <path d={geo.outline} stroke="#213f38" opacity=".12" strokeWidth="7" />
       {layers.water && (
