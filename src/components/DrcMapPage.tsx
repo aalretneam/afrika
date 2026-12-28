@@ -377,7 +377,7 @@ function MapWorkspace({ visible, onSources }: { visible: boolean; onSources: () 
             ? satellite.attribution
             : base === 'cover'
               ? 'ESA WorldCover 2021 · CC BY 4.0'
-              : 'Natural Earth'}{' '}
+              : 'Mapzen · Natural Earth'}{' '}
           <ArrowUpRight size={11} />
         </button>
       </div>

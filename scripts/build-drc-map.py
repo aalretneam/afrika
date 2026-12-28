@@ -5,6 +5,12 @@ Does not invent coordinates. Reads /tmp/drc-src (DRC_SRC_DIR).
 Writes public/geo/drc.json, public/geo/drc-shade.webp, public/data/drc-*.
 Natural Earth admin-1 for COD still has the 11 pre-2015 provinces; that
 limit is published on the map sources panel.
+
+The displayed terrain is the Mapzen Terrarium shade from
+scripts/build-drc-shade.cjs, the same elevation model as the Zambia atlas.
+Satellite density is raised by scripts/build-drc-satellite.py to two samples
+per 0.01 degree, matching Zambia. This script still writes a Natural Earth
+overview shade as a fallback if those later steps have not been run.
 """
 
 from __future__ import annotations
