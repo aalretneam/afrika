@@ -6,6 +6,10 @@
  * Terrarium, Mapzen Terrain Tiles via AWS, https://github.com/tilezen/joerd/blob/master/docs/attribution.md
  * This is a shaded elevation model, not vegetation or land use.
  * Same method and 180 samples per degree as scripts/build-zambia-shade.cjs.
+ * The shade frame is wider than the country pad so the raster fills the
+ * atlas view, including a tall canvas, instead of sitting as a rectangle.
+ * Hillshade uses the same northwest slope formula as Zambia, with a
+ * stronger gain so Congo Basin relief reads closer to the Zambia plate.
  */
 const fs = require('node:fs')
 const { promisify } = require('node:util')
@@ -111,7 +115,7 @@ function paint() {
     let light = 0
     if (n > width * 5 && n < dem.length - width * 5 && n % width > 4 && n % width < width - 5) {
       const gradient = (r) => dem[n + r] - dem[n - r] + dem[n + width * r] - dem[n - width * r]
-      light = 46 * Math.tanh(gradient(1) / 140 + gradient(4) / 520)
+      light = 78 * Math.tanh(gradient(1) / 78 + gradient(4) / 280)
     }
     for (let i = 1; i < 4; i++) {
       data[4 * n + i - 1] = Math.max(0, Math.min(255, a[i] + (b[i] - a[i]) * fraction + light))
