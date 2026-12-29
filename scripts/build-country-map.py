@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build atlas vector layers for Angola or Tanzania.
+"""Build atlas vector layers for a dedicated country map.
 
 Same method as scripts/build-drc-map.py and scripts/build-namibia-map.py.
 Does not invent coordinates. Reads /tmp/africa-src (AFRICA_SRC_DIR).
@@ -8,6 +8,9 @@ Writes public/geo/{slug}.json and src/data/{slug}-map.json.
 Usage:
   python3 scripts/build-country-map.py AGO
   python3 scripts/build-country-map.py TZA
+  python3 scripts/build-country-map.py ZAF
+  python3 scripts/build-country-map.py BWA
+  python3 scripts/build-country-map.py MOZ
 """
 
 from __future__ import annotations
@@ -106,6 +109,76 @@ COUNTRIES = {
         "shade": {"west": 20.0, "south": -22.0, "east": 50.0, "north": 8.0},
         "worldcover": {"lat0": -15, "lat1": 0, "lon0": 27, "lon1": 42},
     },
+    "ZAF": {
+        "slug": "south-africa",
+        "iso3": "ZAF",
+        "frame": box(16.2, -35.1, 33.2, -21.9),
+        "clip": box(16.2, -35.1, 33.2, -21.9),
+        "min_regions": 9,
+        "mrds_countries": {"South Africa"},
+        "region_ru": {
+            "Northern Cape": "Северный Кейп",
+            "KwaZulu-Natal": "Квазулу-Натал",
+            "Free State": "Фри-Стейт",
+            "Eastern Cape": "Восточный Кейп",
+            "Limpopo": "Лимпопо",
+            "North West": "Северо-Запад",
+            "Mpumalanga": "Мпумаланга",
+            "Western Cape": "Западный Кейп",
+            "Gauteng": "Гаутенг",
+        },
+        "shade": {"west": 6.0, "south": -44.0, "east": 44.0, "north": -12.0},
+        "worldcover": {"lat0": -36, "lat1": -21, "lon0": 15, "lon1": 36},
+    },
+    "BWA": {
+        "slug": "botswana",
+        "iso3": "BWA",
+        "frame": box(19.6, -27.2, 29.7, -17.4),
+        "min_regions": 15,
+        "mrds_countries": {"Botswana"},
+        "region_ru": {
+            "North-West": "Северо-Западный округ",
+            "Central": "Центральный округ",
+            "North-East": "Северо-Восточный округ",
+            "Kgatleng": "Кгатленг",
+            "South-East": "Юго-Восточный округ",
+            "Southern": "Южный округ",
+            "Kgalagadi": "Кгалагади",
+            "Ghanzi": "Ганзи",
+            "Kweneng": "Квененг",
+            "Gaborone": "Габороне",
+            "Jwaneng": "Джваненг",
+            "Francistown": "Франсистаун",
+            "Lobatse": "Лобаце",
+            "Selebi-Phikwe": "Селеби-Пхикве",
+            "Sowa": "Сова",
+        },
+        "shade": {"west": 10.0, "south": -36.0, "east": 40.0, "north": -8.0},
+        "worldcover": {"lat0": -27, "lat1": -15, "lon0": 18, "lon1": 30},
+    },
+    "MOZ": {
+        "slug": "mozambique",
+        "iso3": "MOZ",
+        "frame": box(29.8, -27.2, 41.2, -10.1),
+        "min_regions": 11,
+        "mrds_countries": {"Mozambique"},
+        "prefer_name_ru": True,
+        "region_ru": {
+            "Провинция Мапуту": "Мапуту (провинция)",
+            "Мапуту": "Мапуту (город)",
+            "Кабу-Делгаду": "Кабу-Делгаду",
+            "Ньяса": "Ньяса",
+            "Тете": "Тете",
+            "Маника": "Маника",
+            "Газа": "Газа",
+            "Замбезия": "Замбезия",
+            "Иньямбане": "Иньямбане",
+            "Софала": "Софала",
+            "Нампула": "Нампула",
+        },
+        "shade": {"west": 20.0, "south": -36.0, "east": 50.0, "north": -2.0},
+        "worldcover": {"lat0": -27, "lat1": -9, "lon0": 30, "lon1": 42},
+    },
 }
 
 COVER_COLORS = {
@@ -173,12 +246,18 @@ def svg(geom):
 def administrative(cfg):
     frame = cfg["frame"]
     iso3 = cfg["iso3"]
+    clip = cfg.get("clip")
     provinces = []
     for record, geom in features(
         "ne-provinces.zip", ["adm0_a3", "name_ru", "name", "longitude", "latitude"], frame
     ):
         if rec_get(record, "adm0_a3") == iso3:
-            provinces.append((record, make_valid(geom)))
+            geom = make_valid(geom)
+            if clip is not None:
+                geom = make_valid(geom.intersection(clip))
+            if geom.is_empty:
+                continue
+            provinces.append((record, geom))
     if len(provinces) < cfg["min_regions"]:
         raise ValueError(f"Expected {iso3} regions, got {len(provinces)}")
     simplified = [g.simplify(TOLERANCE, preserve_topology=True) for _, g in provinces]
@@ -188,12 +267,24 @@ def administrative(cfg):
         lon = float(rec_get(record, "longitude") or 0)
         lat = float(rec_get(record, "latitude") or 0)
         raw = str(rec_get(record, "name") or rec_get(record, "name_ru"))
-        name = cfg["region_ru"].get(raw, str(rec_get(record, "name_ru") or raw))
+        name_ru = str(rec_get(record, "name_ru") or raw)
+        if cfg.get("prefer_name_ru"):
+            name = cfg["region_ru"].get(name_ru, name_ru)
+        else:
+            name = cfg["region_ru"].get(raw, name_ru)
+        if clip is not None:
+            pt = geom.representative_point()
+            lon, lat = pt.x, pt.y
         result.append({"name": name, "d": svg(geom), "lon": round(lon, 4), "lat": round(lat, 4), "nameEn": raw})
 
     countries = {}
     for record, geom in features("ne-countries.zip", ["ADM0_A3", "adm0_a3"], frame):
-        countries[str(rec_get(record, "ADM0_A3", "adm0_a3"))] = make_valid(geom)
+        geom = make_valid(geom)
+        if clip is not None:
+            geom = make_valid(geom.intersection(clip))
+        if geom.is_empty:
+            continue
+        countries[str(rec_get(record, "ADM0_A3", "adm0_a3"))] = geom
     home = countries.pop(iso3)
     edges = shapely.union_all([g.boundary.intersection(frame) for g in countries.values()])
     neighbors = shapely.line_merge(edges.difference(home.boundary)).simplify(TOLERANCE)
@@ -431,7 +522,7 @@ def try_worldcover(bounds, cfg, out_cover):
 
 def main():
     if len(sys.argv) != 2 or sys.argv[1] not in COUNTRIES:
-        raise SystemExit("usage: python3 scripts/build-country-map.py AGO|TZA")
+        raise SystemExit("usage: python3 scripts/build-country-map.py AGO|TZA|ZAF|BWA|MOZ")
     cfg = COUNTRIES[sys.argv[1]]
     slug = cfg["slug"]
     out_geo = ROOT / "public" / "geo" / f"{slug}.json"
