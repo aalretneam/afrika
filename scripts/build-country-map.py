@@ -280,11 +280,14 @@ def administrative(cfg):
     countries = {}
     for record, geom in features("ne-countries.zip", ["ADM0_A3", "adm0_a3"], frame):
         geom = make_valid(geom)
-        if clip is not None:
+        iso = str(rec_get(record, "ADM0_A3", "adm0_a3"))
+        # Clip only the home country. Clipping neighbors to the mainland box
+        # draws that box as neighbor borders across adjacent countries.
+        if clip is not None and iso == iso3:
             geom = make_valid(geom.intersection(clip))
         if geom.is_empty:
             continue
-        countries[str(rec_get(record, "ADM0_A3", "adm0_a3"))] = geom
+        countries[iso] = geom
     home = countries.pop(iso3)
     edges = shapely.union_all([g.boundary.intersection(frame) for g in countries.values()])
     neighbors = shapely.line_merge(edges.difference(home.boundary)).simplify(TOLERANCE)
