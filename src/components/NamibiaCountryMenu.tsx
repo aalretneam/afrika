@@ -215,7 +215,8 @@ export function NamibiaCountryMenu({
             </article>
           ))}
           <p>
-            Natural Earth Gray Earth. Global Energy Observatory, Google, KTH, Enipedia, World Resources
+            Global terrain data · GMTED2010, SRTM - U.S. Geological Survey. ETOPO1 - U.S. National Oceanic and
+            Atmospheric Administration. Global Energy Observatory, Google, KTH, Enipedia, World Resources
             Institute, 2021 · CC BY 4.0. Contains modified Copernicus Sentinel data (2021) processed by ESA
             WorldCover consortium.
           </p>
