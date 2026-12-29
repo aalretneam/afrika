@@ -27,6 +27,8 @@ import { parseCountryLink } from './lib/countryLink'
 import { isZambiaMapPath, ZAMBIA_MAP_PATH } from './lib/zambiaRoute'
 import { isDrcMapPath, DRC_MAP_PATH } from './lib/drcRoute'
 import { isNamibiaMapPath, NAMIBIA_MAP_PATH } from './lib/namibiaRoute'
+import { isAngolaMapPath, ANGOLA_MAP_PATH } from './lib/angolaRoute'
+import { isTanzaniaMapPath, TANZANIA_MAP_PATH } from './lib/tanzaniaRoute'
 import {
   cellsFor,
   choiceByKey,
@@ -43,6 +45,8 @@ import type { CountryProfile, MapTab } from './types'
 const ZambiaMapPage = lazy(() => import('./components/ZambiaMapPage'))
 const DrcMapPage = lazy(() => import('./components/DrcMapPage'))
 const NamibiaMapPage = lazy(() => import('./components/NamibiaMapPage'))
+const AngolaMapPage = lazy(() => import('./components/AngolaMapPage'))
+const TanzaniaMapPage = lazy(() => import('./components/TanzaniaMapPage'))
 
 type Theme = 'light' | 'dark'
 type PrintMode = 'onepager' | 'brief' | 'dossier' | 'market' | 'people'
@@ -66,6 +70,8 @@ export default function App() {
   const zambiaCountry = byIso3.get('ZMB') ?? null
   const drcCountry = byIso3.get('COD') ?? null
   const namibiaCountry = byIso3.get('NAM') ?? null
+  const angolaCountry = byIso3.get('AGO') ?? null
+  const tanzaniaCountry = byIso3.get('TZA') ?? null
   const [zambiaMap, setZambiaMap] = useState(
     () => typeof window !== 'undefined' && isZambiaMapPath(window.location.pathname),
   )
@@ -75,13 +81,21 @@ export default function App() {
   const [namibiaMap, setNamibiaMap] = useState(
     () => typeof window !== 'undefined' && isNamibiaMapPath(window.location.pathname),
   )
-  const countryAtlas = zambiaMap || drcMap || namibiaMap
+  const [angolaMap, setAngolaMap] = useState(
+    () => typeof window !== 'undefined' && isAngolaMapPath(window.location.pathname),
+  )
+  const [tanzaniaMap, setTanzaniaMap] = useState(
+    () => typeof window !== 'undefined' && isTanzaniaMapPath(window.location.pathname),
+  )
+  const countryAtlas = zambiaMap || drcMap || namibiaMap || angolaMap || tanzaniaMap
   const [selected, setSelected] = useState<CountryProfile | null>(() => {
     if (
       typeof window !== 'undefined' &&
       (isZambiaMapPath(window.location.pathname) ||
         isDrcMapPath(window.location.pathname) ||
-        isNamibiaMapPath(window.location.pathname))
+        isNamibiaMapPath(window.location.pathname) ||
+        isAngolaMapPath(window.location.pathname) ||
+        isTanzaniaMapPath(window.location.pathname))
     )
       return null
     if (!initialLink.iso3) return null
@@ -118,6 +132,8 @@ export default function App() {
     setZambiaMap(true)
     setDrcMap(false)
     setNamibiaMap(false)
+    setAngolaMap(false)
+    setTanzaniaMap(false)
     setSelected(null)
     setAlertsOpen(false)
     setCompareOpen(false)
@@ -128,6 +144,8 @@ export default function App() {
     setDrcMap(true)
     setZambiaMap(false)
     setNamibiaMap(false)
+    setAngolaMap(false)
+    setTanzaniaMap(false)
     setSelected(null)
     setAlertsOpen(false)
     setCompareOpen(false)
@@ -138,6 +156,32 @@ export default function App() {
     setNamibiaMap(true)
     setZambiaMap(false)
     setDrcMap(false)
+    setAngolaMap(false)
+    setTanzaniaMap(false)
+    setSelected(null)
+    setAlertsOpen(false)
+    setCompareOpen(false)
+  }, [])
+
+  const openAngolaMap = useCallback(() => {
+    window.history.pushState(null, '', ANGOLA_MAP_PATH)
+    setAngolaMap(true)
+    setZambiaMap(false)
+    setDrcMap(false)
+    setNamibiaMap(false)
+    setTanzaniaMap(false)
+    setSelected(null)
+    setAlertsOpen(false)
+    setCompareOpen(false)
+  }, [])
+
+  const openTanzaniaMap = useCallback(() => {
+    window.history.pushState(null, '', TANZANIA_MAP_PATH)
+    setTanzaniaMap(true)
+    setZambiaMap(false)
+    setDrcMap(false)
+    setNamibiaMap(false)
+    setAngolaMap(false)
     setSelected(null)
     setAlertsOpen(false)
     setCompareOpen(false)
@@ -161,9 +205,17 @@ export default function App() {
         openNamibiaMap()
         return
       }
+      if (c.iso3 === 'AGO') {
+        openAngolaMap()
+        return
+      }
+      if (c.iso3 === 'TZA') {
+        openTanzaniaMap()
+        return
+      }
       setSelected(c)
     },
-    [compareOpen, openDrcMap, openNamibiaMap, openZambiaMap, toggleCompareCountry],
+    [compareOpen, openAngolaMap, openDrcMap, openNamibiaMap, openTanzaniaMap, openZambiaMap, toggleCompareCountry],
   )
 
   const closeCountryMap = useCallback(() => {
@@ -174,6 +226,8 @@ export default function App() {
     setZambiaMap(false)
     setDrcMap(false)
     setNamibiaMap(false)
+    setAngolaMap(false)
+    setTanzaniaMap(false)
   }, [selected, tab])
 
   const onTheme = useCallback((next: Theme) => {
@@ -213,7 +267,7 @@ export default function App() {
           setSelected(null)
           return
         }
-        if (zambiaMap || drcMap || namibiaMap) {
+        if (zambiaMap || drcMap || namibiaMap || angolaMap || tanzaniaMap) {
           closeCountryMap()
           return
         }
@@ -221,7 +275,7 @@ export default function App() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [printCountry, alertsOpen, selected, zambiaMap, drcMap, namibiaMap, closeCountryMap])
+  }, [printCountry, alertsOpen, selected, zambiaMap, drcMap, namibiaMap, angolaMap, tanzaniaMap, closeCountryMap])
 
   const openCountry = useCallback(
     (country: CountryProfile) => {
@@ -237,21 +291,33 @@ export default function App() {
         openNamibiaMap()
         return
       }
+      if (country.iso3 === 'AGO') {
+        openAngolaMap()
+        return
+      }
+      if (country.iso3 === 'TZA') {
+        openTanzaniaMap()
+        return
+      }
       if (
         isZambiaMapPath(window.location.pathname) ||
         isDrcMapPath(window.location.pathname) ||
-        isNamibiaMapPath(window.location.pathname)
+        isNamibiaMapPath(window.location.pathname) ||
+        isAngolaMapPath(window.location.pathname) ||
+        isTanzaniaMapPath(window.location.pathname)
       ) {
         window.history.replaceState(null, '', '/')
       }
       setZambiaMap(false)
       setDrcMap(false)
       setNamibiaMap(false)
+      setAngolaMap(false)
+      setTanzaniaMap(false)
       setAlertsOpen(false)
       setCompareOpen(false)
       setSelected(country)
     },
-    [openDrcMap, openNamibiaMap, openZambiaMap],
+    [openAngolaMap, openDrcMap, openNamibiaMap, openTanzaniaMap, openZambiaMap],
   )
 
   useEffect(() => {
@@ -259,9 +325,13 @@ export default function App() {
       zambiaMap ||
       drcMap ||
       namibiaMap ||
+      angolaMap ||
+      tanzaniaMap ||
       isZambiaMapPath(window.location.pathname) ||
       isDrcMapPath(window.location.pathname) ||
-      isNamibiaMapPath(window.location.pathname)
+      isNamibiaMapPath(window.location.pathname) ||
+      isAngolaMapPath(window.location.pathname) ||
+      isTanzaniaMapPath(window.location.pathname)
     )
       return
     const params = new URLSearchParams(window.location.search)
@@ -273,19 +343,23 @@ export default function App() {
     if (next !== current) {
       window.history.replaceState(null, '', next ? `?${next}` : '/')
     }
-  }, [selected, tab, zambiaMap, drcMap, namibiaMap])
+  }, [selected, tab, zambiaMap, drcMap, namibiaMap, angolaMap, tanzaniaMap])
 
   useEffect(() => {
     const onPop = () => {
       const onZambia = isZambiaMapPath(window.location.pathname)
       const onDrc = isDrcMapPath(window.location.pathname)
       const onNamibia = isNamibiaMapPath(window.location.pathname)
+      const onAngola = isAngolaMapPath(window.location.pathname)
+      const onTanzania = isTanzaniaMapPath(window.location.pathname)
       setZambiaMap(onZambia)
       setDrcMap(onDrc)
       setNamibiaMap(onNamibia)
+      setAngolaMap(onAngola)
+      setTanzaniaMap(onTanzania)
       const link = parseCountryLink(window.location.search)
       if (link.tab) setTab(link.tab)
-      if (onZambia || onDrc || onNamibia) {
+      if (onZambia || onDrc || onNamibia || onAngola || onTanzania) {
         setCompareOpen(false)
         setAlertsOpen(false)
         setSelected(null)
@@ -336,19 +410,31 @@ export default function App() {
         openNamibiaMap()
         return
       }
+      if (c.iso3 === 'AGO') {
+        openAngolaMap()
+        return
+      }
+      if (c.iso3 === 'TZA') {
+        openTanzaniaMap()
+        return
+      }
       if (
         isZambiaMapPath(window.location.pathname) ||
         isDrcMapPath(window.location.pathname) ||
-        isNamibiaMapPath(window.location.pathname)
+        isNamibiaMapPath(window.location.pathname) ||
+        isAngolaMapPath(window.location.pathname) ||
+        isTanzaniaMapPath(window.location.pathname)
       ) {
         window.history.replaceState(null, '', '/')
       }
       setZambiaMap(false)
       setDrcMap(false)
       setNamibiaMap(false)
+      setAngolaMap(false)
+      setTanzaniaMap(false)
       setSelected(c)
     },
-    [openDrcMap, openNamibiaMap, openZambiaMap],
+    [openAngolaMap, openDrcMap, openNamibiaMap, openTanzaniaMap, openZambiaMap],
   )
 
   const openZambiaTab = useCallback((id: MapTab) => {
@@ -390,6 +476,32 @@ export default function App() {
     setPrintCountry(namibiaCountry)
   }, [namibiaCountry])
 
+  const openAngolaTab = useCallback((id: MapTab) => {
+    setTab(id)
+    setSelected(angolaCountry)
+    setAlertsOpen(false)
+    setCompareOpen(false)
+  }, [angolaCountry])
+
+  const openAngolaPrint = useCallback((mode: PrintMode) => {
+    if (!angolaCountry) return
+    setPrintMode(mode)
+    setPrintCountry(angolaCountry)
+  }, [angolaCountry])
+
+  const openTanzaniaTab = useCallback((id: MapTab) => {
+    setTab(id)
+    setSelected(tanzaniaCountry)
+    setAlertsOpen(false)
+    setCompareOpen(false)
+  }, [tanzaniaCountry])
+
+  const openTanzaniaPrint = useCallback((mode: PrintMode) => {
+    if (!tanzaniaCountry) return
+    setPrintMode(mode)
+    setPrintCountry(tanzaniaCountry)
+  }, [tanzaniaCountry])
+
   const compareIsos = compareList.map((c) => c.isoNumeric)
   const watchBadge = watchlist.length > 0 ? ` · ${watchlist.length}` : ''
 
@@ -402,7 +514,7 @@ export default function App() {
       <AtlasHeader
         theme={theme}
         onTheme={onTheme}
-        iso={selected?.iso3 ?? (namibiaMap ? 'NAM' : drcMap ? 'COD' : 'ZMB')}
+        iso={selected?.iso3 ?? (tanzaniaMap ? 'TZA' : angolaMap ? 'AGO' : namibiaMap ? 'NAM' : drcMap ? 'COD' : 'ZMB')}
       />
       {!countryAtlas && (
         <header className="atlas-intro no-print">
@@ -438,6 +550,8 @@ export default function App() {
                 setZambiaMap(false)
                 setDrcMap(false)
                 setNamibiaMap(false)
+                setAngolaMap(false)
+                setTanzaniaMap(false)
                 setSelected(null)
                 setAlertsOpen(false)
                 if (zambiaCountry) {
@@ -473,6 +587,8 @@ export default function App() {
                 setZambiaMap(false)
                 setDrcMap(false)
                 setNamibiaMap(false)
+                setAngolaMap(false)
+                setTanzaniaMap(false)
                 setSelected(null)
                 setAlertsOpen(false)
                 if (drcCountry) {
@@ -508,6 +624,8 @@ export default function App() {
                 setZambiaMap(false)
                 setDrcMap(false)
                 setNamibiaMap(false)
+                setAngolaMap(false)
+                setTanzaniaMap(false)
                 setSelected(null)
                 setAlertsOpen(false)
                 if (namibiaCountry) {
@@ -515,6 +633,80 @@ export default function App() {
                     current.some((item) => item.iso3 === 'NAM') || current.length >= 4
                       ? current
                       : [namibiaCountry, ...current],
+                  )
+                }
+                setCompareOpen(true)
+                return
+              }
+              setCompareOpen(false)
+            }}
+          />
+        ) : angolaMap ? (
+          <AngolaMapPage
+            onBack={closeCountryMap}
+            watchBadge={watchBadge}
+            alertsOpen={alertsOpen}
+            compareOpen={compareOpen}
+            onOpenTab={openAngolaTab}
+            onPrint={openAngolaPrint}
+            onToggleAlerts={() => {
+              setAlertsOpen((value) => !value)
+              if (!alertsOpen) setCompareOpen(false)
+            }}
+            onToggleCompare={() => {
+              if (!compareOpen) {
+                const params = new URLSearchParams()
+                params.set('tab', tab)
+                window.history.pushState(null, '', `/?${params.toString()}`)
+                setZambiaMap(false)
+                setDrcMap(false)
+                setNamibiaMap(false)
+                setAngolaMap(false)
+                setTanzaniaMap(false)
+                setSelected(null)
+                setAlertsOpen(false)
+                if (angolaCountry) {
+                  setCompareList((current) =>
+                    current.some((item) => item.iso3 === 'AGO') || current.length >= 4
+                      ? current
+                      : [angolaCountry, ...current],
+                  )
+                }
+                setCompareOpen(true)
+                return
+              }
+              setCompareOpen(false)
+            }}
+          />
+        ) : tanzaniaMap ? (
+          <TanzaniaMapPage
+            onBack={closeCountryMap}
+            watchBadge={watchBadge}
+            alertsOpen={alertsOpen}
+            compareOpen={compareOpen}
+            onOpenTab={openTanzaniaTab}
+            onPrint={openTanzaniaPrint}
+            onToggleAlerts={() => {
+              setAlertsOpen((value) => !value)
+              if (!alertsOpen) setCompareOpen(false)
+            }}
+            onToggleCompare={() => {
+              if (!compareOpen) {
+                const params = new URLSearchParams()
+                params.set('tab', tab)
+                window.history.pushState(null, '', `/?${params.toString()}`)
+                setZambiaMap(false)
+                setDrcMap(false)
+                setNamibiaMap(false)
+                setAngolaMap(false)
+                setTanzaniaMap(false)
+                setSelected(null)
+                setAlertsOpen(false)
+                if (tanzaniaCountry) {
+                  setCompareList((current) =>
+                    current.some((item) => item.iso3 === 'TZA') || current.length >= 4
+                      ? current
+                      : [tanzaniaCountry, ...current],
                   )
                 }
                 setCompareOpen(true)

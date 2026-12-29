@@ -377,7 +377,7 @@ function MapWorkspace({ visible, onSources }: { visible: boolean; onSources: () 
             ? satellite.attribution
             : base === 'cover'
               ? 'ESA WorldCover 2021 · CC BY 4.0'
-              : 'Natural Earth'}{' '}
+              : 'Mapzen · Natural Earth'}{' '}
           <ArrowUpRight size={11} />
         </button>
       </div>
@@ -459,8 +459,8 @@ function MapWorkspace({ visible, onSources }: { visible: boolean; onSources: () 
             ))}
             <p className="zm-note">
               {en
-                ? 'Power plants from WRI GPPD, filtered to the DRC polygon. Mining sites are historical USGS records.'
-                : 'Станции WRI GPPD внутри полигона Намибия. Горные объекты из архива USGS.'}
+                ? 'Power plants from WRI GPPD, filtered to the Namibia polygon. Mining sites are historical USGS records.'
+                : 'Станции WRI GPPD внутри полигона Намибии. Горные объекты из архива USGS.'}
             </p>
           </div>
         ) : (

@@ -130,10 +130,10 @@ export const sources = [
   [
     'Рельеф',
     'Terrain',
-    'Natural Earth • Gray Earth',
-    'Светотень Natural Earth GRAY_50M_SR_W, обрезанная по рамке страны. Это обзорный рельеф Natural Earth, не отдельная модель высот.',
-    'Natural Earth GRAY_50M_SR_W hillshade clipped to the country frame.',
-    'https://www.naturalearthdata.com/downloads/50m-raster-data/',
+    'Mapzen Terrain Tiles • AWS',
+    'Модель высот Terrarium, уровень 8. Цвет отражает высоту, светотень рассчитана по уклону. Пространственное разрешение около 600 м.',
+    'Terrarium heights at zoom 8. Elevation tints with derived shaded relief at approximately 600 m resolution.',
+    'https://github.com/tilezen/joerd/blob/master/docs/attribution.md',
   ],
   [
     'Реки и озёра',
