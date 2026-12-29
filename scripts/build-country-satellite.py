@@ -2,7 +2,7 @@
 """Fetch Esri World Imagery for a country map frame.
 
 Same density as Zambia and DRC: two samples per 0.01 degree.
-Usage: python3 scripts/build-country-satellite.py namibia|angola|tanzania
+Usage: python3 scripts/build-country-satellite.py namibia|angola|tanzania|south-africa|botswana|mozambique
 """
 
 from __future__ import annotations
@@ -66,7 +66,7 @@ def mosaic(west: float, south: float, east: float, north: float, width: int, hei
 
 def main() -> None:
     if len(sys.argv) != 2:
-        raise SystemExit("usage: python3 scripts/build-country-satellite.py namibia|angola|tanzania")
+        raise SystemExit("usage: python3 scripts/build-country-satellite.py <slug>")
     slug = sys.argv[1]
     out_json = ROOT / "src" / "data" / f"{slug}-map.json"
     out_jpg = ROOT / "public" / "data" / f"{slug}-satellite.jpg"
