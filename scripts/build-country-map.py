@@ -11,6 +11,9 @@ Usage:
   python3 scripts/build-country-map.py ZAF
   python3 scripts/build-country-map.py BWA
   python3 scripts/build-country-map.py MOZ
+  python3 scripts/build-country-map.py ZWE
+  python3 scripts/build-country-map.py MWI
+  python3 scripts/build-country-map.py LSO
 """
 
 from __future__ import annotations
@@ -178,6 +181,86 @@ COUNTRIES = {
         },
         "shade": {"west": 20.0, "south": -36.0, "east": 50.0, "north": -2.0},
         "worldcover": {"lat0": -27, "lat1": -9, "lon0": 30, "lon1": 42},
+    },
+    "ZWE": {
+        "slug": "zimbabwe",
+        "iso3": "ZWE",
+        "frame": box(24.8, -22.8, 33.5, -15.2),
+        "min_regions": 10,
+        "mrds_countries": {"Zimbabwe"},
+        "region_ru": {
+            "Matabeleland North": "Северный Матабелеленд",
+            "Matabeleland South": "Южный Матабелеленд",
+            "Masvingo": "Масвинго",
+            "Mashonaland West": "Западный Машоналенд",
+            "Mashonaland Central": "Центральный Машоналенд",
+            "Mashonaland East": "Восточный Машоналенд",
+            "Manicaland": "Маникаленд",
+            "Midlands": "Мидлендс",
+            "Harare": "Хараре",
+            "Bulawayo": "Булавайо",
+        },
+        "shade": {"west": 16.0, "south": -32.0, "east": 42.0, "north": -8.0},
+        "worldcover": {"lat0": -24, "lat1": -15, "lon0": 24, "lon1": 36},
+    },
+    "MWI": {
+        "slug": "malawi",
+        "iso3": "MWI",
+        "frame": box(32.2, -17.6, 36.4, -8.9),
+        "min_regions": 28,
+        "mrds_countries": {"Malawi"},
+        "region_ru": {
+            "Chitipa": "Читипа",
+            "Rumphi": "Румпи",
+            "Nkhata Bay": "Нхата-Бей",
+            "Likoma": "Ликома",
+            "Mzimba": "Мзимба",
+            "Kasungu": "Касунгу",
+            "Mchinji": "Мчинджи",
+            "Nkhotakota": "Нкотакота",
+            "Salima": "Салима",
+            "Mangochi": "Мангочи",
+            "Machinga": "Мачинга",
+            "Dedza": "Дедза",
+            "Lilongwe": "Лилонгве",
+            "Nsanje": "Нсанье",
+            "Chikwawa": "Чиквава",
+            "Mwanza": "Мванза",
+            "Neno": "Нено",
+            "Ntcheu": "Нтчеу",
+            "Zomba": "Зомба",
+            "Phalombe": "Пхаломбе",
+            "Mulanje": "Муланже",
+            "Thyolo": "Тиоло",
+            "Dowa": "Дова",
+            "Balaka": "Балака",
+            "Chiradzulu": "Чирадзулу",
+            "Blantyre": "Блантайр",
+            "Ntchisi": "Нтчиси",
+        },
+        "shade": {"west": 24.0, "south": -26.0, "east": 44.0, "north": -2.0},
+        "worldcover": {"lat0": -18, "lat1": -9, "lon0": 30, "lon1": 36},
+    },
+    "LSO": {
+        "slug": "lesotho",
+        "iso3": "LSO",
+        "frame": box(26.6, -31.1, 29.9, -28.1),
+        "min_regions": 10,
+        "mrds_countries": {"Lesotho"},
+        "region_ru": {
+            "Mokhotlong": "Мокотлонг",
+            "Butha-Buthe": "Бута-Буте",
+            "Leribe": "Лерибе",
+            "Qacha's Nek": "Цгачас-Нек",
+            "Thaba-Tseka": "Таба-Цека",
+            "Berea": "Берья",
+            "Maseru": "Масеру",
+            "Mafeteng": "Мафетенг",
+            "Mohale's Hoek": "Мохалес-Хук",
+            "Quthing": "Цгутинг",
+        },
+        "shade": {"west": 18.0, "south": -40.0, "east": 38.0, "north": -20.0},
+        "worldcover": {"lat0": -33, "lat1": -27, "lon0": 27, "lon1": 30},
     },
 }
 
@@ -525,7 +608,7 @@ def try_worldcover(bounds, cfg, out_cover):
 
 def main():
     if len(sys.argv) != 2 or sys.argv[1] not in COUNTRIES:
-        raise SystemExit("usage: python3 scripts/build-country-map.py AGO|TZA|ZAF|BWA|MOZ")
+        raise SystemExit("usage: python3 scripts/build-country-map.py AGO|TZA|ZAF|BWA|MOZ|ZWE|MWI|LSO")
     cfg = COUNTRIES[sys.argv[1]]
     slug = cfg["slug"]
     out_geo = ROOT / "public" / "geo" / f"{slug}.json"

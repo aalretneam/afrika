@@ -2,7 +2,7 @@
 """Fetch Esri World Imagery for a country map frame.
 
 Same density as Zambia and DRC: two samples per 0.01 degree.
-Usage: python3 scripts/build-country-satellite.py namibia|angola|tanzania|south-africa|botswana|mozambique
+Usage: python3 scripts/build-country-satellite.py namibia|angola|tanzania|south-africa|botswana|mozambique|zimbabwe|malawi|lesotho
 """
 
 from __future__ import annotations
